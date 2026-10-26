@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Versione a griglie in prova (ristrutturazione del 26 ott 2026): fuori da Google finché non è pronta -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090c">
+  <title>Vento Trieste · la tua griglia</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="barra">
+      <a class="logo" href="/" aria-label="Vento Trieste: torna al sito classico">
+        <svg viewBox="80 90 370 330" aria-hidden="true"><path d="M101.0 184.0H288.2C338.6 184.0 338.6 112.0 288.2 112.0C259.4 112.0 255.8 140.8 273.8 151.6M101.0 292.0H389.0C439.4 292.0 439.4 220.0 389.0 220.0C360.2 220.0 356.6 248.8 374.6 259.6M101.0 400.0H252.2"/></svg>
+      </a>
+      <div class="titolo">
+        <span class="ora" id="ora" aria-live="polite"></span>
+        <h1 id="nomePagina">Vento Trieste</h1>
+      </div>
+      <button class="tasto" id="btnModifica" type="button" aria-label="Modifica questa pagina">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      </button>
+    </header>
+    <main class="pagine" id="pagine"></main>
+    <nav class="schede" id="schede" aria-label="Pagine"></nav>
+  </div>
+
+  <div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="edTitolo" hidden></div>
+
+  <script src="/dati-live.js?v=20260929b"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
