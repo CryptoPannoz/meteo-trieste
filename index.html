@@ -295,7 +295,12 @@
     .surf-agg { display: block; margin-top: .1rem; }
     /* nota fonti del surfometro: chiusa di default, il riassunto sta nel summary */
     .surf-note { margin-top: .55rem; }
-    .surf-note > summary { font-size: .78rem; font-weight: 600; color: var(--label); cursor: pointer; }
+    .surf-note > summary { font-size: .78rem; font-weight: 600; color: var(--label); cursor: pointer; padding-block: .2rem; }
+    /* bersagli al tocco di almeno 24 px (5 dic 2026, giro mobile-first): i link "Fonte:" sotto webcam e
+       grafici e quello del registro restano piccoli a vista, ma l'area del tocco si allarga attorno
+       (come il barometro di Meteo ora), senza spostare niente */
+    p.stato > a, p.aladin-fonte > a { position: relative; }
+    p.stato > a::after, p.aladin-fonte > a::after { content: ""; position: absolute; inset: -6px -4px; }
     .surf-note > summary:hover { color: var(--ink); }
     .surf-note p { margin: .45rem 0 0; font-size: .8rem; line-height: 1.5; color: var(--label); }
     .surf-note .surf-fonti { font-size: .72rem; }
@@ -697,17 +702,19 @@
     }
     #previsioneAi .ai-info:hover { border-color: var(--ai-acc); background: var(--ai-acc); color: #071a30; }
     #aiPrevisione { margin-top: .7rem; }
-    #previsioneAi .ai-esito { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; font-size: .95rem; line-height: 1.3; }
-    .ai-verdetto { padding: .12rem .6rem; border-radius: 999px; font-size: .9rem; font-weight: 800; white-space: nowrap; background: var(--ai-tab); border: 1px solid var(--ai-tab-bordo); }
-    .ai-verdetto.si { background: #1f8a4c; border-color: #1f8a4c; color: #fff; }
-    .ai-verdetto.no { background: #b8323f; border-color: #b8323f; color: #fff; }
-    .ai-verdetto.forse { background: #c77a0a; border-color: #c77a0a; color: #fff; }
+    /* giudizio e meteo (5 dic 2026): via la pillola Si esce / Non si esce, sotto il meteo del giorno */
+    #previsioneAi .ai-esito { font-size: .95rem; line-height: 1.3; color: var(--ai-tenue); }
+    #previsioneAi .ai-esito b { color: var(--ai-testo); font-weight: 800; }
+    #previsioneAi .ai-meteo { margin-top: .2rem; font-size: .86rem; line-height: 1.35; color: var(--ai-tenue); }
+    #previsioneAi .ai-meteo .mo-ico { display: inline-block; vertical-align: -.3em; margin-right: .3rem; }
     .ai-tabella {
       display: grid; grid-template-columns: auto auto auto auto 1fr; align-items: center; gap: .3rem .65rem; overflow-x: auto;
       margin: .55rem 0; padding: .55rem .75rem; border-radius: 10px;
       background: var(--ai-tab); border: 1px solid var(--ai-tab-bordo);
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; font-variant-numeric: tabular-nums;
     }
+    .ai-tabella.senza-gradi .ai-gradi, .ai-tabella.senza-barra .ai-b { display: none; }
+    .ai-tabella.senza-barra { grid-template-columns: auto auto auto 1fr; }
     .ai-riga { display: contents; }
     .ai-riga > span { white-space: nowrap; }
     .ai-riga.passata > span { opacity: .4; }
@@ -720,7 +727,7 @@
     /* piede: la tendina delle fasce a sinistra, quando è stata fatta a destra */
     .ai-piede { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; margin-top: .45rem; }
     .ai-fasce { flex: 1 1 auto; font-size: .84rem; }
-    .ai-fasce summary { cursor: pointer; color: var(--ai-acc); font-weight: 700; }
+    .ai-fasce summary { cursor: pointer; color: var(--ai-acc); font-weight: 700; padding-block: .2rem; }
     .ai-fasce ul, .ai-fasce ol { margin: .3rem 0 0; padding-left: 1.1rem; }
     .ai-fasce li { margin: .15rem 0; line-height: 1.38; }
     .ai-fasce[open] { flex-basis: 100%; }
@@ -738,7 +745,7 @@
     #previsioneAi .ai-conto { margin-top: .35rem; font-size: .74rem; color: var(--ai-tenue); }
     .ai-istria { margin: .3rem 0 0; padding: .45rem .6rem; overflow-x: auto; border-radius: 8px; background: var(--ai-tab); border: 1px solid var(--ai-tab-bordo);
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.45; color: var(--ai-testo); }
-    #previsioneAi .ai-guida { display: inline-block; margin-top: .45rem; color: var(--ai-acc); font-weight: 700; text-decoration: none; }
+    #previsioneAi .ai-guida { display: inline-block; margin-top: .3rem; padding-block: .2rem; color: var(--ai-acc); font-weight: 700; text-decoration: none; }
     #previsioneAi .ai-quando { font-size: .72rem; color: var(--ai-tenue); white-space: nowrap; margin-left: auto; }
     #previsioneAi .ai-vuota { font-size: .9rem; color: var(--ai-tenue); }
     .ai-contribuisci { display: flex; align-items: center; gap: .7rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px dashed var(--ai-tab-bordo); }
@@ -758,8 +765,8 @@
       #previsioneAi .ai-info { width: 38px; padding: 0; font-size: 1rem; }
       #previsioneAi .ai-info-testo { display: none; }
       #previsioneAi .ai-commento { font-size: .86rem; }
-      #previsioneAi .ai-esito { font-size: .84rem; gap: .25rem .4rem; }
-      .ai-verdetto { font-size: .8rem; padding: .1rem .5rem; }
+      #previsioneAi .ai-esito { font-size: .9rem; }
+      #previsioneAi .ai-meteo { font-size: .82rem; }
     }
     @media (max-width: 400px) {
       .ai-tabella { font-size: .8rem; gap: .28rem .5rem; padding: .5rem .6rem; }
@@ -1842,7 +1849,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261110a" />
-  <script src="./previsione-ai.js?v=20261110b" defer></script>
+  <script src="./previsione-ai.js?v=20261205" defer></script>
 </head>
 <body>
 
@@ -2351,7 +2358,7 @@
     </div>
     <div id="aiPrevisione" aria-live="polite"><p class="ai-vuota">Caricamento…</p></div>
     <div class="ai-contribuisci">
-      <p><b>Vuoi contribuire a istruire il modello?</b><span>Su Telegram, un tocco la sera e uno la mattina. Approva Alberto.</span></p>
+      <p><b>Vuoi istruire il modello?</b><span>Su Telegram, un messaggio al giorno. Approva Alberto.</span></p>
       <a class="ai-telegram" href="https://t.me/Ventotrieste_AI_bot?start=sito" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.8 11.4c-1.1.4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.6.4.8.8.8s.6-.2.9-.5l2.4-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6ZM9.5 14.5l8.7-5.5c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1Z"/></svg>Entra nel bot</a>
     </div>
   </div>
@@ -2452,7 +2459,7 @@
         <li><b>Cosa legge</b> · il bollettino ARPA FVG - S.O.C. OSMER e GRN, il modello ALADIN, la media degli altri modelli meteo, il diagramma della bora, la Spinta della Bora e le nuvole.</li>
         <li><b>Come decide</b> · pesa i modelli con un manuale di regole scritto da Alberto Broggi, che il vento di Barcola lo conosce dall'acqua, e con i giorni passati simili.</li>
         <li><b>Come impara</b> · il giorno dopo la previsione si confronta con il vento misurato nel golfo e con i giudizi di chi era in acqua. Dagli errori nascono regole nuove, che Alberto approva una per una.</li>
-        <li><b>Come si legge</b> · una riga per fascia oraria: barra del vento medio (una tacca ogni 4 kt), media-raffica in nodi, direzione da cui arriva, giudizio.</li>
+        <li><b>Come si legge</b> · sotto il giudizio il meteo del giorno: cielo, minima e massima (🧊 se la media è sotto i 6 °C) e il mare misurato dalla boa. Poi una riga per fascia oraria: barra del vento medio (una tacca ogni 4 kt), media-raffica in nodi, direzione da cui arriva, giudizio.</li>
       </ul>
       <p class="ai-scala">⛏️⛏️ troppo poco vento · ⛏️ poco vento · ⭐️ bello ma rafficato · ⭐️⭐️ bello · ⭐️⭐️⭐️ top · 🌪️ troppo vento<br>Raffiche a parte: regolare · rafficato · molto rafficato</p>
       <p class="guida-meta">Può sbagliare. Prima di uscire guarda il vento live in cima alla pagina. L'AI è Claude (Anthropic); i nomi e i giudizi di chi aiuta restano nel bot. <a href="/guida/vento-trieste-ai/">Come l'abbiamo fatta →</a></p>

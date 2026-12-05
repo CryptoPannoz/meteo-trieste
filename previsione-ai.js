@@ -25,6 +25,37 @@
     for (var i = 0; i < 5; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>';
     return '<span class="ai-barra" aria-hidden="true">' + s + "</span>";
   }
+  /* il meteo del giorno sotto il giudizio, come nel bot (5 dic 2026, Alberto: "metti anche indicazione del
+     meteo generale come abbiamo su vento trieste, i gradi con emoticons sotto i 6°, temp acqua"): cielo con
+     l'icona delle schede OSMER, minima e massima (🧊 se la media del giorno è sotto i 6 °C), pioggia dal
+     20%, mare dalla boa MAMBO1 o da Pirano. I dati li manda il Worker (meteo.js di vento-previsioni). */
+  var CIELO = { sereno: { codice: 0, nubi: 5, mm: 0 }, poco: { codice: 2, nubi: 30, mm: 0 }, variabile: { codice: 3, nubi: 60, mm: 0 },
+    nuvoloso: { codice: 3, nubi: 90, mm: 0 }, pioggia: { codice: 63, mm: 5 }, temporale: { codice: 95, mm: 5 }, neve: { codice: 73, mm: 5 } };
+  function rigaMeteo(d) {
+    var m = d.meteo || {}, t = d.temperatura, freddo = typeof t === "number" && t < 6, parti = [], icona = "";
+    if (m.parola) {
+      if (CIELO[m.id] && typeof window.iconaMeteo === "function") icona = window.iconaMeteo(CIELO[m.id], "mo-ico");
+      parti.push(e(m.parola));
+    }
+    var ghiaccio = freddo ? '<span role="img" aria-label="freddo, media del giorno sotto 6 gradi" title="Media del giorno sotto 6 °C">🧊</span> ' : "";
+    if (typeof m.min === "number" && typeof m.max === "number") parti.push(ghiaccio + "min " + Math.round(m.min) + "° max " + Math.round(m.max) + "°");
+    else if (freddo) parti.push(ghiaccio + t.toFixed(1).replace(".", ",") + "°");
+    if (typeof m.pioggia === "number" && m.pioggia >= 20) parti.push("pioggia " + Math.round(m.pioggia) + "%");
+    if (m.mare && typeof m.mare.t === "number") parti.push('<span title="' + e(m.mare.dove || "") + '">mare ' + Math.round(m.mare.t) + "°</span>");
+    return parti.length ? '<p class="ai-meteo">' + icona + parti.join(" · ") + "</p>" : "";
+  }
+  /* la tabella sta sempre nel box (5 dic 2026, Alberto: "ora salta fuori dallo schermo"): col testo
+     ingrandito del telefono o con le emoji larghe di Android le righe non ci stavano. Prima vanno via i
+     gradi (resta ENE), poi la barra (il vento medio resta nei numeri). */
+  function adatta() {
+    var t = box.querySelector(".ai-tabella");
+    if (!t || !t.clientWidth) return;
+    t.classList.remove("senza-gradi", "senza-barra");
+    if (t.scrollWidth > t.clientWidth + 1) t.classList.add("senza-gradi");
+    if (t.scrollWidth > t.clientWidth + 1) t.classList.add("senza-barra");
+  }
+  var attesa = null;
+  window.addEventListener("resize", function () { clearTimeout(attesa); attesa = setTimeout(adatta, 120); });
   // ora di Roma: per la previsione di oggi le fasce già finite si spengono
   function oraRoma() {
     return parseInt(new Date().toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }), 10);
@@ -53,7 +84,7 @@
       var passata = oggi && ora >= parseInt(f.alle, 10);
       return '<div class="ai-riga' + (passata ? " passata" : "") + '" role="row">' +
         '<span class="ai-ore" role="cell">' + e(f.dalle) + "-" + e(f.alle) + "</span>" +
-        '<span role="cell">' + barra(f.media) + "</span>" +
+        '<span class="ai-b" role="cell">' + barra(f.media) + "</span>" +
         '<span class="ai-kt" role="cell">' + e(kt) + " kt</span>" +
         '<span class="ai-dir" role="cell">' + (f.cardinale ? e(f.cardinale) + ' <span class="ai-gradi">' + e(f.gradi) + "</span>" : "") + "</span>" +
         '<span class="ai-g" role="cell"' + (f.giudizio ? ' title="' + e(f.raffiche || "") + '"' : "") + ">" + e(f.giudizio || "") + "</span></div>";
@@ -70,13 +101,13 @@
     var m = app.manuale;
     var conto = m ? '<p class="ai-conto">' + (m.versione ? "Manuale v" + e(m.versione) + " · " : "") + e(m.regole) + " regole: " + e(m.pro) + " a favore, " + e(m.contro) + " contro, " + e(m.neutre) + " neutre</p>" : "";
     var istria = app.istria && app.istria.length ? "<h4>" + e(app.istria[0]) + '</h4><pre class="ai-istria">' + app.istria.slice(1).map(e).join("\n") + "</pre>" : "";
-    // il verdetto colorato: si esce verde, non si esce rosso, il resto ambra (2 nov sera, telefono)
-    var verdetto = /^non\b/i.test(d.esito) ? "no" : /^si\b|^sì\b/i.test(d.esito) ? "si" : "forse";
+    // niente più "Si esce / Non si esce" (5 dic 2026, Alberto: "togli giudizio tipo domani non esce, che
+    // non è vero"): il giudizio con le raffiche, come nel bot
     // per chi e per quando, nel sottotitolo sotto il nome: una riga in meno sul telefono
     var sotto = document.querySelector("#previsioneAi .ai-sotto");
     if (sotto) sotto.textContent = "Per " + d.spot + " · " + (oggi ? "oggi" : "domani") + ", " + d.data;
     box.innerHTML =
-      '<p class="ai-esito"><b class="ai-verdetto ' + verdetto + '">' + e(d.esito) + "</b><span>" + e(d.giudizio.sim) + " " + e(d.giudizio.nome) + (d.raffiche ? " · " + e(d.raffiche) : "") + "</span></p>" +
+      '<p class="ai-esito"><b>' + e(d.giudizio.sim) + " " + e(d.giudizio.nome) + "</b>" + (d.raffiche ? " · " + e(d.raffiche) : "") + "</p>" + rigaMeteo(d) +
       '<div class="ai-tabella" role="table" aria-label="Previsione fascia per fascia: ore, vento medio, media-raffica, direzione, giudizio">' + righe + "</div>" +
       (d.commento ? '<p class="ai-commento">' + e(d.commento) + "</p>" : "") +
       '<div class="ai-piede"><details class="ai-fasce"><summary>Maggiori approfondimenti</summary>' + commento +
@@ -84,6 +115,7 @@
         (come ? "<h4>Come l'ho fatta</h4><ul class=\"ai-come\">" + come + "</ul>" : "") + conto + istria +
         METODO + "</details>" +
       '<span class="ai-quando" title="Previsione automatica, solo per Barcola">' + (oggi ? "Fatta ieri alle " : "Fatta stasera alle ") + e(d.sera) + "</span></div>";
+    adatta();
   }
 
   function chiedi() {
