@@ -702,6 +702,18 @@
     }
     #previsioneAi .ai-info:hover { border-color: var(--ai-acc); background: var(--ai-acc); color: #071a30; }
     #aiPrevisione { margin-top: .7rem; }
+    /* per quando (6 dic 2026, Alberto: "fai capire meglio che sono le previsioni per il giorno dopo"):
+       DOMANI in una pillola azzurra piena col giorno per esteso, in cima, prima del giudizio e del meteo;
+       OGGI (fino alla previsione della sera) in bianco, così si vede che è cambiato giorno */
+    #previsioneAi .ai-giorno { display: flex; align-items: center; gap: .5rem; margin: 0 0 .45rem; white-space: nowrap; overflow: hidden; }
+    #previsioneAi .ai-quale {
+      flex: none; padding: .2rem .6rem; border-radius: 7px; background: var(--ai-acc); color: #071a30;
+      font-size: .84rem; font-weight: 850; letter-spacing: .09em; line-height: 1.25; text-transform: uppercase;
+    }
+    #previsioneAi .ai-giorno.oggi .ai-quale { background: var(--ai-testo); color: var(--ai-bg2); }
+    #previsioneAi .ai-data { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ai-testo); font-size: 1.04rem; font-weight: 800; }
+    :root[data-theme="light"] #previsioneAi .ai-quale { color: #fff; }
+    :root[data-theme="light"] #previsioneAi .ai-giorno.oggi .ai-quale { color: #fff; }
     /* giudizio e meteo (5 dic 2026): via la pillola Si esce / Non si esce, sotto il meteo del giorno */
     #previsioneAi .ai-esito { font-size: .95rem; line-height: 1.3; color: var(--ai-tenue); }
     #previsioneAi .ai-esito b { color: var(--ai-testo); font-weight: 800; }
@@ -1873,7 +1885,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261110a" />
-  <script src="./previsione-ai.js?v=20261205" defer></script>
+  <script src="./previsione-ai.js?v=20261206" defer></script>
 </head>
 <body>
 
@@ -2494,7 +2506,7 @@
         <li><b>Cosa legge</b> · il bollettino ARPA FVG - S.O.C. OSMER e GRN, il modello ALADIN, la media degli altri modelli meteo, il diagramma della bora, la Spinta della Bora e le nuvole.</li>
         <li><b>Come decide</b> · pesa i modelli con un manuale di regole scritto da Alberto Broggi, che il vento di Barcola lo conosce dall'acqua, e con i giorni passati simili.</li>
         <li><b>Come impara</b> · il giorno dopo la previsione si confronta con il vento misurato nel golfo e con i giudizi di chi era in acqua. Dagli errori nascono regole nuove, che Alberto approva una per una.</li>
-        <li><b>Come si legge</b> · sotto il giudizio il meteo del giorno: cielo, minima e massima (🧊 se la media è sotto i 6 °C) e il mare misurato dalla boa. Poi una riga per fascia oraria: barra del vento medio (una tacca ogni 4 kt), media-raffica in nodi, direzione da cui arriva, giudizio.</li>
+        <li><b>Come si legge</b> · in cima il giorno: <b>DOMANI</b> dalla sera, <b>OGGI</b> fino alla previsione nuova. Sotto il giudizio il meteo del giorno: cielo, minima e massima (🧊 se la media è sotto i 6 °C) e il mare misurato dalla boa. Poi una riga per fascia oraria: barra del vento medio (una tacca ogni 4 kt), media-raffica in nodi, direzione da cui arriva, giudizio.</li>
       </ul>
       <p class="ai-scala">⛏️⛏️ troppo poco vento · ⛏️ poco vento · ⭐️ bello ma rafficato · ⭐️⭐️ bello · ⭐️⭐️⭐️ top · 🌪️ troppo vento<br>Raffiche a parte: regolare · rafficato · molto rafficato</p>
       <p class="guida-meta">Può sbagliare. Prima di uscire guarda il vento live in cima alla pagina. L'AI è Claude (Anthropic); i nomi e i giudizi di chi aiuta restano nel bot. <a href="/guida/vento-trieste-ai/">Come l'abbiamo fatta →</a></p>
@@ -4742,6 +4754,6 @@
       svgs.forEach(function (svg) { ro.observe(svg); });
     })();
   </script>
-<script src="/vt-app.js?v=20261008" defer></script>
+<script src="/vt-app.js?v=20261206" defer></script>
 </body>
 </html>

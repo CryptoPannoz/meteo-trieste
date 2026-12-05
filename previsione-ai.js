@@ -48,6 +48,11 @@
      ingrandito del telefono o con le emoji larghe di Android le righe non ci stavano. Prima vanno via i
      gradi (resta ENE), poi la barra (il vento medio resta nei numeri). */
   function adatta() {
+    var g = box.querySelector(".ai-giorno"), dt = g && g.querySelector(".ai-data");
+    if (dt) {   // il giorno per esteso; se col testo grande del telefono non ci sta, "dom 7 dic"
+      dt.textContent = dt.getAttribute("data-lunga");
+      if (dt.scrollWidth > dt.clientWidth + 1) dt.textContent = dt.getAttribute("data-corta");   // tagliato coi puntini
+    }
     var t = box.querySelector(".ai-tabella");
     if (!t || !t.clientWidth) return;
     t.classList.remove("senza-gradi", "senza-barra");
@@ -103,10 +108,16 @@
     var istria = app.istria && app.istria.length ? "<h4>" + e(app.istria[0]) + '</h4><pre class="ai-istria">' + app.istria.slice(1).map(e).join("\n") + "</pre>" : "";
     // niente più "Si esce / Non si esce" (5 dic 2026, Alberto: "togli giudizio tipo domani non esce, che
     // non è vero"): il giudizio con le raffiche, come nel bot
-    // per chi e per quando, nel sottotitolo sotto il nome: una riga in meno sul telefono
+    /* per quando, in grande in cima (6 dic 2026, Alberto: "fai capire meglio che sono le previsioni per
+       il giorno dopo"): la sera la pillola DOMANI col giorno per esteso, fino alle 17 OGGI; il sottotitolo
+       sotto il nome dice solo per dove. Prima "Per Barcola · domani, dom 6 dic" in piccolo sotto il nome,
+       e il meteo sotto il giudizio sembrava quello di adesso. */
     var sotto = document.querySelector("#previsioneAi .ai-sotto");
-    if (sotto) sotto.textContent = "Per " + d.spot + " · " + (oggi ? "oggi" : "domani") + ", " + d.data;
-    box.innerHTML =
+    if (sotto) sotto.textContent = "Previsione del vento per " + d.spot;
+    var lungo = d.giorno ? new Date(d.giorno + "T12:00:00Z").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }) : d.data;
+    var giorno = '<p class="ai-giorno' + (oggi ? " oggi" : "") + '"><span class="ai-quale">' + (oggi ? "Oggi" : "Domani") + "</span>" +
+      '<span class="ai-data" data-lunga="' + e(lungo || d.data) + '" data-corta="' + e(d.data) + '">' + e(lungo || d.data) + "</span></p>";
+    box.innerHTML = giorno +
       '<p class="ai-esito"><b>' + e(d.giudizio.sim) + " " + e(d.giudizio.nome) + "</b>" + (d.raffiche ? " · " + e(d.raffiche) : "") + "</p>" + rigaMeteo(d) +
       '<div class="ai-tabella" role="table" aria-label="Previsione fascia per fascia: ore, vento medio, media-raffica, direzione, giudizio">' + righe + "</div>" +
       (d.commento ? '<p class="ai-commento">' + e(d.commento) + "</p>" : "") +
