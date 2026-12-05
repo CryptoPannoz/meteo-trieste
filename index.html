@@ -777,6 +777,30 @@
       .ai-gradi { display: none; }
       .ai-contribuisci { flex-wrap: wrap; }
     }
+    /* "Altre previsioni" (5 dic 2026): sotto il box blu, una riga che si tocca; più leggera delle
+       tendine delle sezioni (bordo sottile, pillola vuota) perché sta dentro Previsioni */
+    .prev-altro { margin: .1rem 0 .6rem; }
+    .prev-altro > summary {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      min-height: 52px; padding: .45rem .7rem .45rem .9rem; border-radius: 12px; cursor: pointer; list-style: none;
+      background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink);
+    }
+    .prev-altro > summary::-webkit-details-marker { display: none; }
+    .prev-altro > summary:hover { border-color: var(--signal); }
+    .prev-altro > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+    .prev-altro-testo { display: flex; flex-direction: column; gap: .05rem; min-width: 0; }
+    .prev-altro-testo b { font-size: .95rem; font-weight: 800; }
+    .prev-altro-testo > span { font-size: .78rem; line-height: 1.3; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prev-altro > summary::after {
+      content: "vedi ▾"; flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 .75rem;
+      border-radius: 999px; border: 1px solid var(--signal); color: var(--signal); font-size: .8rem; font-weight: 800; white-space: nowrap;
+    }
+    .prev-altro[open] > summary { margin-bottom: .6rem; }
+    .prev-altro[open] > summary::after { content: "chiudi ▴"; background: var(--signal); color: #090b0d; }
+    :root[data-theme="light"] .prev-altro > summary { background: var(--surface); }
+    :root[data-theme="light"] .prev-altro > summary:hover { border-color: var(--sea); }
+    :root[data-theme="light"] .prev-altro > summary::after { border-color: var(--sea); color: var(--sea-dark); }
+    :root[data-theme="light"] .prev-altro[open] > summary::after { background: var(--signal); border-color: var(--signal); color: #17200a; }
     #modalAi ul { padding-left: 1.1rem; margin: .4rem 0 .7rem; }
     #modalAi li { margin: .35rem 0; }
     #modalAi .ai-scala { font-size: .86rem; margin: 0; }
@@ -1878,7 +1902,7 @@
         Menu
       </button>
     </div>
-    <nav class="topnav" id="topnav" aria-label="Sezioni della pagina" data-dock="#vento,#webcam,#radarLive,#previsioni" hidden>
+    <nav class="topnav" id="topnav" aria-label="Sezioni della pagina" data-dock="#vento,#webcam,#previsioni,#radarLive" hidden>
       <a href="#vento">Vento ora</a>
       <a href="#mappaVento">Mappa e centraline</a>
       <a href="#webcam">Webcam</a>
@@ -2336,7 +2360,10 @@
   </details>
 
 
-  <details class="gruppo-collapse page-collapse" id="previsioni">
+  <!-- PREVISIONI (5 dic 2026, Alberto: "deve essere già aperto solo sul box blu e poi vedi altro e si
+       aprono le altre sottosezioni"): aperta da sola, sotto le webcam e prima del radar (footer-widgets.js);
+       OSMER, Windguru, Bora e Aladin nella tendina "Altre previsioni" (#previsioniAltro) -->
+  <details class="gruppo-collapse page-collapse" id="previsioni" open>
   <summary class="gruppo-sum">
     <span class="gruppo-sum-main">
       <strong>📅 Previsioni</strong>
@@ -2362,6 +2389,13 @@
       <a class="ai-telegram" href="https://t.me/Ventotrieste_AI_bot?start=sito" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.8 11.4c-1.1.4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.6.4.8.8.8s.6-.2.9-.5l2.4-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6ZM9.5 14.5l8.7-5.5c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1Z"/></svg>Entra nel bot</a>
     </div>
   </div>
+
+  <!-- le altre previsioni a richiesta: immagini e Windguru partono solo quando la tendina si apre
+       (loading="lazy" e l'IntersectionObserver di Windguru non vedono ciò che sta in una tendina chiusa) -->
+  <details class="prev-altro" id="previsioniAltro">
+    <summary>
+      <span class="prev-altro-testo"><b>Altre previsioni</b><span><span class="solo-pro">OSMER, Windguru, Bora e Aladin</span><span class="solo-lite">Il tempo, Windguru e Aladin</span></span></span>
+    </summary>
 
   <!-- BOLLETTINO OSMER -->
   <div class="section" id="osmer">
@@ -2446,6 +2480,7 @@
     </details>
   </div>
 
+  </details>
 
   </details>
 
@@ -4593,7 +4628,7 @@
 
   <footer class="site-footer" aria-label="Informazioni, supporto e crediti">
   <div class="footer-widgets" id="footerWidgets" data-lang="it"></div>
-  <script src="./footer-widgets.js?v=20261110a"></script>
+  <script src="./footer-widgets.js?v=20261205"></script>
 
   <div class="site-credits">
     <section class="seo-footer-copy" aria-labelledby="ventoTriesteSeo">

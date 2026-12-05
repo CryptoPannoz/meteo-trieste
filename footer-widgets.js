@@ -206,8 +206,12 @@
   var webcamPrima = webcam && webcam.parentNode === main &&
     (webcam.compareDocumentPosition(forecast) & Node.DOCUMENT_POSITION_FOLLOWING);
   if (webcam && webcam.parentNode === main && !webcamPrima) main.insertBefore(webcam, forecast);
+  /* In home (c'è il box di Vento Trieste_AI) Previsioni sta subito sotto le webcam e il radar dopo
+     (5 dic 2026, Alberto); dove metterlo davvero, dentro la parte "adesso", è da decidere. */
+  var aiPrima = !!document.getElementById("previsioneAi") && forecast.parentNode === main;
   if (radarLive) {
-    if (webcam && webcam.parentNode === main) main.insertBefore(radarLive, webcam.nextSibling);
+    if (aiPrima) main.insertBefore(radarLive, forecast.nextSibling);
+    else if (webcam && webcam.parentNode === main) main.insertBefore(radarLive, webcam.nextSibling);
     else main.insertBefore(radarLive, forecast);
   }
 
@@ -495,6 +499,11 @@
     centralineLink.remove();
   }
   var ORDINE = ["#vento", "#mappaVento", "#centraline", "#webcam", "#radarLive", "#lago", "#onde", "#boe", "#previsioni", "#registro", "#istria", "#island-partner"];
+  // in home Previsioni viene subito dopo le webcam, prima del radar (5 dic 2026): il menu segue la pagina
+  if (document.getElementById("previsioneAi")) {
+    ORDINE.splice(ORDINE.indexOf("#previsioni"), 1);
+    ORDINE.splice(ORDINE.indexOf("#webcam") + 1, 0, "#previsioni");
+  }
   function posto(a) {
     var h = hashDi(a);
     if (/\/registro\/?$/.test(a.getAttribute("href") || "")) h = "#registro";
