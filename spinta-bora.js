@@ -35,7 +35,7 @@
     sotto: ["tlak je višji nad zalivom", "pod pragom burje", "", "", ""],
     corte: ["šibka", "nastanek", "občutna", "močna"],
     sit: { corso: "Burja piha", arrivo: "Burja prihaja", possibile: "Burja možna", niente: "Ni burje",
-      probabile: "Burja verjetna", improbabile: "Burja malo verjetna" },
+      improbabile: "Burja malo verjetna" },
     molo: "Trst, pomol",
     rinforzo: ["", "", "", "Krepi se: občutna burja", "Krepi se: močna burja"], calo: "Slabi",
     stabile: "Stabilno naslednjih 24\u00a0ur", scende: "Potisk pade pod prag", supera: "Potisk preseže prag",
@@ -61,7 +61,7 @@
       ["nad 8", "Močna burja", "močni sunki, previdnost na morju in v mestu."]
     ],
     grafico: "<p><strong>Graf:</strong> polna črta je zadnjih 12 ur, črtkana napoved za naslednjih 36 ur, navpična črta je zdaj. Dotakni se grafa za uro in vrednost.</p>",
-    note: "<p><strong>Napis zgoraj</strong> združuje dve stvari: veter, <strong>izmerjen zdaj</strong> na postaji surfometra in na pomolu v Trstu (če piha s severovzhoda, med 20° in 100°, in ima vsaj 8 vozlov, je burja), in potisk. Ko burja piha, napis pove pas potiska (nastanek, občutna, močna); vrstica pod njim pove, kaj se bo zgodilo v naslednjih 24 urah in ob kateri uri: krepi se, slabi, pade pod prag ali ostane stabilno.</p>" +
+    note: "<p><strong>Napis zgoraj</strong> združuje dve stvari: veter, <strong>izmerjen zdaj</strong> na postaji surfometra in na pomolu v Trstu (če piha s severovzhoda, med 20° in 100°, in ima vsaj 8 vozlov, je burja), in potisk. Ko je potisk zdaj nad 3,5 hPa, burja je: napis pove pas potiska (nastanek, občutna, močna), tudi če je postaje še ne izmerijo; pod 3,5 napis pove »Burja piha«, če jo postaja izmeri, in »Burja prihaja«, če bo potisk v naslednjih 24 urah presegel 3,5. Vrstica pod njim pove, kaj se bo zgodilo v naslednjih 24 urah in ob kateri uri: krepi se, slabi, pade pod prag ali ostane stabilno.</p>" +
       "<p class=\"guida-meta\">Kaj kažejo podatki (1. september – 22. oktober 2026, pomol v Trstu): pri potisku pod 1,5 hPa burje nad 12 vozlov skoraj nikoli ni; med 2,5 in 3,5 je približno eno uro od petih; nad 3,5 skoraj vsako drugo uro. Zato nizek potisk ne izključuje burje: šteje izmerjeni veter.</p>" +
       "<p class=\"guida-meta\">Pragovi so okvirni: šteje tudi, koliko hladnega zraka je v višinah. Tlak napove, postaje potrdijo: beri ga skupaj s surfometrom.</p>" +
       "<p class=\"guida-meta\"><strong>Graf burje</strong> v napovedih (profiwetter.ch, model DWD) kaže isto razliko za 6 dni, a z obratnim predznakom (Trst − Maribor): tam je burja pod ničlo, prag je črtkana črta pri −4.</p>",
@@ -79,7 +79,7 @@
     sotto: ["pressione più alta sul golfo", "sotto la soglia della bora", "", "", ""],
     corte: ["debole", "genesi", "consistente", "forte"],
     sit: { corso: "Bora in corso", arrivo: "Bora in arrivo", possibile: "Bora possibile", niente: "Niente bora",
-      probabile: "Bora probabile", improbabile: "Bora improbabile" },
+      improbabile: "Bora improbabile" },
     molo: "Trieste molo",
     rinforzo: ["", "", "", "In rinforzo: bora consistente", "In rinforzo: bora forte"], calo: "In calo",
     stabile: "Stabile per le prossime 24\u00a0h", scende: "La spinta scende sotto la soglia", supera: "La spinta supera la soglia",
@@ -105,7 +105,7 @@
       ["oltre 8", "Bora forte", "raffiche violente: attenzione in mare e in città."]
     ],
     grafico: "<p><strong>Il grafico:</strong> la linea piena sono le ultime 12 ore, quella tratteggiata la previsione delle prossime 36; la riga verticale è adesso. Tocca il grafico per leggere ora e valore.</p>",
-    note: "<p><strong>La scritta in alto</strong> unisce due cose: il vento <strong>misurato adesso</strong> dalla centralina del surfometro e a Trieste molo (se arriva da nord-est, tra 20° e 100°, ed è almeno 8 nodi, è bora) e la spinta. Quando la bora soffia, la scritta è la fascia della spinta (genesi, consistente, forte); la riga sotto dice cosa fa nelle prossime 24 ore e a che ora: in rinforzo, in calo, sotto la soglia o stabile.</p>" +
+    note: "<p><strong>La scritta in alto</strong> unisce due cose: il vento <strong>misurato adesso</strong> dalla centralina del surfometro e a Trieste molo (se arriva da nord-est, tra 20° e 100°, ed è almeno 8 nodi, è bora) e la spinta. Con la spinta di adesso sopra 3,5 hPa la bora c'è: la scritta è la sua fascia (genesi, consistente, forte), anche se le centraline non la misurano ancora; sotto 3,5 dice «Bora in corso» se una centralina la misura e «Bora in arrivo» se la spinta supererà 3,5 nelle prossime 24 ore. La riga sotto dice cosa fa nelle prossime 24 ore e a che ora: in rinforzo, in calo, sotto la soglia o stabile.</p>" +
       "<p class=\"guida-meta\">Cosa dicono i dati (1 settembre – 22 ottobre 2026, Trieste molo): con la spinta sotto 1,5 hPa la bora sopra i 12 nodi non c'è quasi mai; tra 2,5 e 3,5 c'è circa un'ora su cinque; sopra 3,5 quasi un'ora su due. Per questo una spinta bassa non basta a escludere la bora: conta il vento misurato.</p>" +
       "<p class=\"guida-meta\">Le soglie sono indicative: conta anche quanta aria fredda c'è in quota. La pressione anticipa, le centraline confermano: leggi questo box insieme al surfometro.</p>" +
       "<p class=\"guida-meta\">Il <strong>Grafico della Bora</strong> nelle Previsioni (profiwetter.ch, modello DWD) mostra la stessa differenza per 6 giorni, ma col segno opposto (Trieste − Maribor): lì la bora è sotto lo zero e la soglia è la riga tratteggiata a −4.</p>",
@@ -357,8 +357,12 @@
        la previsione delle prossime 24 ore, non il valore di adesso. Se adesso è lontana lo dice con l'ora. */
     else if (picco >= VICINO) spinta = v < VICINO && vicina !== null ? T.sale + " " + quando(d, vicina) : T.moderata;
     else spinta = picco < 0 ? T.sottoZero : T.bassa;   // sotto zero per tutte le 24 h
-    if (bora) { verdetto = v >= S ? T.fasce[f] : T.sit.corso; classe = Math.max(2, f); }
-    else if (v >= S) { verdetto = o ? T.sit.arrivo : T.sit.probabile; classe = f; }   // spinta alta, bora non ancora misurata
+    /* 5 dic 2026, Alberto (spinta 9,0 e Barcola a 103°, la scritta diceva "Bora in arrivo"): "sopra i 3,5
+       non c'è bora in arrivo, è solo per il futuro: se ora sei a 9,1 hPa c'è bora, bora forte". Con la
+       spinta di adesso sopra la soglia la scritta è sempre la sua fascia, misurata o no dalle centraline;
+       "Bora in arrivo" solo se la spinta è sotto e la supererà nelle prossime 24 ore. */
+    if (v >= S) { verdetto = T.fasce[f]; classe = f; }
+    else if (bora) { verdetto = T.sit.corso; classe = 2; }
     else if (inizio !== null) { verdetto = T.sit.arrivo; classe = 2; }
     else if (picco >= VICINO) { verdetto = T.sit.possibile; classe = 2; }
     else { verdetto = o ? T.sit.niente : T.sit.improbabile; classe = 1; }
