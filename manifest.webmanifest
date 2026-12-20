@@ -9,6 +9,8 @@
   "display": "standalone",
   "background_color": "#07090c",
   "theme_color": "#07090c",
+  "related_applications": [{ "platform": "webapp", "url": "https://ventotrieste.info/manifest.webmanifest" }],
+  "prefer_related_applications": false,
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

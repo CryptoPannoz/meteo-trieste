@@ -8,15 +8,20 @@
      Dal 6 dic 2026 solo i passi del telefono e del browser in uso (l'altro telefono in tendina); con
      Chrome, se il browser lo consente, "Installa adesso" in grande. Per chi torna dal telefono, una riga
      d'invito sopra il primo blocco (vedi in fondo). Aperto dall'icona (display-mode standalone) sparisce tutto.
-   Lingua: italiano, sloveno su <html lang="sl"> (Žusterna). Stili propri, nero e giallo del sito,
-   uguali col tema chiaro e scuro. Conteggi su GoatCounter ("app: …") tramite eventi.js. */
+   - dal 20 dic 2026 il pannello del primo ingresso: una volta sola per telefono (vedi "popup" in fondo).
+   Lingua: quella di <html lang>: italiano, sloveno (Žusterna), inglese e tedesco (/quanta-bora/, che
+   cambia lingua senza ricaricare: i testi della finestra si scelgono quando si apre).
+   <html data-vt-senza-firma>: niente firma (pagine con un piè di pagina loro, come /quanta-bora/); il
+   resto c'è, e il pulsante lo mette la pagina con un elemento data-vt-app.
+   Stili propri, nero e giallo del sito, uguali col tema chiaro e scuro. Conteggi su GoatCounter
+   ("app: …") tramite eventi.js. */
 (function () {
   "use strict";
   if (window.__vtApp) return;
   window.__vtApp = true;
 
-  var sl = (document.documentElement.lang || "").indexOf("sl") === 0;
-  var T = sl ? {
+  var TESTI = {};
+  TESTI.sl = {
     da: "Zasnoval in izdelal", mestiere: "Podatki, podatkovne baze in avtomatizacija",
     copia: "Kopiraj URL", copiato: "URL kopiran", suggerimenti: "Predlogi in izboljšave", installa: "Namesti aplikacijo", menu: "📲 Namesti aplikacijo",
     titolo: "Vento Trieste na telefonu", chiudi: "Zapri",
@@ -47,8 +52,12 @@
     fatto: "Narejeno: Vento Trieste je na začetnem zaslonu.",
     invito: "Dodaj na začetni zaslon", invitoSotto: "Se pogosto vračaš? Odpre se kot aplikacija, brezplačno.",
     invitoTocco: "En dotik in odpre se kot aplikacija, brezplačno.", invitoChiudi: "Zapri povabilo",
-    nota: "Ikona vedno odpre spletno stran: potrebuješ povezavo, podatki so vedno sveži."
-  } : {
+    nota: "Ikona vedno odpre spletno stran: potrebuješ povezavo, podatki so vedno sveži.",
+    aperta: "To okno lahko ostane odprto, medtem ko slediš korakom.",
+    primoIntro: "Dodaj ga na začetni zaslon: en dotik in imaš veter v tem trenutku, čez cel zaslon. Brezplačno, brez trgovine.",
+    nonOra: "Ne zdaj", guida: ""
+  };
+  TESTI.it = {
     da: "Ideato e realizzato da", mestiere: "Dati, database e automazione",
     copia: "Copia URL", copiato: "URL copiato", suggerimenti: "Suggerimenti e migliorie", installa: "Installa l'app", menu: "📲 Installa l'app",
     titolo: "Vento Trieste sul telefono", chiudi: "Chiudi",
@@ -79,13 +88,94 @@
     fatto: "Fatto: Vento Trieste è nella schermata Home.",
     invito: "Mettila nella Home", invitoSotto: "Torni spesso? Si apre come un'app, gratis, senza store.",
     invitoTocco: "Un tocco e si apre come un'app, gratis, senza store.", invitoChiudi: "Chiudi l'invito",
-    nota: "L'icona apre sempre il sito online: serve la connessione, e i dati sono quelli del momento."
+    nota: "L'icona apre sempre il sito online: serve la connessione, e i dati sono quelli del momento.",
+    aperta: "Questa finestra può restare aperta mentre segui i passi.",
+    primoIntro: "Mettilo nella schermata Home: un tocco e hai il vento del momento, a schermo intero. Gratis, senza store.",
+    nonOra: "Non ora", guida: "La guida passo passo"
   };
+  // inglese e tedesco (20 dic 2026): per /quanta-bora/, che è anche per i turisti
+  TESTI.en = {
+    da: "Designed and built by", mestiere: "Data, databases and automation",
+    copia: "Copy URL", copiato: "URL copied", suggerimenti: "Suggestions and fixes", installa: "Install the app", menu: "📲 Install the app",
+    titolo: "Vento Trieste on your phone", chiudi: "Close",
+    intro: "An icon on your Home Screen that opens like an app, with live data. Free, nothing to download from an app store.",
+    ora: "Install now", oraPc: "Install on this computer", oraSotto: "One tap, then confirm with <strong>Install</strong>.",
+    daMenu: "Not showing up? Do it from the menu", altro: "Different phone?", tuo: "Yours",
+    nomi: { safari: "iPhone · Safari", ipad: "iPad · Safari", chromeIos: "iPhone · Chrome", chrome: "Android · Chrome",
+      samsung: "Android · Samsung Internet", firefox: "Android · Firefox", ios: "iPhone and iPad · Safari", android: "Android · Chrome" },
+    passi: {
+      safari26: ["Tap {PIU} at the bottom right, then {C} <strong>Share</strong>."],
+      safari: ["Tap {C} <strong>Share</strong> in the bottom bar."],
+      ipad: ["Tap {C} <strong>Share</strong> at the top right."],
+      chromeIos: ["Tap {C} <strong>Share</strong> next to the address bar."],
+      ios: ["Tap {C} <strong>Share</strong> (on iOS 26 it is in the {PIU} menu at the bottom)."],
+      home: ["Choose <strong>Add to Home Screen</strong>: if you don't see it, scroll down the list.",
+        "Tap <strong>Add</strong>. If you see “Open as Web App”, leave it on."],
+      android: ["Tap {MENU} at the top right.",
+        "Choose <strong>Install app</strong> or <strong>Add to Home screen</strong> (if you only see “Open in Chrome”, tap that first).",
+        "Confirm with <strong>Install</strong>."],
+      samsung: ["Tap {SAMSUNG} at the bottom right.", "Choose <strong>Add page to</strong>, then <strong>Home screen</strong>.", "Confirm with <strong>Add</strong>."],
+      firefox: ["Tap {MENU} next to the address bar.", "Choose <strong>Install</strong> or <strong>Add to Home screen</strong>.", "Confirm."]
+    },
+    inApp: "<strong>You are inside another app</strong> (Instagram, Telegram, Facebook…): it can't be installed from here. Tap {PIU} or {MENU} and choose <strong>Open in browser</strong> (or “Open in Safari”, “Open in Chrome”).",
+    usaSafari: "It works from <strong>Safari</strong>: copy the link and open it there.",
+    usaChrome: "It is easiest from <strong>Chrome</strong>: copy the link and open it there.",
+    copiaLink: "Copy the link", linkCopiato: "Link copied", poi: "Then, in the browser:",
+    pc: "<strong>On your phone</strong>: open ventotrieste.info and tap <strong>📲 Install the app</strong> to get the steps for your phone.",
+    fatto: "Done: Vento Trieste is on your Home Screen.",
+    invito: "Put it on your Home Screen", invitoSotto: "Coming back often? It opens like an app, free, no app store.",
+    invitoTocco: "One tap and it opens like an app, free, no app store.", invitoChiudi: "Close",
+    nota: "The icon always opens the live website: you need a connection, and the data is always current.",
+    aperta: "You can keep this window open while you follow the steps.",
+    primoIntro: "Put it on your Home Screen: one tap and you have the wind right now, full screen. Free, no app store.",
+    nonOra: "Not now", guida: ""
+  };
+  TESTI.de = {
+    da: "Entwickelt von", mestiere: "Daten, Datenbanken und Automatisierung",
+    copia: "URL kopieren", copiato: "URL kopiert", suggerimenti: "Vorschläge und Verbesserungen", installa: "App installieren", menu: "📲 App installieren",
+    titolo: "Vento Trieste auf dem Handy", chiudi: "Schließen",
+    intro: "Ein Symbol auf dem Home-Bildschirm, das sich wie eine App öffnet, mit Live-Daten. Kostenlos, ohne App Store.",
+    ora: "Jetzt installieren", oraPc: "Auf dem Computer installieren", oraSotto: "Ein Tipp, dann mit <strong>Installieren</strong> bestätigen.",
+    daMenu: "Erscheint nicht? Über das Menü", altro: "Anderes Handy?", tuo: "Deins",
+    nomi: { safari: "iPhone · Safari", ipad: "iPad · Safari", chromeIos: "iPhone · Chrome", chrome: "Android · Chrome",
+      samsung: "Android · Samsung Internet", firefox: "Android · Firefox", ios: "iPhone und iPad · Safari", android: "Android · Chrome" },
+    passi: {
+      safari26: ["Tippe unten rechts auf {PIU}, dann auf {C} <strong>Teilen</strong>."],
+      safari: ["Tippe in der unteren Leiste auf {C} <strong>Teilen</strong>."],
+      ipad: ["Tippe oben rechts auf {C} <strong>Teilen</strong>."],
+      chromeIos: ["Tippe neben der Adresse auf {C} <strong>Teilen</strong>."],
+      ios: ["Tippe auf {C} <strong>Teilen</strong> (bei iOS 26 im Menü {PIU} unten)."],
+      home: ["Wähle <strong>Zum Home-Bildschirm</strong>: falls du es nicht siehst, in der Liste nach unten scrollen.",
+        "Tippe auf <strong>Hinzufügen</strong>. Falls „Als Web-App öffnen“ erscheint, eingeschaltet lassen."],
+      android: ["Tippe oben rechts auf {MENU}.",
+        "Wähle <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong> (siehst du nur „In Chrome öffnen“, tippe zuerst darauf).",
+        "Mit <strong>Installieren</strong> bestätigen."],
+      samsung: ["Tippe unten rechts auf {SAMSUNG}.", "Wähle <strong>Seite hinzufügen zu</strong>, dann <strong>Startbildschirm</strong>.", "Mit <strong>Hinzufügen</strong> bestätigen."],
+      firefox: ["Tippe neben der Adresse auf {MENU}.", "Wähle <strong>Installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>.", "Bestätigen."]
+    },
+    inApp: "<strong>Du bist in einer anderen App</strong> (Instagram, Telegram, Facebook…): von hier aus lässt sie sich nicht installieren. Tippe auf {PIU} oder {MENU} und wähle <strong>Im Browser öffnen</strong> (oder „In Safari öffnen“, „In Chrome öffnen“).",
+    usaSafari: "Das geht über <strong>Safari</strong>: Link kopieren und dort öffnen.",
+    usaChrome: "Am einfachsten mit <strong>Chrome</strong>: Link kopieren und dort öffnen.",
+    copiaLink: "Link kopieren", linkCopiato: "Link kopiert", poi: "Dann im Browser:",
+    pc: "<strong>Auf dem Handy</strong>: ventotrieste.info öffnen und auf <strong>📲 App installieren</strong> tippen, mit den Schritten für dein Handy.",
+    fatto: "Fertig: Vento Trieste ist auf dem Home-Bildschirm.",
+    invito: "Auf den Home-Bildschirm", invitoSotto: "Kommst du oft wieder? Öffnet sich wie eine App, kostenlos, ohne App Store.",
+    invitoTocco: "Ein Tipp und es öffnet sich wie eine App, kostenlos, ohne App Store.", invitoChiudi: "Schließen",
+    nota: "Das Symbol öffnet immer die Website: du brauchst eine Verbindung, die Daten sind immer aktuell.",
+    aperta: "Dieses Fenster kann offen bleiben, während du den Schritten folgst.",
+    primoIntro: "Leg es auf den Home-Bildschirm: ein Tipp und du hast den Wind von jetzt, im Vollbild. Kostenlos, ohne App Store.",
+    nonOra: "Nicht jetzt", guida: ""
+  };
+  function lingua() { var l = (document.documentElement.lang || "it").slice(0, 2).toLowerCase(); return TESTI[l] ? l : "it"; }
+  var T = TESTI[lingua()];
 
   function conta(nome) {
     if (window.vtConta) { window.vtConta(nome); return; }
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nome, event: true }); } catch (e) {}
   }
+  function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function scrivi(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function oggi() { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }); }
 
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var ua = navigator.userAgent || "";
@@ -105,6 +195,7 @@
     os === "ios" ? (/CriOS/.test(ua) ? "chrome" : /FxiOS|EdgiOS|OPiOS|OPT\//.test(ua) ? "altro" : "safari") :
     /SamsungBrowser/.test(ua) ? "samsung" : /Firefox\//.test(ua) ? "firefox" :
     /EdgA|OPR\/|YaBrowser|UCBrowser|MiuiBrowser|HuaweiBrowser|DuckDuckGo/.test(ua) ? "altro" : "chrome";
+  var senzaFirma = document.documentElement.hasAttribute("data-vt-senza-firma");
 
   var st = document.createElement("style");
   st.textContent =
@@ -135,7 +226,7 @@
     "html .vt-app-dlg .vt-app-testa h3{flex:1 1 auto;min-width:0;margin:0;font-size:1.05rem;line-height:1.2;font-weight:800;color:#fff}" +
     "html .vt-app-dlg .vt-app-x{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:50%;border:1px solid #33414c;" +
       "background:#151b21;color:#fff;font-size:1rem;cursor:pointer;box-shadow:none}" +
-    ".vt-app-corpo{overflow-y:auto;padding:.8rem 1rem 1rem;font-size:.95rem;line-height:1.5;color:#c9d3da}" +
+    ".vt-app-corpo{min-height:0;overflow-y:auto;padding:.8rem 1rem 1rem;font-size:.95rem;line-height:1.5;color:#c9d3da}" +
     ".vt-app-corpo:focus{outline:none}" +
     "html .vt-app-dlg .vt-app-corpo strong{color:#fff}" +
     "html .vt-app-dlg p{margin:0}" +
@@ -163,7 +254,8 @@
     "html .vt-app-dlg .vt-app-copia{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin:.55rem 0 0;padding:.45rem .95rem;border-radius:10px;" +
       "border:1px solid #f0f43c;background:transparent;color:#fff;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:none}" +
     "html .vt-app-dlg .vt-app-poi{margin-top:.7rem;font-size:.85rem;color:#9aa7b1}" +
-    "html .vt-app-dlg details>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#f0f43c;font-weight:700;font-size:.9rem;list-style:none}" +
+    "html .vt-app-dlg details>summary{display:flex;align-items:center;justify-content:flex-start;gap:0;min-height:44px;cursor:pointer;color:#f0f43c;font-weight:700;font-size:.9rem;list-style:none}" +
+    ".vt-app-dlg details>summary::after{content:none}" +
     ".vt-app-dlg details>summary::-webkit-details-marker{display:none}" +
     ".vt-app-dlg details>summary::before{content:'▸';width:1.1rem}" +
     ".vt-app-dlg details[open]>summary::before{content:'▾'}" +
@@ -171,15 +263,26 @@
     ".vt-app-altro{margin-top:.6rem;border-top:1px solid #2a343d}" +
     "html .vt-app-dlg .vt-app-pc{margin-top:.8rem}" +
     "html .vt-app-dlg .vt-app-fatto{margin:.3rem 0;font-size:1.05rem;font-weight:800;color:#fff}" +
-    "html .vt-app-dlg .vt-app-nota{margin-top:.5rem;font-size:.78rem;color:#9aa7b1}" +
-    "html .vt-app-dlg button:focus-visible,html .vt-app-dlg summary:focus-visible{outline:3px solid #f0f43c;outline-offset:2px}" +
+    "html .vt-app-dlg .vt-app-nota,html .vt-app-dlg .vt-app-aperta{margin-top:.5rem;font-size:.78rem;color:#9aa7b1}" +
+    // pannello del primo ingresso (20 dic 2026): "Non ora" e la guida sotto i passi
+    ".vt-app-azioni{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;margin-top:.85rem}" +
+    "html .vt-app-dlg .vt-app-azioni button{min-height:44px;margin:0;padding:.45rem 1.1rem;border-radius:10px;border:1px solid #33414c;background:#151b21;color:#eef2f5;" +
+      "font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:none}" +
+    "html .vt-app-dlg .vt-app-azioni a{display:inline-flex;align-items:center;min-height:44px;color:#f0f43c;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}" +
+    "html .vt-app-dlg button:focus-visible,html .vt-app-dlg summary:focus-visible,html .vt-app-dlg a:focus-visible{outline:3px solid #f0f43c;outline-offset:2px}" +
     ".vt-share-ico{width:1.15em;height:1.15em;vertical-align:-.2em}" +
+    /* il pannello del primo ingresso non è modale: sta in basso e la pagina sopra resta visibile e si usa
+       (sopra la barra in basso dei telefoni, sotto i messaggi brevi di footer-widgets.css) */
+    ".vt-app-dlg.vt-app-primo{position:fixed;inset:auto 0 0 0;z-index:1250;margin:0 auto 12px;max-height:min(74vh,620px);box-shadow:0 -10px 40px rgba(0,0,0,.5)}" +
     "@media (max-width:560px){.vt-app-dlg{width:100vw;max-width:100vw;max-height:90vh;margin:auto 0 0;border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0}" +
+      ".vt-app-dlg.vt-app-primo{margin:0;max-height:74vh}" +
       ".vt-app-corpo{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}}";
   document.head.appendChild(st);
 
-  // ---- firma, prima del piè di pagina ----
-  var card = document.createElement("section");
+  // ---- firma, prima del piè di pagina (non con <html data-vt-senza-firma>) ----
+  var card = null;
+  if (!senzaFirma) {
+  card = document.createElement("section");
   card.className = "vt-autore";
   card.setAttribute("aria-label", T.da + " Alberto Broggi");
   card.innerHTML =
@@ -193,6 +296,7 @@
   var piede = document.querySelector("footer.site-footer, footer.page-footer, body > footer");
   if (piede && piede.parentNode) piede.parentNode.insertBefore(card, piede);
   else (document.querySelector("main") || document.body).appendChild(card);
+  }
 
   // ---- "Copia URL" (8 ott 2026): indirizzo pulito della pagina, senza ?utm_… e #sezione.
   // Serve anche aperto dall'icona, dove la barra degli indirizzi non c'è.
@@ -210,8 +314,8 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(fatto, aMano);
     else aMano();
   }
-  var copia = card.querySelector("[data-vt-copia]"), copiaTimer = null;
-  copia.addEventListener("click", function () {
+  var copia = card && card.querySelector("[data-vt-copia]"), copiaTimer = null;
+  if (copia) copia.addEventListener("click", function () {
     var icona = copia.firstElementChild, etichetta = copia.lastElementChild;
     copiaUrl(function () {
       icona.textContent = "✓"; etichetta.textContent = T.copiato;
@@ -221,7 +325,11 @@
     conta("condividi: copia url");
   });
 
-  if (standalone) return;
+  if (standalone) {
+    // aperto dall'icona: i pulsanti per installare messi dalle pagine (data-vt-app) non servono
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vt-app]"), function (el) { el.hidden = true; });
+    return;
+  }
 
   // ---- voce nel menu in alto ----
   var menu = document.getElementById("topnav") || document.querySelector(".topbar .toplinks");
@@ -241,29 +349,36 @@
      iPhone e di Android uno sotto l'altro, quattro a testa. Ora solo quelli del telefono e del browser in
      uso, tre, coi tasti da cercare disegnati come sul telefono; l'altro telefono in una tendina. Dove
      Chrome lo consente "Installa adesso" in grande, e i passi del menu vanno in tendina. */
-  var TASTI = {
-    C: '<span class="vt-tasto" role="img" aria-label="' + (sl ? "gumb Deli" : "tasto Condividi") + '">' + CONDIVIDI + "</span>",
-    PIU: '<span class="vt-tasto" role="img" aria-label="' + (sl ? "tri pike" : "tre puntini") + '">•••</span>',
-    MENU: '<span class="vt-tasto" role="img" aria-label="' + (sl ? "tri navpične pike" : "tre puntini in verticale") + '">⋮</span>',
-    SAMSUNG: '<span class="vt-tasto" role="img" aria-label="' + (sl ? "tri črte" : "tre righe") + '">≡</span>'
+  var ETICHETTE = {
+    it: { C: "tasto Condividi", PIU: "tre puntini", MENU: "tre puntini in verticale", SAMSUNG: "tre righe" },
+    sl: { C: "gumb Deli", PIU: "tri pike", MENU: "tri navpične pike", SAMSUNG: "tri črte" },
+    en: { C: "Share button", PIU: "three dots", MENU: "three vertical dots", SAMSUNG: "three lines" },
+    de: { C: "Teilen-Taste", PIU: "drei Punkte", MENU: "drei senkrechte Punkte", SAMSUNG: "drei Striche" }
   };
-  function tasti(t) { return t.replace(/\{(C|PIU|MENU|SAMSUNG)\}/g, function (x, k) { return TASTI[k]; }); }
+  var DISEGNI = { C: CONDIVIDI, PIU: "•••", MENU: "⋮", SAMSUNG: "≡" };
+  function tasti(t) {
+    var et = ETICHETTE[lingua()];
+    return t.replace(/\{(C|PIU|MENU|SAMSUNG)\}/g, function (x, k) { return '<span class="vt-tasto" role="img" aria-label="' + et[k] + '">' + DISEGNI[k] + "</span>"; });
+  }
   function sezione(nome, lista, tuo) {
     return '<section class="vt-app-os' + (tuo ? " tuo" : "") + '"><h4>' + (tuo ? '<span class="vt-app-tuo">' + T.tuo + "</span>" : "") + nome + "</h4>" +
       '<ol class="vt-app-passi">' + lista.map(function (p) { return "<li>" + tasti(p) + "</li>"; }).join("") + "</ol></section>";
   }
-  var P = T.passi;
-  // il telefono in uso: [nome, passi]. Da un'altra app o da un altro browser si passa da Safari / Chrome
-  var mio = os === "ios" ? (browser === "chrome" ? [T.nomi.chromeIos, P.chromeIos.concat(P.home)] :
-      [ipad ? T.nomi.ipad : T.nomi.safari, (ipad ? P.ipad : safari26 ? P.safari26 : P.safari).concat(P.home)]) :
-    os === "android" ? (browser === "samsung" ? [T.nomi.samsung, P.samsung] : browser === "firefox" ? [T.nomi.firefox, P.firefox] : [T.nomi.chrome, P.android]) : null;
-  var sezIos = sezione(T.nomi.ios, P.ios.concat(P.home)), sezAndroid = sezione(T.nomi.android, P.android);
-  var richiesta = null, installata = false;
+  var richiesta = null, installata = false, primo = false;
 
   function corpo() {
+    var P = T.passi;
+    // il telefono in uso: [nome, passi]. Da un'altra app o da un altro browser si passa da Safari / Chrome
+    var mio = os === "ios" ? (browser === "chrome" ? [T.nomi.chromeIos, P.chromeIos.concat(P.home)] :
+        [ipad ? T.nomi.ipad : T.nomi.safari, (ipad ? P.ipad : safari26 ? P.safari26 : P.safari).concat(P.home)]) :
+      os === "android" ? (browser === "samsung" ? [T.nomi.samsung, P.samsung] : browser === "firefox" ? [T.nomi.firefox, P.firefox] : [T.nomi.chrome, P.android]) : null;
+    var sezIos = sezione(T.nomi.ios, P.ios.concat(P.home)), sezAndroid = sezione(T.nomi.android, P.android);
     var nota = '<p class="vt-app-nota">' + T.nota + "</p>";
+    // il primo ingresso: "Non ora" e la guida (la guida c'è solo in italiano)
+    var azioni = '<div class="vt-app-azioni"><button type="button" data-vt-non-ora>' + T.nonOra + "</button>" +
+      (T.guida ? '<a href="/guida/app/" data-vt-guida>' + T.guida + " →</a>" : "") + "</div>";
     if (installata) return '<p class="vt-app-fatto">✓ ' + T.fatto + "</p>" + nota;
-    var h = '<p class="vt-app-intro">' + T.intro + "</p>";
+    var h = '<p class="vt-app-intro">' + (primo ? T.primoIntro : T.intro) + "</p>";
     if (richiesta) h += '<div class="vt-app-ora"><button type="button" data-vt-installa><span aria-hidden="true">📲</span>' + (os ? T.ora : T.oraPc) + "</button>" +
       (os ? "<p>" + T.oraSotto + "</p>" : "") + "</div>";
     if (!mio) return h + '<p class="vt-app-pc">' + T.pc + "</p>" + sezIos + sezAndroid + nota;   // computer
@@ -272,6 +387,9 @@
     else if (browser === "altro") h += '<div class="vt-app-avviso"><p>' + (os === "ios" ? T.usaSafari : T.usaChrome) + "</p>" + copia + "</div>";
     var tuoi = sezione(mio[0], mio[1], true);
     h += richiesta ? '<details class="vt-app-menu"><summary>' + T.daMenu + "</summary>" + tuoi + "</details>" : tuoi;
+    // i tasti Condividi e ⋮ sono del browser, fuori dalla pagina: si toccano anche con la finestra aperta
+    if (!richiesta && browser !== "app" && browser !== "altro") h += '<p class="vt-app-aperta">' + T.aperta + "</p>";
+    if (primo) return h + azioni;
     return h + '<details class="vt-app-altro"><summary>' + T.altro + "</summary>" + (os === "ios" ? sezAndroid : sezIos) + "</details>" + nota;
   }
 
@@ -280,25 +398,43 @@
   dlg.setAttribute("aria-labelledby", "vtAppTitolo");
   // il fuoco va sul testo (autofocus), non sulla ✕: niente anello giallo sulla ✕ appena si apre
   dlg.innerHTML =
-    '<div class="vt-app-testa"><img src="/icon-192.png" alt="" width="36" height="36"><h3 id="vtAppTitolo">' + T.titolo + "</h3>" +
-      '<button type="button" class="vt-app-x" aria-label="' + T.chiudi + '" title="' + T.chiudi + '">✕</button></div>' +
+    '<div class="vt-app-testa"><img src="/icon-192.png" alt="" width="36" height="36"><h3 id="vtAppTitolo"></h3>' +
+      '<button type="button" class="vt-app-x">✕</button></div>' +
     '<div class="vt-app-corpo" tabindex="-1" autofocus></div>';
   document.body.appendChild(dlg);
-  var corpoEl = dlg.querySelector(".vt-app-corpo");
+  var corpoEl = dlg.querySelector(".vt-app-corpo"), xEl = dlg.querySelector(".vt-app-x");
+  function riempi() {   // i testi nella lingua che la pagina ha adesso
+    T = TESTI[lingua()];
+    dlg.querySelector("h3").textContent = T.titolo;
+    xEl.setAttribute("aria-label", T.chiudi);
+    xEl.title = T.chiudi;
+    corpoEl.innerHTML = corpo();
+  }
   function ridisegna() { if (dlg.open) corpoEl.innerHTML = corpo(); }
-  var chiudi = function () { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); };
-  dlg.querySelector(".vt-app-x").addEventListener("click", chiudi);
+  function finePrimo() { primo = false; dlg.classList.remove("vt-app-primo"); }
+  var chiudi = function () { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); finePrimo(); };
+  xEl.addEventListener("click", function () {
+    if (primo) conta("app: popup chiudi");
+    chiudi();
+  });
   dlg.addEventListener("click", function (e) {
     if (e.target === dlg) { chiudi(); return; }   // tocco sullo sfondo
-    var b = e.target.closest ? e.target.closest("[data-vt-installa],[data-vt-copia-link]") : null;
+    var b = e.target.closest ? e.target.closest("[data-vt-installa],[data-vt-copia-link],[data-vt-non-ora],[data-vt-guida]") : null;
     if (!b) return;
-    if (b.hasAttribute("data-vt-installa")) { installa(); return; }
+    if (b.hasAttribute("data-vt-installa")) { if (primo) conta("app: popup installa"); installa(); return; }
+    if (b.hasAttribute("data-vt-non-ora")) { conta("app: popup non ora"); chiudi(); return; }
+    if (b.hasAttribute("data-vt-guida")) { conta("app: popup guida"); return; }   // il link va avanti da solo
     var et = b.lastElementChild;
     copiaUrl(function () { et.textContent = T.linkCopiato; setTimeout(function () { et.textContent = T.copiaLink; }, 2200); }, T.copiaLink);
     conta("app: copia link");
   });
+  // il pannello del primo ingresso non è modale: Esc lo chiude a mano
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && primo && dlg.open) { conta("app: popup chiudi"); chiudi(); } });
   function apri() {
-    corpoEl.innerHTML = corpo();
+    popupInAttesa = false;
+    if (leggi("vt-app-popup") === null) scrivi("vt-app-popup", "aperto " + oggi());   // l'ha cercata da sé: il popup non serve più
+    if (dlg.open && primo) chiudi();   // dal pannello in basso alla finestra vera e propria
+    riempi();
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     corpoEl.scrollTop = 0;
     conta("app: istruzioni" + (os ? " " + os : ""));
@@ -319,6 +455,8 @@
   }
   function fatto() {
     installata = true;
+    popupInAttesa = false;
+    if (leggi("vt-app-popup") === null) scrivi("vt-app-popup", "installata " + oggi());
     salvaInvito("installata");
     if (invito) { invito.remove(); invito = null; }
     ridisegna();
@@ -346,33 +484,89 @@
     apri();
   });
 
+  /* ---- popup del primo ingresso (20 dic 2026, Alberto: "tante persone non hanno ancora la web app sul
+     proprio telefono … un pop-up una volta sola, solo al primo ingresso") ----
+     Una volta sola per telefono e browser: localStorage vt-app-popup col giorno in cui è comparso (o
+     "aperto …"/"installata …" se ci si è arrivati da sé). Non per IP: il sito è statico, senza server, e
+     l'IP dei telefoni cambia spesso e lo condividono in tanti. Lo vede anche chi c'era già prima e non l'ha
+     ancora visto: per lui è il primo ingresso dopo il 20 dic, ed è chi ci guadagna di più.
+     Compare dopo 6 secondi di pagina visibile, così prima si vede il vento. Pannello in basso, non modale
+     (dlg.show()): la pagina sopra resta visibile e si usa, niente velo scuro (Google penalizza sul telefono
+     i popup che coprono il contenuto a chi arriva dalla ricerca). Dentro: i passi del telefono e del
+     browser in uso, o "Installa adesso" se Chrome lo consente; "Non ora" e la guida passo passo.
+     Mai aperto dall'icona, dal computer, su /admin, /barcolana e /guida/app/, su Android se Chrome dice
+     che è già installata (related_applications nel manifest), né nella stessa pagina dell'invito qui sotto.
+     ?popup-app nell'indirizzo lo mostra comunque (per provarlo). GoatCounter: app: popup visto <os> |
+     installa | non ora | chiudi | guida. */
+  var provaPopup = /[?&]popup-app\b/.test(location.search);
+  var popupInAttesa = !!os && (provaPopup || (!/^\/(admin|barcolana|guida\/app)/.test(location.pathname) &&
+    leggi("vt-app-popup") === null && scrivi("vt-prova", "1")));   // senza localStorage comparirebbe a ogni pagina
+  if (popupInAttesa && !provaPopup) {
+    try {
+      localStorage.removeItem("vt-prova");
+      var giaInvito = JSON.parse(localStorage.getItem("vt-app-invito") || "null");
+      if (giaInvito && (giaInvito.fine === "installata" || giaInvito.fine === "aperto")) popupInAttesa = false;
+    } catch (e) {}
+  }
+  function mostraPopup() {
+    if (!popupInAttesa || installata || dlg.open) return;
+    popupInAttesa = false;
+    scrivi("vt-app-popup", oggi());
+    primo = true;
+    dlg.classList.add("vt-app-primo");
+    riempi();
+    if (typeof dlg.show === "function") dlg.show(); else dlg.setAttribute("open", "");
+    corpoEl.scrollTop = 0;
+    conta("app: popup visto " + os);
+  }
+  if (popupInAttesa) {
+    // Android con Chrome: se l'app c'è già, niente popup né invito
+    if (navigator.getInstalledRelatedApps && !provaPopup) navigator.getInstalledRelatedApps().then(function (l) {
+      if (!l || !l.length) return;
+      popupInAttesa = false;
+      scrivi("vt-app-popup", "installata " + oggi());
+      salvaInvito("installata");
+      if (invito) { invito.remove(); invito = null; }
+    }).catch(function () {});
+    var resta = provaPopup ? 1500 : 6000, dal = 0, timer = null;
+    var parti = function () {
+      if (timer || document.visibilityState === "hidden") return;
+      dal = Date.now();
+      timer = setTimeout(function () { timer = null; mostraPopup(); }, Math.max(0, resta));
+    };
+    var ferma = function () { if (!timer) return; clearTimeout(timer); timer = null; resta -= Date.now() - dal; };
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") ferma(); else parti(); });
+    parti();
+  }
+
   /* ---- invito per chi torna (6 dic 2026, Alberto: "pochi sanno come fare") ----
      Una riga nella pagina, come il benvenuto di footer-widgets.css e mai insieme a lui: solo dal telefono
      e dal secondo giorno diverso in cui si apre il sito (chi torna è chi ci guadagna), sopra il primo
      blocco (.hero), non su guida, Barcolana e admin. Sparisce per sempre quando si tocca o si chiude,
      quando l'app è installata, o dopo 5 giorni in cui è comparsa senza che la si toccasse.
+     Dal 20 dic 2026 mai nella stessa pagina in cui sta per comparire il popup del primo ingresso.
      localStorage vt-app-invito: g ultimo giorno, n giorni diversi, v giorni in cui è comparsa (vg
      l'ultimo), fine (aperto, chiuso, installata, ignorato). GoatCounter: app: invito visto|apri|chiudi. */
   var invito = null, statoInvito = null;
   function salvaInvito(fine) {
     if (!statoInvito) return;
     if (fine) statoInvito.fine = fine;
-    try { localStorage.setItem("vt-app-invito", JSON.stringify(statoInvito)); } catch (e) {}
+    scrivi("vt-app-invito", JSON.stringify(statoInvito));
   }
   (function () {
     if (!os) return;
     try { statoInvito = JSON.parse(localStorage.getItem("vt-app-invito") || "null"); } catch (e) { return; }
     if (!statoInvito || typeof statoInvito !== "object") statoInvito = { g: "", n: 0, v: 0, vg: "" };
     if (statoInvito.fine) return;
-    var oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
-    if (statoInvito.g !== oggi) { statoInvito.g = oggi; statoInvito.n++; }
+    var g = oggi();
+    if (statoInvito.g !== g) { statoInvito.g = g; statoInvito.n++; }
     var main = document.querySelector("main"), hero = main && main.querySelector(".hero");
-    var qui = statoInvito.n >= 2 && hero && !document.documentElement.classList.contains("vt-con-benvenuto") &&
+    var qui = statoInvito.n >= 2 && hero && !popupInAttesa && !document.documentElement.classList.contains("vt-con-benvenuto") &&
       !/^\/(guida|barcolana|admin)/.test(location.pathname) && document.querySelector('link[href*="footer-widgets.css"]');
     if (!qui) { salvaInvito(); return; }
-    if (statoInvito.vg !== oggi) {
+    if (statoInvito.vg !== g) {
       if (statoInvito.v >= 5) { salvaInvito("ignorato"); return; }
-      statoInvito.v++; statoInvito.vg = oggi;
+      statoInvito.v++; statoInvito.vg = g;
       conta("app: invito visto");
     }
     salvaInvito();

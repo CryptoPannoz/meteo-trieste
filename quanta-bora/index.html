@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-vt-senza-firma>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -236,13 +236,14 @@
     .cam-box .off a { color: #f0f43c; }
 
     /* domande */
-    details { border-top: 1px solid var(--line); }
-    details:first-of-type { border-top: 0; }
-    summary { cursor: pointer; font-weight: 800; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
-    details[open] summary::after { content: "–"; }
-    details p { margin: 0 0 12px; color: var(--label); font-size: .94rem; }
+    /* domande: solo dentro le sezioni della pagina (la finestra di /vt-app.js ha le sue tendine) */
+    .sez details { border-top: 1px solid var(--line); }
+    .sez details:first-of-type { border-top: 0; }
+    .sez summary { cursor: pointer; font-weight: 800; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+    .sez summary::-webkit-details-marker { display: none; }
+    .sez summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
+    .sez details[open] summary::after { content: "–"; }
+    .sez details p { margin: 0 0 12px; color: var(--label); font-size: .94rem; }
 
     /* richiamo finale: Vento Trieste e Museo della Bora */
     .richiami { display: grid; gap: 10px; margin: 18px 0 8px; }
@@ -259,6 +260,9 @@
     .richiamo.museo .vai { color: var(--link); }
     .richiamo.archivio { background: var(--surface); }
     .richiamo.archivio .vai { color: var(--link); }
+    .richiamo.app { background: var(--surface); }
+    .richiamo.app .vai { color: var(--link); }
+    .richiamo[hidden] { display: none; }
     .richiamo.museo { grid-template-columns: 1fr; }
     .richiamo.museo .vai { grid-column: 1; }
     .richiamo .logo-museo { display: block; width: 168px; height: auto; margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: #fff; box-sizing: content-box; }
@@ -381,6 +385,15 @@
           <span class="t" data-i18n="vtTesto">Tutto il vento del golfo: previsioni, Spinta della Bora, mappa delle centraline, webcam e spot da Grado all'Istria.</span>
           <span class="vai" data-i18n="vtVai">Apri Vento Trieste →</span>
         </a>
+        <!-- sul telefono (20 dic 2026, Alberto: "tante persone non hanno ancora la web app"): apre la finestra
+             di /vt-app.js coi passi del telefono in uso, nella lingua scelta qui; senza JavaScript va alla guida -->
+        <a class="richiamo app" href="/guida/app/" data-vt-app>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 37h6"/></svg>
+          <span class="kick" data-i18n="appKick">Sul telefono</span>
+          <b data-i18n="appTitolo">Vento Trieste nella Home</b>
+          <span class="t" data-i18n="appTesto">Un'icona che si apre come un'app, con la bora del momento. Gratis, senza store.</span>
+          <span class="vai" data-i18n="appVai">Come si fa →</span>
+        </a>
         <a class="richiamo museo" href="https://museobora.org/" target="_blank" rel="noopener">
           <!-- logo del Museo della Bora: autorizzato da Rino Lombardi (14 nov 2026), su fondo bianco perché le scritte sono grigio scuro -->
           <img class="logo-museo" src="/quanta-bora/logo-museo-bora.png" width="398" height="145" alt="Bora Museum · Museo della Bora" loading="lazy" />
@@ -456,6 +469,7 @@
         vtTesto: "Tutto il vento del golfo: previsioni, Spinta della Bora, mappa delle centraline, webcam e spot da Grado all'Istria.", vtVai: "Apri Vento Trieste →",
         arKick: "Archivio", arTitolo: "Le grandi bore in foto", arTesto: "Dal 1929 a oggi: le giornate di bora che hanno fatto la storia di Trieste, con foto e storie vere.", arVai: "Apri l'archivio →",
         museoKick: "Da visitare", museoTitolo: "Il Museo della Bora", museoTesto: "La bora non si vede, ma a Trieste ha un museo tutto suo, nato da un'idea di Rino Lombardi: storie, oggetti e scatole di vento.", museoLink: "Scopri il museo →",
+        appKick: "Sul telefono", appTitolo: "Vento Trieste nella Home", appTesto: "Un'icona che si apre come un'app, con la bora del momento. Gratis, senza store.", appVai: "Come si fa →",
         fonteVento: "Vento, aria, mare e pioggia:", elaborati: "dati elaborati, stazione di Trieste sul molo, ogni 15 minuti", fonteCielo: "Cielo:", modello: "modello",
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         unitaLabel: "Unità di misura", temaLabel: "Tema chiaro o scuro", condividi: "Condividi", aggiorna: "Aggiorna",
@@ -499,6 +513,7 @@
         vtTesto: "All the wind of the gulf: forecasts, the Bora Push, the live station map, webcams and spots from Grado to Istria.", vtVai: "Open Vento Trieste →",
         arKick: "Archive", arTitolo: "The great Bora days in photos", arTesto: "From 1929 to today: the Bora days that made Trieste's history, with photos and true stories.", arVai: "Open the archive →",
         museoKick: "Worth a visit", museoTitolo: "The Bora Museum", museoTesto: "You can't see the Bora, but Trieste has a museum all of its own for it, born from an idea by Rino Lombardi: stories, objects and boxes of wind.", museoLink: "Discover the museum →",
+        appKick: "On your phone", appTitolo: "Vento Trieste on your Home Screen", appTesto: "An icon that opens like an app, with the Bora right now. Free, no app store.", appVai: "How to do it →",
         fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model",
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         unitaLabel: "Unit", temaLabel: "Light or dark theme", condividi: "Share", aggiorna: "Refresh",
@@ -542,6 +557,7 @@
         vtTesto: "Der ganze Wind im Golf: Vorhersagen, Bora-Schub, Live-Karte der Stationen, Webcams und Spots von Grado bis Istrien.", vtVai: "Vento Trieste öffnen →",
         arKick: "Archiv", arTitolo: "Die großen Bora-Tage in Bildern", arTesto: "Von 1929 bis heute: die Bora-Tage, die Triests Geschichte geschrieben haben, mit Fotos und wahren Geschichten.", arVai: "Archiv öffnen →",
         museoKick: "Sehenswert", museoTitolo: "Das Bora-Museum", museoTesto: "Die Bora sieht man nicht, aber Triest hat ein eigenes Museum für sie, entstanden aus einer Idee von Rino Lombardi: Geschichten, Gegenstände und Schachteln voller Wind.", museoLink: "Das Museum entdecken →",
+        appKick: "Auf dem Handy", appTitolo: "Vento Trieste auf dem Home-Bildschirm", appTesto: "Ein Symbol, das sich wie eine App öffnet, mit der Bora von jetzt. Kostenlos, ohne App Store.", appVai: "So geht's →",
         fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell",
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         unitaLabel: "Einheit", temaLabel: "Helles oder dunkles Design", condividi: "Teilen", aggiorna: "Neu laden",
@@ -913,5 +929,6 @@
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
+  <script src="/vt-app.js?v=20261220" defer></script>
 </body>
 </html>
