@@ -9,11 +9,13 @@
    Uso, dalla cartella del sito, dopo ogni modifica alla pagina italiana:
      node quanta-bora/lingue.mjs
 
+   L'elenco «Capire la bora» viene dagli articoli (quanta-bora/articoli/*.json, vedi articoli.mjs).
    I testi vengono dal dizionario T della pagina: qui ci sono solo titolo, descrizione e poco
    altro per lingua. Se una sostituzione non trova il suo punto, lo script si ferma e non scrive. */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { elenco } from "./articoli/dati.mjs";
 
 const CARTELLA = dirname(fileURLToPath(import.meta.url));
 const MODELLO = join(CARTELLA, "index.html");
@@ -23,7 +25,7 @@ const MAX_SCALA = 170;
 
 const TESTA = {
   it: { inLanguage: "it-IT", briciola: "Quanta bora c'è", luogo: "Trieste",
-        nomeBora: "Bora (vento)", wiki: "https://it.wikipedia.org/wiki/Bora_(vento)" },
+        nomeBora: "Bora (vento)", wiki: "https://it.wikipedia.org/wiki/Bora" },
   en: {
     title: "Bora in Trieste now: live gusts in km/h, today's chart and webcams | Vento Trieste",
     description: "How much Bora is blowing in Trieste right now: gusts in km/h from the pier every 15 minutes, today's chart, the great Bora league table, live webcams and what to do in a strong Bora.",
@@ -115,6 +117,8 @@ function jsonld(l, descrizione) {
 function comuni(html, l, descrizione) {
   html = una(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, function () { return jsonld(l, descrizione); }, "dati strutturati");
   html = una(html, /<ol class="barre" id="classifica">[\s\S]*?<\/ol>/, function () { return classifica(l); }, "classifica");
+  // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)
+  html = una(html, /<ul class="altro" id="articoli">[\s\S]*?<\/ul>/, function () { return elenco(l); }, "articoli");
   return html;
 }
 

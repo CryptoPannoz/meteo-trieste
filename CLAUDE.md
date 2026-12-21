@@ -31,6 +31,15 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
+## Articoli sulla bora per chi visita Trieste (21/12/2026)
+- Dieci articoli brevi, ognuno in IT/EN/DE/SL, con indirizzo nella cartella della sua lingua: `/quanta-bora/<slug>/`,
+  `/quanta-bora/en/<slug>/`… La pagina live della stessa lingua fa da indice (sezione «Capire la bora», `#capire`).
+- I testi stanno in `quanta-bora/articoli/<id>.json` (quattro lingue per file), le illustrazioni in
+  `quanta-bora/articoli/img/` (Higgsfield, dichiarate «Illustrazione, non è una fotografia»). Le pagine non si
+  toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
+  pagine, il blocco in `sitemap.xml` e quello in `admin/admin.js`, poi lancia `lingue.mjs`.
+- Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
+
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
 La chiave è il file `5fab54550a1727d2a23a8e1e43fcf137.txt` nella radice: è pubblica per costruzione (serve a
 dimostrare che il sito è nostro), non è una credenziale. Per segnalare pagine nuove o cambiate, dopo il deploy:

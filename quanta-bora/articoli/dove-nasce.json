@@ -1,0 +1,142 @@
+{
+  "id": "dove-nasce",
+  "immagine": "A simple relief map of the northern Adriatic with cold air piled up behind a long coastal mountain range and flowing through low passes down to the sea, without labels.",
+  "fonti": [
+    {
+      "titolo": "EUMeTrain, Satellite Manual: Bora, Meteorological physical background",
+      "url": "https://resources.eumetrain.org/satmanu/CMs/Bora/navmenu.php?page=2.0.0"
+    },
+    {
+      "titolo": "Neva Pristov, Burja v Sloveniji, Ujma 10, 1996",
+      "url": "https://ojs-gr.zrc-sazu.si/ujma/article/view/9707"
+    },
+    {
+      "titolo": "Alica Bajić, Spatial bora variations in relation to cold air outbreak and surface pressure gradient, Hrvatski meteorološki časopis 25, 1990",
+      "url": "https://hrcak.srce.hr/en/69041"
+    },
+    {
+      "titolo": "Hrvatska enciklopedija: bura",
+      "url": "https://www.enciklopedija.hr/clanak/bura"
+    },
+    {
+      "titolo": "Ličer et al., Modeling the ocean and atmosphere during an extreme bora event in northern Adriatic, Ocean Science, 2016",
+      "url": "https://os.copernicus.org/articles/12/71/2016/os-12-71-2016.pdf"
+    },
+    {
+      "titolo": "Treccani, Vocabolario: bora",
+      "url": "https://www.treccani.it/vocabolario/bora/"
+    },
+    {
+      "titolo": "Wikipedia (italiano): Bora",
+      "url": "https://it.wikipedia.org/wiki/Bora"
+    },
+    {
+      "titolo": "Wikipedia (English): Postojna Gate",
+      "url": "https://en.wikipedia.org/wiki/Postojna_Gate"
+    }
+  ],
+  "it": {
+    "slug": "dove-nasce-la-bora",
+    "titoloSeo": "Dove nasce la bora: alta pressione, Carso e Dinariche",
+    "titolo": "Dove nasce la bora: l'aria fredda dietro le montagne e i valichi verso il mare",
+    "descrizione": "Dove nasce la bora: l'alta pressione fredda a nord-est, l'aria che si ferma dietro le Dinariche, i valichi verso il mare e la spinta Maribor-Trieste.",
+    "sommario": "L'aria fredda si ammassa dietro le Dinariche e trabocca dai valichi, da Postumia al Velebit. E perché a Trieste si guarda la pressione di Maribor.",
+    "corpo": "<p>La bora non nasce a Trieste. Nasce più lontano, quando l'aria fredda del continente si ammassa dietro le montagne che separano l'Europa centrale dall'Adriatico e poi trova le strade per scendere al mare.</p><h2>Che tempo serve perché nasca la bora?</h2><p>Servono due cose: alta pressione con aria fredda a nord-est, sull'Europa centrale e orientale, e pressione più bassa a sud, sull'Adriatico o sul Mediterraneo. L'aria si muove dall'alta verso la bassa pressione, e in mezzo ci sono le montagne.</p><p>Se domina l'anticiclone il cielo resta sereno ed è la bora chiara. Se sull'Adriatico o sul Mediterraneo centrale c'è una depressione arrivano nuvole, pioggia o neve, ed è la bora scura. Una depressione che si forma vicino al golfo di Genova può crearne un'altra sull'Adriatico e rinforzare la bora.</p><h2>Perché l'aria fredda si ferma dietro le montagne?</h2><p>Tra l'interno e il mare c'è una barriera lunga centinaia di chilometri: le Alpi Dinariche, che corrono da nord-ovest a sud-est lungo la costa orientale dell'Adriatico. Vicino al mare le montagne sono alte circa mille metri. L'aria fredda riempie le pianure dell'interno e si accumula dietro gli altipiani come l'acqua dietro una diga. In Slovenia sono la Selva di Tarnova (Trnovski gozd), il Nanos, la Hrušica, i Javorniki e il Nevoso (Snežnik).</p><p>Quando la pressione dietro la barriera è abbastanza più alta che sul mare, l'aria trabocca. Come in un imbuto, scende prima dai punti più bassi, le selle e i valichi, e poi giù per i versanti verso la costa. Cosa succede durante la discesa è spiegato in <a href=\"{{art:come-funziona}}\">Come funziona la bora</a>.</p><h2>Da quali porte passa la bora, e dove soffia più forte?</h2><p>I passaggi più bassi si chiamano anche porte. Per il golfo di Trieste la più nota è la Porta di Postumia (Postojnska vrata), una sella larga a circa 600 metri tra la Hrušica e i Javorniki. Più a nord-ovest la bora cade dal Nanos e dalla Selva di Tarnova nella valle del Vipacco: ad Aidussina (Ajdovščina) nel 1978 è stata misurata una raffica di 170 km/h.</p><p>Sul mare la bora esce soprattutto da Trieste, da Segna (Senj) e da altri varchi delle Dinariche, e forma lingue di vento forte sull'Adriatico. In Croazia soffia forte nel golfo del Quarnaro, davanti a Fiume (Rijeka), e nel canale del Velebit, soprattutto a Segna, dove le montagne si abbassano in un valico, le Senjska vrata. Sotto il Velebit c'è la bora più violenta dell'Adriatico: nel sud della catena sono stati misurati 248 km/h. La bora di sloveni e croati è raccontata in <a href=\"{{art:bura-burja}}\">Burja e bura</a>.</p><h2>Perché a Trieste si guarda la pressione di Maribor?</h2><p>Maribor è nel nord-est della Slovenia, dall'altra parte delle montagne rispetto al mare. La sua pressione dice quanta aria fredda e pesante preme dietro la barriera; quella di Trieste dice com'è l'aria sopra il golfo. Le due pressioni si riportano al livello del mare, così si possono confrontare. La differenza, Maribor meno Trieste, è la spinta: più è alta, più forte l'aria viene spinta verso il mare.</p><p>L'idea ha basi solide. Nel 1990 la meteorologa croata Alica Bajić ha studiato le bore forti dell'alto Adriatico: la differenza di pressione tra i due lati delle montagne andava di pari passo con la velocità media della bora, e da quella prevista tra Zagabria e Segna si poteva stimare il vento a Segna. Durante una bora del giugno 1995, tra Lubiana e Portorose la differenza arrivò a circa 7 hPa.</p><p>Sul sito il segnale della spinta si accende sopra 3,5 hPa: da lì la bora diventa probabile. La pressione cambia di solito qualche ora prima del vento, quindi la spinta aiuta a capire se la bora sta arrivando. Come leggerla è spiegato nella guida <a href=\"https://ventotrieste.info/guida/spinta-bora/\">La Spinta della Bora</a>.</p><h2>Esiste la bora anche fuori dall'Adriatico?</h2><p>Sì. Sul Mar Nero, a Novorossijsk in Russia, ai piedi del Caucaso, soffia un vento con le stesse cause e lo stesso nome. Venti simili ci sono in Giappone, dove si chiamano oroshi, e sul lago Bajkal, dove è la sarma.</p><p>Per vedere se in questo momento la bora sta scendendo su Trieste, la <a href=\"{{live}}\">pagina live</a> mostra le raffiche del molo ogni 15 minuti.</p>",
+    "faq": [
+      {
+        "q": "Da dove viene la bora?",
+        "a": "Da nord-est: è aria fredda che si accumula dietro le Alpi Dinariche, tra Slovenia e Croazia, e scende verso l'Adriatico passando dai valichi più bassi."
+      },
+      {
+        "q": "Che situazione meteo porta la bora?",
+        "a": "Alta pressione fredda sull'Europa centrale e orientale e pressione più bassa sull'Adriatico o sul Mediterraneo. Più è grande la differenza di pressione tra i due lati delle montagne, più forte è la bora."
+      },
+      {
+        "q": "Dove soffia più forte la bora?",
+        "a": "Sotto il Velebit, in Croazia: nel sud della catena sono stati misurati 248 km/h. È forte anche a Segna (Senj), nel Quarnaro, nella valle del Vipacco e nel golfo di Trieste."
+      },
+      {
+        "q": "Perché per la bora si guarda la pressione di Maribor?",
+        "a": "Maribor sta dietro le montagne, Trieste sul mare. Se la pressione a Maribor supera di qualche ettopascal quella di Trieste, l'aria fredda spinge verso il golfo: sul sito il segnale si accende sopra 3,5 hPa."
+      }
+    ]
+  },
+  "en": {
+    "slug": "where-the-bora-comes-from",
+    "titoloSeo": "Where does the Bora come from? Pressure, Karst and passes",
+    "titolo": "Where the Bora comes from: cold air behind the mountains, pouring through the passes",
+    "descrizione": "Where the Bora wind starts: cold high pressure to the north-east, air piling up behind the Dinaric Alps, the passes to the sea and the Maribor-Trieste push.",
+    "sommario": "Cold air piles up behind the Dinaric Alps and spills through the passes, from Postojna to the Velebit. And why Trieste watches the pressure in Maribor.",
+    "corpo": "<p>The Bora is not born in Trieste. It starts further away, when cold continental air piles up behind the mountains that separate central Europe from the Adriatic, and then finds its way down to the sea.</p><h2>What weather does the Bora need?</h2><p>Two things: high pressure with cold air to the north-east, over central and eastern Europe, and lower pressure to the south, over the Adriatic or the Mediterranean. Air moves from high to low pressure, and the mountains stand in between.</p><p>When the high dominates, the sky stays clear: this is the clear Bora. When there is a low over the Adriatic or the central Mediterranean, clouds, rain or snow arrive: the dark Bora. A low forming near the Gulf of Genoa can create a second one over the Adriatic and strengthen the Bora.</p><h2>Why does the cold air stop behind the mountains?</h2><p>Between the interior and the sea runs a barrier hundreds of kilometres long: the Dinaric Alps, stretching from north-west to south-east along the eastern Adriatic coast. Near the sea the mountains are about 1,000 metres high. Cold air fills the lowlands inland and builds up behind the plateaus like water behind a dam. In Slovenia these are Trnovski gozd, Nanos, Hrušica, the Javorniki hills and Snežnik.</p><p>When the pressure behind the barrier is high enough compared with the sea, the air overflows. As through a funnel, it first pours through the lowest points, the saddles and passes, then down the slopes to the coast. What happens on the way down is in <a href=\"{{art:come-funziona}}\">How the Bora works</a>.</p><h2>Which passes does the Bora use, and where is it strongest?</h2><p>The low passes are also called gates. For the Gulf of Trieste the best known is the Postojna Gate (Postojnska vrata), a wide saddle at about 600 metres between Hrušica and the Javorniki hills. Further north-west the Bora drops from Nanos and Trnovski gozd into the Vipava Valley: at Ajdovščina a gust of 170 km/h was measured in 1978.</p><p>Over the sea the Bora comes out mainly at Trieste, at Senj and through other gaps in the Dinaric Alps, forming bands of strong wind over the Adriatic. In Croatia it is strong in the Kvarner Gulf off Rijeka and in the Velebit Channel, especially at Senj, where the mountains drop to a low pass, the Senjska vrata. Below the Velebit blows the most violent Bora on the Adriatic: 248 km/h has been measured in the southern part of the range. The Bora as Slovenians and Croatians know it is in <a href=\"{{art:bura-burja}}\">Burja and bura</a>.</p><h2>Why does Trieste watch the pressure in Maribor?</h2><p>Maribor lies in north-eastern Slovenia, on the far side of the mountains from the sea. Its pressure shows how much cold, heavy air is pressing behind the barrier; the pressure in Trieste shows the air over the gulf. Both are converted to sea level so they can be compared. The difference, Maribor minus Trieste, is the push: the higher it is, the harder the air is pushed towards the sea.</p><p>The idea is well grounded. In a 1990 study of strong Bora on the northern Adriatic, Croatian meteorologist Alica Bajić found that the pressure difference across the mountains went hand in hand with the average Bora speed, so the wind at Senj could be estimated from the forecast difference between Zagreb and Senj. During a Bora in June 1995 the difference between Ljubljana and Portorož reached about 7 hPa.</p><p>On this site the push signal comes on above 3.5 hPa: from there a Bora becomes likely. Pressure usually changes a few hours before the wind, so the push helps tell whether the Bora is on its way. How to read it is explained in the guide <a href=\"https://ventotrieste.info/guida/spinta-bora/\">La Spinta della Bora</a> (in Italian).</p><h2>Is there a Bora outside the Adriatic?</h2><p>Yes. On the Black Sea, at Novorossiysk in Russia, at the foot of the Caucasus, a wind with the same causes blows and goes by the same name. Similar winds exist in Japan, where they are called oroshi, and on Lake Baikal, where it is the sarma.</p><p>To see whether the Bora is coming down on Trieste right now, the <a href=\"{{live}}\">live page</a> shows the gusts at the pier every 15 minutes.</p>",
+    "faq": [
+      {
+        "q": "Where does the Bora wind come from?",
+        "a": "From the north-east: cold air piles up behind the Dinaric Alps, in Slovenia and Croatia, and pours down to the Adriatic through the lowest passes."
+      },
+      {
+        "q": "What weather causes the Bora?",
+        "a": "Cold high pressure over central and eastern Europe and lower pressure over the Adriatic or the Mediterranean. The bigger the pressure difference across the mountains, the stronger the Bora."
+      },
+      {
+        "q": "Where is the Bora strongest?",
+        "a": "Below the Velebit range in Croatia, where 248 km/h has been measured in the southern part. It is also strong at Senj, in the Kvarner Gulf, in Slovenia's Vipava Valley and in the Gulf of Trieste."
+      },
+      {
+        "q": "Why check the pressure in Maribor to forecast the Bora?",
+        "a": "Maribor is behind the mountains, Trieste is on the sea. When the pressure in Maribor is a few hectopascals higher, cold air pushes towards the gulf: on this site the signal comes on above 3.5 hPa."
+      }
+    ]
+  },
+  "de": {
+    "slug": "wo-entsteht-die-bora",
+    "titoloSeo": "Wo entsteht die Bora? Hochdruck, Karst und Gebirgspässe",
+    "titolo": "Wo entsteht die Bora? Kalte Luft hinter den Bergen, die über die Pässe zum Meer fällt",
+    "descrizione": "Wo die Bora entsteht: kaltes Hoch im Nordosten, Luft, die sich hinter dem Dinarischen Gebirge staut, die Pässe zum Meer und der Druck Maribor-Triest.",
+    "sommario": "Kalte Luft staut sich hinter dem Dinarischen Gebirge und läuft über die Pässe über, von Postojna bis zum Velebit. Und warum man in Triest auf Maribor schaut.",
+    "corpo": "<p>Die Bora entsteht nicht in Triest. Sie beginnt weiter weg, wenn sich kalte Kontinentalluft hinter den Bergen zwischen Mitteleuropa und der Adria staut und dann ihren Weg hinunter zum Meer findet.</p><h2>Welche Wetterlage braucht die Bora?</h2><p>Zwei Dinge: hohen Luftdruck mit kalter Luft im Nordosten, über Mittel- und Osteuropa, und tieferen Druck im Süden, über der Adria oder dem Mittelmeer. Luft strömt vom hohen zum tiefen Druck, und dazwischen liegen die Berge.</p><p>Herrscht das Hoch vor, bleibt der Himmel klar: Das ist die helle Bora, italienisch bora chiara. Liegt ein Tief über der Adria oder dem mittleren Mittelmeer, kommen Wolken, Regen oder Schnee: die dunkle Bora, bora scura. Ein Tief, das sich bei Genua bildet, kann ein zweites über der Adria entstehen lassen und die Bora verstärken.</p><h2>Warum staut sich die kalte Luft hinter den Bergen?</h2><p>Zwischen dem Landesinneren und dem Meer liegt eine Barriere von Hunderten Kilometern: das Dinarische Gebirge, das von Nordwesten nach Südosten entlang der Ostküste der Adria verläuft. In Meeresnähe sind die Berge etwa 1000 Meter hoch. Die kalte Luft füllt die Ebenen im Inneren und staut sich hinter den Hochflächen wie Wasser hinter einem Damm. In Slowenien sind das der Trnovski gozd, der Nanos, die Hrušica, die Javorniki und der Snežnik.</p><p>Ist der Druck hinter der Barriere deutlich höher als über dem Meer, läuft die Luft über. Wie durch einen Trichter fließt sie zuerst über die tiefsten Stellen, die Sättel und Pässe, und dann die Hänge hinunter zur Küste. Was beim Abstieg passiert, steht in <a href=\"{{art:come-funziona}}\">Wie funktioniert die Bora?</a></p><h2>Über welche Pässe kommt die Bora, und wo ist sie am stärksten?</h2><p>Die tiefen Durchgänge heißen auch Tore. Für den Golf von Triest ist das bekannteste das Tor von Postojna (Postojnska vrata), ein breiter Sattel auf etwa 600 Metern zwischen der Hrušica und den Javorniki. Weiter nordwestlich fällt die Bora vom Nanos und vom Trnovski gozd ins Vipava-Tal: In Ajdovščina wurde 1978 eine Böe von 170 km/h gemessen.</p><p>Aufs Meer tritt die Bora vor allem bei Triest, bei Senj und durch weitere Lücken im Dinarischen Gebirge, und über der Adria bilden sich Bänder mit starkem Wind. In Kroatien weht sie kräftig in der Kvarner-Bucht vor Rijeka und im Velebit-Kanal, besonders in Senj, wo das Gebirge zu einem niedrigen Pass absinkt, den Senjska vrata. Unter dem Velebit weht die heftigste Bora der Adria: Im Süden des Gebirges wurden 248 km/h gemessen. Wie Slowenen und Kroaten die Bora kennen, steht in <a href=\"{{art:bura-burja}}\">Burja und Bura</a>.</p><h2>Warum schaut man in Triest auf den Luftdruck in Maribor?</h2><p>Maribor liegt im Nordosten Sloweniens, auf der anderen Seite der Berge. Sein Luftdruck zeigt, wie viel kalte, schwere Luft hinter der Barriere drückt; der Druck in Triest zeigt die Luft über dem Golf. Beide Werte werden auf Meereshöhe umgerechnet, damit man sie vergleichen kann. Der Unterschied, Maribor minus Triest, ist der Schub: Je größer er ist, desto stärker wird die Luft zum Meer gedrückt.</p><p>Die Idee hat eine solide Grundlage. 1990 untersuchte die kroatische Meteorologin Alica Bajić starke Bora-Ereignisse an der nördlichen Adria: Der Druckunterschied über das Gebirge hinweg ging mit der mittleren Geschwindigkeit der Bora einher, und aus der vorhergesagten Differenz zwischen Zagreb und Senj ließ sich der Wind in Senj abschätzen. Bei einer Bora im Juni 1995 erreichte der Unterschied zwischen Ljubljana und Portorož etwa 7 hPa.</p><p>Auf ventotrieste.info schaltet das Signal ab 3,5 hPa ein: Ab dann ist Bora wahrscheinlich. Der Luftdruck ändert sich meist einige Stunden vor dem Wind, deshalb hilft der Schub zu erkennen, ob eine Bora kommt. Wie man ihn liest, erklärt die Anleitung <a href=\"https://ventotrieste.info/guida/spinta-bora/\">La Spinta della Bora</a> (auf Italienisch).</p><h2>Gibt es die Bora auch außerhalb der Adria?</h2><p>Ja. Am Schwarzen Meer, in Noworossijsk in Russland am Fuß des Kaukasus, weht ein Wind mit denselben Ursachen und demselben Namen. Ähnliche Winde gibt es in Japan, wo sie Oroshi heißen, und am Baikalsee, wo man ihn Sarma nennt.</p><p>Ob die Bora gerade jetzt auf Triest herunterkommt, zeigt die <a href=\"{{live}}\">Live-Seite</a> mit den Böen an der Mole alle 15 Minuten.</p>",
+    "faq": [
+      {
+        "q": "Woher kommt die Bora?",
+        "a": "Aus Nordosten: Kalte Luft staut sich hinter dem Dinarischen Gebirge in Slowenien und Kroatien und fällt über die niedrigsten Pässe zur Adria."
+      },
+      {
+        "q": "Bei welcher Wetterlage weht die Bora?",
+        "a": "Bei kaltem Hochdruck über Mittel- und Osteuropa und tieferem Druck über der Adria oder dem Mittelmeer. Je größer der Druckunterschied über das Gebirge, desto stärker die Bora."
+      },
+      {
+        "q": "Wo ist die Bora am stärksten?",
+        "a": "Unter dem Velebit in Kroatien, im Süden des Gebirges wurden 248 km/h gemessen. Stark ist sie auch in Senj, in der Kvarner-Bucht, im slowenischen Vipava-Tal und im Golf von Triest."
+      },
+      {
+        "q": "Warum schaut man für die Bora auf den Luftdruck in Maribor?",
+        "a": "Maribor liegt hinter den Bergen, Triest am Meer. Ist der Druck in Maribor einige Hektopascal höher, drückt kalte Luft zum Golf: Auf ventotrieste.info schaltet das Signal ab 3,5 hPa ein."
+      }
+    ]
+  },
+  "sl": {
+    "slug": "kje-nastane-burja",
+    "titoloSeo": "Kje nastane burja: visok tlak, Dinarsko gorstvo, prelazi",
+    "titolo": "Kje nastane burja: hladen zrak za gorami, ki se čez prelaze spusti do morja",
+    "descrizione": "Kje nastane burja: mrzel anticiklon na severovzhodu, zrak, ki se nabira za Dinarskim gorstvom, prelazi, čez katere se spusti k morju, in razlika Maribor-Trst.",
+    "sommario": "Hladen zrak se nabira za Dinarskim gorstvom in se preliva čez prelaze, od Postojnskih vrat do Velebita. In zakaj v Trstu gledajo zračni tlak v Mariboru.",
+    "corpo": "<p>Burja ne nastane v Trstu. Začne se dlje, ko se mrzel celinski zrak nabere za gorami, ki ločujejo srednjo Evropo od Jadrana, in si nato najde pot navzdol k morju.</p><h2>Kakšno vreme potrebuje burja?</h2><p>Dve stvari: visok zračni tlak s hladnim zrakom na severovzhodu, nad srednjo in vzhodno Evropo, ter nižji tlak na jugu, nad Jadranom ali Sredozemljem. Zrak se giblje od visokega proti nizkemu tlaku, vmes pa so gore.</p><p>Kadar prevladuje anticiklon, je nebo jasno: to je anticiklonska burja, v Trstu bora chiara. Kadar je nad Jadranom ali osrednjim Sredozemljem ciklon, pridejo oblaki, dež ali sneg: to je ciklonska burja, v Trstu bora scura. Ciklon, ki nastane blizu Genovskega zaliva, lahko nad Jadranom povzroči nastanek še enega in okrepi burjo.</p><h2>Zakaj se hladen zrak ustavi za gorami?</h2><p>Med notranjostjo in morjem je več sto kilometrov dolga pregrada: Dinarsko gorstvo, ki se vleče od severozahoda proti jugovzhodu ob vzhodni obali Jadrana. Blizu morja so gore visoke okoli 1000 metrov. Hladen zrak napolni nižine v notranjosti in se nabira za planotami kot voda za jezom. V Sloveniji so to Trnovski gozd, Nanos, Hrušica, Javorniki in Snežnik.</p><p>Ko je tlak za pregrado dovolj višji kot nad morjem, se zrak prelije. Kot skozi lijak najprej steče čez najnižja mesta, sedla in prelaze, nato pa po pobočjih navzdol proti obali. Kaj se zgodi med spuščanjem, je razloženo v članku <a href=\"{{art:come-funziona}}\">Kako deluje burja</a>.</p><h2>Čez katere prelaze pride burja in kje je najmočnejša?</h2><p>Nizkim prehodom pravimo tudi vrata. Za Tržaški zaliv so najbolj znana Postojnska vrata, široko sedlo na približno 600 metrih med Hrušico in Javorniki. Bolj proti severozahodu se burja spušča z Nanosa in Trnovskega gozda v Vipavsko dolino: v Ajdovščini so leta 1978 izmerili sunek 170 km/h.</p><p>Na morje burja prihaja predvsem pri Trstu, pri Senju in skozi druge vrzeli v Dinarskem gorstvu, nad Jadranom pa nastanejo pasovi močnega vetra. Na Hrvaškem močno piha v Kvarnerskem zalivu pred Reko in v Velebitskem kanalu, zlasti v Senju, kjer se gore znižajo v prelaz Senjska vrata. Pod Velebitom piha najmočnejša burja na Jadranu: na južnem delu gorovja so izmerili 248 km/h. Več o burji v Sloveniji in na Hrvaškem je v članku <a href=\"{{art:bura-burja}}\">Burja in bura</a>.</p><h2>Zakaj v Trstu gledajo zračni tlak v Mariboru?</h2><p>Maribor leži na severovzhodu Slovenije, na drugi strani gora. Njegov zračni tlak pove, koliko hladnega in težkega zraka pritiska za pregrado, tlak v Trstu pa, kakšen je zrak nad zalivom. Obe vrednosti preračunamo na morsko gladino, da ju lahko primerjamo. Razlika, Maribor minus Trst, je potisk: večja kot je, močneje zrak potiska proti morju.</p><p>Zamisel ima trdno podlago. Hrvaška meteorologinja Alica Bajić je leta 1990 preučila močne burje na severnem Jadranu: razlika tlaka čez gorsko pregrado se je ujemala s povprečno hitrostjo burje, iz napovedane razlike med Zagrebom in Senjem pa je bilo mogoče oceniti veter v Senju. Med burjo junija 1995 je razlika med Ljubljano in Portorožem dosegla približno 7 hPa.</p><p>Na ventotrieste.info se signal vklopi nad 3,5 hPa: od tam naprej je burja verjetna. Tlak se navadno spremeni nekaj ur pred vetrom, zato potisk pomaga ugotoviti, ali burja prihaja. Kako ga brati, razlaga vodnik <a href=\"https://ventotrieste.info/guida/spinta-bora/\">La Spinta della Bora</a> (v italijanščini).</p><h2>Ali burja piha tudi drugod po svetu?</h2><p>Da. Ob Črnem morju, v Novorosijsku v Rusiji pod Kavkazom, piha veter z enakimi vzroki, ki mu tudi tam pravijo bora. Podobni vetrovi so na Japonskem, kjer jim pravijo oroshi, in ob Bajkalskem jezeru, kjer se imenuje sarma.</p><p>Ali burja prav zdaj piha v Trstu, pokaže <a href=\"{{live}}\">stran v živo</a> s sunki na pomolu vsakih 15 minut.</p>",
+    "faq": [
+      {
+        "q": "Od kod prihaja burja?",
+        "a": "S severovzhoda: hladen zrak se nabere za Dinarskim gorstvom v Sloveniji in na Hrvaškem ter se čez najnižje prelaze spusti proti Jadranu."
+      },
+      {
+        "q": "Kakšno vreme prinese burjo?",
+        "a": "Mrzel anticiklon nad srednjo in vzhodno Evropo ter nižji tlak nad Jadranom ali Sredozemljem. Večja kot je razlika tlaka čez gore, močnejša je burja."
+      },
+      {
+        "q": "Kje je burja najmočnejša?",
+        "a": "Pod Velebitom na Hrvaškem, kjer so na južnem delu gorovja izmerili 248 km/h. Močna je tudi v Senju, na Kvarnerju, v Vipavski dolini in v Tržaškem zalivu."
+      },
+      {
+        "q": "Zakaj za napoved burje gledamo tlak v Mariboru?",
+        "a": "Maribor je za gorami, Trst ob morju. Ko je tlak v Mariboru nekaj hektopaskalov višji, hladen zrak pritiska proti zalivu: na ventotrieste.info se signal vklopi nad 3,5 hPa."
+      }
+    ]
+  }
+}

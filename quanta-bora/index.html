@@ -69,7 +69,7 @@
     - /bora sceglie la versione dalla lingua del telefono (o dall'ultima scelta qui).
   -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/","url":"https://ventotrieste.info/quanta-bora/","name":"Quanta bora c'è a Trieste ora?","description":"Quanta bora c'è a Trieste ora e oggi: raffiche in km/h dal molo ogni 15 minuti, bora chiara o scura, il grafico della giornata, la classifica delle grandi bore e le webcam della città.","inLanguage":"it-IT","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora_(vento)"},"spatialCoverage":{"@type":"Place","name":"Trieste","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Quanta bora c'è","item":"https://ventotrieste.info/quanta-bora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cos'è la bora?","acceptedAnswer":{"@type":"Answer","text":"È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i refoli. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il borin."}},{"@type":"Question","name":"Quanto forte può soffiare la bora a Trieste?","acceptedAnswer":{"@type":"Answer","text":"Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010."}},{"@type":"Question","name":"Come fate a dire quanta bora c'è?","acceptedAnswer":{"@type":"Answer","text":"Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica."}},{"@type":"Question","name":"Cosa fare con la bora forte?","acceptedAnswer":{"@type":"Answer","text":"Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/","url":"https://ventotrieste.info/quanta-bora/","name":"Quanta bora c'è a Trieste ora?","description":"Quanta bora c'è a Trieste ora e oggi: raffiche in km/h dal molo ogni 15 minuti, bora chiara o scura, il grafico della giornata, la classifica delle grandi bore e le webcam della città.","inLanguage":"it-IT","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora"},"spatialCoverage":{"@type":"Place","name":"Trieste","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Quanta bora c'è","item":"https://ventotrieste.info/quanta-bora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cos'è la bora?","acceptedAnswer":{"@type":"Answer","text":"È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i refoli. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il borin."}},{"@type":"Question","name":"Quanto forte può soffiare la bora a Trieste?","acceptedAnswer":{"@type":"Answer","text":"Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010."}},{"@type":"Question","name":"Come fate a dire quanta bora c'è?","acceptedAnswer":{"@type":"Answer","text":"Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica."}},{"@type":"Question","name":"Cosa fare con la bora forte?","acceptedAnswer":{"@type":"Answer","text":"Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature."}}]}]}
   </script>
   <style>
     /* Seconda veste (21 dic 2026, Alberto: "UX migliore, non troppo vibe codato"): via il logo in filigrana,
@@ -421,6 +421,24 @@
       </section>
 
       <!-- ANCORA SULLA BORA: archivio, museo, Vento Trieste, app -->
+      <!-- Capire la bora (21 dic 2026, Alberto: «una decina di articoli interessanti in tutte le lingue»):
+           l'elenco lo scrive lingue.mjs dai file di quanta-bora/articoli/, nella lingua della pagina -->
+      <section class="sez" id="capire" aria-labelledby="t-capire">
+        <div class="sez-testa"><h2 id="t-capire" data-i18n="capireTitolo">Capire la bora</h2></div>
+        <ul class="altro" id="articoli">
+          <li><a href="/quanta-bora/come-funziona-la-bora/"><b>Come funziona la bora: perché scende dal Carso e arriva a raffiche</b><span>Aria fredda e pesante che cade dal Carso verso il mare: perché la bora arriva a refoli, perché in città è così forte e quanto dura.</span></a></li>
+          <li><a href="/quanta-bora/dove-nasce-la-bora/"><b>Dove nasce la bora: l'aria fredda dietro le montagne e i valichi verso il mare</b><span>L'aria fredda si ammassa dietro le Dinariche e trabocca dai valichi, da Postumia al Velebit. E perché a Trieste si guarda la pressione di Maribor.</span></a></li>
+          <li><a href="/quanta-bora/bora-chiara-e-bora-scura/"><b>Bora chiara e bora scura: che differenza c'è</b><span>La bora chiara arriva con il sole e l'alta pressione, quella scura con nuvole, pioggia o neve. Come distinguerle e cosa cambia per chi è in città.</span></a></li>
+          <li><a href="/quanta-bora/trieste-con-la-bora-cosa-fare/"><b>Trieste con la bora: dove vederla, il Museo della Bora e come muoversi in sicurezza</b><span>Dove vedere la bora, come si visita il Museo della Bora, cosa mettersi e cosa fare con le raffiche forti: corrimano, portiere, ombrello, battelli.</span></a></li>
+          <li><a href="/quanta-bora/bora-in-slovenia-e-croazia/"><b>La bora oltre Trieste: la burja in Slovenia e la bura in Croazia</b><span>Dalla valle del Vipacco a Segna e al Velebit: dove la bora soffia forte fuori Trieste, le raffiche misurate e le strade che chiudono con il vento.</span></a></li>
+          <li><a href="/quanta-bora/bora-maestrale-mistral-differenze/"><b>Bora e maestrale: che differenza c'è, e perché a Trieste il maestrale è un'altra cosa</b><span>Il mistral della Provenza è freddo, secco e porta spesso il cielo pulito, come la bora. A Trieste invece il maestrale è la brezza di mare dei pomeriggi d'estate.</span></a></li>
+          <li><a href="/quanta-bora/bora-grecale-meltemi-differenze/"><b>Bora e grecale: che differenza c'è, e che cos'è il meltemi</b><span>Il grecale viene da nord-est come la bora, ma è il vento del Mediterraneo centrale. Il meltemi è il vento d'estate delle isole greche. Le differenze, con una tabella.</span></a></li>
+          <li><a href="/quanta-bora/origine-del-nome-bora/"><b>Da dove viene il nome «bora»? Dal greco Borea al borin triestino</b><span>Dal dio greco Borea alla bora dei dialetti veneti, i nomi simili nelle lingue vicine e le parole triestine del vento, da refolo a borin.</span></a></li>
+          <li><a href="/quanta-bora/borea-dio-del-vento-del-nord/"><b>Borea, il dio greco del vento del nord: chi era e cosa c'entra con la bora</b><span>Il dio greco del vento del nord: le sue storie più note, come lo rappresentavano e perché la bora porta il suo nome.</span></a></li>
+          <li><a href="/quanta-bora/tergeste-nome-trieste-romana-bora/"><b>Tergeste: da dove viene il nome di Trieste e come la città ha imparato a vivere con la bora</b><span>Il nome antico di Trieste, il teatro romano e l'Arco di Riccardo, le corde nelle strade e i sassi sui tetti del Carso contro la bora.</span></a></li>
+        </ul>
+      </section>
+
       <section class="sez" aria-labelledby="t-altro">
         <div class="sez-testa"><h2 id="t-altro" data-i18n="altroTitolo">Ancora sulla bora</h2></div>
         <ul class="altro">
@@ -533,7 +551,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Scirocco", garbin: "Garbin", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Rosa dei venti di oggi a Trieste",
         rosaLeg: "La freccia indica da dove arriva il vento adesso. I petali grigi sono il vento di oggi: più è lungo il petalo, più quarti d'ora da quella direzione.",
-        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora",
+        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora", capireTitolo: "Capire la bora",
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
@@ -603,7 +621,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Sirocco", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Today's wind rose in Trieste",
         rosaLeg: "The arrow shows where the wind is coming from now. The grey petals are today's wind: the longer the petal, the more quarter-hours from that direction.",
-        fuoriRiga: "off the table", altroTitolo: "More about the Bora",
+        fuoriRiga: "off the table", altroTitolo: "More about the Bora", capireTitolo: "Understanding the Bora",
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
@@ -673,7 +691,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Schirokko", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Windrose von heute in Triest",
         rosaLeg: "Der Pfeil zeigt, woher der Wind jetzt kommt. Die grauen Blätter sind der Wind von heute: je länger das Blatt, desto mehr Viertelstunden aus dieser Richtung.",
-        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora",
+        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora", capireTitolo: "Die Bora verstehen",
         share: "Wie viel Bora in Triest? Gerade: {v}, Böen {r}"
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
@@ -744,7 +762,7 @@
         rosaNomi: { bora: "Burja", scirocco: "Jugo", garbin: "Lebič", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Današnja vetrovna roža v Trstu",
         rosaLeg: "Puščica kaže, od kod piha veter zdaj. Sivi listi so današnji veter: daljši kot je list, več četrt ur je pihalo iz te smeri.",
-        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji",
+        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji", capireTitolo: "Kaj je burja",
         share: "Koliko burje piha v Trstu? Zdaj: {v}, sunki {r}"
       }
     };

@@ -441,6 +441,18 @@
     { percorso: "/quanta-bora/en/", nome: "Quanta bora c'è · inglese", dal: "2026-12-21", eventi: "lingua:en" },
     { percorso: "/quanta-bora/de/", nome: "Quanta bora c'è · tedesco", dal: "2026-12-21", eventi: "lingua:de" },
     { percorso: "/quanta-bora/sl/", nome: "Quanta bora c'è · sloveno", dal: "2026-12-21", eventi: "lingua:sl" },
+    // articoli sulla bora: scritti da quanta-bora/articoli.mjs (visite delle quattro lingue sommate)
+    { percorso: "/quanta-bora/come-funziona-la-bora/", percorsi: ["/quanta-bora/come-funziona-la-bora/", "/quanta-bora/en/how-the-bora-works/", "/quanta-bora/de/wie-funktioniert-die-bora/", "/quanta-bora/sl/kako-deluje-burja/"], nome: "Bora spiegata · Come funziona la bora: perché scende dal Carso e arriva a raffiche", dal: "2026-12-21", eventi: "articolo-bora:come-funziona:" },
+    { percorso: "/quanta-bora/dove-nasce-la-bora/", percorsi: ["/quanta-bora/dove-nasce-la-bora/", "/quanta-bora/en/where-the-bora-comes-from/", "/quanta-bora/de/wo-entsteht-die-bora/", "/quanta-bora/sl/kje-nastane-burja/"], nome: "Bora spiegata · Dove nasce la bora: l'aria fredda dietro le montagne e i valichi verso il mare", dal: "2026-12-21", eventi: "articolo-bora:dove-nasce:" },
+    { percorso: "/quanta-bora/bora-chiara-e-bora-scura/", percorsi: ["/quanta-bora/bora-chiara-e-bora-scura/", "/quanta-bora/en/light-and-dark-bora-trieste/", "/quanta-bora/de/helle-und-dunkle-bora/", "/quanta-bora/sl/jasna-in-temna-burja/"], nome: "Bora spiegata · Bora chiara e bora scura: che differenza c'è", dal: "2026-12-21", eventi: "articolo-bora:chiara-scura:" },
+    { percorso: "/quanta-bora/trieste-con-la-bora-cosa-fare/", percorsi: ["/quanta-bora/trieste-con-la-bora-cosa-fare/", "/quanta-bora/en/trieste-bora-wind-visitor-tips/", "/quanta-bora/de/triest-bora-tipps-besucher/", "/quanta-bora/sl/trst-z-burjo-nasveti-obiskovalci/"], nome: "Bora spiegata · Trieste con la bora: dove vederla, il Museo della Bora e come muoversi in sicurezza", dal: "2026-12-21", eventi: "articolo-bora:trieste-con-la-bora:" },
+    { percorso: "/quanta-bora/bora-in-slovenia-e-croazia/", percorsi: ["/quanta-bora/bora-in-slovenia-e-croazia/", "/quanta-bora/en/bora-in-slovenia-and-croatia/", "/quanta-bora/de/bora-in-slowenien-und-kroatien/", "/quanta-bora/sl/burja-v-sloveniji-in-na-hrvaskem/"], nome: "Bora spiegata · La bora oltre Trieste: la burja in Slovenia e la bura in Croazia", dal: "2026-12-21", eventi: "articolo-bora:bura-burja:" },
+    { percorso: "/quanta-bora/bora-maestrale-mistral-differenze/", percorsi: ["/quanta-bora/bora-maestrale-mistral-differenze/", "/quanta-bora/en/bora-mistral-maestral-difference/", "/quanta-bora/de/bora-mistral-maestral-unterschied/", "/quanta-bora/sl/burja-mistral-maestral-razlika/"], nome: "Bora spiegata · Bora e maestrale: che differenza c'è, e perché a Trieste il maestrale è un'altra cosa", dal: "2026-12-21", eventi: "articolo-bora:bora-maestrale:" },
+    { percorso: "/quanta-bora/bora-grecale-meltemi-differenze/", percorsi: ["/quanta-bora/bora-grecale-meltemi-differenze/", "/quanta-bora/en/bora-gregale-meltemi-difference/", "/quanta-bora/de/bora-gregale-meltemi-unterschied/", "/quanta-bora/sl/burja-grecale-meltemi-razlika/"], nome: "Bora spiegata · Bora e grecale: che differenza c'è, e che cos'è il meltemi", dal: "2026-12-21", eventi: "articolo-bora:bora-grecale:" },
+    { percorso: "/quanta-bora/origine-del-nome-bora/", percorsi: ["/quanta-bora/origine-del-nome-bora/", "/quanta-bora/en/bora-wind-name-origin/", "/quanta-bora/de/bora-herkunft-des-namens/", "/quanta-bora/sl/izvor-besede-burja/"], nome: "Bora spiegata · Da dove viene il nome «bora»? Dal greco Borea al borin triestino", dal: "2026-12-21", eventi: "articolo-bora:nome-bora:" },
+    { percorso: "/quanta-bora/borea-dio-del-vento-del-nord/", percorsi: ["/quanta-bora/borea-dio-del-vento-del-nord/", "/quanta-bora/en/boreas-greek-god-north-wind/", "/quanta-bora/de/boreas-gott-des-nordwinds/", "/quanta-bora/sl/borej-bog-severnega-vetra/"], nome: "Bora spiegata · Borea, il dio greco del vento del nord: chi era e cosa c'entra con la bora", dal: "2026-12-21", eventi: "articolo-bora:borea:" },
+    { percorso: "/quanta-bora/tergeste-nome-trieste-romana-bora/", percorsi: ["/quanta-bora/tergeste-nome-trieste-romana-bora/", "/quanta-bora/en/tergeste-roman-trieste-name-bora/", "/quanta-bora/de/tergeste-roemisches-triest-name-bora/", "/quanta-bora/sl/tergeste-rimski-trst-ime-burja/"], nome: "Bora spiegata · Tergeste: da dove viene il nome di Trieste e come la città ha imparato a vivere con la bora", dal: "2026-12-21", eventi: "articolo-bora:tergeste:" },
+    // /articoli sulla bora
     { percorso: "/webcam-trieste/", nome: "Webcam di Trieste", dal: "2026-12-21", eventi: "webcam-trieste" },
     { percorso: "/hotel/qr/", nome: "Cartoncino per gli hotel (portale)", dal: "2026-12-21", eventi: "hotel-qr" }
   ];
@@ -450,7 +462,9 @@
     const sito = (ultimoStato && ultimoStato.impostazioni && ultimoStato.impostazioni.goatcounterSito) || "ventotrieste";
     const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
     const righe = PAGINE_NUOVE.map(p => {
-      const x = (v.pagine || []).find(y => senzaBarra(y.percorso) === senzaBarra(p.percorso));
+      // una riga può sommare più indirizzi (gli articoli sulla bora: le quattro lingue, 21 dic 2026)
+      const trovate = (p.percorsi || [p.percorso]).map(q => (v.pagine || []).find(y => senzaBarra(y.percorso) === senzaBarra(q))).filter(Boolean);
+      const x = trovate.length ? { visite: trovate.reduce((s, y) => s + (y.visite || 0), 0) } : null;
       const clic = p.eventi ? (v.eventi || []).filter(e => String(e.nome || "").indexOf(p.eventi) >= 0)
         .reduce((s, e) => s + (e.visite || 0), 0) : 0;
       const link = "https://" + encodeURIComponent(sito) + ".goatcounter.com/?filter=" + encodeURIComponent(p.percorso) +
@@ -460,7 +474,7 @@
     const max = Math.max(1, ...righe.map(r => r.visite || 0));
     box.innerHTML = '<ol class="classifica">' + righe.map(r =>
       '<li><span class="c-nome"><a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.p.nome) + "</a><small>" +
-        esc([r.p.percorso, "dal " + giornoBreve(r.p.dal)].concat(r.clic ? [intero(r.clic) + " clic dentro"] : []).join(" · ")) + "</small></span>" +
+        esc([r.p.percorso + (r.p.percorsi ? " e altre " + (r.p.percorsi.length - 1) + " lingue" : ""), "dal " + giornoBreve(r.p.dal)].concat(r.clic ? [intero(r.clic) + " clic dentro"] : []).join(" · ")) + "</small></span>" +
       '<span class="c-valore">' + (r.visite == null ? "–" : intero(r.visite)) + "</span>" +
       '<i class="c-barra" style="width:' + ((r.visite || 0) / max * 100).toFixed(1) + '%"></i></li>').join("") + "</ol>";
   }

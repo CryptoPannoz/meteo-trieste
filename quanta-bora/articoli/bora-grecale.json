@@ -1,0 +1,142 @@
+{
+  "id": "bora-grecale",
+  "immagine": "A simple painted map of the central and eastern Mediterranean with three soft arrows: a cold northeast wind falling from the Karst onto Trieste, a northeast wind over the open sea towards Malta, and a northerly summer wind over the blue Aegean islands.",
+  "fonti": [
+    {
+      "titolo": "Grecale, Vocabolario Treccani",
+      "url": "https://www.treccani.it/vocabolario/grecale/"
+    },
+    {
+      "titolo": "Rosa dei venti, Wikipedia (italiano)",
+      "url": "https://it.wikipedia.org/wiki/Rosa_dei_venti"
+    },
+    {
+      "titolo": "Grecale, Wikipedia (italiano)",
+      "url": "https://it.wikipedia.org/wiki/Grecale"
+    },
+    {
+      "titolo": "Grecale, glossario di Meteo.it",
+      "url": "https://www.meteo.it/wikimeteo/glossario/85/grecale.shtml"
+    },
+    {
+      "titolo": "Gregale, Wikipedia (Deutsch)",
+      "url": "https://de.wikipedia.org/wiki/Gregale"
+    },
+    {
+      "titolo": "Etesian, Wikipedia (English)",
+      "url": "https://en.wikipedia.org/wiki/Etesian"
+    },
+    {
+      "titolo": "Meltemi, Wikipedia (Deutsch)",
+      "url": "https://de.wikipedia.org/wiki/Meltemi"
+    },
+    {
+      "titolo": "Burja, Wikipedija (slovenščina)",
+      "url": "https://sl.wikipedia.org/wiki/Burja"
+    }
+  ],
+  "it": {
+    "slug": "bora-grecale-meltemi-differenze",
+    "titoloSeo": "Bora e grecale: che differenza c'è (e il meltemi)",
+    "titolo": "Bora e grecale: che differenza c'è, e che cos'è il meltemi",
+    "descrizione": "Bora, grecale e meltemi a confronto: da dove soffiano, in che stagione, quanto sono forti e perché il grecale porta il nome della Grecia.",
+    "sommario": "Il grecale viene da nord-est come la bora, ma è il vento del Mediterraneo centrale. Il meltemi è il vento d'estate delle isole greche. Le differenze, con una tabella.",
+    "corpo": "<p>La bora e il grecale soffiano tutti e due da nord-est, e per questo si confondono facilmente, ma sono venti diversi. La bora è aria fredda che scende a raffiche dal Carso verso il mare. Il grecale è il vento di nord-est del Mediterraneo centrale, quello che conoscono bene a Malta. In Grecia, d'estate, soffia un altro vento ancora: il meltemi.</p>\n<h2>Che cos'è il grecale</h2>\n<p>Il grecale soffia da nord-est sul Mediterraneo centrale e sull'Adriatico, e arriva fino alle isole tra la Corsica e Malta. È più frequente d'inverno, quando c'è alta pressione a nord delle Alpi e una bassa pressione più a sud, per esempio a sud di Malta. In quella stagione è spesso freddo e secco, perché porta aria continentale scesa dai Balcani.</p>\n<p>In Italia è uno dei venti che possono soffiare più forte: nella tempesta del 5 e 6 marzo 2015 le raffiche hanno superato spesso i 100 km/h, soprattutto in Toscana. A Malta lo chiamano con il nome inglese, gregale.</p>\n<h2>Perché si chiama grecale</h2>\n<p>Il nome viene dalle prime carte nautiche del Mediterraneo, che mettevano il centro della rosa dei venti nel mar Ionio o vicino a Malta. Per chi navigava lì, il vento di nord-est arrivava dalla parte della Grecia: era il vento «greco». Con la stessa logica lo scirocco prende il nome dalla Siria e il libeccio dalla Libia.</p>\n<p>Da Trieste invece la Grecia sta a sud-est, quindi qui il nome non funziona. Sulle coste dell'Adriatico centrale e settentrionale il vento di nord-est ha un nome suo: bora.</p>\n<h2>Che differenza c'è con la bora</h2>\n<p>La direzione è la stessa, il modo di soffiare no. La bora è un vento locale: l'aria fredda e pesante si accumula oltre il Carso e le Alpi Dinariche, passa dai valichi più bassi e precipita verso il mare, a raffiche violente (i refoli) con momenti più calmi in mezzo. Il meccanismo lo spieghiamo in <a href=\"{{art:come-funziona}}\">come funziona la bora</a>.</p>\n<p>Per questo la bora è fortissima vicino ai monti da cui scende: a Trieste, sul Carso, nella valle del Vipacco in Slovenia, a Segna in Croazia. A Trieste soffia soprattutto da novembre ad aprile, e il record al molo è di 168 km/h, l'11 febbraio 2012. Il grecale invece nasce dalla differenza di pressione tra l'Europa centrale e il Mediterraneo meridionale, e soffia su tutto il Mediterraneo centrale.</p>\n<h2>Il meltemi, il vento dell'estate greca</h2>\n<p>In Grecia il vento più famoso è un altro: il meltemi. I greci antichi chiamavano questi venti etesii, cioè annuali, perché tornano ogni anno. Il meltemi soffia sul mar Egeo più o meno da metà maggio a metà settembre ed è più forte a luglio e agosto.</p>\n<p>Viene da nord: da nord-est nell'Egeo settentrionale, da nord-ovest verso Creta. Porta cielo limpido e aria asciutta e rende più sopportabile il caldo. È più forte nel pomeriggio e spesso cala la notte. Di solito è di forza 4 o 5 della scala Beaufort; nei giorni forti arriva a 7-8, e la maggior parte dei traghetti tra le isole non parte.</p>\n<p>Con la bora ha poco in comune: è un vento d'estate e di bel tempo, mentre la bora è fredda e soffia soprattutto nei mesi freddi.</p>\n<h2>Bora, grecale e meltemi a confronto</h2>\n<table><thead><tr><th></th><th>Bora</th><th>Grecale</th><th>Meltemi</th></tr></thead><tbody>\n<tr><td>Da dove</td><td>Nord-est, a Trieste soprattutto est-nord-est</td><td>Nord-est</td><td>Nord (nord-est a nord, nord-ovest a sud)</td></tr>\n<tr><td>Dove</td><td>Trieste, Carso, Slovenia, costa croata</td><td>Mediterraneo centrale, Adriatico, Malta</td><td>Mar Egeo</td></tr>\n<tr><td>Quando</td><td>Soprattutto da novembre ad aprile</td><td>Soprattutto d'inverno</td><td>Da metà maggio a metà settembre</td></tr>\n<tr><td>Come nasce</td><td>Aria fredda che scende dai monti al mare</td><td>Alta pressione a nord, bassa pressione a sud</td><td>Bassa pressione estiva sull'Asia sud-occidentale</td></tr>\n<tr><td>Temperatura</td><td>Fredda</td><td>Fredda e secca d'inverno</td><td>Fresca, tempera il caldo</td></tr>\n<tr><td>Cielo</td><td>Sereno con la bora chiara, coperto con la bora scura</td><td>Può portare bel tempo o maltempo</td><td>Di solito limpido</td></tr>\n</tbody></table>\n<p>Un altro vento freddo che scende verso il Mediterraneo è il mistral della Provenza: lo confrontiamo con la bora in <a href=\"{{art:bora-maestrale}}\">bora e maestrale</a>.</p>\n<p>Per sapere se a Trieste c'è bora adesso, guardate la <a href=\"{{live}}\">pagina live</a> con il vento misurato al molo: se arriva da nord-est, tra 20 e 100 gradi, è bora; se arriva da un'altra direzione, la pagina dice quale vento c'è.</p>",
+    "faq": [
+      {
+        "q": "Che differenza c'è tra bora e grecale?",
+        "a": "Vengono tutti e due da nord-est. La bora è aria fredda che scende a raffiche dal Carso verso il mare ed è fortissima vicino ai monti, da Trieste alla Croazia. Il grecale è il vento di nord-est del Mediterraneo centrale, fino a Malta."
+      },
+      {
+        "q": "Perché il grecale si chiama così?",
+        "a": "Le prime carte nautiche del Mediterraneo mettevano il centro della rosa dei venti nel mar Ionio o vicino a Malta. Da lì il vento di nord-est arrivava dalla parte della Grecia."
+      },
+      {
+        "q": "Quando soffia il grecale?",
+        "a": "Soprattutto d'inverno, quando c'è alta pressione a nord delle Alpi e bassa pressione più a sud. In quella stagione è spesso freddo e secco."
+      },
+      {
+        "q": "Il meltemi è come la bora?",
+        "a": "No. Il meltemi soffia da nord sul mar Egeo da metà maggio a metà settembre, di solito con cielo limpido. La bora è un vento freddo che a Trieste soffia soprattutto da novembre ad aprile."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bora-gregale-meltemi-difference",
+    "titoloSeo": "Bora vs gregale: what's the difference? (and the meltemi)",
+    "titolo": "Bora and gregale: what is the difference, and what is the meltemi?",
+    "descrizione": "The Bora, the gregale and the meltemi compared: where each wind comes from, when it blows, how strong it gets and why the gregale is named after Greece.",
+    "sommario": "The gregale blows from the northeast like the Bora, but it is a wind of the central Mediterranean. The meltemi is the summer wind of the Greek islands. A short comparison.",
+    "corpo": "<p>The Bora and the gregale both blow from the northeast, so they are easy to mix up, but they are different winds. The Bora is cold air pouring down from the Karst to the sea in gusts. The gregale is the northeast wind of the central Mediterranean, well known in Malta. In Greece, in summer, yet another wind blows: the meltemi.</p>\n<h2>What is the gregale?</h2>\n<p>The gregale (grecale in Italian) blows from the northeast over the central Mediterranean and the Adriatic and reaches the islands between Corsica and Malta. It is most frequent in winter, when high pressure sits north of the Alps and low pressure lies further south, for example south of Malta. At that time of year it is often cold and dry, because it brings continental air down from the Balkans.</p>\n<p>In Italy it is one of the winds that can blow hardest: in the storm of 5 and 6 March 2015 gusts often went over 100 km/h, above all in Tuscany. In Malta it goes by its English name, gregale.</p>\n<h2>Why is it called the Greek wind?</h2>\n<p>The name goes back to the first nautical charts of the Mediterranean, which put the centre of the wind rose in the Ionian Sea or near Malta. For sailors there, the northeast wind came from the direction of Greece, so it was the \"Greek\" wind. By the same logic the scirocco is named after Syria and the libeccio after Libya.</p>\n<p>From Trieste, though, Greece lies to the southeast, so the name makes no sense here. On the coasts of the central and northern Adriatic the northeast wind has a name of its own: the Bora.</p>\n<h2>How is the gregale different from the Bora?</h2>\n<p>Same direction, different behaviour. The Bora is a local wind: cold, heavy air builds up behind the Karst and the Dinaric Alps, spills through the lowest passes and drops down to the sea in violent gusts, with calmer moments in between. We explain the mechanism in <a href=\"{{art:come-funziona}}\">how the Bora works</a>.</p>\n<p>That is why the Bora is strongest close to the mountains it falls from: in Trieste, on the Karst, in the Vipava Valley in Slovenia and in Senj in Croatia. In Trieste it blows mostly from November to April, and the record at the pier is 168 km/h, measured on 11 February 2012. The gregale, by contrast, is driven by the pressure difference between central Europe and the southern Mediterranean, and it blows across the whole central Mediterranean.</p>\n<h2>The meltemi, the summer wind of Greece</h2>\n<p>In Greece the famous wind is a different one: the meltemi. The ancient Greeks called these winds etesian, meaning \"annual\", because they come back every year. The meltemi blows over the Aegean from about mid-May to mid-September and is strongest in July and August.</p>\n<p>It comes from the north: northeast in the northern Aegean, northwest towards Crete. It brings clear skies and dry air and takes the edge off the summer heat. It is strongest in the afternoon and often drops at night. It is usually force 4 or 5 on the Beaufort scale; on strong days it reaches 7 to 8, and most inter-island ferries cannot sail.</p>\n<p>It has little in common with the Bora: it is a summer, fair-weather wind, while the Bora is cold and blows mostly in the colder months.</p>\n<h2>Bora, gregale and meltemi side by side</h2>\n<table><thead><tr><th></th><th>Bora</th><th>Gregale</th><th>Meltemi</th></tr></thead><tbody>\n<tr><td>From</td><td>Northeast, in Trieste mostly east-northeast</td><td>Northeast</td><td>North (northeast in the north, northwest in the south)</td></tr>\n<tr><td>Where</td><td>Trieste, the Karst, Slovenia, the Croatian coast</td><td>Central Mediterranean, Adriatic, Malta</td><td>Aegean Sea</td></tr>\n<tr><td>When</td><td>Mostly November to April</td><td>Mostly in winter</td><td>Mid-May to mid-September</td></tr>\n<tr><td>Cause</td><td>Cold air falling from the mountains to the sea</td><td>High pressure to the north, low pressure to the south</td><td>Summer low pressure over southwest Asia</td></tr>\n<tr><td>Temperature</td><td>Cold</td><td>Cold and dry in winter</td><td>Cool, eases the heat</td></tr>\n<tr><td>Sky</td><td>Clear with the clear Bora, overcast with the dark Bora</td><td>Fair or bad weather, depending on the situation</td><td>Usually clear</td></tr>\n</tbody></table>\n<p>Another cold wind that rushes down to the Mediterranean is the mistral of Provence; we compare it with the Bora in <a href=\"{{art:bora-maestrale}}\">Bora and mistral</a>.</p>\n<p>To see whether the Bora is blowing in Trieste right now, check the <a href=\"{{live}}\">live page</a> with the wind measured on the pier: if it comes from the northeast, between 20 and 100 degrees, it is the Bora; if it comes from another direction, the page tells you which wind it is.</p>",
+    "faq": [
+      {
+        "q": "What is the difference between the Bora and the gregale?",
+        "a": "Both blow from the northeast. The Bora is cold air falling from the Karst to the sea in gusts and is strongest close to the mountains, from Trieste to Croatia. The gregale is the northeast wind of the central Mediterranean, as far south as Malta."
+      },
+      {
+        "q": "Why is the gregale called the Greek wind?",
+        "a": "Early Mediterranean charts put the centre of the wind rose in the Ionian Sea or near Malta. From there the northeast wind came from the direction of Greece."
+      },
+      {
+        "q": "Is the meltemi the same as the Bora?",
+        "a": "No. The meltemi is a northerly summer wind of the Aegean, blowing from about mid-May to mid-September, usually under clear skies. The Bora is a cold wind that blows in Trieste mainly from November to April."
+      },
+      {
+        "q": "When does the meltemi blow in Greece?",
+        "a": "From about mid-May to mid-September, strongest in July and August. It is at its strongest in the afternoon and often drops at night."
+      }
+    ]
+  },
+  "de": {
+    "slug": "bora-gregale-meltemi-unterschied",
+    "titoloSeo": "Bora und Gregale: Was ist der Unterschied? Und der Meltemi",
+    "titolo": "Bora und Gregale: Was ist der Unterschied, und was ist der Meltemi?",
+    "descrizione": "Bora, Gregale und Meltemi im Vergleich: woher sie wehen, in welcher Jahreszeit, wie stark sie werden und warum der Gregale nach Griechenland benannt ist.",
+    "sommario": "Der Gregale kommt wie die Bora aus Nordost, ist aber ein Wind des zentralen Mittelmeers. Der Meltemi ist der Sommerwind der griechischen Inseln. Ein kurzer Vergleich.",
+    "corpo": "<p>Die Bora und der Gregale wehen beide aus Nordost, deshalb werden sie leicht verwechselt, aber es sind verschiedene Winde. Die Bora ist kalte Luft, die in Böen vom Karst und den dinarischen Hochflächen hinunterfällt, nach Triest ebenso wie ins slowenische Vipavatal. Der Gregale ist der Nordostwind des zentralen Mittelmeers, den man auf Malta gut kennt. In Griechenland weht im Sommer noch ein anderer Wind: der Meltemi.</p>\n<h2>Was ist der Gregale?</h2>\n<p>Der Gregale (italienisch Grecale) weht aus Nordost über das zentrale Mittelmeer und die Adria und reicht bis zu den Inseln zwischen Korsika und Malta. Am häufigsten ist er im Winter, wenn nördlich der Alpen hoher Luftdruck herrscht und weiter südlich ein Tief liegt, zum Beispiel südlich von Malta. Dann ist er oft kalt und trocken, weil er Kontinentalluft vom Balkan bringt.</p>\n<p>In Italien gehört er zu den Winden, die am stärksten wehen können: Beim Sturm vom 5. und 6. März 2015 lagen die Böen oft über 100 km/h, vor allem in der Toskana. Auf Malta ist er unter seinem englischen Namen Gregale bekannt.</p>\n<h2>Warum heißt er griechischer Wind?</h2>\n<p>Der Name stammt aus den ersten Seekarten des Mittelmeers. Sie setzten den Mittelpunkt der Windrose ins Ionische Meer oder in die Nähe von Malta. Für die Seeleute dort kam der Nordostwind aus Richtung Griechenland, er war also der „griechische“ Wind. Nach demselben Prinzip ist der Scirocco nach Syrien und der Libeccio nach Libyen benannt.</p>\n<p>Von Triest aus liegt Griechenland allerdings im Südosten, hier passt der Name also nicht. An den Küsten der mittleren und nördlichen Adria hat der Nordostwind einen eigenen Namen: Bora.</p>\n<h2>Was unterscheidet den Gregale von der Bora?</h2>\n<p>Gleiche Richtung, anderes Verhalten. Die Bora ist ein lokaler Fallwind: Kalte, schwere Luft staut sich hinter dem Karst und dem Dinarischen Gebirge, strömt über die niedrigsten Pässe und stürzt in heftigen Böen zum Meer hinunter, mit ruhigeren Momenten dazwischen. Wie das genau funktioniert, erklären wir in <a href=\"{{art:come-funziona}}\">Wie die Bora entsteht</a>.</p>\n<p>Deshalb ist die Bora dort am stärksten, wo die Berge nah sind: in Triest, am Karst, im Vipavatal in Slowenien, in Senj in Kroatien. In Triest weht sie vor allem von November bis April, der Rekord an der Mole sind 168 km/h, gemessen am 11. Februar 2012. Der Gregale dagegen entsteht aus dem Druckunterschied zwischen Mitteleuropa und dem südlichen Mittelmeer und weht über das ganze zentrale Mittelmeer.</p>\n<h2>Der Meltemi, der Sommerwind Griechenlands</h2>\n<p>In Griechenland ist ein anderer Wind berühmt: der Meltemi. Die alten Griechen nannten diese Winde Etesien, die „jährlichen“, weil sie jedes Jahr wiederkommen. Der Meltemi weht über der Ägäis etwa von Mitte Mai bis Mitte September, am stärksten im Juli und August.</p>\n<p>Er kommt aus Norden: in der nördlichen Ägäis aus Nordost, Richtung Kreta aus Nordwest. Er bringt klaren Himmel und trockene Luft und mildert die Sommerhitze. Am stärksten ist er am Nachmittag, nachts lässt er oft nach. Meist hat er 4 bis 5 Beaufort, an starken Tagen 7 bis 8, und dann können die meisten Fähren zwischen den Inseln nicht fahren.</p>\n<p>Mit der Bora hat er wenig gemeinsam: Er ist ein Sommer- und Schönwetterwind, die Bora dagegen ist kalt und weht vor allem in den kalten Monaten.</p>\n<h2>Bora, Gregale und Meltemi im Vergleich</h2>\n<table><thead><tr><th></th><th>Bora</th><th>Gregale</th><th>Meltemi</th></tr></thead><tbody>\n<tr><td>Richtung</td><td>Nordost, in Triest meist Ostnordost</td><td>Nordost</td><td>Nord (im Norden Nordost, im Süden Nordwest)</td></tr>\n<tr><td>Wo</td><td>Triest, Karst, Slowenien, kroatische Küste</td><td>Zentrales Mittelmeer, Adria, Malta</td><td>Ägäis</td></tr>\n<tr><td>Wann</td><td>Vor allem November bis April</td><td>Vor allem im Winter</td><td>Mitte Mai bis Mitte September</td></tr>\n<tr><td>Ursache</td><td>Kalte Luft, die von den Bergen zum Meer fällt</td><td>Hoch im Norden, Tief im Süden</td><td>Sommerliches Tief über Südwestasien</td></tr>\n<tr><td>Temperatur</td><td>Kalt</td><td>Im Winter kalt und trocken</td><td>Kühl, mildert die Hitze</td></tr>\n<tr><td>Himmel</td><td>Klar bei heller Bora, bedeckt bei dunkler Bora</td><td>Je nach Wetterlage schön oder schlecht</td><td>Meist klar</td></tr>\n</tbody></table>\n<p>Ein weiterer kalter Wind, der zum Mittelmeer hinunterweht, ist der Mistral der Provence. Den Vergleich mit der Bora finden Sie unter <a href=\"{{art:bora-maestrale}}\">Bora und Mistral</a>.</p>\n<p>Ob in Triest gerade Bora weht, zeigt die <a href=\"{{live}}\">Live-Seite</a> mit dem Wind an der Mole: Kommt er aus Nordost, zwischen 20 und 100 Grad, ist es Bora; kommt er aus einer anderen Richtung, nennt die Seite den Wind.</p>",
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Bora und Gregale?",
+        "a": "Beide kommen aus Nordost. Die Bora ist kalte Luft, die in Böen vom Karst zum Meer hinunterfällt, und ist nahe den Bergen am stärksten, von Triest bis Kroatien. Der Gregale ist der Nordostwind des zentralen Mittelmeers bis hinunter nach Malta."
+      },
+      {
+        "q": "Warum heißt der Gregale griechischer Wind?",
+        "a": "Die ersten Seekarten des Mittelmeers setzten den Mittelpunkt der Windrose ins Ionische Meer oder in die Nähe von Malta. Von dort kam der Nordostwind aus Richtung Griechenland."
+      },
+      {
+        "q": "Wann weht der Meltemi?",
+        "a": "Etwa von Mitte Mai bis Mitte September, am stärksten im Juli und August. Am Nachmittag ist er am kräftigsten, nachts lässt er oft nach."
+      },
+      {
+        "q": "Ist der Meltemi eine Art Bora?",
+        "a": "Nein. Der Meltemi ist ein Sommerwind aus Norden über der Ägäis, meist bei klarem Himmel. Die Bora ist ein kalter Fallwind, der in Triest vor allem von November bis April weht."
+      }
+    ]
+  },
+  "sl": {
+    "slug": "burja-grecale-meltemi-razlika",
+    "titoloSeo": "Burja, grecale in meltemi: kakšna je razlika?",
+    "titolo": "Burja in grecale: kakšna je razlika in kaj je meltemi",
+    "descrizione": "Burja, grecale in meltemi v primerjavi: od kod pihajo, v katerem letnem času, kako močni so in zakaj se veter grecale imenuje po Grčiji.",
+    "sommario": "Grecale piha s severovzhoda kot burja, vendar je veter osrednjega Sredozemlja. Meltemi je poletni veter grških otokov. Kratka primerjava.",
+    "corpo": "<p>Burja in grecale pihata s severovzhoda, zato ju ljudje hitro zamenjajo, vendar to nista isti veter. Burja je hladen zrak, ki se v sunkih spušča z dinarskih planot in Krasa, v Vipavsko dolino in proti morju pri Trstu. Grecale je severovzhodni veter osrednjega Sredozemlja, ki ga dobro poznajo na Malti. V Grčiji pa poleti piha še en veter: meltemi.</p>\n<h2>Kaj je grecale?</h2>\n<p>Grecale (hrvaško gregal) piha s severovzhoda nad osrednjim Sredozemljem in Jadranom ter sega do otokov med Korziko in Malto. Najpogostejši je pozimi, ko je severno od Alp visok zračni tlak, južneje, na primer južno od Malte, pa območje nizkega tlaka. Takrat je pogosto hladen in suh, ker prinaša celinski zrak z Balkana.</p>\n<p>V Italiji je eden od vetrov, ki lahko pihajo najmočneje: v neurju 5. in 6. marca 2015 so sunki pogosto presegli 100 km/h, predvsem v Toskani. Na Malti ga imenujejo z angleškim imenom gregale.</p>\n<h2>Zakaj se imenuje po Grčiji?</h2>\n<p>Ime izvira iz prvih pomorskih kart Sredozemlja, ki so središče rože vetrov postavljale v Jonsko morje ali v bližino Malte. Za mornarje tam je severovzhodni veter pihal iz smeri Grčije, zato je bil »grški« veter. Po isti logiki je italijanski scirocco (pri nas jugo) dobil ime po Siriji, libeccio (lebič) pa po Libiji.</p>\n<p>Iz Trsta pa Grčija leži na jugovzhodu, zato ime tu nima smisla. Na obalah srednjega in severnega Jadrana ima severovzhodni veter svoje ime: burja.</p>\n<h2>Po čem se grecale razlikuje od burje?</h2>\n<p>Smer je enaka, način pihanja ne. Burja je lokalni veter: hladen, težek zrak se nabira za Krasom in Dinarskim gorstvom, se preliva čez najnižje prelaze in v močnih sunkih pada proti morju, vmes pa so mirnejši trenutki. Kako to deluje, razlagamo v članku <a href=\"{{art:come-funziona}}\">kako deluje burja</a>.</p>\n<p>Zato je burja najmočnejša blizu gora, s katerih se spušča: v Trstu, na Krasu, v Vipavski dolini, v Senju na Hrvaškem. V Vipavski dolini zmerna do močna burja piha v povprečju okoli 42 dni na leto, v Trstu predvsem od novembra do aprila; rekord na tržaškem pomolu je 168 km/h, izmerjen 11. februarja 2012. Grecale pa nastane zaradi razlike v zračnem tlaku med srednjo Evropo in južnim Sredozemljem in piha nad vsem osrednjim Sredozemljem.</p>\n<h2>Meltemi, poletni veter Grčije</h2>\n<p>V Grčiji je najbolj znan drug veter: meltemi. Stari Grki so te vetrove imenovali etezije, »letne« vetrove, ker se vračajo vsako leto. Meltemi piha nad Egejskim morjem približno od sredine maja do sredine septembra, najmočnejši je julija in avgusta.</p>\n<p>Piha s severa: v severnem Egejskem morju s severovzhoda, proti Kreti s severozahoda. Prinaša jasno nebo in suh zrak ter blaži poletno vročino. Najmočnejši je popoldne, ponoči pogosto oslabi. Običajno doseže moč 4 do 5 po Beaufortovi lestvici, ob močnih dneh 7 do 8, in takrat večina trajektov med otoki ne more pluti.</p>\n<p>Z burjo ima malo skupnega: je poletni veter lepega vremena, burja pa je hladna in piha predvsem v hladnih mesecih.</p>\n<h2>Burja, grecale in meltemi v primerjavi</h2>\n<table><thead><tr><th></th><th>Burja</th><th>Grecale</th><th>Meltemi</th></tr></thead><tbody>\n<tr><td>Smer</td><td>Severovzhod, v Trstu največkrat vzhodnoseverovzhod</td><td>Severovzhod</td><td>Sever (na severu severovzhod, na jugu severozahod)</td></tr>\n<tr><td>Kje</td><td>Trst, Kras, Vipavska dolina, hrvaška obala</td><td>Osrednje Sredozemlje, Jadran, Malta</td><td>Egejsko morje</td></tr>\n<tr><td>Kdaj</td><td>Predvsem od novembra do aprila</td><td>Predvsem pozimi</td><td>Od sredine maja do sredine septembra</td></tr>\n<tr><td>Nastanek</td><td>Hladen zrak, ki se z gora spušča proti morju</td><td>Visok tlak na severu, nizek na jugu</td><td>Poletno območje nizkega tlaka nad jugozahodno Azijo</td></tr>\n<tr><td>Temperatura</td><td>Hladna</td><td>Pozimi hladen in suh</td><td>Svež, blaži vročino</td></tr>\n<tr><td>Nebo</td><td>Jasno ob jasni burji, oblačno ob temni burji</td><td>Odvisno od vremenske situacije</td><td>Običajno jasno</td></tr>\n</tbody></table>\n<p>Še en hladen veter, ki se spušča proti Sredozemlju, je mistral iz Provanse; z burjo ga primerjamo v članku <a href=\"{{art:bora-maestrale}}\">burja in mistral</a>.</p>\n<p>Ali v Trstu ta trenutek piha burja, pokaže <a href=\"{{live}}\">stran v živo</a> z vetrom, izmerjenim na pomolu: če piha s severovzhoda, med 20 in 100 stopinjami, je to burja; če piha iz druge smeri, stran pove, kateri veter je.</p>",
+    "faq": [
+      {
+        "q": "Kakšna je razlika med burjo in vetrom grecale?",
+        "a": "Oba pihata s severovzhoda. Burja je hladen zrak, ki se v sunkih spušča s Krasa in dinarskih planot proti morju, in je najmočnejša blizu gora. Grecale je severovzhodni veter osrednjega Sredozemlja, vse do Malte."
+      },
+      {
+        "q": "Zakaj se grecale imenuje po Grčiji?",
+        "a": "Prve pomorske karte Sredozemlja so središče rože vetrov postavljale v Jonsko morje ali blizu Malte. Od tam je severovzhodni veter pihal iz smeri Grčije."
+      },
+      {
+        "q": "Kdaj piha meltemi?",
+        "a": "Približno od sredine maja do sredine septembra, najmočnejši je julija in avgusta. Popoldne je najmočnejši, ponoči pogosto oslabi."
+      },
+      {
+        "q": "Ali je meltemi isto kot burja?",
+        "a": "Ne. Meltemi je poletni veter s severa nad Egejskim morjem, običajno ob jasnem nebu. Burja je hladen veter, ki pri nas piha predvsem od novembra do aprila."
+      }
+    ]
+  }
+}

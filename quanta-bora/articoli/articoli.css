@@ -1,0 +1,106 @@
+/* Articoli sulla bora (21 dic 2026): stessa veste di /quanta-bora/ (colori, testata, tema chiaro e
+   scuro), impaginati come un documento da leggere al telefono. Niente card, niente icone: tipografia,
+   righe sottili e un solo colore d'accento. Le pagine sono scritte da quanta-bora/articoli.mjs. */
+:root {
+  --bg: #07090c; --surface: #10151a; --surface-2: #171e25; --line: #26313a;
+  --ink: #f4f7f8; --label: #a3aeb6; --link: #f0f43c; --focus: #f0f43c; --grigio: #56636d;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
+    --ink: #16232c; --label: #50606a; --link: #0c5868; --focus: #0c5868; --grigio: #9aa8af; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
+  --ink: #16232c; --label: #50606a; --link: #0c5868; --focus: #0c5868; --grigio: #9aa8af; color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button { font-family: inherit; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- testata (come /quanta-bora/) ---------- */
+.testata { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0 12px; }
+.marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px; }
+.marchio svg { width: 36px; height: 36px; flex: none; border-radius: 8px; }
+.marchio b { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.marchio small { display: block; color: var(--label); font-size: .78rem; font-weight: 700; margin-top: 1px; }
+.comandi { display: flex; gap: 6px; align-items: center; }
+.lingue { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 800 .76rem Manrope, sans-serif;
+  min-width: 34px; min-height: 40px; padding: 0 6px; cursor: pointer; }
+.lingue a { display: inline-grid; place-items: center; text-decoration: none; }
+.lingue a + a { border-left: 1px solid var(--line); }
+.lingue a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } .marchio small { white-space: nowrap; } }
+.tema { border: 1px solid var(--line); border-radius: 6px; display: inline-grid; place-items: center; min-width: 40px; }
+.tema svg { width: 18px; height: 18px; }
+
+/* ---------- percorso ---------- */
+.briciole { font-size: .84rem; color: var(--label); padding: 2px 0 6px; }
+.briciole a { color: var(--label); font-weight: 700; display: inline-block; padding: 4px 0; }
+.briciole span { margin: 0 6px; }
+
+/* ---------- articolo ---------- */
+article h1 { margin: 6px 0 8px; font-size: clamp(1.7rem, 6vw, 2.25rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; }
+.meta { margin: 0 0 16px; color: var(--label); font-size: .86rem; }
+
+/* la bora di adesso: una riga che porta alla pagina live; il quadratino ha il colore del livello */
+a.adesso { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; margin: 0 0 18px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+a.adesso i { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--grigio); }
+a.adesso span { flex: 1; }
+a.adesso b { font-weight: 800; }
+a.adesso::after { content: "\2192"; flex: none; color: var(--link); font-weight: 800; }
+a.adesso:hover { border-color: var(--label); }
+
+figure.illustrazione { margin: 0 0 22px; }
+figure.illustrazione img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--surface-2); }
+figure.illustrazione figcaption { margin-top: 6px; color: var(--label); font-size: .78rem; }
+
+.corpo { font-size: 1.06rem; line-height: 1.65; }
+.corpo p { margin: 0 0 14px; }
+.corpo h2 { margin: 30px 0 10px; font-size: 1.32rem; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
+.corpo h3 { margin: 22px 0 8px; font-size: 1.08rem; line-height: 1.3; font-weight: 800; }
+.corpo ul, .corpo ol { margin: 0 0 14px; padding-left: 1.3em; }
+.corpo li { margin: 0 0 6px; }
+.corpo strong { font-weight: 800; }
+.corpo table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: .92rem; line-height: 1.4; }
+.corpo th, .corpo td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+.corpo th { font-weight: 800; color: var(--label); font-size: .84rem; }
+.corpo thead th { border-bottom-color: var(--label); }
+.tabella { overflow-x: auto; }
+
+/* domande frequenti: si aprono come nella pagina live */
+section.faq, section.fonti, section.altri { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+section h2.sez { margin: 0 0 8px; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 800; min-height: 48px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { margin: 0 0 14px; color: var(--label); line-height: 1.55; }
+
+.fonti ol { margin: 0; padding-left: 1.3em; color: var(--label); font-size: .86rem; line-height: 1.45; }
+.fonti li { margin: 0 0 6px; }
+.fonti a { color: var(--label); font-weight: 600; word-break: break-word; }
+
+/* altri articoli: come «Ancora sulla bora» della pagina live */
+ul.altro { list-style: none; margin: 0; padding: 0; }
+ul.altro a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
+ul.altro li:first-child a { border-top: 0; padding-top: 4px; }
+ul.altro a b { color: var(--link); font-size: 1.04rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+ul.altro a:hover b { text-decoration-thickness: 2px; }
+ul.altro a span { display: block; margin-top: 2px; color: var(--label); font-size: .92rem; line-height: 1.45; }
+
+footer { margin-top: 30px; padding: 14px 0 28px; border-top: 1px solid var(--line); color: var(--label); font-size: .8rem; line-height: 1.5; }
+footer p { margin: 6px 0; }
+footer a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
