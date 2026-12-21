@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quanta bora c'è a Trieste? | Vento Trieste</title>
+  <!-- senza-goatcounter: è solo un rimando, la visita la conta la pagina d'arrivo.
+       QR dei cartoncini per gli hotel (21 dic 2026): ventotrieste.info/hotel/ → Quanta bora c'è
+       nella lingua del telefono, come /bora, con ?campaign=hotel&ref=<hotel>. In GoatCounter:
+       widget Campaigns, campagna «hotel»; ref è l'hotel (?h=allarco) o «qr» per il cartoncino generico.
+       Cartoncini in vento-trieste-materiali/espansione/hotel-qr/. Senza JavaScript: italiano. -->
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://ventotrieste.info/quanta-bora/" />
+  <script>
+    (function () {
+      var P = { it: "/quanta-bora/", en: "/quanta-bora/en/", de: "/quanta-bora/de/", sl: "/quanta-bora/sl/" }, l = "";
+      try { l = localStorage.getItem("vt-qb-lingua") || ""; } catch (e) {}
+      if (!P[l]) {
+        l = ((navigator.languages && navigator.languages[0]) || navigator.language || "it").slice(0, 2).toLowerCase();
+        if (!P[l]) l = "en";
+      }
+      var h = (new URLSearchParams(location.search).get("h") || "qr").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) || "qr";
+      location.replace(P[l] + "?campaign=hotel&ref=" + encodeURIComponent(h));
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/quanta-bora/?campaign=hotel&amp;ref=qr" />
+</head>
+<body><p><a href="/quanta-bora/?campaign=hotel&amp;ref=qr">Quanta bora c'è a Trieste? →</a></p></body>
+</html>
