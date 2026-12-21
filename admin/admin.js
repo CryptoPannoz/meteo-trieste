@@ -4,7 +4,8 @@
    sessione di 12 ore. Dal 27 ott la sessione sta in localStorage, così resta anche chiudendo
    l'app della schermata Home (manifest con ambito /admin/, icona "VT Admin"); dentro l'app
    Google entra "a passaggio" (redirect), perché la sua finestrella non torna indietro.
-   Due viste: Dashboard (visite, vento, servizi) e Impostazioni (bot, chiavi, Search Console).
+   Viste: Dashboard (visite, vento, servizi), Bot, Instagram (post automatici, 21 dic 2026) e
+   Impostazioni (bot, chiavi, Search Console).
    Le chiavi API si scrivono ma non si rileggono: il Worker le cifra e mostra solo
    "impostata, finisce con …1234". */
 (function () {
@@ -46,7 +47,7 @@
   let sessione = leggi(CHIAVE_SESSIONE);
   let periodo = [7, 30, 90, 365].includes(+leggi(CHIAVE_PERIODO)) ? +leggi(CHIAVE_PERIODO) : 30;
   let periodoBot = 7;
-  let ultimoStato = null, ultimeVisite = null, ultimoBot = null;
+  let ultimoStato = null, ultimeVisite = null, ultimoBot = null, ultimoIG = null;
 
   async function chiama(percorso, corpo) {
     const r = await fetch(API + percorso, {
@@ -132,14 +133,15 @@
   });
   $("btnAggiorna").addEventListener("click", () => carica(true));
 
-  /* ---------------- viste: Dashboard / Bot / Impostazioni (#bot, #impostazioni nell'indirizzo) ---------------- */
-  const VISTE = { dashboard: "vistaDashboard", bot: "vistaBot", impostazioni: "vistaImpostazioni" };
+  /* ---------------- viste: Dashboard / Bot / Instagram / Impostazioni (#bot, #instagram, #impostazioni) ---------------- */
+  const VISTE = { dashboard: "vistaDashboard", bot: "vistaBot", instagram: "vistaInstagram", impostazioni: "vistaImpostazioni" };
   function vistaDaIndirizzo() { const v = location.hash.slice(1); return VISTE[v] && v !== "dashboard" ? v : "dashboard"; }
   function mostraVista(nome) {
     Object.keys(VISTE).forEach(v => { $(VISTE[v]).hidden = v !== nome; });
     document.querySelectorAll(".vista-tasto").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === nome)));
     // il riepilogo del bot si legge solo quando serve: sono parecchie letture del KV
     if (nome === "bot" && !ultimoBot) caricaBot();
+    if (nome === "instagram" && !ultimoIG) caricaIG();
   }
   document.querySelectorAll(".vista-tasto").forEach(b => b.addEventListener("click", () => {
     history.replaceState(null, "", b.dataset.vista === "dashboard" ? location.pathname : "#" + b.dataset.vista);
@@ -156,7 +158,8 @@
   async function carica() {
     $("aggiornato").textContent = "Controllo i servizi…";
     $("btnAggiorna").disabled = true;
-    await Promise.all([caricaStato(), caricaVisite(), ultimoBot || !$("vistaBot").hidden ? caricaBot() : null]);
+    await Promise.all([caricaStato(), caricaVisite(), ultimoBot || !$("vistaBot").hidden ? caricaBot() : null,
+      ultimoIG || !$("vistaInstagram").hidden ? caricaIG() : null]);
     $("btnAggiorna").disabled = false;
   }
   async function caricaStato() {
@@ -554,7 +557,8 @@
   const AIUTO = {
     anthropic: 'Si crea su <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>; metti anche un tetto di spesa mensile.',
     telegram: "Lo dà @BotFather quando crei il bot (/newbot).",
-    goatcounter: 'Su GoatCounter: Settings › API (<a href="https://ventotrieste.goatcounter.com/user/api" target="_blank" rel="noopener">/user/api</a>), permesso "Read statistics".'
+    goatcounter: 'Su GoatCounter: Settings › API (<a href="https://ventotrieste.goatcounter.com/user/api" target="_blank" rel="noopener">/user/api</a>), permesso "Read statistics".',
+    instagram: 'Si genera su developers.facebook.com: i passi sono in <a href="#instagram">Instagram › Account</a>. Inizia con IG, dura 60 giorni e il Worker lo rinnova da solo ogni settimana.'
   };
   function disegnaChiavi(chiavi) {
     $("chiavi").innerHTML = Object.keys(chiavi).map(nome => {
@@ -747,6 +751,153 @@
     const tutti = $("btnTuttiTesti");
     if (tutti) tutti.addEventListener("click", () => { filtroPersona = null; disegnaBot(b); });
   }
+
+  /* ---------------- Instagram (21 dic 2026): vento forte e bollettino del giorno ----------------
+     Alberto: "un autoposting di quando c'è vento forte e farò un bollettino meteo una volta al giorno in
+     automatico". Tutto da /admin/instagram del Worker (instagram.js): il cron controlla il molo ogni 15
+     minuti e pubblica solo con l'interruttore acceso. Le anteprime non pubblicano niente. */
+  const FORMATI_IG = { post: "Post", storia: "Storia", entrambi: "Post e storia" };
+  const ESITI_IG = { pubblicato: "pubblicato", errore: "non riuscito", saltato: "saltato" };
+  const giornoOra = iso => iso ? new Date(iso).toLocaleString("it-IT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–";
+  const opzioni = (valori, scelto) => Object.keys(valori).map(k => '<option value="' + esc(k) + '"' + (k === scelto ? " selected" : "") + ">" + esc(valori[k]) + "</option>").join("");
+  const campo = (id, etichetta, html, intero) => '<label' + (intero ? ' class="intero"' : "") + ' for="' + id + '">' + esc(etichetta) + html.replace("<X", '<input class="campo" id="' + id + '"').replace("<S", '<select class="campo" id="' + id + '"') + "</label>";
+
+  async function caricaIG() {
+    $("igAggiornato").textContent = "Leggo Instagram…";
+    try {
+      ultimoIG = await chiama("/admin/instagram");
+      disegnaIG(ultimoIG);
+      $("igAggiornato").textContent = "Letto alle " + new Date(ultimoIG.quando).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) +
+        ". Il Worker controlla il molo ogni 15 minuti (ai :07, :22, :37, :52).";
+    } catch (err) {
+      $("igAggiornato").textContent = err.message === "non trovato"
+        ? "La parte Instagram del Worker non è ancora pubblicata: serve il deploy di vento-previsioni (npx wrangler deploy)."
+        : "Non riesco a leggere Instagram: " + err.message;
+    }
+  }
+
+  function disegnaIG(x) {
+    const imp = x.impostazioni, v = imp.vento, b = imp.bollettino, tok = x.token || {}, acc = x.account, p = x.prova;
+    const collegato = tok.impostato && p && p.ok;
+    // 1. account
+    const passi = '<ol class="passi-ig">' +
+      "<li>L'account Instagram deve essere <strong>professionale</strong>: app Instagram › Impostazioni › Tipo di account e strumenti › Passa a un account professionale (Creator va bene). Non serve una pagina Facebook.</li>" +
+      '<li>Su <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com</a>, con il tuo account Facebook: Crea app, tipo Business, con il caso d\'uso per Instagram (gestire messaggi e contenuti).</li>' +
+      "<li>Nell'app: Instagram › Configurazione dell'API con login di Instagram. Tra i permessi servono <code>instagram_business_basic</code> e <code>instagram_business_content_publish</code>.</li>" +
+      "<li>Sempre lì: <strong>Genera token di accesso</strong> › Aggiungi account, ed entra con l'account di Vento Trieste. Se chiede di accettare l'invito da tester: app Instagram › Impostazioni › Siti web e app.</li>" +
+      '<li>Copia il token (inizia con <code>IG</code>) e incollalo in <a href="#impostazioni">Impostazioni › Chiavi API › Token di Instagram</a>. Il Worker lo prova e qui compare il nome dell\'account.</li>' +
+      "<li>Guarda le anteprime qui sotto, poi «Pubblica adesso» il bollettino: è il primo post vero. Se è come lo vuoi, accendi gli interruttori.</li></ol>";
+    $("igAccount").innerHTML =
+      '<ul class="righe"><li><span class="pallino ' + (collegato ? "e-ok" : tok.impostato ? "e-attenzione" : "e-spento") + '" aria-hidden="true"></span>' +
+        '<span class="nome">' + (collegato && acc ? "@" + esc(acc.username) : tok.impostato ? "Token salvato, da provare" : "Non collegato") + "</span>" +
+        '<span class="det">' + (tok.impostato ? "token del " + esc(giornoOra(tok.quando)) + ", scade il " + esc(new Date(tok.scade).toLocaleDateString("it-IT", { day: "numeric", month: "long" })) + " se non si rinnova" : "manca il token") + "</span></li>" +
+        (p && !p.ok ? '<li><span class="pallino e-errore" aria-hidden="true"></span><span class="nome">' + esc(p.testo) + "</span></li>" : "") + "</ul>" +
+      (tok.impostato ? '<p class="nota">Il token dura 60 giorni: il Worker lo rinnova da solo ogni 7. Se non ci riesce, ti avvisa su Telegram due settimane prima.</p>' : "") +
+      '<label class="interruttore"><input type="checkbox" id="igAvvisi"' + (imp.avvisi ? " checked" : "") + "> Avvisami sul bot Telegram a ogni post e a ogni errore</label>" +
+      '<div class="azioni">' + (tok.impostato ? '<button type="button" class="secondario" id="igProva">Prova il token</button><button type="button" class="secondario" id="igRinnova">Rinnova il token adesso</button>' : "") +
+        '<button type="button" class="secondario" id="igSalvaAvvisi">Salva</button></div>' +
+      (collegato ? "<details><summary>Come si collega</summary>" + passi + "</details>" : "<h3 class=\"sotto-titolo\">Come si collega</h3>" + passi);
+    // 2. vento forte
+    const a = x.vento.adesso;
+    $("igVento").innerHTML =
+      '<p class="stato-ig">' + (a ? "Al molo alle " + esc(a.ora) + ": raffica <b>" + esc(a.raffica) + " km/h</b>" + (a.dir ? " da " + esc(a.dir) : "") + ", media " + esc(a.media) + " km/h. " : "La stazione del molo adesso non risponde. ") +
+        (v.attivo ? esc(x.vento.decisione.charAt(0).toUpperCase() + x.vento.decisione.slice(1)) + "." : "Interruttore spento: non pubblica niente.") + "</p>" +
+      (x.vento.ultimo && x.vento.ultimo.quando ? '<p class="nota">Ultimo post di vento forte: ' + esc(giornoOra(x.vento.ultimo.quando)) + ", " + esc(x.vento.ultimo.kmh) + " km/h.</p>" : "") +
+      '<div class="modulo">' +
+        '<label class="interruttore intero"><input type="checkbox" id="igVAttivo"' + (v.attivo ? " checked" : "") + "> Pubblica da solo quando c'è vento forte</label>" +
+        campo("igVBora", "Soglia bora (raffica, km/h)", '<X type="number" min="40" max="150" step="5" value="' + esc(v.sogliaBora) + '">') +
+        campo("igVAltri", "Soglia altri venti (km/h)", '<X type="number" min="40" max="150" step="5" value="' + esc(v.sogliaAltri) + '">') +
+        campo("igVDalle", "Dalle", '<X type="time" step="900" value="' + esc(v.dalle) + '">') +
+        campo("igVAlle", "Alle", '<X type="time" step="900" value="' + esc(v.alle) + '">') +
+        campo("igVPausa", "Pausa tra due post (ore)", '<X type="number" min="1" max="24" value="' + esc(v.pausaOre) + '">') +
+        campo("igVMax", "Massimo al giorno", '<X type="number" min="1" max="6" value="' + esc(v.massimoGiorno) + '">') +
+        campo("igVFormato", "Dove", '<S>' + opzioni(FORMATI_IG, v.formato) + "</select>", true) +
+        campo("igVTag", "Hashtag in fondo al testo", '<X type="text" maxlength="300" value="' + esc(v.hashtag) + '">', true) +
+      "</div>" +
+      '<p class="nota">Pubblica quando la raffica al molo supera la soglia in due letture di fila (15 minuti). Dopo un post aspetta la pausa; se la bora sale di gradino (100, 130 km/h) ripubblica dopo un\'ora. Stessa stazione e stessi nomi di Quanta bora c\'è.</p>' +
+      '<div class="azioni"><button type="button" class="primario" data-ig="salva">Salva</button>' +
+        '<button type="button" class="secondario" data-ig="anteprima" data-tipo="vento" data-formato="post">Anteprima post</button>' +
+        '<button type="button" class="secondario" data-ig="anteprima" data-tipo="vento" data-formato="storia">Anteprima storia</button>' +
+        (collegato ? '<button type="button" class="secondario" data-ig="pubblica" data-tipo="vento">Pubblica adesso</button>' : "") + "</div>";
+    // 3. bollettino
+    const oggi = x.bollettino.oggi;
+    $("igBollettino").innerHTML =
+      '<p class="stato-ig">' + (oggi ? "Oggi: " + esc(ESITI_IG[oggi.esito] || oggi.esito) + (oggi.quando ? " alle " + esc(new Date(oggi.quando).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })) : "") + (oggi.aMano ? ", a mano" : "") + "."
+        : b.attivo ? "Oggi non ancora: parte alle <b>" + esc(b.ora) + "</b>." : "Interruttore spento: non pubblica niente.") + "</p>" +
+      '<div class="modulo">' +
+        '<label class="interruttore intero"><input type="checkbox" id="igBAttivo"' + (b.attivo ? " checked" : "") + "> Pubblica da solo ogni giorno</label>" +
+        campo("igBOra", "Ora", '<X type="time" step="900" value="' + esc(b.ora) + '">') +
+        campo("igBUnita", "Vento in", '<S>' + opzioni({ kt: "nodi", kmh: "km/h" }, b.unita) + "</select>") +
+        campo("igBFormato", "Dove", '<S>' + opzioni(FORMATI_IG, b.formato) + "</select>", true) +
+        campo("igBTag", "Hashtag in fondo al testo", '<X type="text" maxlength="300" value="' + esc(b.hashtag) + '">', true) +
+      "</div>" +
+      '<p class="nota">La previsione per Barcola che il sito mostra già, fascia per fascia, con meteo e mare. Prima della previsione della sera è quella di oggi, dopo quella di domani. Se quel giorno non c\'è, salta e lo scrive qui sotto.</p>' +
+      '<div class="azioni"><button type="button" class="primario" data-ig="salva">Salva</button>' +
+        '<button type="button" class="secondario" data-ig="anteprima" data-tipo="bollettino" data-formato="post">Anteprima post</button>' +
+        '<button type="button" class="secondario" data-ig="anteprima" data-tipo="bollettino" data-formato="storia">Anteprima storia</button>' +
+        (collegato ? '<button type="button" class="secondario" data-ig="pubblica" data-tipo="bollettino">Pubblica adesso</button>' : "") + "</div>";
+    // registro
+    $("igRegistro").innerHTML = x.registro.length ? x.registro.map(r => '<li><span class="nome">' + esc(r.titolo) +
+        (r.link ? ' · <a href="' + esc(r.link) + '" target="_blank" rel="noopener">apri</a>' : "") +
+        (r.dettaglio ? ' <small class="nota">' + esc(r.dettaglio) + "</small>" : "") + "</span>" +
+        '<span class="det">' + esc(ESITI_IG[r.esito] || r.esito) + (r.formati ? " (" + esc(r.formati.replace("+", " e ")) + ")" : "") + "<br>" + esc(giornoOra(r.quando)) + "</span></li>").join("")
+      : '<li><span class="nome nota">Ancora niente.</span></li>';
+  }
+
+  function raccogliIG() {
+    const n = id => $(id).value, c = id => $(id).checked;
+    return {
+      avvisi: c("igAvvisi"),
+      vento: { attivo: c("igVAttivo"), sogliaBora: n("igVBora"), sogliaAltri: n("igVAltri"), dalle: n("igVDalle"), alle: n("igVAlle"),
+        pausaOre: n("igVPausa"), massimoGiorno: n("igVMax"), formato: n("igVFormato"), hashtag: n("igVTag") },
+      bollettino: { attivo: c("igBAttivo"), ora: n("igBOra"), unita: n("igBUnita"), formato: n("igBFormato"), hashtag: n("igBTag") }
+    };
+  }
+  async function salvaIG() {
+    const prima = ultimoIG.impostazioni, dopo = raccogliIG();
+    const accesi = (!prima.vento.attivo && dopo.vento.attivo) || (!prima.bollettino.attivo && dopo.bollettino.attivo);
+    if (accesi && !window.confirm("Da adesso il Worker pubblica da solo su Instagram" + (ultimoIG.account ? " @" + ultimoIG.account.username : "") + ". Procedo?")) return false;
+    await chiama("/admin/instagram/impostazioni", { impostazioni: dopo });
+    await caricaIG();
+    return true;
+  }
+  $("vistaInstagram").addEventListener("click", async e => {
+    const bt = e.target.closest("button");
+    if (!bt || !ultimoIG) return;
+    const azione = bt.dataset.ig || bt.id;
+    if (!["salva", "anteprima", "pubblica", "igProva", "igRinnova", "igSalvaAvvisi"].includes(azione)) return;
+    bt.disabled = true;
+    try {
+      if (azione === "salva" || azione === "igSalvaAvvisi") {
+        if (await salvaIG()) $("igAggiornato").textContent = "Salvato. " + $("igAggiornato").textContent;
+      } else if (azione === "anteprima") {
+        $("igAnteprima").innerHTML = '<p class="nota">Preparo la foto nel browser del Worker (5-15 secondi)…</p>';
+        $("igAnteprima").scrollIntoView({ behavior: "smooth", block: "start" });
+        const r = await chiama("/admin/instagram/anteprima", { tipo: bt.dataset.tipo, formato: bt.dataset.formato });
+        $("igAnteprima").innerHTML = (r.nota ? '<p class="nota">' + esc(r.nota) + "</p>" : "") +
+          '<div class="anteprima"><img src="' + esc(r.immagine) + '" alt="Anteprima: ' + esc(r.titolo) + '" width="1080" height="' + (r.formato === "storia" ? 1920 : 1350) + '">' +
+          "<div><h3 class=\"sotto-titolo\">" + (r.formato === "storia" ? "Storia (senza testo: Instagram non lo mostra)" : "Testo del post") + "</h3><pre>" + esc(r.didascalia) + "</pre></div></div>";
+      } else if (azione === "pubblica") {
+        const tipo = bt.dataset.tipo, f = tipo === "vento" ? ultimoIG.impostazioni.vento.formato : ultimoIG.impostazioni.bollettino.formato;
+        if (!window.confirm("Pubblico adesso su Instagram" + (ultimoIG.account ? " @" + ultimoIG.account.username : "") + " " +
+          (tipo === "vento" ? "il post del vento forte" : "il bollettino") + " (" + FORMATI_IG[f].toLowerCase() + "), con le impostazioni salvate. Procedo?")) { bt.disabled = false; return; }
+        const r = await chiama("/admin/instagram/pubblica", { tipo });
+        await caricaIG();
+        alert("Pubblicato su @" + r.account + ": " + r.fatti.map(x => x.formato).join(" e ") + (r.errori && r.errori.length ? ". Non è andato: " + r.errori.join("; ") : "."));
+      } else if (azione === "igProva") {
+        await chiama("/admin/chiave/prova", { nome: "instagram" });
+        await caricaIG();
+      } else if (azione === "igRinnova") {
+        await chiama("/admin/instagram/rinnova", {});
+        await caricaIG();
+        alert("Token rinnovato: dura altri 60 giorni.");
+      }
+    } catch (err) {
+      if (azione === "anteprima") $("igAnteprima").innerHTML = '<p class="errore">Anteprima non riuscita: ' + esc(err.message) + "</p>";
+      else alert("Non riuscito: " + err.message);
+    }
+    bt.disabled = false;
+  });
 
   /* ---------------- Telegram ---------------- */
   let ultimoLink = null;

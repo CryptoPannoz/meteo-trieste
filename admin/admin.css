@@ -12,7 +12,7 @@ html, body { margin: 0; }
 body { background: var(--fondo); color: var(--testo); font-family: var(--corpo); font-size: 15px; line-height: 1.45; }
 a { color: var(--segnale); }
 a:hover { color: #f7f87a; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--segnale); outline-offset: 2px; }
@@ -49,7 +49,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; }
 @media (max-width: 640px) {
   .barra { flex-wrap: wrap; }
   .viste { order: 5; flex: 1 1 100%; }
-  .vista-tasto { flex: 1 1 0; }
+  .vista-tasto { flex: 1 1 0; padding: 0 6px; font-size: 16px; }
 }
 
 .sezione-titolo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 26px 0 10px; }
@@ -201,3 +201,19 @@ small.ko { color: var(--attenzione); }
 .g-colonne.fittissime { gap: 0; }
 .g-colonne.fitte .g-barra, .g-colonne.fittissime .g-barra { border-radius: 1px 1px 0 0; }
 .g-colonne.fittissime .g-dentro, .g-colonne.fitte .g-dentro { border-radius: 0; }
+
+/* Instagram (21 dic 2026): due moduli con interruttore, anteprima, registro dei post */
+.modulo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 4px 0 0; }
+.modulo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--etichetta); }
+.modulo .intero { grid-column: 1 / -1; }
+.modulo .campo { flex: none; width: 100%; }
+.interruttore { flex-direction: row !important; align-items: center; gap: 10px !important; min-height: 44px; font-size: 15px !important; color: var(--testo) !important; cursor: pointer; }
+.interruttore input { width: 22px; height: 22px; flex: none; accent-color: var(--segnale); }
+.stato-ig { margin: 0; font-size: 14px; color: var(--testo-2); }
+.stato-ig b { color: var(--testo); }
+.passi-ig { margin: 6px 0 0; padding-left: 20px; }
+.passi-ig li { margin: 6px 0; color: var(--testo-2); }
+.anteprima { display: grid; gap: 16px; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; }
+.anteprima img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 10px; }
+.anteprima pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; color: var(--testo-2); }
+@media (max-width: 700px) { .anteprima { grid-template-columns: minmax(0, 1fr); } }

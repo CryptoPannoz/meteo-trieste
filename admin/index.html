@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261028f">
+  <link rel="stylesheet" href="./admin.css?v=20261221">
 </head>
 <body>
   <header class="barra">
@@ -35,6 +35,7 @@
     <nav class="viste" id="viste" aria-label="Sezioni" hidden>
       <button type="button" class="vista-tasto" data-vista="dashboard" aria-pressed="true">Dashboard</button>
       <button type="button" class="vista-tasto" data-vista="bot" aria-pressed="false">Bot</button>
+      <button type="button" class="vista-tasto" data-vista="instagram" aria-pressed="false">Instagram</button>
       <button type="button" class="vista-tasto" data-vista="impostazioni" aria-pressed="false">Impostazioni</button>
     </nav>
     <button type="button" class="tasto" id="btnApp" hidden aria-haspopup="dialog"><span aria-hidden="true">📲</span> App</button>
@@ -170,6 +171,36 @@
       </div>
     </section>
 
+    <!-- ===================== INSTAGRAM (21 dic 2026) =====================
+         Alberto: "un autoposting di quando c'è vento forte e un bollettino meteo una volta al giorno in
+         automatico, imposto tutto il sistema su /admin". Dati e azioni da /admin/instagram del Worker
+         (instagram.js); il token si incolla in Impostazioni › Chiavi API. -->
+    <section class="pannello" id="vistaInstagram" hidden aria-label="Instagram">
+      <p class="aggiornato" id="igAggiornato" aria-live="polite"></p>
+      <div class="griglia">
+        <article class="scheda larga" aria-labelledby="tIgAccount">
+          <h2 id="tIgAccount">1. Account</h2>
+          <div id="igAccount"></div>
+        </article>
+        <article class="scheda" aria-labelledby="tIgVento">
+          <h2 id="tIgVento">2. Vento forte</h2>
+          <div id="igVento"></div>
+        </article>
+        <article class="scheda" aria-labelledby="tIgBollettino">
+          <h2 id="tIgBollettino">3. Bollettino del giorno</h2>
+          <div id="igBollettino"></div>
+        </article>
+        <article class="scheda larga" aria-labelledby="tIgAnteprima">
+          <h2 id="tIgAnteprima">Anteprima</h2>
+          <div id="igAnteprima" aria-live="polite"><p class="nota">Premi «Anteprima» nel vento forte o nel bollettino: qui compaiono la foto e il testo, senza pubblicare niente.</p></div>
+        </article>
+        <article class="scheda larga" aria-labelledby="tIgRegistro">
+          <h2 id="tIgRegistro">Pubblicati</h2>
+          <ul class="righe registro-azioni" id="igRegistro"></ul>
+        </article>
+      </div>
+    </section>
+
     <!-- ===================== IMPOSTAZIONI ===================== -->
     <section class="pannello" id="vistaImpostazioni" hidden aria-label="Impostazioni">
       <div class="griglia">
@@ -225,6 +256,6 @@
     <p class="nota">Nell'app si entra con Google come qui. L'accesso dura 12 ore, anche se chiudi l'app.</p>
     <button type="button" class="secondario" id="btnChiudiApp">Chiudi</button>
   </dialog>
-  <script src="./admin.js?v=20261221"></script>
+  <script src="./admin.js?v=20261221b"></script>
 </body>
 </html>
