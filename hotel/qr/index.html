@@ -18,7 +18,8 @@
     Portale dei cartoncini per gli hotel (21 dic 2026). Alberto: "l'hotel entra, aggiunge il nome
     dell'hotel, del responsabile, ci dà un po' di dati, li salviamo in database, clicca genera PDF…
     può scegliere se farlo bianco o nero, può caricare in PNG il logo… lo stampa e lo lascia in reception".
-    - Il cartoncino è lo stesso di vento-trieste-materiali/espansione/hotel-qr/genera.py.
+    - Il cartoncino è lo stesso di vento-trieste-materiali/espansione/hotel-qr/genera.py: le regole
+      (niente esce dal foglio, niente marchio Vento Trieste, colori) sono nel LEGGIMI.md di quella cartella.
     - Il QR porta a /hotel/?h=<sigla>: Quanta bora c'è nella lingua del telefono, con
       ?campaign=hotel&ref=<sigla> (GoatCounter, widget Campaigns).
     - I dati (struttura, responsabile, email, telefono) vanno al Worker ventotrieste-previsioni,
@@ -77,15 +78,14 @@
     .foglio.chiaro { --f: #ffffff; --t: #07090c; --s: #2c3a44; --m: #5b6a74; --g: #07090c; --u: #0c5868; --b: #e3e9ec; }
     .foglio * { margin: 0; padding: 0; }
     .foglio [hidden] { display: none !important; }
-    .f-vento { position: absolute; right: -16mm; top: 31mm; width: 92mm; height: 80mm; }
+    .f-vento { position: absolute; right: 11mm; top: 41.5mm; width: 62mm; height: 55.5mm; }   /* dentro il margine: niente esce dal foglio */
     .f-vento path { fill: none; stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
     .f-testa { position: relative; display: flex; align-items: center; gap: 3mm; height: 12mm; }
-    .f-testa .marchio { width: 9mm; height: 9mm; border-radius: 2mm; }
     .f-testa b { font-size: 4.1mm; font-weight: 800; letter-spacing: -.02em; }
     .f-testa .motto { margin-left: auto; font-size: 3mm; font-weight: 700; color: var(--m); }
     .f-logo { margin-left: auto; display: flex; align-items: center; justify-content: center; max-width: 46mm; height: 12mm; }
     .f-logo.piastra { background: #fff; border-radius: 2.5mm; padding: 1.5mm 3mm; }
-    .f-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .f-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }   /* height: un SVG senza width/height altrimenti sparisce */
     .f-h1 { position: relative; margin-top: 12mm; font-size: 17.5mm; line-height: .9; font-weight: 800; letter-spacing: -.055em; }
     .f-h1 em { font-style: normal; color: var(--g); display: block; }
     .foglio.chiaro .f-h1 em { display: table; background: #f0f43c; padding: 0 2mm 1mm; margin: 1mm 0 0 -2mm; }
@@ -164,13 +164,12 @@
         <h2>Anteprima</h2>
         <div class="cornice" id="cornice">
           <div class="foglio" id="foglio">
-            <svg class="f-vento" viewBox="84 94 376 326" aria-hidden="true">
+            <svg class="f-vento" viewBox="83 94 362 324" aria-hidden="true">
               <path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6" stroke="#b9f24d"/>
               <path d="M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6" stroke="#f3a63f"/>
               <path d="M101 400H252.2" stroke="#eb4449"/>
             </svg>
             <div class="f-testa">
-              <svg class="marchio" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <b>Vento Trieste</b>
               <span class="motto" id="fMotto">la bora in diretta</span>
               <span class="f-logo" id="fLogo" hidden><img id="fLogoImg" alt="" /></span>
@@ -249,7 +248,7 @@
     // il PDF: un iframe con solo il cartoncino e la sua pagina (A5 o A4), poi la stampa del browser
     function documentoStampa() {
       var a4 = valore("formato") === "A4", f = $("foglio").cloneNode(true);
-      f.removeAttribute("id"); f.style.transform = ""; if (a4) f.style.zoom = "1.4185";
+      f.removeAttribute("id"); f.style.transform = ""; if (a4) f.style.zoom = "1.4142";   // 297/210: con 210/148 il foglio era alto 298 mm
       var titolo = ("Quanta bora c'è - " + ($("hotel").value || "cartoncino")).replace(/[<>&"]/g, "");
       return '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>' + titolo + "</title>" +
         '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">' +
