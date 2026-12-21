@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Il cartoncino «Quanta bora c'è?» per la tua reception | Vento Trieste</title>
+  <meta name="description" content="Per hotel, B&B e strutture di Trieste: crea gratis il cartoncino con il QR di Quanta bora c'è, con il nome e il logo della struttura, e stampalo per la reception." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://ventotrieste.info/hotel/qr/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#07090c" />
+  <!--
+    Portale dei cartoncini per gli hotel (21 dic 2026). Alberto: "l'hotel entra, aggiunge il nome
+    dell'hotel, del responsabile, ci dà un po' di dati, li salviamo in database, clicca genera PDF…
+    può scegliere se farlo bianco o nero, può caricare in PNG il logo… lo stampa e lo lascia in reception".
+    - Il cartoncino è lo stesso di vento-trieste-materiali/espansione/hotel-qr/genera.py.
+    - Il QR porta a /hotel/?h=<sigla>: Quanta bora c'è nella lingua del telefono, con
+      ?campaign=hotel&ref=<sigla> (GoatCounter, widget Campaigns).
+    - I dati (struttura, responsabile, email, telefono) vanno al Worker ventotrieste-previsioni,
+      POST /hotel/registra (src/hotel.js): KV, avviso Telegram ad Alberto, elenco in /admin.
+      Il logo non esce dal browser. Se il salvataggio non riesce il PDF si fa lo stesso.
+    - Il PDF lo fa il browser (stampa → Salva come PDF), formato A5 o A4.
+    - qrcode.js: QR Code Generator di Kazuhiko Arase, licenza MIT (copia locale, niente CDN).
+  -->
+  <style>
+    :root { --bg: #f2f4f5; --surface: #fff; --line: #d3dcdf; --ink: #16232c; --label: #50606a; --accent: #0c5868; --focus: #0c5868; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); font-weight: 700; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+    .testata { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+    .testata a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px; }
+    .testata svg { width: 36px; height: 36px; border-radius: 9px; }
+    .testata b { font-weight: 800; letter-spacing: -.02em; }
+    h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em; margin: 14px 0 8px; }
+    .intro { color: var(--label); max-width: 64ch; margin: 0 0 22px; }
+    .lavoro { display: grid; gap: 28px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .lavoro { grid-template-columns: minmax(0, 1fr) 420px; align-items: start; } .anteprima { position: sticky; top: 16px; } }
+    form { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+    legend { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; padding: 0; }
+    label.campo { display: block; margin-bottom: 14px; font-weight: 700; font-size: .92rem; }
+    label.campo span { color: var(--label); font-weight: 600; }
+    input[type=text], input[type=email], input[type=tel] { display: block; width: 100%; margin-top: 5px; min-height: 46px; padding: 10px 12px; font: inherit;
+      border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+    input[type=file] { display: block; margin-top: 6px; font: inherit; font-size: .9rem; max-width: 100%; }
+    .scelta { display: flex; gap: 8px; flex-wrap: wrap; }
+    .scelta label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .scelta input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .scelta label:has(input:checked) { border-color: var(--ink); }
+    .spunta { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: .9rem; color: var(--label); }
+    .spunta input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+    .trappola { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    button.crea { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #07090c; color: #f0f43c; font: 800 1.05rem Manrope, sans-serif; cursor: pointer; }
+    button.crea:disabled { opacity: .6; cursor: progress; }
+    .esito { min-height: 1.5em; margin: 12px 0 0; font-size: .92rem; }
+    .esito.errore { color: #a4161a; font-weight: 700; }
+    .nota { font-size: .85rem; color: var(--label); margin: 10px 0 0; }
+    .anteprima h2 { font-size: 1rem; margin: 0 0 10px; }
+    .cornice { width: 100%; aspect-ratio: 148 / 210; position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(7,9,12,.12); }
+    .cornice .foglio { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+    details.privacy { margin-top: 28px; font-size: .9rem; color: var(--label); max-width: 72ch; }
+    details.privacy summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 32px; }
+
+  </style>
+  <style id="stileFoglio">
+    /* ---------- il cartoncino (mm, come genera.py): copiato tale e quale nell'iframe di stampa ---------- */
+    .foglio { --f: #07090c; --t: #f4f7f8; --s: #c9d2d7; --m: #8b98a1; --g: #f0f43c; --u: #f0f43c; --b: #1d252c;
+      width: 148mm; height: 210mm; overflow: hidden; padding: 11mm 11mm 10mm; position: relative; background: var(--f); color: var(--t);
+      font-family: Manrope, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .foglio.chiaro { --f: #ffffff; --t: #07090c; --s: #2c3a44; --m: #5b6a74; --g: #07090c; --u: #0c5868; --b: #e3e9ec; }
+    .foglio * { margin: 0; padding: 0; }
+    .foglio [hidden] { display: none !important; }
+    .f-vento { position: absolute; right: -16mm; top: 31mm; width: 92mm; height: 80mm; }
+    .f-vento path { fill: none; stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
+    .f-testa { position: relative; display: flex; align-items: center; gap: 3mm; height: 12mm; }
+    .f-testa .marchio { width: 9mm; height: 9mm; border-radius: 2mm; }
+    .f-testa b { font-size: 4.1mm; font-weight: 800; letter-spacing: -.02em; }
+    .f-testa .motto { margin-left: auto; font-size: 3mm; font-weight: 700; color: var(--m); }
+    .f-logo { margin-left: auto; display: flex; align-items: center; justify-content: center; max-width: 46mm; height: 12mm; }
+    .f-logo.piastra { background: #fff; border-radius: 2.5mm; padding: 1.5mm 3mm; }
+    .f-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .f-h1 { position: relative; margin-top: 12mm; font-size: 17.5mm; line-height: .9; font-weight: 800; letter-spacing: -.055em; }
+    .f-h1 em { font-style: normal; color: var(--g); display: block; }
+    .foglio.chiaro .f-h1 em { display: table; background: #f0f43c; padding: 0 2mm 1mm; margin: 1mm 0 0 -2mm; }
+    .f-lingue { position: relative; margin-top: 5mm; font-size: 3.9mm; line-height: 1.45; font-weight: 700; color: var(--s); }
+    .f-lingue span { color: var(--m); font-weight: 800; font-size: 2.6mm; letter-spacing: .08em; display: inline-block; width: 7mm; }
+    .f-scala { position: absolute; left: 11mm; right: 11mm; top: 126mm; }
+    .f-barra { position: relative; height: 5mm; border-radius: 2.5mm; overflow: hidden; background: var(--b); display: flex; }
+    .f-barra i { display: block; height: 100%; }
+    .f-ets { position: relative; height: 9mm; margin-top: 1.6mm; }
+    .f-et { position: absolute; top: 0; font-size: 2.55mm; line-height: 1.25; }
+    .f-et b { display: block; font-weight: 800; }
+    .f-et span { color: var(--m); font-weight: 700; }
+    .f-record { position: absolute; right: 0; top: -7mm; font-size: 2.7mm; font-weight: 700; color: var(--m); }
+    .f-record b { color: var(--t); }
+    .f-qr { position: absolute; left: 11mm; right: 11mm; bottom: 10mm; display: flex; gap: 6mm; align-items: center; }
+    .f-riq { flex: none; width: 48mm; height: 48mm; background: #fff; border-radius: 4mm; padding: 4.5mm; }
+    .foglio.chiaro .f-riq { border: .6mm solid #07090c; }
+    .f-riq svg { display: block; width: 100%; height: 100%; }
+    .f-t1 { font-size: 6mm; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+    .f-t2 { margin-top: 2.4mm; font-size: 3.1mm; line-height: 1.4; color: var(--s); font-weight: 700; }
+    .f-url { margin-top: 3mm; font-size: 3.2mm; font-weight: 800; color: var(--u); }
+    .f-nota { margin-top: 2.2mm; font-size: 2.45mm; line-height: 1.4; color: var(--m); font-weight: 600; }
+    .f-offerto { margin-top: 2.5mm; font-size: 2.7mm; font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="testata">
+      <a href="/quanta-bora/">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Vento Trieste</b>
+      </a>
+    </header>
+
+    <h1>Il cartoncino «Quanta bora c'è?» per la vostra reception</h1>
+    <p class="intro">Per hotel, B&amp;B e strutture di Trieste. Inserite il nome della struttura, scegliete nero o bianco, aggiungete il logo se volete, e scaricate il PDF da stampare. Il QR apre le raffiche di bora di adesso nella lingua del telefono dell'ospite: italiano, inglese, tedesco o sloveno. È gratis.</p>
+
+    <div class="lavoro">
+      <form id="modulo" novalidate>
+        <fieldset>
+          <legend>1. La struttura</legend>
+          <label class="campo">Nome della struttura
+            <input type="text" id="hotel" name="hotel" required maxlength="80" autocomplete="organization" placeholder="Hotel Esempio" /></label>
+          <label class="campo">Nome e cognome del responsabile
+            <input type="text" id="responsabile" name="responsabile" required maxlength="80" autocomplete="name" /></label>
+          <label class="campo">Email
+            <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" /></label>
+          <label class="campo">Telefono <span>(facoltativo)</span>
+            <input type="tel" id="telefono" name="telefono" maxlength="30" autocomplete="tel" /></label>
+          <div class="trappola" aria-hidden="true"><label>Sito <input type="text" id="sito" tabindex="-1" autocomplete="off" /></label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Il cartoncino</legend>
+          <div class="scelta" role="radiogroup" aria-label="Colore">
+            <label><input type="radio" name="tema" value="scuro" checked /> Nero</label>
+            <label><input type="radio" name="tema" value="chiaro" /> Bianco</label>
+          </div>
+          <label class="campo" style="margin-top:14px">Logo della struttura <span>(facoltativo: PNG, JPG o SVG, resta sul vostro computer)</span>
+            <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml" /></label>
+          <label class="spunta"><input type="checkbox" id="offerto" checked /> Scrivi «Per gli ospiti di …» con il nome della struttura</label>
+          <div class="scelta" role="radiogroup" aria-label="Formato">
+            <label><input type="radio" name="formato" value="A5" checked /> A5, da leggio</label>
+            <label><input type="radio" name="formato" value="A4" /> A4</label>
+          </div>
+        </fieldset>
+
+        <label class="spunta"><input type="checkbox" id="consenso" required /> <span>Acconsento a che Vento Trieste conservi questi dati per ricontattare la struttura sul cartoncino. <a href="#privacy">Come li usiamo</a></span></label>
+        <button type="submit" class="crea" id="crea">Crea il PDF</button>
+        <p class="esito" id="esito" role="status" aria-live="polite"></p>
+        <p class="nota">Si apre la finestra di stampa: scegliete «Salva come PDF», oppure stampate subito. Carta consigliata: 250 g o più, opaca.</p>
+      </form>
+
+      <div class="anteprima">
+        <h2>Anteprima</h2>
+        <div class="cornice" id="cornice">
+          <div class="foglio" id="foglio">
+            <svg class="f-vento" viewBox="84 94 376 326" aria-hidden="true">
+              <path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6" stroke="#b9f24d"/>
+              <path d="M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6" stroke="#f3a63f"/>
+              <path d="M101 400H252.2" stroke="#eb4449"/>
+            </svg>
+            <div class="f-testa">
+              <svg class="marchio" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <b>Vento Trieste</b>
+              <span class="motto" id="fMotto">la bora in diretta</span>
+              <span class="f-logo" id="fLogo" hidden><img id="fLogoImg" alt="" /></span>
+            </div>
+            <p class="f-h1">Quanta<br>bora<em>c'è?</em></p>
+            <p class="f-lingue"><span>EN</span>How much Bora right now?<br><span>DE</span>Wie viel Bora weht gerade?<br><span>SL</span>Koliko burje piha zdaj?</p>
+            <div class="f-scala">
+              <p class="f-record">record <b>168 km/h</b> · 11 feb 2012</p>
+              <div class="f-barra"><i style="width:23.53%;background:#9ff2ee"></i><i style="width:17.65%;background:#b9f24d"></i><i style="width:17.65%;background:#f3a63f"></i><i style="width:17.65%;background:#eb4449"></i><i style="width:23.52%;background:#7a3cf0"></i></div>
+              <div class="f-ets">
+                <div class="f-et" style="left:0%"><b>Borin</b><span></span></div>
+                <div class="f-et" style="left:23.53%"><b>Bora</b><span>40 km/h</span></div>
+                <div class="f-et" style="left:41.18%"><b>Forte</b><span>70</span></div>
+                <div class="f-et" style="left:58.82%"><b>Fortissima</b><span>100</span></div>
+                <div class="f-et" style="left:76.47%"><b>Storica</b><span>130</span></div>
+              </div>
+            </div>
+            <div class="f-qr">
+              <div class="f-riq" id="fQr"></div>
+              <div>
+                <p class="f-t1">Inquadra e guarda le raffiche di adesso</p>
+                <p class="f-t2">Scan for live gusts · Böen live · Sunki v živo</p>
+                <p class="f-url">ventotrieste.info/hotel</p>
+                <p class="f-nota">Dal molo di Trieste ogni 15 minuti, con le webcam della città. Gratis, senza app.</p>
+                <p class="f-offerto" id="fOfferto" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="nota">Il QR cambia con il nome della struttura: così sappiamo quanti ospiti arrivano da ogni reception, senza dati personali.</p>
+      </div>
+    </div>
+
+    <details class="privacy" id="privacy">
+      <summary>Come usiamo i dati</summary>
+      <p>Titolare: Alberto Broggi, Vento Trieste (contatto: <a href="mailto:bebroggi@gmail.com?subject=Cartoncino%20hotel">bebroggi@gmail.com</a>). Conserviamo nome della struttura, nome del responsabile, email e telefono se lo date, per sapere quali strutture usano il cartoncino e poterle ricontattare su questo servizio (per esempio se cambia l'indirizzo del QR). Non li diamo a nessuno e non li usiamo per pubblicità. Il logo non viene inviato: resta nel vostro browser. Per vedere, correggere o cancellare i dati basta una mail. Le visite dal QR sono contate in forma anonima, senza cookie.</p>
+    </details>
+  </div>
+
+  <script src="/hotel/qr/qrcode.js"></script>
+  <script>
+  (function () {
+    var API = "https://ventotrieste-previsioni.bebroggi.workers.dev/hotel/registra";
+    function $(id) { return document.getElementById(id); }
+    function conta(n) { try { if (window.vtConta) window.vtConta(n); } catch (e) {} }
+    // stessa regola di vento-previsioni/src/hotel.js (siglaHotel)
+    function sigla(nome) {
+      return String(nome || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "")
+        .replace(/\b(hotel|albergo|b&b|bnb|residence|the)\b/g, " ").replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "").slice(0, 40) || "hotel";
+    }
+    function qr(testo) {
+      var q = qrcode(0, "M"); q.addData(testo); q.make();
+      var n = q.getModuleCount(), r = "";
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) r += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>';
+      return '<svg viewBox="0 0 ' + n + " " + n + '" shape-rendering="crispEdges" role="img" aria-label="QR ' + testo + '"><g fill="#07090c">' + r + "</g></svg>";
+    }
+    function valore(nome) { var x = document.querySelector('input[name="' + nome + '"]:checked'); return x ? x.value : ""; }
+    var logoDati = null, ultimoQr = "";
+
+    function aggiorna() {
+      var nome = $("hotel").value.trim(), tema = valore("tema");
+      var url = "https://ventotrieste.info/hotel/" + (nome ? "?h=" + sigla(nome) : "");
+      if (url !== ultimoQr) { $("fQr").innerHTML = qr(url); ultimoQr = url; }
+      $("foglio").classList.toggle("chiaro", tema === "chiaro");
+      $("fOfferto").hidden = !(nome && $("offerto").checked);
+      $("fOfferto").textContent = "Per gli ospiti di " + nome;
+      $("fLogo").hidden = !logoDati; $("fMotto").hidden = !!logoDati;
+      $("fLogo").classList.toggle("piastra", tema === "scuro");
+      scala();
+    }
+    function scala() {
+      var c = $("cornice"), f = $("foglio");
+      f.style.transform = "scale(" + (c.clientWidth / f.offsetWidth) + ")";
+    }
+    // il PDF: un iframe con solo il cartoncino e la sua pagina (A5 o A4), poi la stampa del browser
+    function documentoStampa() {
+      var a4 = valore("formato") === "A4", f = $("foglio").cloneNode(true);
+      f.removeAttribute("id"); f.style.transform = ""; if (a4) f.style.zoom = "1.4185";
+      var titolo = ("Quanta bora c'è - " + ($("hotel").value || "cartoncino")).replace(/[<>&"]/g, "");
+      return '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>' + titolo + "</title>" +
+        '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">' +
+        "<style>* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: #fff; overflow: hidden; height: " + (a4 ? "297mm" : "210mm") + "; } @page { size: " + (a4 ? "210mm 297mm" : "148mm 210mm") + "; margin: 0; }" +
+        $("stileFoglio").textContent + "</style></head><body>" + f.outerHTML + "</body></html>";
+    }
+    window.__cartoncino = documentoStampa;   // per le prove
+    function stampa() {
+      var vecchio = document.getElementById("stampaCartoncino");
+      if (vecchio) vecchio.remove();
+      var fr = document.createElement("iframe");
+      fr.id = "stampaCartoncino"; fr.title = "Cartoncino da stampare"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+      fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+      fr.onload = function () {
+        var w = fr.contentWindow, d = fr.contentDocument;
+        (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () {
+          var imgs = Array.prototype.slice.call(d.images);
+          return Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; }); }));
+        }).then(function () { setTimeout(function () { w.focus(); w.print(); }, 200); });
+      };
+      fr.srcdoc = documentoStampa();
+      document.body.appendChild(fr);
+    }
+
+    $("logo").addEventListener("change", function () {
+      var file = this.files && this.files[0];
+      if (!file) { logoDati = null; aggiorna(); return; }
+      if (!/^image\/(png|jpeg|svg\+xml)$/.test(file.type) || file.size > 3 * 1024 * 1024) {
+        $("esito").className = "esito errore"; $("esito").textContent = "Il logo deve essere PNG, JPG o SVG, al massimo 3 MB.";
+        this.value = ""; return;
+      }
+      var r = new FileReader();
+      r.onload = function () { logoDati = r.result; $("fLogoImg").src = logoDati; $("fLogoImg").alt = "Logo " + $("hotel").value; aggiorna(); };
+      r.readAsDataURL(file);
+    });
+    document.querySelectorAll("#modulo input").forEach(function (i) { i.addEventListener("input", aggiorna); i.addEventListener("change", aggiorna); });
+    window.addEventListener("resize", scala);
+
+    $("modulo").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var esito = $("esito");
+      var d = { hotel: $("hotel").value.trim(), responsabile: $("responsabile").value.trim(), email: $("email").value.trim(),
+                telefono: $("telefono").value.trim(), sito: $("sito").value, tema: valore("tema"), logo: !!logoDati, consenso: $("consenso").checked };
+      var manca = !d.hotel ? "hotel" : !d.responsabile ? "responsabile" : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email) ? "email" : !d.consenso ? "consenso" : "";
+      if (manca) {
+        esito.className = "esito errore";
+        esito.textContent = { hotel: "Manca il nome della struttura.", responsabile: "Manca il nome del responsabile.", email: "Controllate l'email.", consenso: "Serve il consenso per andare avanti." }[manca];
+        $(manca).focus(); return;
+      }
+      $("crea").disabled = true; esito.className = "esito"; esito.textContent = "Preparo il cartoncino…";
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .catch(function () { return {}; })
+        .then(function () {
+          clearTimeout(t);
+          conta("hotel-qr:pdf-" + valore("formato") + "-" + valore("tema"));
+          $("crea").disabled = false;
+          esito.textContent = "Fatto. Nella finestra di stampa scegliete «Salva come PDF» per tenerlo, o stampatelo subito.";
+          stampa();
+        });
+    });
+    aggiorna();
+  })();
+  </script>
+  <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
+  <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="/eventi.js?v=20261107" defer></script>
+</body>
+</html>

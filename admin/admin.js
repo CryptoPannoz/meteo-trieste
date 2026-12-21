@@ -158,7 +158,7 @@
   async function carica() {
     $("aggiornato").textContent = "Controllo i servizi…";
     $("btnAggiorna").disabled = true;
-    await Promise.all([caricaStato(), caricaVisite(), ultimoBot || !$("vistaBot").hidden ? caricaBot() : null,
+    await Promise.all([caricaStato(), caricaVisite(), caricaHotel(), ultimoBot || !$("vistaBot").hidden ? caricaBot() : null,
       ultimoIG || !$("vistaInstagram").hidden ? caricaIG() : null]);
     $("btnAggiorna").disabled = false;
   }
@@ -173,6 +173,32 @@
       $("aggiornato").textContent = "Non riesco a leggere lo stato: " + err.message;
     }
   }
+  /* i cartoncini creati dagli hotel su /hotel/qr/ (21 dic 2026; Worker: src/hotel.js) */
+  async function caricaHotel() {
+    const box = $("hotelElenco");
+    if (!box) return;
+    try {
+      const { hotel } = await chiama("/admin/hotel");
+      if (!hotel.length) { box.innerHTML = '<p class="nota">Ancora nessuno.</p>'; return; }
+      box.innerHTML = '<ol class="classifica">' + hotel.map(x =>
+        '<li><span class="c-nome">' + esc(x.hotel) + "<small>" +
+          esc([x.responsabile, x.email].concat(x.telefono ? [x.telefono] : []).join(" · ")) + "<br>" +
+          esc(["QR ?h=" + x.sigla, x.tema === "chiaro" ? "bianco" : "nero"].concat(x.logo ? ["con logo"] : [])
+            .concat(["dal " + giornoBreve(String(x.creato).slice(0, 10))]).concat(x.volte > 1 ? ["rifatto " + x.volte + " volte"] : []).join(" · ")) +
+          "</small></span>" +
+          '<span class="c-valore"><button type="button" class="periodo" data-cancella-hotel="' + esc(x.sigla) + '">Cancella</button></span></li>').join("") + "</ol>";
+    } catch (err) {
+      box.innerHTML = '<p class="nota">Non riesco a leggere l\'elenco: ' + esc(err.message) + "</p>";
+    }
+  }
+  document.addEventListener("click", async ev => {
+    const b = ev.target.closest && ev.target.closest("[data-cancella-hotel]");
+    if (!b) return;
+    if (!confirm("Cancellare i dati di questo hotel? Il QR stampato continua a funzionare.")) return;
+    b.disabled = true;
+    try { await chiama("/admin/hotel/cancella", { sigla: b.dataset.cancellaHotel }); } catch (err) { alert(err.message); }
+    caricaHotel();
+  });
   async function caricaVisite() {
     $("persone").setAttribute("aria-busy", "true");
     try {
@@ -415,7 +441,8 @@
     { percorso: "/quanta-bora/en/", nome: "Quanta bora c'è · inglese", dal: "2026-12-21", eventi: "lingua:en" },
     { percorso: "/quanta-bora/de/", nome: "Quanta bora c'è · tedesco", dal: "2026-12-21", eventi: "lingua:de" },
     { percorso: "/quanta-bora/sl/", nome: "Quanta bora c'è · sloveno", dal: "2026-12-21", eventi: "lingua:sl" },
-    { percorso: "/webcam-trieste/", nome: "Webcam di Trieste", dal: "2026-12-21", eventi: "webcam-trieste" }
+    { percorso: "/webcam-trieste/", nome: "Webcam di Trieste", dal: "2026-12-21", eventi: "webcam-trieste" },
+    { percorso: "/hotel/qr/", nome: "Cartoncino per gli hotel (portale)", dal: "2026-12-21", eventi: "hotel-qr" }
   ];
   function disegnaNuove(v) {
     const box = $("nuove");
