@@ -60,7 +60,7 @@
         "a": "No. Il meltemi soffia da nord sul mar Egeo da metà maggio a metà settembre, di solito con cielo limpido. La bora è un vento freddo che a Trieste soffia soprattutto da novembre ad aprile."
       }
     ],
-    "curiosita": "Il grecale prende il nome dalla Grecia: per chi navigava nel mar Ionio o vicino a Malta, il vento di nord-est arrivava proprio da lì."
+    "curiosita": "Il meltemi, il vento d'estate delle isole greche, soffia più o meno da metà maggio a metà settembre. Gli antichi Greci lo chiamavano etesio, cioè annuale, perché torna ogni anno."
   },
   "en": {
     "slug": "bora-gregale-meltemi-difference",
@@ -87,7 +87,7 @@
         "a": "From about mid-May to mid-September, strongest in July and August. It is at its strongest in the afternoon and often drops at night."
       }
     ],
-    "curiosita": "The gregale is named after Greece: for sailors in the Ionian Sea or near Malta, the northeast wind came from that direction."
+    "curiosita": "The meltemi, the summer wind of the Greek islands, blows from about mid-May to mid-September. The ancient Greeks called it etesian, meaning annual, because it comes back every year."
   },
   "de": {
     "slug": "bora-gregale-meltemi-unterschied",
@@ -114,7 +114,7 @@
         "a": "Nein. Der Meltemi ist ein Sommerwind aus Norden über der Ägäis, meist bei klarem Himmel. Die Bora ist ein kalter Fallwind, der in Triest vor allem von November bis April weht."
       }
     ],
-    "curiosita": "Der Gregale ist nach Griechenland benannt: für Seeleute im Ionischen Meer oder bei Malta kam der Nordostwind genau von dort."
+    "curiosita": "Der Meltemi, der Sommerwind der griechischen Inseln, weht etwa von Mitte Mai bis Mitte September. Die alten Griechen nannten ihn Etesien, die jährlichen, weil er jedes Jahr wiederkommt."
   },
   "sl": {
     "slug": "burja-grecale-meltemi-razlika",
@@ -141,6 +141,6 @@
         "a": "Ne. Meltemi je poletni veter s severa nad Egejskim morjem, običajno ob jasnem nebu. Burja je hladen veter, ki pri nas piha predvsem od novembra do aprila."
       }
     ],
-    "curiosita": "Grecale je dobil ime po Grčiji: za mornarje v Jonskem morju ali pri Malti je severovzhodni veter pihal prav od tam."
+    "curiosita": "Meltemi, poletni veter grških otokov, piha približno od sredine maja do sredine septembra. Stari Grki so ga imenovali etezija, »letni« veter, ker se vrača vsako leto."
   }
 }
