@@ -59,7 +59,8 @@
         "q": "Quando soffia il mistral?",
         "a": "Può soffiare in ogni stagione, ma è più forte d'inverno e in primavera. Spesso dura diversi giorni, a volte più di una settimana."
       }
-    ]
+    ],
+    "curiosita": "Il parente più stretto della bora è il mistral della Provenza: freddo e secco come lei, corre lungo la valle del Rodano e spesso lascia il cielo pulito."
   },
   "en": {
     "slug": "bora-mistral-maestral-difference",
@@ -85,7 +86,8 @@
         "q": "When does the mistral blow?",
         "a": "It can blow in any season but is strongest in winter and spring. It often lasts several days, sometimes more than a week."
       }
-    ]
+    ],
+    "curiosita": "The Bora's closest relative is the mistral of Provence: cold and dry like the Bora, it races down the Rhône valley and often leaves a clean sky."
   },
   "de": {
     "slug": "bora-mistral-maestral-unterschied",
@@ -111,7 +113,8 @@
         "q": "Wann weht der Mistral?",
         "a": "Er kann in jeder Jahreszeit wehen, ist aber im Winter und Frühling am stärksten. Oft hält er mehrere Tage an, manchmal über eine Woche."
       }
-    ]
+    ],
+    "curiosita": "Der nächste Verwandte der Bora ist der Mistral der Provence: kalt und trocken wie sie, er fegt durch das Rhonetal und hinterlässt oft einen klaren Himmel."
   },
   "sl": {
     "slug": "burja-mistral-maestral-razlika",
@@ -137,6 +140,7 @@
         "q": "Od kod piha maestral v Kopru in Piranu?",
         "a": "V slovenski Istri piha z zahodnoseverozahoda, z morja proti kopnemu. Običajno ne presega moči 4 po Beaufortovi lestvici."
       }
-    ]
+    ],
+    "curiosita": "Najbližji sorodnik burje je mistral iz Provanse: hladen in suh kot ona, piha po dolini Rone in pogosto pusti jasno nebo."
   }
 }

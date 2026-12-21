@@ -59,7 +59,8 @@
         "q": "Il meltemi è come la bora?",
         "a": "No. Il meltemi soffia da nord sul mar Egeo da metà maggio a metà settembre, di solito con cielo limpido. La bora è un vento freddo che a Trieste soffia soprattutto da novembre ad aprile."
       }
-    ]
+    ],
+    "curiosita": "Il grecale prende il nome dalla Grecia: per chi navigava nel mar Ionio o vicino a Malta, il vento di nord-est arrivava proprio da lì."
   },
   "en": {
     "slug": "bora-gregale-meltemi-difference",
@@ -85,7 +86,8 @@
         "q": "When does the meltemi blow in Greece?",
         "a": "From about mid-May to mid-September, strongest in July and August. It is at its strongest in the afternoon and often drops at night."
       }
-    ]
+    ],
+    "curiosita": "The gregale is named after Greece: for sailors in the Ionian Sea or near Malta, the northeast wind came from that direction."
   },
   "de": {
     "slug": "bora-gregale-meltemi-unterschied",
@@ -111,7 +113,8 @@
         "q": "Ist der Meltemi eine Art Bora?",
         "a": "Nein. Der Meltemi ist ein Sommerwind aus Norden über der Ägäis, meist bei klarem Himmel. Die Bora ist ein kalter Fallwind, der in Triest vor allem von November bis April weht."
       }
-    ]
+    ],
+    "curiosita": "Der Gregale ist nach Griechenland benannt: für Seeleute im Ionischen Meer oder bei Malta kam der Nordostwind genau von dort."
   },
   "sl": {
     "slug": "burja-grecale-meltemi-razlika",
@@ -137,6 +140,7 @@
         "q": "Ali je meltemi isto kot burja?",
         "a": "Ne. Meltemi je poletni veter s severa nad Egejskim morjem, običajno ob jasnem nebu. Burja je hladen veter, ki pri nas piha predvsem od novembra do aprila."
       }
-    ]
+    ],
+    "curiosita": "Grecale je dobil ime po Grčiji: za mornarje v Jonskem morju ali pri Malti je severovzhodni veter pihal prav od tam."
   }
 }

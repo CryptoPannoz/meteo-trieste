@@ -59,7 +59,8 @@
         "q": "Cosa fare con la bora forte a Trieste?",
         "a": "Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature."
       }
-    ]
+    ],
+    "curiosita": "Al Museo della Bora ci sono più di 500 venti chiusi in bottiglie e scatole, mandati da visitatori di quasi tutto il mondo e mai aperti."
   },
   "en": {
     "slug": "trieste-bora-wind-visitor-tips",
@@ -85,7 +86,8 @@
         "q": "What should you do in a strong Bora in Trieste?",
         "a": "Hold on to the handrails, open car doors slowly, leave your umbrella at the hotel and keep away from the water's edge, trees and scaffolding."
       }
-    ]
+    ],
+    "curiosita": "The Bora Museum keeps more than 500 winds sealed in bottles and boxes, sent by visitors from almost everywhere in the world and never opened."
   },
   "de": {
     "slug": "triest-bora-tipps-besucher",
@@ -111,7 +113,8 @@
         "q": "Was tun bei starker Bora in Triest?",
         "a": "Halte dich an Geländern fest, öffne Autotüren langsam, lass den Schirm im Hotel und halte Abstand vom Wasser, von Bäumen und Gerüsten."
       }
-    ]
+    ],
+    "curiosita": "Im Bora-Museum lagern mehr als 500 Winde in Flaschen und Schachteln, geschickt von Besuchern aus fast der ganzen Welt und nie geöffnet."
   },
   "sl": {
     "slug": "trst-z-burjo-nasveti-obiskovalci",
@@ -137,6 +140,7 @@
         "q": "Kaj storiti ob močni burji v Trstu?",
         "a": "Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom."
       }
-    ]
+    ],
+    "curiosita": "V Muzeju burje hranijo več kot 500 vetrov v steklenicah in škatlah, ki so jih poslali obiskovalci s skoraj vsega sveta in jih nihče ne odpre."
   }
 }

@@ -39,6 +39,9 @@ una pagina nuova che non ha né lo script né il commento.
   toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
   pagine, il blocco in `sitemap.xml` e quello in `admin/admin.js`, poi lancia `lingue.mjs`.
 - Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
+- Nella pagina live «Capire la bora» è un riquadro «Lo sapevi?» (una curiosità a caso, il tasto passa alla
+  prossima) più le copertine da scorrere. Ogni lingua del JSON ha `curiosita` (una o due frasi, solo fatti già
+  scritti nell'articolo) e, se il titolo è lungo, `breve` (il titolo sulla copertina).
 
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
 La chiave è il file `5fab54550a1727d2a23a8e1e43fcf137.txt` nella radice: è pubblica per costruzione (serve a

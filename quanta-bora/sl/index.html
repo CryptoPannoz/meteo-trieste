@@ -129,7 +129,7 @@
     .banda[data-livello="borin"]  { --b: #9ff2ee; --t: #08262a; --s: rgba(8,38,42,.8); }
     .banda[data-livello="bora"]   { --b: #b9f24d; --t: #142106; --s: rgba(20,33,6,.8); }
     .banda[data-livello="forte"]  { --b: #f3a63f; --t: #2a1300; --s: rgba(42,19,0,.82); }
-    .banda[data-livello="fortissima"] { --b: #eb4449; --t: #1d0001; --s: rgba(29,0,1,.82); }
+    .banda[data-livello="fortissima"] { --b: #eb4449; --t: #1d0001; --s: rgba(29,0,1,.92); } /* .92: 4,8:1 sul rosso (21 dic 2026) */
     .banda[data-livello="storica"] { --b: #6f2fe0; --t: #ffffff; --s: rgba(255,255,255,.86); --p: rgba(255,255,255,.16); }
     .banda[data-livello="vecchio"], .banda[data-livello="attesa"] { --p: rgba(255,255,255,.12); }
     :root[data-theme="light"] .banda[data-livello="calma"], :root[data-theme="light"] .banda[data-livello="niente"] { --b: #d7e6ec; --t: #12303b; --s: rgba(18,48,59,.82); --p: rgba(0,0,0,.1); }
@@ -216,6 +216,8 @@
     .rosa { margin: 0; }
     .rosa svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; overflow: visible; }
     .rosa figcaption { margin: 8px 0 0; }
+    /* sul telefono la rosa un po' più piccola; raffiche e vento medio sono già nella banda appena sopra (21 dic 2026) */
+    @media (max-width: 639px) { .rosa svg { max-width: 272px; } .ora-vento .ov-num { display: none; } .vento-ora { margin-bottom: 12px; } }
     .rosa .guida { fill: none; stroke: var(--line); stroke-width: 1; }
     .rosa .anello { fill: none; stroke: var(--grigio-barra); stroke-width: 8; }
     .rosa .anello.qui { stroke: var(--ink); }
@@ -232,6 +234,12 @@
     .ora-vento .ov-dir { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
     .ora-vento .ov-num { font-size: .95rem; font-weight: 700; color: var(--label); font-variant-numeric: tabular-nums; }
     .ora-vento .ov-oggi { font-size: .95rem; color: var(--label); line-height: 1.45; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    /* i cinque venti in un elenco che si apre */
+    details.tutti-venti { margin-top: 14px; border-top: 1px solid var(--line); }
+    details.tutti-venti > summary { cursor: pointer; font-weight: 800; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+    details.tutti-venti > summary::-webkit-details-marker { display: none; }
+    details.tutti-venti > summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
+    details.tutti-venti[open] > summary::after { content: "–"; }
     ul.venti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     ul.venti li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 2px 12px; padding: 10px 0 10px 12px; border-bottom: 1px solid var(--line);
       font-size: .93rem; line-height: 1.45; color: var(--label); }
@@ -249,6 +257,10 @@
     ol.barre .n { font-size: .8rem; font-weight: 800; color: var(--label); text-align: right; font-variant-numeric: tabular-nums; }
     ol.barre .q { font-size: .9rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     ol.barre .q em { font-style: normal; font-weight: 600; color: var(--label); }
+    /* la data con foto e storia nell'archivio: un link sottolineato, alto abbastanza per il dito */
+    ol.barre a.q { color: var(--ink); text-decoration: underline; text-decoration-color: var(--label); text-decoration-thickness: 1px;
+      text-underline-offset: 3px; padding: 4px 0; margin: -4px 0; }
+    ol.barre a.q:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
     ol.barre .v { font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
     ol.barre .barra { grid-column: 2 / 4; height: 8px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
     ol.barre .barra i { display: block; height: 100%; border-radius: 2px; }
@@ -259,6 +271,13 @@
     /* webcam: tutte e due aperte, partono da sole (mute) quando arrivano sullo schermo */
     .cams { display: grid; gap: 16px; margin-top: 4px; }
     @media (min-width: 640px) { .cams { grid-template-columns: 1fr 1fr; } }
+    /* sul telefono una accanto all'altra, si scorrono col dito; la seconda si vede di lato (21 dic 2026) */
+    @media (max-width: 639px) {
+      .cams { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: -2px -16px -6px; padding: 6px 16px;
+        scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+      .cams::-webkit-scrollbar { display: none; }
+      .cam { flex: 0 0 86%; scroll-snap-align: start; }
+    }
     .cam { margin: 0; }
     .cam-box { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0b1014 center / cover no-repeat; }
     .cam-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -274,6 +293,29 @@
     .sez details p { margin: 0 0 12px; color: var(--label); font-size: .95rem; }
 
     /* ancora sulla bora: archivio, museo, Vento Trieste, app (una lista, non dei riquadri) */
+    /* Capire la bora: «Lo sapevi?» e le copertine degli articoli (21 dic 2026) */
+    .sapevi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 12px; margin: 2px 0 16px; }
+    .sapevi-t { margin: 0 0 6px; color: var(--label); font-size: .84rem; font-weight: 800; }
+    ul.fatti { list-style: none; margin: 0; padding: 0; }
+    ul.fatti li[hidden] { display: none; }
+    ul.fatti p { margin: 0 0 8px; font-size: 1.08rem; font-weight: 700; line-height: 1.42; letter-spacing: -.005em; }
+    ul.fatti a { display: inline-block; padding: 3px 0; font-size: .9rem; }
+    button.altra { display: block; margin-top: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px;
+      background: transparent; color: var(--ink); font: 800 .86rem Manrope, sans-serif; cursor: pointer; }
+    button.altra:hover { border-color: var(--label); }
+    button.altra[hidden] { display: none; }
+    ul.striscia { list-style: none; margin: -6px -16px -6px; padding: 6px 16px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    ul.striscia::-webkit-scrollbar { display: none; }
+    ul.striscia li { flex: 0 0 58%; scroll-snap-align: start; }
+    ul.striscia a { display: block; color: var(--ink); text-decoration: none; }
+    ul.striscia img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--surface-2); }
+    ul.striscia b { display: block; margin-top: 7px; font-size: .92rem; line-height: 1.3; font-weight: 800; }
+    ul.striscia a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 640px) {
+      ul.striscia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 12px; margin: 0; padding: 0; overflow: visible; }
+      ul.striscia b { font-size: .86rem; }
+    }
     ul.altro { list-style: none; margin: 0; padding: 0; }
     ul.altro a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
     ul.altro li:first-child a { border-top: 0; padding-top: 4px; }
@@ -374,6 +416,9 @@
             <p class="ov-oggi" id="ovOggi" hidden></p>
           </div>
         </div>
+        <!-- i cinque venti in un elenco che si apre (21 dic 2026, «le sezioni compattale»): quello di adesso è segnato -->
+        <details class="tutti-venti">
+        <summary data-i18n="ventiTutti">Pet tržaških vetrov</summary>
         <ul class="venti" id="venti">
           <li data-vento="bora"><span><b data-i18n="vbN">Burja</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vbD">S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.</span></li>
           <li data-vento="scirocco"><span><b data-i18n="vsN">Jugo</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vsD">Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.</span></li>
@@ -382,23 +427,7 @@
           <li data-vento="tramontana"><span><b data-i18n="vtN">Tramontana</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vtD">S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.</span></li>
         </ul>
         <p class="piccolo" data-i18n="ventiNota">Ime vetra je odvisno od smeri, izmerjene na pomolu, moč pa od sunkov.</p>
-      </section>
-
-      <!-- CLASSIFICA -->
-      <section class="sez" aria-labelledby="t-class">
-        <div class="sez-testa"><h2 id="t-class" data-i18n="classTitolo">Lestvica velikih burij</h2></div>
-        <p class="esito" id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Čakam na današnji podatek…</p>
-        <ol class="barre" id="classifica">
-          <li><span class="n">1</span><span class="q">11. feb. 2012<em> · rekord</em></span><span class="v">168 km/h</span><span class="barra"><i style="width:98.8%;background:#7a3cf0"></i></span></li>
-          <li><span class="n">2</span><span class="q">1–2. mar. 2011<em> · žerjav Ursus</em></span><span class="v">163 km/h</span><span class="barra"><i style="width:95.9%;background:#7a3cf0"></i></span></li>
-          <li><span class="n">3</span><span class="q">5–6. feb. 2015</span><span class="v">157 km/h</span><span class="barra"><i style="width:92.4%;background:#7a3cf0"></i></span></li>
-          <li><span class="n">4</span><span class="q">10. mar. 2010</span><span class="v">152 km/h</span><span class="barra"><i style="width:89.4%;background:#7a3cf0"></i></span></li>
-          <li><span class="n">5</span><span class="q">6. mar. 2008</span><span class="v">142 km/h</span><span class="barra"><i style="width:83.5%;background:#7a3cf0"></i></span></li>
-          <li><span class="n">6</span><span class="q">22. nov. 2025<em> · pred enim letom</em></span><span class="v">119 km/h</span><span class="barra"><i style="width:70.0%;background:#eb4449"></i></span></li>
-          <li><span class="n">7</span><span class="q">2. nov. 2026<em> · 4 dnevi burje</em></span><span class="v">109 km/h</span><span class="barra"><i style="width:64.1%;background:#eb4449"></i></span></li>
-          <li><span class="n">8</span><span class="q">9. sep. 2026<em> · začetek jeseni</em></span><span class="v">90 km/h</span><span class="barra"><i style="width:52.9%;background:#f3a63f"></i></span></li>
-        </ol>
-        <p class="piccolo"><span data-i18n="classNota">To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.</span> <a href="/guida/bora-forte/" data-i18n="classLink">Zgodbe in viri (IT) →</a></p>
+        </details>
       </section>
 
       <!-- WEBCAM: sempre aperte, partono da sole (21 dic 2026, Alberto: "le webcam live on open, sempre aperte") -->
@@ -409,6 +438,60 @@
           <figure class="cam" data-cam="monte-grisa" data-yt="FqMuciLH_m0"><div class="cam-box"></div><figcaption data-i18n="cam2">Zaliv z Vejne</figcaption></figure>
         </div>
         <p class="piccolo"><span data-i18n="camIntro">Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.</span> <span data-i18n="camFonte">Kamere:</span> <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/live" target="_blank" rel="noopener">CISAR Trieste</a> · <a href="/webcam-trieste/" data-i18n="camAltre">vse kamere v Trstu</a></p>
+      </section>
+
+      <!-- CLASSIFICA -->
+      <section class="sez" aria-labelledby="t-class">
+        <div class="sez-testa"><h2 id="t-class" data-i18n="classTitolo">Lestvica velikih burij</h2></div>
+        <p class="esito" id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Čakam na današnji podatek…</p>
+        <ol class="barre" id="classifica">
+          <li><span class="n">1</span><a class="q" href="/guida/quanta-bora/#bora-2012" data-conta="quanta-bora:classifica-bora-2012">11. feb. 2012<em> · rekord</em></a><span class="v">168 km/h</span><span class="barra"><i style="width:98.8%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">2</span><a class="q" href="/guida/quanta-bora/#bora-2011" data-conta="quanta-bora:classifica-bora-2011">1–2. mar. 2011<em> · žerjav Ursus</em></a><span class="v">163 km/h</span><span class="barra"><i style="width:95.9%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">3</span><a class="q" href="/guida/quanta-bora/#bora-2015" data-conta="quanta-bora:classifica-bora-2015">5–6. feb. 2015</a><span class="v">157 km/h</span><span class="barra"><i style="width:92.4%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">4</span><a class="q" href="/guida/quanta-bora/#bora-2010" data-conta="quanta-bora:classifica-bora-2010">10. mar. 2010</a><span class="v">152 km/h</span><span class="barra"><i style="width:89.4%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">5</span><span class="q">6. mar. 2008</span><span class="v">142 km/h</span><span class="barra"><i style="width:83.5%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">6</span><span class="q">22. nov. 2025<em> · pred enim letom</em></span><span class="v">119 km/h</span><span class="barra"><i style="width:70.0%;background:#eb4449"></i></span></li>
+          <li><span class="n">7</span><a class="q" href="/guida/quanta-bora/#bora-2026" data-conta="quanta-bora:classifica-bora-2026">2. nov. 2026<em> · 4 dnevi burje</em></a><span class="v">109 km/h</span><span class="barra"><i style="width:64.1%;background:#eb4449"></i></span></li>
+          <li><span class="n">8</span><span class="q">9. sep. 2026<em> · začetek jeseni</em></span><span class="v">90 km/h</span><span class="barra"><i style="width:52.9%;background:#f3a63f"></i></span></li>
+        </ol>
+        <p class="piccolo"><span data-i18n="classFoto">Podčrtani datumi vodijo do fotografij in zgodbe te burje.</span> <span data-i18n="classNota">To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.</span> <a href="/guida/bora-forte/" data-i18n="classLink">Zgodbe in viri (IT) →</a></p>
+      </section>
+
+      <!-- Capire la bora (21 dic 2026, Alberto: «una decina di articoli interessanti in tutte le lingue»):
+           l'elenco lo scrive lingue.mjs dai file di quanta-bora/articoli/, nella lingua della pagina.
+           Seconda veste (21 dic 2026, «le sezioni compattale … che ci sia curiosità»): «Lo sapevi?» e le copertine da scorrere -->
+      <section class="sez" id="capire" aria-labelledby="t-capire">
+        <div class="sez-testa"><h2 id="t-capire" data-i18n="capireTitolo">Kaj je burja</h2></div>
+        <!-- articoli -->
+        <div class="sapevi" id="sapevi">
+          <p class="sapevi-t">Ste vedeli?</p>
+          <ul class="fatti" id="fatti">
+            <li data-art="come-funziona"><p>Burja nikoli ne piha enakomerno, temveč v sunkih, ki jim v Trstu pravijo refoli. Če veter merimo iz sekunde v sekundo, se sunki vračajo v valovih vsakih 3 do 11 minut.</p><a href="/quanta-bora/sl/kako-deluje-burja/">Preberi: Kako deluje burja →</a></li>
+            <li data-art="dove-nasce" hidden><p>Ali bo zapihala burja, v Trstu preverijo po zračnem tlaku v Mariboru, za gorami: razlika Maribor minus Trst je potisk, ki hladni zrak žene proti morju.</p><a href="/quanta-bora/sl/kje-nastane-burja/">Preberi: Kje nastane burja →</a></li>
+            <li data-art="chiara-scura" hidden><p>Star tržaški rek pravi »bora scura poco dura«, temna burja ne traja dolgo. To je pregovor, ne meritev: vsaka burja traja po svoje.</p><a href="/quanta-bora/sl/jasna-in-temna-burja/">Preberi: Jasna in temna burja →</a></li>
+            <li data-art="trieste-con-la-bora" hidden><p>V Muzeju burje hranijo več kot 500 vetrov v steklenicah in škatlah, ki so jih poslali obiskovalci s skoraj vsega sveta in jih nihče ne odpre.</p><a href="/quanta-bora/sl/trst-z-burjo-nasveti-obiskovalci/">Preberi: Trst z burjo →</a></li>
+            <li data-art="bura-burja" hidden><p>Najmočnejši sunek burje, izmerjen na Hrvaškem, je 248 km/h, na mostu Maslenica 21. decembra 1998. Na tržaškem pomolu je rekord 168.</p><a href="/quanta-bora/sl/burja-v-sloveniji-in-na-hrvaskem/">Preberi: Burja zunaj Trsta →</a></li>
+            <li data-art="bora-maestrale" hidden><p>Najbližji sorodnik burje je mistral iz Provanse: hladen in suh kot ona, piha po dolini Rone in pogosto pusti jasno nebo.</p><a href="/quanta-bora/sl/burja-mistral-maestral-razlika/">Preberi: Burja in mistral →</a></li>
+            <li data-art="bora-grecale" hidden><p>Grecale je dobil ime po Grčiji: za mornarje v Jonskem morju ali pri Malti je severovzhodni veter pihal prav od tam.</p><a href="/quanta-bora/sl/burja-grecale-meltemi-razlika/">Preberi: Burja in grecale →</a></li>
+            <li data-art="nome-bora" hidden><p>V sodobni grščini bóra pomeni nenaden naliv: beseda se je v Grčijo vrnila iz beneščine.</p><a href="/quanta-bora/sl/izvor-besede-burja/">Preberi: Od kod izvirata besedi burja in bora? →</a></li>
+            <li data-art="borea" hidden><p>Leta 480 pr. n. št. so Atenci prosili Boreja, severni veter, naj ustavi perzijsko ladjevje. Prišel je tridnevni vihar in posvetili so mu svetišče.</p><a href="/quanta-bora/sl/borej-bog-severnega-vetra/">Preberi: Borej, bog severnega vetra →</a></li>
+            <li data-art="tergeste" hidden><p>Do sredine 20. stoletja so ob močni burji po tržaških ulicah napeli vrvi, da so se ljudje lahko držali zanje. Vidijo se v dokumentarnem filmu iz let 1952-53.</p><a href="/quanta-bora/sl/tergeste-rimski-trst-ime-burja/">Preberi: Tergeste →</a></li>
+          </ul>
+          <button type="button" class="altra" id="altraCuriosita" hidden>Še ena zanimivost</button>
+        </div>
+        <ul class="striscia" id="articoli" aria-label="Članki o burji">
+          <li><a href="/quanta-bora/sl/kako-deluje-burja/" data-art="come-funziona"><img src="/quanta-bora/articoli/img/come-funziona-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Kako deluje burja</b></a></li>
+          <li><a href="/quanta-bora/sl/kje-nastane-burja/" data-art="dove-nasce"><img src="/quanta-bora/articoli/img/dove-nasce-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Kje nastane burja</b></a></li>
+          <li><a href="/quanta-bora/sl/jasna-in-temna-burja/" data-art="chiara-scura"><img src="/quanta-bora/articoli/img/chiara-scura-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Jasna in temna burja</b></a></li>
+          <li><a href="/quanta-bora/sl/trst-z-burjo-nasveti-obiskovalci/" data-art="trieste-con-la-bora"><img src="/quanta-bora/articoli/img/trieste-con-la-bora-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Trst z burjo</b></a></li>
+          <li><a href="/quanta-bora/sl/burja-v-sloveniji-in-na-hrvaskem/" data-art="bura-burja"><img src="/quanta-bora/articoli/img/bura-burja-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Burja zunaj Trsta</b></a></li>
+          <li><a href="/quanta-bora/sl/burja-mistral-maestral-razlika/" data-art="bora-maestrale"><img src="/quanta-bora/articoli/img/bora-maestrale-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Burja in mistral</b></a></li>
+          <li><a href="/quanta-bora/sl/burja-grecale-meltemi-razlika/" data-art="bora-grecale"><img src="/quanta-bora/articoli/img/bora-grecale-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Burja in grecale</b></a></li>
+          <li><a href="/quanta-bora/sl/izvor-besede-burja/" data-art="nome-bora"><img src="/quanta-bora/articoli/img/nome-bora-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Od kod izvirata besedi burja in bora?</b></a></li>
+          <li><a href="/quanta-bora/sl/borej-bog-severnega-vetra/" data-art="borea"><img src="/quanta-bora/articoli/img/borea-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Borej, bog severnega vetra</b></a></li>
+          <li><a href="/quanta-bora/sl/tergeste-rimski-trst-ime-burja/" data-art="tergeste"><img src="/quanta-bora/articoli/img/tergeste-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>Tergeste</b></a></li>
+        </ul>
+        <!-- /articoli -->
       </section>
 
       <!-- DOMANDE -->
@@ -422,24 +505,6 @@
       </section>
 
       <!-- ANCORA SULLA BORA: archivio, museo, Vento Trieste, app -->
-      <!-- Capire la bora (21 dic 2026, Alberto: «una decina di articoli interessanti in tutte le lingue»):
-           l'elenco lo scrive lingue.mjs dai file di quanta-bora/articoli/, nella lingua della pagina -->
-      <section class="sez" id="capire" aria-labelledby="t-capire">
-        <div class="sez-testa"><h2 id="t-capire" data-i18n="capireTitolo">Kaj je burja</h2></div>
-        <ul class="altro" id="articoli">
-          <li><a href="/quanta-bora/sl/kako-deluje-burja/"><b>Kako deluje burja: hladen zrak, ki pada s Krasa proti morju</b><span>Hladen in težak zrak pada s Krasa proti morju: zakaj burja piha v sunkih, zakaj je v Trstu tako močna in koliko časa traja.</span></a></li>
-          <li><a href="/quanta-bora/sl/kje-nastane-burja/"><b>Kje nastane burja: hladen zrak za gorami, ki se čez prelaze spusti do morja</b><span>Hladen zrak se nabira za Dinarskim gorstvom in se preliva čez prelaze, od Postojnskih vrat do Velebita. In zakaj v Trstu gledajo zračni tlak v Mariboru.</span></a></li>
-          <li><a href="/quanta-bora/sl/jasna-in-temna-burja/"><b>Jasna in temna burja: kako ju ločimo</b><span>Jasna burja piha ob jasnem nebu in visokem zračnem pritisku, temna z oblaki, dežjem ali snegom. Kako ju ločite in kaj se spremeni za obiskovalce.</span></a></li>
-          <li><a href="/quanta-bora/sl/trst-z-burjo-nasveti-obiskovalci/"><b>Trst z burjo: kje jo videti, Muzej burje in kako se varno gibati po mestu</b><span>Kje videti burjo v Trstu, kako obiskati Muzej burje, kaj obleči in kaj storiti ob močnih sunkih: ograje, avtomobilska vrata, dežnik, ladje.</span></a></li>
-          <li><a href="/quanta-bora/sl/burja-v-sloveniji-in-na-hrvaskem/"><b>Burja zunaj Trsta: Vipavska dolina, Senj in Velebit</b><span>Od Vipavske doline do Senja in Velebita: kje burja močno piha zunaj Trsta, kakšne sunke so izmerili in katere ceste ob močnem vetru zaprejo.</span></a></li>
-          <li><a href="/quanta-bora/sl/burja-mistral-maestral-razlika/"><b>Burja in mistral: kakšna je razlika in zakaj maestral ni mistral</b><span>Mistral iz Provanse je hladen, suh in pogosto prinese jasno nebo, podobno kot burja. Maestral v Tržaškem zalivu pa je poletni popoldanski vetrič z morja.</span></a></li>
-          <li><a href="/quanta-bora/sl/burja-grecale-meltemi-razlika/"><b>Burja in grecale: kakšna je razlika in kaj je meltemi</b><span>Grecale piha s severovzhoda kot burja, vendar je veter osrednjega Sredozemlja. Meltemi je poletni veter grških otokov. Kratka primerjava.</span></a></li>
-          <li><a href="/quanta-bora/sl/izvor-besede-burja/"><b>Od kod izvirata besedi burja in bora?</b><span>Burja je stara slovanska beseda za vihar, bora pa ime grškega boga. Kaj pravijo etimološki slovarji in katere besede o burji poznajo v Trstu.</span></a></li>
-          <li><a href="/quanta-bora/sl/borej-bog-severnega-vetra/"><b>Kdo je bil Borej, grški bog severnega vetra?</b><span>Grški bog severnega vetra: najbolj znane zgodbe o njem, kako so ga upodabljali in zakaj italijanska bora nosi njegovo ime, burja pa ne.</span></a></li>
-          <li><a href="/quanta-bora/sl/tergeste-rimski-trst-ime-burja/"><b>Tergeste: od kod ime Trst in kako se je mesto naučilo živeti z burjo</b><span>Staro ime Trsta, rimsko gledališče in Rikardov lok, vrvi po ulicah in kamni na kraških strehah proti burji.</span></a></li>
-        </ul>
-      </section>
-
       <section class="sez" aria-labelledby="t-altro">
         <div class="sez-testa"><h2 id="t-altro" data-i18n="altroTitolo">Več o burji</h2></div>
         <ul class="altro">
@@ -473,14 +538,15 @@
     var CIELO = "https://api.open-meteo.com/v1/forecast?latitude=45.6495&longitude=13.7768&current=weather_code,cloud_cover,precipitation,is_day&timezone=Europe%2FRome";
     var BORA_DA = 20, BORA_A = 100, ETA_MAX = 45, KMH = 3.6, KT = 1.94384, MAX_SCALA = 170;
     var LIVELLI = [["borin", 0], ["bora", 40], ["forte", 70], ["fortissima", 100], ["storica", 130]];   // raffica, km/h
+    // a: la giornata nell'archivio fotografico /guida/quanta-bora/ (21 dic 2026: la data diventa un link)
     var STORICHE = [   // grandi bore documentate in /guida/bora-forte/, raffica in km/h
-      { g: "2012-02-11", kmh: 168, n: "rec" },
-      { g: "2011-03-02", dal: 1, kmh: 163, n: "ursus" },
-      { g: "2015-02-06", dal: 5, kmh: 157 },
-      { g: "2010-03-10", kmh: 152 },
+      { g: "2012-02-11", kmh: 168, n: "rec", a: "bora-2012" },
+      { g: "2011-03-02", dal: 1, kmh: 163, n: "ursus", a: "bora-2011" },
+      { g: "2015-02-06", dal: 5, kmh: 157, a: "bora-2015" },
+      { g: "2010-03-10", kmh: 152, a: "bora-2010" },
       { g: "2008-03-06", kmh: 142 },
       { g: "2025-11-22", kmh: 119, n: "anno" },
-      { g: "2026-11-02", kmh: 109, n: "nov26" },
+      { g: "2026-11-02", kmh: 109, n: "nov26", a: "bora-2026" },
       { g: "2026-09-09", kmh: 90, n: "set26" }
     ];
 
@@ -552,7 +618,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Scirocco", garbin: "Garbin", maestral: "Maestrale", tramontana: "Tramontana" },
         rosaTitolo: "Rosa dei venti di oggi a Trieste",
         rosaLeg: "La freccia indica da dove arriva il vento adesso. I petali grigi sono il vento di oggi: più è lungo il petalo, più quarti d'ora da quella direzione.",
-        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora", capireTitolo: "Capire la bora",
+        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora", capireTitolo: "Capire la bora", ventiTutti: "I cinque venti di Trieste", classFoto: "Le date sottolineate portano alle foto e alla storia di quella bora.",
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
@@ -622,7 +688,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Sirocco", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Today's wind rose in Trieste",
         rosaLeg: "The arrow shows where the wind is coming from now. The grey petals are today's wind: the longer the petal, the more quarter-hours from that direction.",
-        fuoriRiga: "off the table", altroTitolo: "More about the Bora", capireTitolo: "Understanding the Bora",
+        fuoriRiga: "off the table", altroTitolo: "More about the Bora", capireTitolo: "Understanding the Bora", ventiTutti: "The five winds of Trieste", classFoto: "Underlined dates lead to photos and the story of that Bora.",
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
@@ -692,7 +758,7 @@
         rosaNomi: { bora: "Bora", scirocco: "Schirokko", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Windrose von heute in Triest",
         rosaLeg: "Der Pfeil zeigt, woher der Wind jetzt kommt. Die grauen Blätter sind der Wind von heute: je länger das Blatt, desto mehr Viertelstunden aus dieser Richtung.",
-        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora", capireTitolo: "Die Bora verstehen",
+        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora", capireTitolo: "Die Bora verstehen", ventiTutti: "Die fünf Winde von Triest", classFoto: "Unterstrichene Daten führen zu Fotos und zur Geschichte dieser Bora.",
         share: "Wie viel Bora in Triest? Gerade: {v}, Böen {r}"
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
@@ -763,7 +829,7 @@
         rosaNomi: { bora: "Burja", scirocco: "Jugo", garbin: "Lebič", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Današnja vetrovna roža v Trstu",
         rosaLeg: "Puščica kaže, od kod piha veter zdaj. Sivi listi so današnji veter: daljši kot je list, več četrt ur je pihalo iz te smeri.",
-        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji", capireTitolo: "Kaj je burja",
+        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji", capireTitolo: "Kaj je burja", ventiTutti: "Pet tržaških vetrov", classFoto: "Podčrtani datumi vodijo do fotografij in zgodbe te burje.",
         share: "Koliko burje piha v Trstu? Zdaj: {v}, sunki {r}"
       }
     };
@@ -803,6 +869,8 @@
 
     function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ""; }); }
     function t(k) { return T[lingua][k] != null ? T[lingua][k] : T.it[k]; }
+    // l'archivio fotografico c'è in italiano, inglese e tedesco
+    function archivio(ancora) { return "/guida/quanta-bora/" + (lingua === "en" || lingua === "de" ? "?lang=" + lingua : "") + "#" + ancora; }
     function loc() { return lingua === "en" ? "en-GB" : lingua; }
     function ora(ms) { return new Intl.DateTimeFormat(loc(), { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(ms)); }
     function data(iso, dal) {
@@ -843,7 +911,7 @@
       document.documentElement.lang = lingua;
       document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = t(el.getAttribute("data-i18n")); if (/<[a-z]/.test(v)) el.innerHTML = v; else el.textContent = v; });
       // l'archivio è in italiano, inglese e tedesco
-      $("vaiArchivio").href = "/guida/quanta-bora/" + (lingua === "en" || lingua === "de" ? "?lang=" + lingua : "") + "#archivio";
+      $("vaiArchivio").href = archivio("archivio");
       document.querySelector(".unita").setAttribute("aria-label", t("unitaLabel"));
       $("tema").setAttribute("aria-label", t("temaLabel"));
       $("condividi").setAttribute("aria-label", t("condividi"));
@@ -1139,7 +1207,7 @@
     function classifica() {
       var mb = maxBora(), oggi = mb ? mb.v * KMH : null, ol = $("classifica");
       var minimo = STORICHE[STORICHE.length - 1].kmh, dentro = oggi != null && Math.round(oggi) >= minimo;
-      var righe = STORICHE.map(function (s) { return { q: data(s.g, s.dal), kmh: s.kmh, nota: s.n ? t("n_" + s.n) : "" }; });
+      var righe = STORICHE.map(function (s) { return { q: data(s.g, s.dal), kmh: s.kmh, nota: s.n ? t("n_" + s.n) : "", a: s.a }; });
       var pos = null;
       if (dentro) {
         pos = righe.filter(function (r) { return r.kmh > Math.round(oggi); }).length;
@@ -1153,7 +1221,8 @@
         if (r.oggi) li.className = r.fuori ? "oggi fuori" : "oggi";
         // stessi colori dei livelli della banda: forte arancio, fortissima rosso, storica viola
         var col = r.kmh >= 130 ? "#7a3cf0" : r.kmh >= 100 ? "#eb4449" : r.kmh >= 70 ? "#f3a63f" : r.kmh >= 40 ? "#b9f24d" : "#9ff2ee";
-        li.innerHTML = '<span class="n"></span><span class="q"></span><span class="v"></span><span class="barra"><i></i></span>';
+        li.innerHTML = '<span class="n"></span>' + (r.a ? '<a class="q"></a>' : '<span class="q"></span>') + '<span class="v"></span><span class="barra"><i></i></span>';
+        if (r.a) { li.querySelector(".q").href = archivio(r.a); li.querySelector(".q").setAttribute("data-conta", "quanta-bora:classifica-" + r.a); }
         li.querySelector(".n").textContent = r.fuori ? "" : i + 1;
         li.querySelector(".q").textContent = r.q;
         if (r.nota) { var em = document.createElement("em"); em.textContent = " · " + r.nota; li.querySelector(".q").appendChild(em); }
@@ -1195,6 +1264,23 @@
       }, { threshold: 0.5 });
       cams.forEach(function (f) { vista.observe(f); });
     } else cams.forEach(monta);
+
+    /* ---------------- Lo sapevi? (21 dic 2026) ---------------- */
+    // una curiosità a caso dagli articoli; il tasto passa alla prossima (senza JavaScript resta la prima)
+    var fatti = [].slice.call(document.querySelectorAll("#fatti li")), fatto = 0;
+    function mostraFatto(n) { fatti.forEach(function (li, i) { li.hidden = i !== n; }); fatto = n; }
+    if (fatti.length > 1) {
+      mostraFatto(Math.floor(Math.random() * fatti.length));
+      $("altraCuriosita").hidden = false;
+      $("altraCuriosita").addEventListener("click", function () { mostraFatto((fatto + 1) % fatti.length); conta("quanta-bora:curiosita"); });
+    }
+    // clic sugli articoli (copertine e «Leggi») e sulle date della classifica
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("#capire a[data-art], #fatti a, [data-conta]");
+      if (!a) return;
+      if (a.hasAttribute("data-conta")) conta(a.getAttribute("data-conta"));
+      else conta("quanta-bora:articolo-" + (a.getAttribute("data-art") || a.parentNode.getAttribute("data-art")));
+    });
 
     /* ---------------- comandi ---------------- */
     // IT EN DE SL sono link: qui solo si ricorda la scelta (per /bora) e si conta il clic

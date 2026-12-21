@@ -59,7 +59,8 @@
         "q": "Che differenza c'è tra vento medio e raffica?",
         "a": "Il vento medio è la media di alcuni minuti, la raffica è il colpo più forte misurato su 3 secondi. Con la bora le raffiche possono arrivare a tre volte il vento medio."
       }
-    ]
+    ],
+    "curiosita": "La bora non soffia mai costante ma a colpi, che a Trieste si chiamano refoli. Misurata secondo per secondo, torna a ondate ogni 3-11 minuti."
   },
   "en": {
     "slug": "how-the-bora-works",
@@ -85,7 +86,8 @@
         "q": "What is the difference between wind speed and gusts?",
         "a": "Wind speed is the average over a few minutes, a gust is the strongest 3-second burst. In a Bora, gusts can reach three times the average speed."
       }
-    ]
+    ],
+    "curiosita": "The Bora never blows steadily: it comes in bursts, which Trieste calls refoli. Measured second by second, the gusts return in waves every 3 to 11 minutes."
   },
   "de": {
     "slug": "wie-funktioniert-die-bora",
@@ -111,7 +113,8 @@
         "q": "Was ist der Unterschied zwischen Mittelwind und Böe?",
         "a": "Der Mittelwind ist der Durchschnitt über einige Minuten, die Böe der stärkste Stoß über 3 Sekunden. Bei Bora können Böen das Dreifache des Mittelwinds erreichen."
       }
-    ]
+    ],
+    "curiosita": "Die Bora weht nie gleichmäßig, sondern in Stößen, die man in Triest refoli nennt. Sekundengenau gemessen kommen die Böen alle 3 bis 11 Minuten in Wellen zurück."
   },
   "sl": {
     "slug": "kako-deluje-burja",
@@ -137,6 +140,7 @@
         "q": "Kakšna je razlika med povprečno hitrostjo vetra in sunkom?",
         "a": "Povprečna hitrost je povprečje v nekaj minutah, sunek pa najmočnejši udar, merjen v 3 sekundah. Pri burji lahko sunki dosežejo trikratno povprečno hitrost."
       }
-    ]
+    ],
+    "curiosita": "Burja nikoli ne piha enakomerno, temveč v sunkih, ki jim v Trstu pravijo refoli. Če veter merimo iz sekunde v sekundo, se sunki vračajo v valovih vsakih 3 do 11 minut."
   }
 }

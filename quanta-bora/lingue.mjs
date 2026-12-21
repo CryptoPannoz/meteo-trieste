@@ -90,8 +90,11 @@ function colore(kmh) { return kmh >= 130 ? "#7a3cf0" : kmh >= 100 ? "#eb4449" : 
 function classifica(l) {
   return '<ol class="barre" id="classifica">' + STORICHE.map(function (s, i) {
     const nota = s.n ? "<em> · " + esc(tt(l, "n_" + s.n)) + "</em>" : "";
-    return '\n          <li><span class="n">' + (i + 1) + '</span><span class="q">' + esc(data(s.g, s.dal, l)) + nota +
-      '</span><span class="v">' + s.kmh + " km/h" + '</span><span class="barra"><i style="width:' +
+    // la data con foto e storia nell'archivio (s.a) è un link, come la scrive la pagina (archivio())
+    const q = s.a ? '<a class="q" href="/guida/quanta-bora/' + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + s.a +
+      '" data-conta="quanta-bora:classifica-' + s.a + '">' : '<span class="q">';
+    return '\n          <li><span class="n">' + (i + 1) + "</span>" + q + esc(data(s.g, s.dal, l)) + nota +
+      (s.a ? "</a>" : "</span>") + '<span class="v">' + s.kmh + " km/h" + '</span><span class="barra"><i style="width:' +
       Math.min(100, s.kmh / MAX_SCALA * 100).toFixed(1) + "%;background:" + colore(s.kmh) + '"></i></span></li>';
   }).join("") + "\n        </ol>";
 }
@@ -118,7 +121,7 @@ function comuni(html, l, descrizione) {
   html = una(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, function () { return jsonld(l, descrizione); }, "dati strutturati");
   html = una(html, /<ol class="barre" id="classifica">[\s\S]*?<\/ol>/, function () { return classifica(l); }, "classifica");
   // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)
-  html = una(html, /<ul class="altro" id="articoli">[\s\S]*?<\/ul>/, function () { return elenco(l); }, "articoli");
+  html = una(html, /<!-- articoli -->[\s\S]*?<!-- \/articoli -->/, function () { return elenco(l); }, "articoli");
   return html;
 }
 

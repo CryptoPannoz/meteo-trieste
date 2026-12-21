@@ -2,14 +2,38 @@
   "id": "chiara-scura",
   "immagine": "A long stone pier in Trieste on a windy winter day, the left half under a clear blue sky above a dark blue sea full of white caps, the right half under low grey clouds with slanting rain over a grey sea.",
   "fonti": [
-    { "titolo": "Bora, Enciclopedia Treccani", "url": "https://www.treccani.it/enciclopedia/bora/" },
-    { "titolo": "Bora (wind), Wikipedia", "url": "https://en.wikipedia.org/wiki/Bora_(wind)" },
-    { "titolo": "Bora (Wind), Wikipedia", "url": "https://de.wikipedia.org/wiki/Bora_(Wind)" },
-    { "titolo": "Burja, Wikipedija", "url": "https://sl.wikipedia.org/wiki/Burja" },
-    { "titolo": "Bora, EUMeTrain satellite manual", "url": "https://resources.eumetrain.org/satmanu/CMs/Bora/print.htm" },
-    { "titolo": "Poročilo o močni burji in sneženju 9. in 10. marca 2010, ARSO", "url": "https://meteo.arso.gov.si/uploads/probase/www/climate/text/sl/weather_events/burja-in-sneg_9-10mar10.pdf" },
-    { "titolo": "A. Bajić, Opterećenje građevinskih konstrukcija burom, Hrvatski meteorološki časopis 48/49 (2013/14), DHMZ", "url": "https://hrcak.srce.hr/file/197661" },
-    { "titolo": "Bora scura [/] poco dura, Paremio-rom (Universitat de Barcelona)", "url": "https://stel.ub.edu/paremio-rom/en/proverbs/bora-scura-poco-dura" }
+    {
+      "titolo": "Bora, Enciclopedia Treccani",
+      "url": "https://www.treccani.it/enciclopedia/bora/"
+    },
+    {
+      "titolo": "Bora (wind), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bora_(wind)"
+    },
+    {
+      "titolo": "Bora (Wind), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bora_(Wind)"
+    },
+    {
+      "titolo": "Burja, Wikipedija",
+      "url": "https://sl.wikipedia.org/wiki/Burja"
+    },
+    {
+      "titolo": "Bora, EUMeTrain satellite manual",
+      "url": "https://resources.eumetrain.org/satmanu/CMs/Bora/print.htm"
+    },
+    {
+      "titolo": "Poročilo o močni burji in sneženju 9. in 10. marca 2010, ARSO",
+      "url": "https://meteo.arso.gov.si/uploads/probase/www/climate/text/sl/weather_events/burja-in-sneg_9-10mar10.pdf"
+    },
+    {
+      "titolo": "A. Bajić, Opterećenje građevinskih konstrukcija burom, Hrvatski meteorološki časopis 48/49 (2013/14), DHMZ",
+      "url": "https://hrcak.srce.hr/file/197661"
+    },
+    {
+      "titolo": "Bora scura [/] poco dura, Paremio-rom (Universitat de Barcelona)",
+      "url": "https://stel.ub.edu/paremio-rom/en/proverbs/bora-scura-poco-dura"
+    }
   ],
   "it": {
     "slug": "bora-chiara-e-bora-scura",
@@ -19,10 +43,20 @@
     "sommario": "La bora chiara arriva con il sole e l'alta pressione, quella scura con nuvole, pioggia o neve. Come distinguerle e cosa cambia per chi è in città.",
     "corpo": "<p>A Trieste la bora non è sempre la stessa. Il vento è sempre freddo e da nord-est, ma il cielo cambia: con il sole si chiama <strong>bora chiara</strong>, con nuvole, pioggia o neve <strong>bora scura</strong>. La differenza dipende da dove stanno l'alta e la bassa pressione.</p><h2>Cos'è la bora chiara?</h2><p>È la bora del bel tempo, detta anche anticiclonica. Arriva quando un anticiclone sull'Europa centrale o nord-orientale spinge l'aria fredda oltre il Carso, verso il mare. Il cielo è sereno, l'aria è fredda e molto secca, e si vede lontano.</p><p>È anche il tipo più frequente. Dal molo si riconosce subito: mare blu scuro pieno di creste bianche, spruzzi strappati alle onde, nessuna nuvola sopra il Carso. Come fa l'aria a scendere dall'altopiano e perché arriva a refoli lo spiega l'articolo su <a href=\"{{art:come-funziona}}\">come funziona la bora</a>.</p><h2>Cos'è la bora scura?</h2><p>È la bora del brutto tempo, detta ciclonica. L'aria fredda arriva sempre da nord-est, ma sul Mediterraneo c'è una bassa pressione, sull'Adriatico o sul Tirreno, che porta aria umida. Le nuvole si ammassano sulle alture del Carso e scendono verso il mare con la pioggia o, d'inverno, con la neve.</p><p>Le nuvole sono basse e grigie, la pioggia arriva di traverso e si vede poco. Il mare resta agitato, ma prende il grigio del cielo.</p><h2>Quale delle due è più forte?</h2><p>Non c'è una regola sicura. La bora scura può essere violentissima: quella del 10 marzo 2010, 152 km/h al molo di Trieste, è arrivata con una bassa pressione che dal Mediterraneo saliva verso il nord Italia e l'alto Adriatico, sotto una fascia di nuvole che andava dall'Adriatico alle Alpi. In Croazia, il 23 dicembre 2003, presso il ponte di Maslenica è stata misurata una raffica di 226 km/h con una bassa pressione sul Tirreno.</p><p>Un vecchio detto raccolto a Trieste dice «bora scura poco dura». È un proverbio, non una misura: un episodio di bora di solito dura qualche giorno, e la durata cambia ogni volta.</p><h2>Cosa cambia per chi visita Trieste?</h2><p>Con la bora chiara la giornata è luminosa, ma il vento fa sentire molto più freddo di quanto dica il termometro. Servono cappello, guanti e una giacca che fermi il vento. Con il cielo limpido le foto del golfo vengono nitide: meglio scattarle lontano dal bordo del molo.</p><p>Con la bora scura la pioggia o la neve arrivano di traverso e l'ombrello non serve. Strade e scale bagnate diventano scivolose: conviene camminare con calma o scegliere un programma al coperto. Cosa vedere e come muoversi in sicurezza è spiegato in <a href=\"{{art:trieste-con-la-bora}}\">Trieste con la bora</a>.</p><h2>Come lo decide la nostra pagina?</h2><p>La <a href=\"{{live}}\">pagina della bora in diretta</a> dice se la bora di adesso è chiara o scura. Se la stazione sul molo ha misurato pioggia nell'ultima ora, o se le nuvole coprono il 70% del cielo o più, è scura. Se lo coprono per il 40% o meno, è chiara. In mezzo la pagina non lo dice.</p><p>La pioggia la misura la stazione sul molo, la copertura del cielo viene da un modello meteo. Quando fa freddo la pagina mostra anche la temperatura percepita, che con la bora è spesso parecchi gradi sotto quella dell'aria.</p>",
     "faq": [
-      { "q": "Che differenza c'è tra bora chiara e bora scura?", "a": "La bora chiara soffia con il cielo sereno e l'aria secca, quando c'è un anticiclone sull'Europa centrale o nord-orientale. La bora scura arriva con nuvole basse, pioggia o neve, quando sul Mediterraneo c'è una bassa pressione." },
-      { "q": "La bora scura è più forte di quella chiara?", "a": "Non sempre, non c'è una regola. La chiara è la più frequente, ma ci sono state bore scure fortissime, come quella del 10 marzo 2010: 152 km/h al molo di Trieste." },
-      { "q": "Con la bora scura può nevicare a Trieste?", "a": "Sì, d'inverno la bora scura può portare neve oltre alla pioggia. Con il vento la neve arriva di traverso e l'ombrello non serve." }
-    ]
+      {
+        "q": "Che differenza c'è tra bora chiara e bora scura?",
+        "a": "La bora chiara soffia con il cielo sereno e l'aria secca, quando c'è un anticiclone sull'Europa centrale o nord-orientale. La bora scura arriva con nuvole basse, pioggia o neve, quando sul Mediterraneo c'è una bassa pressione."
+      },
+      {
+        "q": "La bora scura è più forte di quella chiara?",
+        "a": "Non sempre, non c'è una regola. La chiara è la più frequente, ma ci sono state bore scure fortissime, come quella del 10 marzo 2010: 152 km/h al molo di Trieste."
+      },
+      {
+        "q": "Con la bora scura può nevicare a Trieste?",
+        "a": "Sì, d'inverno la bora scura può portare neve oltre alla pioggia. Con il vento la neve arriva di traverso e l'ombrello non serve."
+      }
+    ],
+    "curiosita": "Un vecchio detto triestino dice «bora scura poco dura». È un proverbio, non una misura: ogni bora dura a modo suo."
   },
   "en": {
     "slug": "light-and-dark-bora-trieste",
@@ -32,10 +66,20 @@
     "sommario": "The light Bora blows under clear skies and high pressure, the dark Bora with cloud, rain or snow. How to tell them apart and what changes for visitors.",
     "corpo": "<p>The Bora in Trieste is not always the same wind. It is always cold and from the north-east, but the sky makes the difference: with sunshine it's a <strong>light Bora</strong> (<em>bora chiara</em>), with cloud, rain or snow a <strong>dark Bora</strong> (<em>bora scura</em>). Which one you get depends on where the high and low pressure sit.</p><h2>What is the light Bora?</h2><p>It's the fair-weather Bora, also called anticyclonic. It blows when high pressure over central or north-eastern Europe pushes cold air over the Karst plateau and down to the sea. The sky is clear, the air is cold and very dry, and you can see a long way.</p><p>It's also the more common type. From the waterfront it's easy to spot: a dark blue sea full of white caps, spray torn off the waves, not a cloud over the Karst. Why the air drops off the plateau and arrives in gusts is explained in <a href=\"{{art:come-funziona}}\">how the Bora works</a>.</p><h2>What is the dark Bora?</h2><p>It's the bad-weather Bora, also called cyclonic. The cold air still comes from the north-east, but a low over the Mediterranean, on the Adriatic or the Tyrrhenian Sea, brings in moist air. Clouds pile up on the Karst hills and roll down to the sea with rain or, in winter, snow.</p><p>The cloud is low and grey, rain blows sideways and visibility drops. The sea is still rough, but it turns as grey as the sky.</p><h2>Which one is stronger?</h2><p>There's no fixed rule. A dark Bora can be extremely violent: the one on 10 March 2010, 152 km/h on the Trieste pier, came with a Mediterranean low moving towards northern Italy and the northern Adriatic, under a band of cloud stretching from the Adriatic to the Alps. In Croatia, on 23 December 2003, a 226 km/h gust was measured at the Maslenica bridge with a low over the Tyrrhenian Sea.</p><p>An old saying recorded in Trieste goes <em>bora scura poco dura</em>, a dark Bora doesn't last. It's a proverb, not a measurement: a Bora episode usually lasts a few days, and the length is different every time.</p><h2>What does it mean for visitors?</h2><p>A light Bora gives you a bright day, but the wind makes it feel much colder than the thermometer says. Bring a hat, gloves and a windproof jacket. Under a clear sky your photos of the gulf come out sharp; take them well back from the edge of the pier.</p><p>With a dark Bora, rain or snow comes in sideways and an umbrella is useless. Wet streets and steps get slippery, so walk slowly or plan something indoors. What to see and how to get around safely is in <a href=\"{{art:trieste-con-la-bora}}\">Trieste in the Bora</a>.</p><h2>How does our live page decide?</h2><p>Our <a href=\"{{live}}\">live Bora page</a> tells you whether the Bora blowing now is light or dark. If the station on the pier has measured rain in the last hour, or clouds cover 70% of the sky or more, it's dark. If they cover 40% or less, it's light. In between, the page doesn't say.</p><p>Rain is measured by the station on the pier, cloud cover comes from a weather model. When it's cold the page also shows the wind chill, which in a Bora is often several degrees below the air temperature.</p>",
     "faq": [
-      { "q": "What is the difference between bora chiara and bora scura?", "a": "The bora chiara (light Bora) blows under clear skies with dry air, when high pressure sits over central or north-eastern Europe. The bora scura (dark Bora) comes with low cloud, rain or snow, when there is a low over the Mediterranean." },
-      { "q": "Is the dark Bora stronger than the light Bora?", "a": "Not always, there's no rule. The light Bora is more common, but some dark Bora storms have been very strong, like the one on 10 March 2010: 152 km/h on the Trieste pier." },
-      { "q": "Does it snow in Trieste with the Bora?", "a": "It can. In winter a dark Bora sometimes brings snow as well as rain, and the wind drives it sideways through the streets." }
-    ]
+      {
+        "q": "What is the difference between bora chiara and bora scura?",
+        "a": "The bora chiara (light Bora) blows under clear skies with dry air, when high pressure sits over central or north-eastern Europe. The bora scura (dark Bora) comes with low cloud, rain or snow, when there is a low over the Mediterranean."
+      },
+      {
+        "q": "Is the dark Bora stronger than the light Bora?",
+        "a": "Not always, there's no rule. The light Bora is more common, but some dark Bora storms have been very strong, like the one on 10 March 2010: 152 km/h on the Trieste pier."
+      },
+      {
+        "q": "Does it snow in Trieste with the Bora?",
+        "a": "It can. In winter a dark Bora sometimes brings snow as well as rain, and the wind drives it sideways through the streets."
+      }
+    ],
+    "curiosita": "An old Trieste saying goes «bora scura poco dura», a dark Bora doesn't last. It's a proverb, not a measurement: every Bora lasts as long as it likes."
   },
   "de": {
     "slug": "helle-und-dunkle-bora",
@@ -45,10 +89,20 @@
     "sommario": "Die helle Bora weht bei klarem Himmel und Hochdruck, die dunkle bei Wolken, Regen oder Schnee. Wie man sie unterscheidet und was sich für Besucher ändert.",
     "corpo": "<p>Die Bora ist nicht immer gleich. Sie ist immer kalt und kommt aus Nordosten, aber der Himmel macht den Unterschied: Bei Sonne heißt sie <strong>helle Bora</strong> (<em>bora chiara</em>), bei Wolken, Regen oder Schnee <strong>dunkle Bora</strong> (<em>bora scura</em>). Welche es wird, hängt davon ab, wo Hoch und Tief liegen. Das gilt in Triest genauso wie auf dem slowenischen Karst und an der kroatischen Küste.</p><h2>Was ist die helle Bora?</h2><p>Es ist die Schönwetter-Bora, auch antizyklonale Bora genannt. Sie weht, wenn ein Hoch über Mittel- oder Nordosteuropa kalte Luft über den Karst zum Meer drückt. Der Himmel ist klar, die Luft kalt und sehr trocken, die Sicht reicht weit.</p><p>Sie ist auch die häufigere der beiden. Am Hafen erkennt man sie sofort: dunkelblaues Meer voller weißer Schaumkronen, Gischt, die von den Wellen gerissen wird, keine Wolke über dem Karst. Warum die Luft von der Hochfläche herabstürzt und in Böen ankommt, steht im Artikel <a href=\"{{art:come-funziona}}\">Wie die Bora funktioniert</a>.</p><h2>Was ist die dunkle Bora?</h2><p>Es ist die Schlechtwetter-Bora, auch zyklonale Bora genannt. Die kalte Luft kommt weiter aus Nordosten, aber über dem Mittelmeer liegt ein Tief, über der Adria oder dem Tyrrhenischen Meer, und bringt feuchte Luft. Die Wolken stauen sich auf den Hügeln des Karsts und ziehen mit Regen oder, im Winter, mit Schnee zum Meer hinunter.</p><p>Die Wolken hängen tief und grau, der Regen kommt von der Seite, die Sicht wird schlecht. Das Meer bleibt aufgewühlt, wird aber so grau wie der Himmel.</p><h2>Welche ist stärker?</h2><p>Eine feste Regel gibt es nicht. Auch die dunkle Bora kann sehr heftig sein: Am 10. März 2010 erreichte sie an der Mole von Triest 152 km/h, mit einem Tief, das vom Mittelmeer nach Norditalien und zur nördlichen Adria zog, und einem Wolkenband von der Adria bis zu den Alpen. In Kroatien wurde am 23. Dezember 2003 an der Maslenica-Brücke eine Böe von 226 km/h gemessen, bei einem Tief über dem Tyrrhenischen Meer.</p><p>Ein alter Spruch aus Triest lautet <em>bora scura poco dura</em>, dunkle Bora dauert nicht lange. Das ist ein Sprichwort, keine Messung: Eine Bora dauert meist einige Tage, und die Dauer ist jedes Mal anders.</p><h2>Was heißt das für Besucher?</h2><p>Bei heller Bora ist der Tag hell, aber der Wind lässt es viel kälter wirken, als das Thermometer zeigt. Mütze, Handschuhe und eine winddichte Jacke helfen. Bei klarem Himmel werden Fotos vom Golf scharf; machen Sie sie mit Abstand zum Rand der Mole.</p><p>Bei dunkler Bora kommen Regen oder Schnee von der Seite, ein Schirm nützt nichts. Nasse Straßen und Treppen werden rutschig, also langsam gehen oder etwas drinnen planen. Was man sehen kann und wie man sich sicher bewegt, steht in <a href=\"{{art:trieste-con-la-bora}}\">Triest bei Bora</a>.</p><h2>Wie entscheidet unsere Live-Seite?</h2><p>Unsere <a href=\"{{live}}\">Live-Seite zur Bora</a> zeigt, ob die Bora gerade hell oder dunkel ist. Hat die Station auf der Mole in der letzten Stunde Regen gemessen oder ist der Himmel zu 70 % oder mehr bedeckt, ist sie dunkel. Bei 40 % oder weniger ist sie hell. Dazwischen sagt die Seite nichts.</p><p>Den Regen misst die Station auf der Mole, die Bewölkung kommt aus einem Wettermodell. Bei Kälte zeigt die Seite auch die gefühlte Temperatur, die bei Bora oft mehrere Grad unter der Lufttemperatur liegt.</p>",
     "faq": [
-      { "q": "Was ist der Unterschied zwischen heller und dunkler Bora?", "a": "Die helle Bora (bora chiara) weht bei klarem Himmel und trockener Luft, wenn ein Hoch über Mittel- oder Nordosteuropa liegt. Die dunkle Bora (bora scura) kommt mit tiefen Wolken, Regen oder Schnee, wenn über dem Mittelmeer ein Tief liegt." },
-      { "q": "Ist die dunkle Bora stärker als die helle?", "a": "Nicht immer, eine Regel gibt es nicht. Die helle Bora ist häufiger, aber auch die dunkle kann sehr stark sein, etwa am 10. März 2010 mit 152 km/h an der Mole von Triest." },
-      { "q": "Schneit es in Triest bei Bora?", "a": "Das kann vorkommen. Im Winter bringt die dunkle Bora manchmal Schnee statt Regen, und der Wind treibt ihn von der Seite durch die Straßen." }
-    ]
+      {
+        "q": "Was ist der Unterschied zwischen heller und dunkler Bora?",
+        "a": "Die helle Bora (bora chiara) weht bei klarem Himmel und trockener Luft, wenn ein Hoch über Mittel- oder Nordosteuropa liegt. Die dunkle Bora (bora scura) kommt mit tiefen Wolken, Regen oder Schnee, wenn über dem Mittelmeer ein Tief liegt."
+      },
+      {
+        "q": "Ist die dunkle Bora stärker als die helle?",
+        "a": "Nicht immer, eine Regel gibt es nicht. Die helle Bora ist häufiger, aber auch die dunkle kann sehr stark sein, etwa am 10. März 2010 mit 152 km/h an der Mole von Triest."
+      },
+      {
+        "q": "Schneit es in Triest bei Bora?",
+        "a": "Das kann vorkommen. Im Winter bringt die dunkle Bora manchmal Schnee statt Regen, und der Wind treibt ihn von der Seite durch die Straßen."
+      }
+    ],
+    "curiosita": "Ein alter Spruch aus Triest lautet «bora scura poco dura», dunkle Bora dauert nicht lange. Das ist ein Sprichwort, keine Messung: jede Bora dauert, so lange sie will."
   },
   "sl": {
     "slug": "jasna-in-temna-burja",
@@ -58,9 +112,19 @@
     "sommario": "Jasna burja piha ob jasnem nebu in visokem zračnem pritisku, temna z oblaki, dežjem ali snegom. Kako ju ločite in kaj se spremeni za obiskovalce.",
     "corpo": "<p>Burja ni vedno enaka. Vedno je mrzla in piha s severovzhoda, razliko pa naredi nebo: ob soncu je to <strong>jasna burja</strong> (v Trstu <em>bora chiara</em>), ob oblakih, dežju ali snegu <strong>temna burja</strong> (<em>bora scura</em>). Katera bo, je odvisno od tega, kje sta območji visokega in nizkega zračnega pritiska. To velja v Trstu enako kot na Krasu in v Vipavski dolini.</p><h2>Kaj je jasna burja?</h2><p>Je burja lepega vremena, imenovana tudi anticiklonalna. Piha, ko območje visokega zračnega pritiska nad srednjo ali severovzhodno Evropo potiska mrzel zrak čez Kras proti morju. Nebo je jasno, zrak mrzel in zelo suh, vidi se daleč.</p><p>Je tudi pogostejša. S pomola jo prepoznate takoj: temno modro morje z belimi penami na valovih, pršec, ki ga veter trga z valov, nad Krasom pa niti enega oblaka. Zakaj se zrak spušča s planote in zakaj piha v sunkih, pojasnjuje članek <a href=\"{{art:come-funziona}}\">kako deluje burja</a>.</p><h2>Kaj je temna burja?</h2><p>Je burja slabega vremena, imenovana tudi ciklonalna. Mrzel zrak še vedno priteka s severovzhoda, nad Sredozemljem pa je območje nizkega zračnega pritiska, nad Jadranom ali Tirenskim morjem, ki prinaša vlažen zrak. Oblaki se kopičijo na kraških vzpetinah in se z dežjem ali pozimi s snegom spuščajo proti morju.</p><p>Oblaki so nizki in sivi, dež pada postrani, vidljivost je slaba. Morje ostane razburkano, a postane sivo kot nebo.</p><h2>Katera je močnejša?</h2><p>Trdnega pravila ni. Tudi temna burja je lahko zelo silovita: 10. marca 2010 je na tržaškem pomolu dosegla 152 km/h, ko se je ciklon s Sredozemlja pomikal proti severni Italiji in severnemu Jadranu, pas oblakov pa se je raztezal od Jadrana do Alp. ARSO je takrat najmočnejši veter v Sloveniji izmeril v Vipavski dolini, sunek 133 km/h v Dolenjah. Na Hrvaškem so 23. decembra 2003 ob mostu Maslenica izmerili sunek 226 km/h, ob ciklonu nad Tirenskim morjem.</p><p>Star tržaški rek pravi <em>bora scura poco dura</em>, temna burja ne traja dolgo. To je pregovor, ne meritev: burja običajno piha nekaj dni, trajanje pa je vsakič drugačno.</p><h2>Kaj to pomeni za obiskovalce?</h2><p>Ob jasni burji je dan svetel, a zaradi vetra se zdi veliko hladneje, kot kaže termometer. Prav pridejo kapa, rokavice in jakna, ki ne prepušča vetra. Ob jasnem nebu so fotografije zaliva ostre; delajte jih stran od roba pomola.</p><p>Ob temni burji dež ali sneg pada postrani in dežnik ne pomaga. Mokre ulice in stopnice so spolzke, zato hodite počasi ali izberite kaj pod streho. Kaj si ogledati in kako se varno premikati, piše v članku <a href=\"{{art:trieste-con-la-bora}}\">Trst z burjo</a>.</p><h2>Kako se odloči naša stran?</h2><p>Naša <a href=\"{{live}}\">stran z burjo v živo</a> pove, ali je trenutna burja jasna ali temna. Če je postaja na pomolu v zadnji uri izmerila dež ali če oblaki pokrivajo 70 % neba ali več, je temna. Če ga pokrivajo 40 % ali manj, je jasna. Vmes stran ne pove ničesar.</p><p>Dež meri postaja na pomolu, oblačnost pa izračuna vremenski model. Ko je mraz, stran pokaže tudi občuteno temperaturo, ki je ob burji pogosto nekaj stopinj nižja od temperature zraka.</p>",
     "faq": [
-      { "q": "Kakšna je razlika med jasno in temno burjo?", "a": "Jasna burja piha ob jasnem nebu in suhem zraku, ko je nad srednjo ali severovzhodno Evropo območje visokega zračnega pritiska. Temna burja prinese nizke oblake, dež ali sneg, ko je nad Sredozemljem območje nizkega zračnega pritiska." },
-      { "q": "Ali je temna burja močnejša od jasne?", "a": "Ne vedno, pravila ni. Jasna burja je pogostejša, a tudi temna je lahko zelo močna, kot 10. marca 2010, ko je na tržaškem pomolu dosegla 152 km/h." },
-      { "q": "Ali ob burji v Trstu sneži?", "a": "Lahko. Pozimi temna burja včasih prinese sneg namesto dežja, veter pa ga nosi postrani po ulicah." }
-    ]
+      {
+        "q": "Kakšna je razlika med jasno in temno burjo?",
+        "a": "Jasna burja piha ob jasnem nebu in suhem zraku, ko je nad srednjo ali severovzhodno Evropo območje visokega zračnega pritiska. Temna burja prinese nizke oblake, dež ali sneg, ko je nad Sredozemljem območje nizkega zračnega pritiska."
+      },
+      {
+        "q": "Ali je temna burja močnejša od jasne?",
+        "a": "Ne vedno, pravila ni. Jasna burja je pogostejša, a tudi temna je lahko zelo močna, kot 10. marca 2010, ko je na tržaškem pomolu dosegla 152 km/h."
+      },
+      {
+        "q": "Ali ob burji v Trstu sneži?",
+        "a": "Lahko. Pozimi temna burja včasih prinese sneg namesto dežja, veter pa ga nosi postrani po ulicah."
+      }
+    ],
+    "curiosita": "Star tržaški rek pravi »bora scura poco dura«, temna burja ne traja dolgo. To je pregovor, ne meritev: vsaka burja traja po svoje."
   }
 }

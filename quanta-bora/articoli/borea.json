@@ -59,7 +59,9 @@
         "q": "Chi era Orizia?",
         "a": "Orizia era una principessa di Atene, figlia del re Eretteo. Borea la rapì sulle rive del fiume Ilisso e la portò in Tracia, dove ebbero quattro figli."
       }
-    ]
+    ],
+    "curiosita": "Nel 480 a.C. gli Ateniesi pregarono Borea, il vento del nord, di fermare la flotta persiana. Arrivò una tempesta di tre giorni, e gli dedicarono un santuario.",
+    "breve": "Borea, il dio del vento del nord"
   },
   "en": {
     "slug": "boreas-greek-god-north-wind",
@@ -85,7 +87,9 @@
         "q": "Who was Oreithyia?",
         "a": "Oreithyia was a princess of Athens, daughter of King Erechtheus. Boreas carried her off from the banks of the Ilissos to Thrace, and they had four children."
       }
-    ]
+    ],
+    "curiosita": "In 480 BC the Athenians prayed to Boreas, the north wind, to stop the Persian fleet. A three-day storm came, and they built him a shrine.",
+    "breve": "Boreas, god of the north wind"
   },
   "de": {
     "slug": "boreas-gott-des-nordwinds",
@@ -111,7 +115,9 @@
         "q": "Wer war Oreithyia?",
         "a": "Oreithyia war eine Prinzessin aus Athen, die Tochter des Königs Erechtheus. Boreas raubte sie am Ufer des Ilissos und brachte sie nach Thrakien."
       }
-    ]
+    ],
+    "curiosita": "480 v. Chr. baten die Athener Boreas, den Nordwind, die persische Flotte aufzuhalten. Es kam ein Sturm von drei Tagen, und sie weihten ihm ein Heiligtum.",
+    "breve": "Boreas, Gott des Nordwinds"
   },
   "sl": {
     "slug": "borej-bog-severnega-vetra",
@@ -137,6 +143,8 @@
         "q": "Kdo je bila Oritija?",
         "a": "Oritija je bila atenska princesa, hči kralja Erehteja. Borej jo je ugrabil ob reki Ilisos in jo odnesel v Trakijo."
       }
-    ]
+    ],
+    "curiosita": "Leta 480 pr. n. št. so Atenci prosili Boreja, severni veter, naj ustavi perzijsko ladjevje. Prišel je tridnevni vihar in posvetili so mu svetišče.",
+    "breve": "Borej, bog severnega vetra"
   }
 }

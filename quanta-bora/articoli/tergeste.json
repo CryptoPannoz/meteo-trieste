@@ -59,7 +59,8 @@
         "q": "Qual è la bora più forte mai misurata a Trieste?",
         "a": "Nella serie ufficiale della stazione ARPA FVG-OSMER sul molo il record è di 168 km/h, l'11 febbraio 2012. Nel 1954 un altro anemometro segnò 171 km/h prima di rompersi, ma quel valore è incerto."
       }
-    ]
+    ],
+    "curiosita": "Fino a metà Novecento, nei giorni di bora forte, nelle strade di Trieste si tendevano corde a cui aggrapparsi. Si vedono in un documentario del 1952-53."
   },
   "en": {
     "slug": "tergeste-roman-trieste-name-bora",
@@ -85,7 +86,8 @@
         "q": "What is the strongest Bora ever recorded in Trieste?",
         "a": "In the official series of the ARPA FVG-OSMER station on the pier, the record is 168 km/h on 11 February 2012. In 1954 another anemometer showed 171 km/h before it broke, but that figure is uncertain."
       }
-    ]
+    ],
+    "curiosita": "Until the mid-twentieth century, on days of strong Bora, ropes were stretched along Trieste's streets for people to hold on to. You can see them in a 1952-53 documentary."
   },
   "de": {
     "slug": "tergeste-roemisches-triest-name-bora",
@@ -111,7 +113,8 @@
         "q": "Was war die stärkste Bora in Triest?",
         "a": "In der offiziellen Messreihe der Station ARPA FVG-OSMER auf der Mole liegt der Rekord bei 168 km/h, am 11. Februar 2012. 1954 zeigte ein anderer Windmesser 171 km/h, bevor er kaputtging, doch dieser Wert ist unsicher."
       }
-    ]
+    ],
+    "curiosita": "Bis Mitte des 20. Jahrhunderts spannte man in Triest bei starker Bora Seile durch die Straßen, an denen man sich festhalten konnte. Zu sehen sind sie in einem Dokumentarfilm von 1952-53."
   },
   "sl": {
     "slug": "tergeste-rimski-trst-ime-burja",
@@ -137,6 +140,7 @@
         "q": "Kakšen je rekord burje v Trstu?",
         "a": "V uradni merilni vrsti postaje ARPA FVG-OSMER na pomolu je rekord 168 km/h, 11. februarja 2012. Leta 1954 je drug vetromer pokazal 171 km/h, preden se je pokvaril, vendar je ta vrednost negotova."
       }
-    ]
+    ],
+    "curiosita": "Do sredine 20. stoletja so ob močni burji po tržaških ulicah napeli vrvi, da so se ljudje lahko držali zanje. Vidijo se v dokumentarnem filmu iz let 1952-53."
   }
 }

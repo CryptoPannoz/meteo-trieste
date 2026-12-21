@@ -59,7 +59,8 @@
         "q": "Perché per la bora si guarda la pressione di Maribor?",
         "a": "Maribor sta dietro le montagne, Trieste sul mare. Se la pressione a Maribor supera di qualche ettopascal quella di Trieste, l'aria fredda spinge verso il golfo: sul sito il segnale si accende sopra 3,5 hPa."
       }
-    ]
+    ],
+    "curiosita": "Per capire se arriva la bora, a Trieste si guarda la pressione a Maribor, oltre le montagne: Maribor meno Trieste è la spinta che manda l'aria fredda verso il mare."
   },
   "en": {
     "slug": "where-the-bora-comes-from",
@@ -85,7 +86,8 @@
         "q": "Why check the pressure in Maribor to forecast the Bora?",
         "a": "Maribor is behind the mountains, Trieste is on the sea. When the pressure in Maribor is a few hectopascals higher, cold air pushes towards the gulf: on this site the signal comes on above 3.5 hPa."
       }
-    ]
+    ],
+    "curiosita": "To know whether the Bora is coming, Trieste watches the air pressure in Maribor, beyond the mountains: Maribor minus Trieste is the push that sends the cold air down to the sea."
   },
   "de": {
     "slug": "wo-entsteht-die-bora",
@@ -111,7 +113,8 @@
         "q": "Warum schaut man für die Bora auf den Luftdruck in Maribor?",
         "a": "Maribor liegt hinter den Bergen, Triest am Meer. Ist der Druck in Maribor einige Hektopascal höher, drückt kalte Luft zum Golf: Auf ventotrieste.info schaltet das Signal ab 3,5 hPa ein."
       }
-    ]
+    ],
+    "curiosita": "Ob die Bora kommt, liest man in Triest am Luftdruck in Maribor ab, hinter den Bergen: Maribor minus Triest ist der Schub, der die kalte Luft zum Meer treibt."
   },
   "sl": {
     "slug": "kje-nastane-burja",
@@ -137,6 +140,7 @@
         "q": "Zakaj za napoved burje gledamo tlak v Mariboru?",
         "a": "Maribor je za gorami, Trst ob morju. Ko je tlak v Mariboru nekaj hektopaskalov višji, hladen zrak pritiska proti zalivu: na ventotrieste.info se signal vklopi nad 3,5 hPa."
       }
-    ]
+    ],
+    "curiosita": "Ali bo zapihala burja, v Trstu preverijo po zračnem tlaku v Mariboru, za gorami: razlika Maribor minus Trst je potisk, ki hladni zrak žene proti morju."
   }
 }

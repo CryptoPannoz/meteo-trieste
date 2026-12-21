@@ -59,7 +59,8 @@
         "q": "Cos'è il borin a Trieste?",
         "a": "È la bora debole, il diminutivo di bora (in italiano borino). Sul sito parliamo di borin quando le raffiche restano sotto i 40 km/h."
       }
-    ]
+    ],
+    "curiosita": "Nel greco di oggi bóra vuol dire acquazzone improvviso: la parola è tornata in Grecia dal veneto."
   },
   "en": {
     "slug": "bora-wind-name-origin",
@@ -85,7 +86,8 @@
         "q": "What is a borin?",
         "a": "A borin is a light Bora, the diminutive of bora. On this site it means gusts below 40 km/h."
       }
-    ]
+    ],
+    "curiosita": "In modern Greek bóra means a sudden downpour: the word travelled back to Greece from Venetian."
   },
   "de": {
     "slug": "bora-herkunft-des-namens",
@@ -111,7 +113,8 @@
         "q": "Was ist ein Borin?",
         "a": "Der Borin ist eine schwache Bora, die Verkleinerungsform von bora. Auf dieser Seite sprechen wir vom Borin bei Böen unter 40 km/h."
       }
-    ]
+    ],
+    "curiosita": "Im heutigen Griechisch heißt bóra plötzlicher Regenguss: das Wort ist aus dem Venezianischen nach Griechenland zurückgekehrt."
   },
   "sl": {
     "slug": "izvor-besede-burja",
@@ -137,6 +140,7 @@
         "q": "Kaj je borin?",
         "a": "Borin je šibka burja, pomanjševalnica besede bora. Na naši strani tako imenujemo burjo s sunki pod 40 km/h."
       }
-    ]
+    ],
+    "curiosita": "V sodobni grščini bóra pomeni nenaden naliv: beseda se je v Grčijo vrnila iz beneščine."
   }
 }
