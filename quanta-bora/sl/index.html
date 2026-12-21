@@ -73,6 +73,9 @@
   {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/sl/","url":"https://ventotrieste.info/quanta-bora/sl/","name":"Koliko burje piha v Trstu zdaj?","description":"Koliko burje piha v Trstu zdaj: sunki v km/h s pomola vsakih 15 minut, današnji graf, lestvica velikih burij, spletne kamere v živo in nasveti ob močni burji.","inLanguage":"sl","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Burja","sameAs":"https://sl.wikipedia.org/wiki/Burja"},"spatialCoverage":{"@type":"Place","name":"Trst","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Burja zdaj","item":"https://ventotrieste.info/quanta-bora/sl/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kaj je burja?","acceptedAnswer":{"@type":"Answer","text":"Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo refoli. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo borin."}},{"@type":"Question","name":"Kako močna je lahko burja v Trstu?","acceptedAnswer":{"@type":"Answer","text":"Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010."}},{"@type":"Question","name":"Kako veste, koliko burje piha?","acceptedAnswer":{"@type":"Answer","text":"Vsakih 15 minut preberemo tržaško postajo na pomolu. Če veter piha s severovzhoda, med 20° in 100°, je burja; če piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska."}},{"@type":"Question","name":"Kaj storiti ob močni burji?","acceptedAnswer":{"@type":"Answer","text":"Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom."}}]}]}
   </script>
   <style>
+    /* Seconda veste (21 dic 2026, Alberto: "UX migliore, non troppo vibe codato"): via il logo in filigrana,
+       le pillole, il maiuscoletto, le card di ogni sezione e i riquadri con le icone. Restano il colore
+       del livello nella banda (è il dato) e la scala dei colori del vento. Sezioni separate da una riga. */
     :root {
       --bg: #07090c; --surface: #10151a; --surface-2: #171e25; --line: #26313a;
       --ink: #f4f7f8; --label: #a3aeb6; --accent: #f0f43c; --accent-ink: #090b0d; --link: #f0f43c; --focus: #f0f43c;
@@ -81,22 +84,22 @@
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
-        --bg: #eef2f3; --surface: #ffffff; --surface-2: #eef3f5; --line: #d3dcdf;
+        --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
         --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
-        --grigio-barra: #c4cfd4; color-scheme: light;
+        --grigio-barra: #b7c3c9; color-scheme: light;
       }
     }
     :root[data-theme="light"] {
-      --bg: #eef2f3; --surface: #ffffff; --surface-2: #eef3f5; --line: #d3dcdf;
+      --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
       --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
-      --grigio-barra: #c4cfd4; color-scheme: light;
+      --grigio-barra: #b7c3c9; color-scheme: light;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased; }
-    a { color: var(--link); font-weight: 700; }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+    a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
     button { font-family: inherit; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -104,89 +107,81 @@
     /* ---------- testata con il logo ---------- */
     .testata { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0 12px; }
     .marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px; }
-    .marchio svg { width: 38px; height: 38px; flex: none; border-radius: 9px; }
+    .marchio svg { width: 36px; height: 36px; flex: none; border-radius: 8px; }
     .marchio b { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
-    .marchio small { display: block; color: var(--label); font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+    .marchio small { display: block; color: var(--label); font-size: .78rem; font-weight: 700; margin-top: 1px; }
     .comandi { display: flex; gap: 6px; align-items: center; }
-    .lingue { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .lingue { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
     .lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 800 .76rem Manrope, sans-serif;
       min-width: 34px; min-height: 40px; padding: 0 6px; cursor: pointer; }
     .lingue a { display: inline-grid; place-items: center; text-decoration: none; }
+    .lingue a + a { border-left: 1px solid var(--line); }
     .lingue a[aria-current="page"] { background: var(--ink); color: var(--bg); }
     /* telefoni stretti: con quattro lingue il motto sotto il logo andava a capo */
     @media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } .marchio small { white-space: nowrap; } }
-    .tema { border: 1px solid var(--line); border-radius: 999px; display: inline-grid; place-items: center; min-width: 40px; }
+    .tema { border: 1px solid var(--line); border-radius: 6px; display: inline-grid; place-items: center; min-width: 40px; }
     .tema svg { width: 18px; height: 18px; }
 
-    /* ---------- la banda ---------- */
-    .banda { --b: #2a3138; --t: #dfe5e8; --s: rgba(223,229,232,.75); --p: rgba(0,0,0,.16);
-      background: var(--b); color: var(--t); border-radius: 22px 22px 0 0; padding: 16px 16px 14px; position: relative; overflow: hidden; isolation: isolate; }
-    .banda::before { content: ""; position: absolute; right: -40px; top: -18px; width: 230px; height: 230px; z-index: -1; opacity: .13;
-      background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 90 360 330'%3E%3Cpath d='M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2' fill='none' stroke='%23000' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-    .banda[data-livello="storica"]::before, .banda[data-livello="niente"]::before, .banda[data-livello="calma"]::before,
-    .banda[data-livello="vecchio"]::before, .banda[data-livello="attesa"]::before { filter: invert(1); opacity: .09; }
-    .banda[data-livello="calma"], .banda[data-livello="niente"] { --b: #1f3440; --t: #f4f7f8; --s: rgba(244,247,248,.8); --p: rgba(255,255,255,.1); }
-    .banda[data-livello="borin"]  { --b: #9ff2ee; --t: #08262a; --s: rgba(8,38,42,.78); }
-    .banda[data-livello="bora"]   { --b: #b9f24d; --t: #142106; --s: rgba(20,33,6,.78); }
-    .banda[data-livello="forte"]  { --b: #f3a63f; --t: #2a1300; --s: rgba(42,19,0,.8); }
-    .banda[data-livello="fortissima"] { --b: #eb4449; --t: #1d0001; --s: rgba(29,0,1,.8); }
-    .banda[data-livello="storica"] { --b: #6f2fe0; --t: #ffffff; --s: rgba(255,255,255,.86); --p: rgba(255,255,255,.13); }
-    .banda[data-livello="vecchio"], .banda[data-livello="attesa"] { --p: rgba(255,255,255,.08); }
-    :root[data-theme="light"] .banda[data-livello="calma"], :root[data-theme="light"] .banda[data-livello="niente"] { --b: #d7e6ec; --t: #12303b; --s: rgba(18,48,59,.8); --p: rgba(0,0,0,.06); }
-    :root[data-theme="light"] .banda[data-livello="vecchio"], :root[data-theme="light"] .banda[data-livello="attesa"] { --b: #dde3e6; --t: #33424b; --s: rgba(51,66,75,.8); --p: rgba(0,0,0,.06); }
-    :root[data-theme="light"] .banda[data-livello="calma"]::before, :root[data-theme="light"] .banda[data-livello="niente"]::before,
-    :root[data-theme="light"] .banda[data-livello="vecchio"]::before, :root[data-theme="light"] .banda[data-livello="attesa"]::before { filter: none; }
+    /* ---------- la banda: il colore è il livello della bora ---------- */
+    .banda { --b: #2a3138; --t: #dfe5e8; --s: rgba(223,229,232,.78); --p: rgba(0,0,0,.18);
+      background: var(--b); color: var(--t); border-radius: 12px 12px 0 0; padding: 16px 16px 14px; }
+    .banda[data-livello="calma"], .banda[data-livello="niente"] { --b: #1f3440; --t: #f4f7f8; --s: rgba(244,247,248,.8); --p: rgba(255,255,255,.14); }
+    .banda[data-livello="borin"]  { --b: #9ff2ee; --t: #08262a; --s: rgba(8,38,42,.8); }
+    .banda[data-livello="bora"]   { --b: #b9f24d; --t: #142106; --s: rgba(20,33,6,.8); }
+    .banda[data-livello="forte"]  { --b: #f3a63f; --t: #2a1300; --s: rgba(42,19,0,.82); }
+    .banda[data-livello="fortissima"] { --b: #eb4449; --t: #1d0001; --s: rgba(29,0,1,.82); }
+    .banda[data-livello="storica"] { --b: #6f2fe0; --t: #ffffff; --s: rgba(255,255,255,.86); --p: rgba(255,255,255,.16); }
+    .banda[data-livello="vecchio"], .banda[data-livello="attesa"] { --p: rgba(255,255,255,.12); }
+    :root[data-theme="light"] .banda[data-livello="calma"], :root[data-theme="light"] .banda[data-livello="niente"] { --b: #d7e6ec; --t: #12303b; --s: rgba(18,48,59,.82); --p: rgba(0,0,0,.1); }
+    :root[data-theme="light"] .banda[data-livello="vecchio"], :root[data-theme="light"] .banda[data-livello="attesa"] { --b: #dde3e6; --t: #33424b; --s: rgba(51,66,75,.82); --p: rgba(0,0,0,.1); }
     @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) .banda[data-livello="calma"], :root:not([data-theme="dark"]) .banda[data-livello="niente"] { --b: #d7e6ec; --t: #12303b; --s: rgba(18,48,59,.8); --p: rgba(0,0,0,.06); }
-      :root:not([data-theme="dark"]) .banda[data-livello="vecchio"], :root:not([data-theme="dark"]) .banda[data-livello="attesa"] { --b: #dde3e6; --t: #33424b; --s: rgba(51,66,75,.8); --p: rgba(0,0,0,.06); }
-      :root:not([data-theme="dark"]) .banda[data-livello="calma"]::before, :root:not([data-theme="dark"]) .banda[data-livello="niente"]::before,
-      :root:not([data-theme="dark"]) .banda[data-livello="vecchio"]::before, :root:not([data-theme="dark"]) .banda[data-livello="attesa"]::before { filter: none; }
+      :root:not([data-theme="dark"]) .banda[data-livello="calma"], :root:not([data-theme="dark"]) .banda[data-livello="niente"] { --b: #d7e6ec; --t: #12303b; --s: rgba(18,48,59,.82); --p: rgba(0,0,0,.1); }
+      :root:not([data-theme="dark"]) .banda[data-livello="vecchio"], :root:not([data-theme="dark"]) .banda[data-livello="attesa"] { --b: #dde3e6; --t: #33424b; --s: rgba(51,66,75,.82); --p: rgba(0,0,0,.1); }
     }
     .banda h1 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; color: var(--s); }
     .banda .dialetto { margin: 6px 0 0; font-size: 1.3rem; font-style: italic; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
-    .riga-verdetto { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
-    .verdetto { margin: 0; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: .98; font-weight: 800; letter-spacing: -.045em; }
-    .cielo-bora { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 7px; border-radius: 999px; background: var(--p);
-      font-size: .82rem; font-weight: 800; white-space: nowrap; }
-    .cielo-bora svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .sotto { margin: 4px 0 0; font-size: 1.05rem; font-weight: 800; }
-    .numeri { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 20px; margin: 12px 0 4px; }
+    .verdetto { margin: 2px 0 0; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: .98; font-weight: 800; letter-spacing: -.045em; }
+    .sotto { margin: 6px 0 0; font-size: 1.05rem; font-weight: 800; }
+    .numeri { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; margin: 14px 0 4px; }
     .num { display: flex; flex-direction: column; }
+    .num[hidden] { display: none; }
     .num b { font-size: 2.2rem; line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
     .num b small { font-size: .95rem; font-weight: 800; letter-spacing: 0; margin-left: 3px; }
-    .num > span { font-size: .74rem; font-weight: 800; color: var(--s); text-transform: uppercase; letter-spacing: .06em; }
-    .metro { position: relative; height: 14px; border-radius: 999px; background: var(--p); margin: 14px 0 4px; }
-    .metro .scala { position: absolute; inset: 0; border-radius: 999px; clip-path: inset(0 100% 0 0 round 999px); }
-    .metro .raff { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--t); border-radius: 2px; }
-    .metro .max { position: absolute; top: -13px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--t); }
-    .metro-tacche { display: flex; justify-content: space-between; font-size: .7rem; font-weight: 800; color: var(--s); font-variant-numeric: tabular-nums; }
-    .consiglio { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--p); font-weight: 700; font-size: .96rem; line-height: 1.4; }
-    .consiglio svg { width: 20px; height: 20px; flex: none; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .piede { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-    .stato { flex: 1; min-width: 0; margin: 0; font-size: .74rem; font-weight: 700; color: var(--s); line-height: 1.35; }
-    .punto { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; margin-right: 5px; vertical-align: 1px; }
-    .vivo .punto { animation: pulsa 2s ease-in-out infinite; }
-    @keyframes pulsa { 50% { opacity: .25; } }
-    .unita { display: flex; border: 2px solid currentColor; border-radius: 999px; overflow: hidden; flex: none; }
-    .unita button { appearance: none; border: 0; background: transparent; color: inherit; font: 800 .78rem Manrope, sans-serif; min-height: 40px; min-width: 46px; padding: 0 8px; cursor: pointer; }
+    .num > span { font-size: .84rem; font-weight: 700; color: var(--s); margin-top: 3px; }
+    .num.max b { font-size: 1.5rem; }
+    .num.max b small { font-size: .8rem; }
+    /* la barra: da 0 a 170 km/h, tagliata alle soglie dei livelli (40, 70, 100, 130) */
+    .metro { position: relative; height: 12px; border-radius: 3px; background: var(--p); margin: 16px 0 4px; }
+    .metro .scala { position: absolute; inset: 0; border-radius: 3px; clip-path: inset(0 100% 0 0); }
+    .metro .soglia { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--b); }
+    .metro .raff { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--t); border-radius: 1px; }
+    .metro .max { position: absolute; top: -12px; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--t); }
+    .metro-tacche { position: relative; height: 1.2em; font-size: .72rem; font-weight: 800; color: var(--s); font-variant-numeric: tabular-nums; }
+    .metro-tacche span { position: absolute; top: 0; transform: translateX(-50%); }
+    .metro-tacche span:first-child { transform: none; }
+    .metro-tacche span:last-child { transform: translateX(-100%); }
+    .consiglio { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--p); font-weight: 700; font-size: .98rem; line-height: 1.4; }
+    .piede { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+    .stato { flex: 1; min-width: 0; margin: 0; font-size: .8rem; font-weight: 700; color: var(--s); line-height: 1.35; }
+    .unita { display: flex; border: 1.5px solid currentColor; border-radius: 6px; overflow: hidden; flex: none; }
+    .unita button { appearance: none; border: 0; background: transparent; color: inherit; font: 800 .8rem Manrope, sans-serif; min-height: 40px; min-width: 46px; padding: 0 8px; cursor: pointer; }
     .unita button[aria-pressed="true"] { background: var(--t); color: var(--b); }
-    .tondo { appearance: none; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid currentColor; background: transparent; color: inherit;
+    .tondo { appearance: none; flex: none; width: 42px; height: 42px; border-radius: 6px; border: 1.5px solid currentColor; background: transparent; color: inherit;
       display: inline-grid; place-items: center; cursor: pointer; }
-    .tondo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .tondo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .tondo:disabled { opacity: .5; cursor: progress; }
     .banda[data-livello="vecchio"] .numeri, .banda[data-livello="vecchio"] .metro { opacity: .45; }
 
     /* ---------- meteo ora, attaccato alla banda (senza barometro) ---------- */
     .meteo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0; padding: 0; border: 1px solid var(--line); border-top: 0;
-      border-radius: 0 0 22px 22px; background: var(--surface); overflow: hidden; }
+      border-radius: 0 0 12px 12px; background: var(--surface); overflow: hidden; }
     .meteo > div { padding: 9px 10px 10px; min-width: 0; }
     .meteo > div + div { border-left: 1px solid var(--line); }
     .meteo > div[hidden] { display: none; }
-    .meteo > .m-cielo { grid-column: span 1; }
-    .meteo dt { margin: 0 0 2px; color: var(--label); font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meteo dt { margin: 0 0 2px; color: var(--label); font-size: .76rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meteo dd { margin: 0; display: flex; align-items: center; gap: 5px; font-size: 1.05rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .meteo dd .parola { font-size: .78rem; white-space: normal; line-height: 1.15; }
-    .meteo dd small { display: block; color: var(--label); font-size: .66rem; font-weight: 700; }
+    .meteo dd .parola { font-size: .8rem; white-space: normal; line-height: 1.15; }
+    .meteo dd small { display: block; color: var(--label); font-size: .7rem; font-weight: 700; }
     .mi { width: 22px; height: 22px; flex: none; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .mi .sole { stroke: #f2b92a; } .mi .nuvola { stroke: currentColor; } .mi .acqua { stroke: #4ea7f5; } .mi .luna { stroke: #c9d3ff; }
     :root[data-theme="light"] .mi .sole { stroke: #c98a00; } :root[data-theme="light"] .mi .luna { stroke: #4b5a9a; } :root[data-theme="light"] .mi .acqua { stroke: #1f7ccc; }
@@ -194,13 +189,13 @@
       :root:not([data-theme="dark"]) .mi .sole { stroke: #c98a00; } :root:not([data-theme="dark"]) .mi .luna { stroke: #4b5a9a; } :root:not([data-theme="dark"]) .mi .acqua { stroke: #1f7ccc; }
     }
 
-    /* ---------- sezioni ---------- */
-    .sez { margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-    .sez-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 6px; }
-    .sez h2 { margin: 0; font-size: 1.18rem; line-height: 1.2; letter-spacing: -.02em; }
-    .sez-sub { color: var(--label); font-size: .82rem; font-weight: 700; }
-    .sez > p, .nota { margin: 4px 0 10px; color: var(--label); font-size: .9rem; }
-    .piccolo { font-size: .78rem; color: var(--label); margin: 10px 0 0; line-height: 1.45; }
+    /* ---------- sezioni: una riga sopra, niente riquadri ---------- */
+    main > .sez:first-of-type { margin-top: 18px; }
+    .sez { padding: 22px 0 20px; border-top: 1px solid var(--line); }
+    .sez-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sez h2 { margin: 0; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
+    .sez-sub { color: var(--label); font-size: .86rem; font-weight: 700; }
+    .piccolo { font-size: .8rem; color: var(--label); margin: 10px 0 0; line-height: 1.45; }
 
     /* grafico di oggi */
     .grafico svg { display: block; width: 100%; height: auto; max-height: 230px; margin: 0 auto; }
@@ -209,55 +204,66 @@
     .grafico .media { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; opacity: .85; }
     .grafico .adesso { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
     .grafico .etmax { fill: var(--ink); font: 800 10px Manrope, sans-serif; }
-    .legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: .74rem; font-weight: 700; color: var(--label); }
-    .legenda i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+    .legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: .76rem; font-weight: 700; color: var(--label); }
+    .legenda i { display: inline-block; width: 14px; height: 8px; border-radius: 1px; margin-right: 5px; vertical-align: 0; }
     .legenda .l-bora { background: linear-gradient(90deg, #87f5c9, #f8d548, #eb4449, #ea34d8); }
     .legenda .l-altro { background: var(--grigio-barra); }
     .legenda .l-media { height: 2px; background: var(--ink); vertical-align: 3px; }
 
-    /* i venti di Trieste (senza bora) */
-    ul.venti { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
-    ul.venti li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 10px 8px; border-radius: 12px; font-size: .92rem; line-height: 1.4; color: var(--label); }
+    /* senza bora: il vento di adesso, la rosa dei venti di oggi e i venti di Trieste */
+    .vento-ora { display: grid; gap: 18px 28px; align-items: center; margin: 4px 0 20px; }
+    @media (min-width: 640px) { .vento-ora { grid-template-columns: 300px 1fr; } }
+    .rosa { margin: 0; }
+    .rosa svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; overflow: visible; }
+    .rosa figcaption { margin: 8px 0 0; }
+    .rosa .guida { fill: none; stroke: var(--line); stroke-width: 1; }
+    .rosa .anello { fill: none; stroke: var(--grigio-barra); stroke-width: 8; }
+    .rosa .anello.qui { stroke: var(--ink); }
+    .rosa .petalo { fill: var(--label); opacity: .42; }
+    .rosa .nome { fill: var(--label); font: 700 12.5px Manrope, sans-serif; }
+    .rosa .nome.qui { fill: var(--ink); font-weight: 800; }
+    .rosa .card { fill: var(--label); font: 800 10px Manrope, sans-serif; }
+    .rosa .freccia { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+    .rosa .freccia.debole { stroke-width: 2; stroke-dasharray: 3 5; }
+    .rosa .punta, .rosa .da { fill: var(--ink); }
+    .ora-vento p { margin: 0 0 8px; }
+    .ora-vento .ov-quando { color: var(--label); font-size: .86rem; font-weight: 700; margin-bottom: 2px; }
+    .ora-vento .ov-nome { font-size: 2rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+    .ora-vento .ov-dir { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+    .ora-vento .ov-num { font-size: .95rem; font-weight: 700; color: var(--label); font-variant-numeric: tabular-nums; }
+    .ora-vento .ov-oggi { font-size: .95rem; color: var(--label); line-height: 1.45; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    ul.venti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    ul.venti li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 2px 12px; padding: 10px 0 10px 12px; border-bottom: 1px solid var(--line);
+      font-size: .93rem; line-height: 1.45; color: var(--label); }
+    @media (max-width: 420px) { ul.venti li { grid-template-columns: 1fr; } }
     ul.venti li b { color: var(--ink); font-size: 1rem; }
-    ul.venti li.qui { background: var(--accent); color: var(--accent-ink); }
-    ul.venti li.qui b { color: inherit; }
-    ul.venti .ora-qui { font-style: normal; font-weight: 700; }
-    ul.venti .ora-qui::before { content: "· "; }
-    ul.venti .freccia { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-weight: 800; transform: rotate(var(--r)); }
-    ul.venti li.qui .freccia { background: var(--accent-ink); color: var(--accent); }
+    ul.venti li.qui { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface); color: var(--ink); }
+    ul.venti .ora-qui { display: block; font-style: normal; font-weight: 700; font-size: .8rem; color: var(--label); }
+    ul.venti .ora-qui[hidden] { display: none; }
 
     /* classifica a barre */
-    .podio { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
-    .podio .pos { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center;
-      font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; }
-    .podio .pos.fuori { font-size: 1rem; }
-    .podio p { margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.35; }
-    ol.barre { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    ol.barre li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 1px 8px; align-items: center; }
-    ol.barre .n { font-size: .78rem; font-weight: 800; color: var(--label); text-align: right; font-variant-numeric: tabular-nums; }
-    ol.barre .q { font-size: .88rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .esito { margin: 2px 0 14px; font-size: 1rem; font-weight: 600; line-height: 1.45; }
+    .esito strong { font-weight: 800; }
+    ol.barre { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    ol.barre li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 2px 8px; align-items: center; }
+    ol.barre .n { font-size: .8rem; font-weight: 800; color: var(--label); text-align: right; font-variant-numeric: tabular-nums; }
+    ol.barre .q { font-size: .9rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     ol.barre .q em { font-style: normal; font-weight: 600; color: var(--label); }
-    ol.barre .v { font-size: .88rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-    ol.barre .barra { grid-column: 2 / 4; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-    ol.barre .barra i { display: block; height: 100%; border-radius: 999px; }
-    ol.barre li.oggi { margin: 2px -8px; padding: 8px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); }
-    ol.barre li.oggi .n, ol.barre li.oggi .q em { color: inherit; opacity: .8; }
-    ol.barre li.oggi .barra { background: rgba(127,127,127,.25); }
-    ol.barre li.oggi .barra i { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+    ol.barre .v { font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    ol.barre .barra { grid-column: 2 / 4; height: 8px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+    ol.barre .barra i { display: block; height: 100%; border-radius: 2px; }
+    ol.barre li.oggi { margin: 0 -10px; padding: 8px 10px; background: var(--surface); box-shadow: inset 3px 0 0 var(--ink); }
+    ol.barre li.oggi .barra { background: var(--line); }
+    ol.barre li.oggi.fuori { margin-top: 6px; }
 
-    /* webcam a schede */
-    .schede { display: flex; gap: 6px; margin: 4px 0 10px; }
-    .schede button { appearance: none; flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-      font: 800 .84rem Manrope, sans-serif; cursor: pointer; padding: 4px 8px; line-height: 1.2; }
-    .schede button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .cam-box { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1014; }
-    .cam-box > button { appearance: none; border: 0; padding: 0; width: 100%; height: 100%; cursor: pointer; background: #0b1014 center / cover no-repeat; display: grid; place-items: center; color: #fff; }
-    .cam-box > button span { display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; border-radius: 999px; background: rgba(0,0,0,.68); font: 800 .95rem Manrope, sans-serif; }
+    /* webcam: tutte e due aperte, partono da sole (mute) quando arrivano sullo schermo */
+    .cams { display: grid; gap: 16px; margin-top: 4px; }
+    @media (min-width: 640px) { .cams { grid-template-columns: 1fr 1fr; } }
+    .cam { margin: 0; }
+    .cam-box { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0b1014 center / cover no-repeat; }
     .cam-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .cam-box .off { margin: 0; padding: 16px; color: #dfe5e8; text-align: center; }
-    .cam-box .off a { color: #f0f43c; }
+    .cam figcaption { margin-top: 6px; font-weight: 800; font-size: .92rem; }
 
-    /* domande */
     /* domande: solo dentro le sezioni della pagina (la finestra di /vt-app.js ha le sue tendine) */
     .sez details { border-top: 1px solid var(--line); }
     .sez details:first-of-type { border-top: 0; }
@@ -265,33 +271,21 @@
     .sez summary::-webkit-details-marker { display: none; }
     .sez summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
     .sez details[open] summary::after { content: "–"; }
-    .sez details p { margin: 0 0 12px; color: var(--label); font-size: .94rem; }
+    .sez details p { margin: 0 0 12px; color: var(--label); font-size: .95rem; }
 
-    /* richiamo finale: Vento Trieste e Museo della Bora */
-    .richiami { display: grid; gap: 10px; margin: 18px 0 8px; }
-    @media (min-width: 640px) { .richiami { grid-template-columns: 1fr 1fr; } }
-    .richiamo { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; padding: 16px; border-radius: 18px; text-decoration: none; color: inherit; border: 1px solid var(--line); }
-    .richiamo.vt { background: #07090c; color: #f4f7f8; border-color: #f0f43c; }
-    .richiamo.museo { background: var(--surface); }
-    .richiamo svg.ico { width: 46px; height: 46px; border-radius: 11px; grid-row: span 3; }
-    .richiamo .kick { font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
-    .richiamo b { font-size: 1.08rem; line-height: 1.2; letter-spacing: -.01em; }
-    .richiamo span.t { font-size: .88rem; line-height: 1.4; opacity: .85; }
-    .richiamo .vai { grid-column: 2; margin-top: 6px; font-weight: 800; font-size: .88rem; }
-    .richiamo.vt .vai { color: #f0f43c; }
-    .richiamo.museo .vai { color: var(--link); }
-    .richiamo.archivio { background: var(--surface); }
-    .richiamo.archivio .vai { color: var(--link); }
-    .richiamo.app { background: var(--surface); }
-    .richiamo.app .vai { color: var(--link); }
-    .richiamo[hidden] { display: none; }
-    .richiamo.museo { grid-template-columns: 1fr; }
-    .richiamo.museo .vai { grid-column: 1; }
-    .richiamo .logo-museo { display: block; width: 168px; height: auto; margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: #fff; box-sizing: content-box; }
-    :root[data-theme="light"] .richiamo .logo-museo { box-shadow: 0 0 0 1px var(--line); }
-    .richiamo.museo svg.ico { background: var(--surface-2); color: var(--ink); padding: 8px; }
+    /* ancora sulla bora: archivio, museo, Vento Trieste, app (una lista, non dei riquadri) */
+    ul.altro { list-style: none; margin: 0; padding: 0; }
+    ul.altro a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
+    ul.altro li:first-child a { border-top: 0; padding-top: 4px; }
+    ul.altro a[hidden] { display: none; }
+    ul.altro a b { color: var(--link); font-size: 1.04rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    ul.altro a:hover b { text-decoration-thickness: 2px; }
+    ul.altro a span { display: block; margin-top: 2px; color: var(--label); font-size: .92rem; line-height: 1.45; }
+    ul.altro a.museo { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: center; }
+    ul.altro .logo-museo { grid-row: span 2; width: 120px; height: auto; padding: 6px 8px; border-radius: 4px; background: #fff; box-sizing: content-box; }
+    :root[data-theme="light"] ul.altro .logo-museo { box-shadow: 0 0 0 1px var(--line); }
 
-    footer { padding: 6px 0 28px; color: var(--label); font-size: .76rem; line-height: 1.5; }
+    footer { padding: 14px 0 28px; border-top: 1px solid var(--line); color: var(--label); font-size: .78rem; line-height: 1.5; }
     footer p { margin: 6px 0; }
     footer a { color: inherit; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -322,24 +316,24 @@
       <section class="banda" id="banda" data-livello="attesa" aria-labelledby="titolo">
         <h1 id="titolo" data-i18n="titolo">Koliko burje piha v Trstu zdaj?</h1>
         <p class="dialetto" lang="it">Bora gavemo?</p>
-        <div class="riga-verdetto">
-          <p class="verdetto" id="verdetto" role="status" aria-atomic="true">…</p>
-          <span class="cielo-bora" id="cieloBora" hidden></span>
-        </div>
+        <p class="verdetto" id="verdetto" role="status" aria-atomic="true">…</p>
         <p class="sotto" id="sotto" data-i18n="attesa">Preverjam pomol…</p>
         <div class="numeri">
           <div class="num"><b><span id="vRaff">–</span><small class="u">km/h</small></b><span data-i18n="raffiche">sunki</span></div>
           <div class="num"><b><span id="vMedia">–</span><small class="u">km/h</small></b><span data-i18n="media">povprečni veter</span></div>
+          <div class="num max" id="numMax" hidden><b><span id="vMax">–</span><small class="u">km/h</small></b><span id="maxQuando" data-i18n="maxOggi">najmočnejši danes</span></div>
         </div>
+        <!-- 0-170 km/h; le tacche sono le soglie dei livelli (borin, bora, forte, fortissima, storica) e il record -->
         <div class="metro" aria-hidden="true">
           <div class="scala" id="scala"></div>
+          <i class="soglia" style="left:23.5%"></i><i class="soglia" style="left:41.2%"></i><i class="soglia" style="left:58.8%"></i><i class="soglia" style="left:76.5%"></i>
           <div class="raff" id="segnoRaff" style="left:0"></div>
           <div class="max" id="segnoMax" style="left:0" hidden></div>
         </div>
-        <div class="metro-tacche" aria-hidden="true"><span>0</span><span id="t50">50</span><span id="t100">100</span><span id="t150">150</span><span id="tRec">168 ★</span></div>
-        <p class="consiglio" id="consiglio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span id="consiglioTesto"></span></p>
+        <div class="metro-tacche" id="tacche" aria-hidden="true"><span style="left:0%">0</span><span style="left:23.5%">40</span><span style="left:41.2%">70</span><span style="left:58.8%">100</span><span style="left:76.5%">130</span><span style="left:98.8%">168</span></div>
+        <p class="consiglio" id="consiglio" hidden></p>
         <div class="piede">
-          <p class="stato" id="statoTesto"><span class="punto"></span><span data-i18n="caricamento">Nalagam podatke…</span></p>
+          <p class="stato" id="statoTesto" data-i18n="caricamento">Nalagam podatke…</p>
           <div class="unita" role="group" aria-label="Enota">
             <button type="button" data-unita="kmh" aria-pressed="true">km/h</button>
             <button type="button" data-unita="kt" aria-pressed="false">kt</button>
@@ -363,15 +357,29 @@
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">sunki burje</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">drug veter</span></span><span><i class="l-media"></i><span data-i18n="legMedia">povprečni veter</span></span></div>
       </section>
 
-      <!-- SENZA BORA: I VENTI DI TRIESTE (al posto del grafico) -->
+      <!-- SENZA BORA: IL VENTO DI ADESSO, LA ROSA DEI VENTI DI OGGI E I VENTI DI TRIESTE (al posto del grafico)
+           (21 dic 2026, Alberto: "metti il vento che c'è oggi, la direzione, spiega da dove arriva, magari una rosa dei venti") -->
       <section class="sez" id="sezVenti" aria-labelledby="t-venti" hidden>
         <div class="sez-testa"><h2 id="t-venti" data-i18n="ventiTitolo">Danes ni burje: vetrovi v Trstu</h2><span class="sez-sub" data-i18n="ventiSub">od kod pihajo</span></div>
+        <div class="vento-ora">
+          <figure class="rosa">
+            <svg id="rosa" viewBox="0 0 320 232" role="img"></svg>
+            <figcaption class="piccolo" data-i18n="rosaLeg">Puščica kaže, od kod piha veter zdaj. Sivi listi so današnji veter: daljši kot je list, več četrt ur je pihalo iz te smeri.</figcaption>
+          </figure>
+          <div class="ora-vento" aria-live="polite">
+            <p class="ov-quando" data-i18n="adessoMolo">Zdaj na pomolu</p>
+            <p class="ov-nome" id="ovNome">…</p>
+            <p class="ov-dir" id="ovDir"></p>
+            <p class="ov-num" id="ovNum"></p>
+            <p class="ov-oggi" id="ovOggi" hidden></p>
+          </div>
+        </div>
         <ul class="venti" id="venti">
-          <li data-vento="bora"><span class="freccia" style="--r:225deg" aria-hidden="true">↑</span><span><b data-i18n="vbN">Burja</b> <span data-i18n="vbD">S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.</span></span></li>
-          <li data-vento="scirocco"><span class="freccia" style="--r:315deg" aria-hidden="true">↑</span><span><b data-i18n="vsN">Jugo</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vsD">Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.</span></span></li>
-          <li data-vento="garbin"><span class="freccia" style="--r:45deg" aria-hidden="true">↑</span><span><b data-i18n="vgN">Lebič</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vgD">Z jugozahoda, z odprtega morja: redek, a ko je močan, prinese visoke valove.</span></span></li>
-          <li data-vento="maestral"><span class="freccia" style="--r:110deg" aria-hidden="true">↑</span><span><b data-i18n="vmN">Maestral</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vmD">Z zahoda in severozahoda. Vetrič poletnih popoldnevov.</span></span></li>
-          <li data-vento="tramontana"><span class="freccia" style="--r:180deg" aria-hidden="true">↑</span><span><b data-i18n="vtN">Tramontana</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vtD">S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.</span></span></li>
+          <li data-vento="bora"><span><b data-i18n="vbN">Burja</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vbD">S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.</span></li>
+          <li data-vento="scirocco"><span><b data-i18n="vsN">Jugo</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vsD">Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.</span></li>
+          <li data-vento="garbin"><span><b data-i18n="vgN">Lebič</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vgD">Z jugozahoda, z odprtega morja: redek, a ko je močan, prinese visoke valove.</span></li>
+          <li data-vento="maestral"><span><b data-i18n="vmN">Maestral</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vmD">Z zahoda in severozahoda. Vetrič poletnih popoldnevov.</span></li>
+          <li data-vento="tramontana"><span><b data-i18n="vtN">Tramontana</b><em class="ora-qui" data-i18n="adesso" hidden>zdaj</em></span><span data-i18n="vtD">S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.</span></li>
         </ul>
         <p class="piccolo" data-i18n="ventiNota">Ime vetra je odvisno od smeri, izmerjene na pomolu, moč pa od sunkov.</p>
       </section>
@@ -379,9 +387,9 @@
       <!-- CLASSIFICA -->
       <section class="sez" aria-labelledby="t-class">
         <div class="sez-testa"><h2 id="t-class" data-i18n="classTitolo">Lestvica velikih burij</h2></div>
-        <div class="podio"><span class="pos" id="podioPos">–</span><p id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Čakam na današnji podatek…</p></div>
+        <p class="esito" id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Čakam na današnji podatek…</p>
         <ol class="barre" id="classifica">
-          <li><span class="n">1</span><span class="q">11. feb. 2012<em> · rekord</em></span><span class="v">168 km/h ★</span><span class="barra"><i style="width:98.8%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">1</span><span class="q">11. feb. 2012<em> · rekord</em></span><span class="v">168 km/h</span><span class="barra"><i style="width:98.8%;background:#7a3cf0"></i></span></li>
           <li><span class="n">2</span><span class="q">1–2. mar. 2011<em> · žerjav Ursus</em></span><span class="v">163 km/h</span><span class="barra"><i style="width:95.9%;background:#7a3cf0"></i></span></li>
           <li><span class="n">3</span><span class="q">5–6. feb. 2015</span><span class="v">157 km/h</span><span class="barra"><i style="width:92.4%;background:#7a3cf0"></i></span></li>
           <li><span class="n">4</span><span class="q">10. mar. 2010</span><span class="v">152 km/h</span><span class="barra"><i style="width:89.4%;background:#7a3cf0"></i></span></li>
@@ -393,14 +401,13 @@
         <p class="piccolo"><span data-i18n="classNota">To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.</span> <a href="/guida/bora-forte/" data-i18n="classLink">Zgodbe in viri (IT) →</a></p>
       </section>
 
-      <!-- WEBCAM -->
+      <!-- WEBCAM: sempre aperte, partono da sole (21 dic 2026, Alberto: "le webcam live on open, sempre aperte") -->
       <section class="sez" aria-labelledby="t-cam">
         <div class="sez-testa"><h2 id="t-cam" data-i18n="camTitolo">Poglej Trst zdaj</h2><span class="sez-sub" data-i18n="camSub">spletne kamere v živo</span></div>
-        <div class="schede" role="tablist" aria-label="Webcam">
-          <button type="button" role="tab" aria-selected="true" aria-controls="camBox" data-cam="lanterna" data-yt="yCfDgISbKpo" data-i18n="cam1">Svetilnik in pristanišče</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="camBox" data-cam="monte-grisa" data-yt="FqMuciLH_m0" data-i18n="cam2">Zaliv z Vejne</button>
+        <div class="cams">
+          <figure class="cam" data-cam="lanterna" data-yt="yCfDgISbKpo"><div class="cam-box"></div><figcaption data-i18n="cam1">Svetilnik in pristanišče</figcaption></figure>
+          <figure class="cam" data-cam="monte-grisa" data-yt="FqMuciLH_m0"><div class="cam-box"></div><figcaption data-i18n="cam2">Zaliv z Vejne</figcaption></figure>
         </div>
-        <div class="cam-box" id="camBox" role="tabpanel"></div>
         <p class="piccolo"><span data-i18n="camIntro">Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.</span> <span data-i18n="camFonte">Kamere:</span> <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/live" target="_blank" rel="noopener">CISAR Trieste</a> · <a href="/webcam-trieste/" data-i18n="camAltre">vse kamere v Trstu</a></p>
       </section>
 
@@ -414,41 +421,24 @@
         <details><summary data-i18n="q5">Kaj pa jutri?</summary><p data-i18n="a5">Napovedi vetra, Potisk burje in radar padavin so na <a href="/">domači strani Vento Trieste</a> (v italijanščini).</p></details>
       </section>
 
-      <!-- RICHIAMO FINALE -->
-      <div class="richiami">
-        <!-- archivio delle grandi bore (14 nov 2026): l'indirizzo prende la lingua scelta qui (traduci()) -->
-        <a class="richiamo archivio" id="vaiArchivio" href="/guida/quanta-bora/#archivio">
-          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="36" height="26" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg>
-          <span class="kick" data-i18n="arKick">Arhiv</span>
-          <b data-i18n="arTitolo">Velike burje na fotografijah</b>
-          <span class="t" data-i18n="arTesto">Od leta 1929 do danes: dnevi burje, ki so pisali zgodovino Trsta, s fotografijami in resničnimi zgodbami.</span>
-          <span class="vai" data-i18n="arVai">Odpri arhiv →</span>
-        </a>
-        <a class="richiamo vt" href="/">
-          <svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="kick">ventotrieste.info</span>
-          <b>Vento Trieste</b>
-          <span class="t" data-i18n="vtTesto">Ves veter v zalivu: napovedi, Potisk burje, zemljevid postaj, spletne kamere in spoti od Gradeža do Istre.</span>
-          <span class="vai" data-i18n="vtVai">Odpri Vento Trieste →</span>
-        </a>
-        <!-- sul telefono (20 dic 2026, Alberto: "tante persone non hanno ancora la web app"): apre la finestra
-             di /vt-app.js coi passi del telefono in uso, nella lingua scelta qui; senza JavaScript va alla guida -->
-        <a class="richiamo app" href="/guida/app/" data-vt-app>
-          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 37h6"/></svg>
-          <span class="kick" data-i18n="appKick">Na telefonu</span>
-          <b data-i18n="appTitolo">Vento Trieste na začetnem zaslonu</b>
-          <span class="t" data-i18n="appTesto">Ikona, ki se odpre kot aplikacija, z burjo v tem trenutku. Brezplačno, brez trgovine z aplikacijami.</span>
-          <span class="vai" data-i18n="appVai">Kako to narediš →</span>
-        </a>
-        <a class="richiamo museo" href="https://museobora.org/" target="_blank" rel="noopener">
-          <!-- logo del Museo della Bora: autorizzato da Rino Lombardi (14 nov 2026), su fondo bianco perché le scritte sono grigio scuro -->
-          <img class="logo-museo" src="/quanta-bora/logo-museo-bora.png" width="398" height="145" alt="Bora Museum · Museo della Bora" loading="lazy" />
-          <span class="kick" data-i18n="museoKick">Vredno obiska</span>
-          <b data-i18n="museoTitolo">Muzej burje</b>
-          <span class="t" data-i18n="museoTesto">Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.</span>
-          <span class="vai" data-i18n="museoLink">Odkrij muzej →</span>
-        </a>
-      </div>
+      <!-- ANCORA SULLA BORA: archivio, museo, Vento Trieste, app -->
+      <section class="sez" aria-labelledby="t-altro">
+        <div class="sez-testa"><h2 id="t-altro" data-i18n="altroTitolo">Več o burji</h2></div>
+        <ul class="altro">
+          <!-- archivio delle grandi bore (14 nov 2026): l'indirizzo prende la lingua scelta qui (traduci()) -->
+          <li><a id="vaiArchivio" href="/guida/quanta-bora/#archivio"><b data-i18n="arTitolo">Velike burje na fotografijah</b><span data-i18n="arTesto">Od leta 1929 do danes: dnevi burje, ki so pisali zgodovino Trsta, s fotografijami in resničnimi zgodbami.</span></a></li>
+          <li><a class="museo" href="https://museobora.org/" target="_blank" rel="noopener">
+            <b data-i18n="museoTitolo">Muzej burje</b>
+            <!-- logo del Museo della Bora: autorizzato da Rino Lombardi (14 nov 2026), su fondo bianco perché le scritte sono grigio scuro -->
+            <img class="logo-museo" src="/quanta-bora/logo-museo-bora.png" width="398" height="145" alt="Bora Museum · Museo della Bora" loading="lazy" />
+            <span data-i18n="museoTesto">Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.</span>
+          </a></li>
+          <li><a href="/"><b>Vento Trieste</b><span data-i18n="vtTesto">Ves veter v zalivu: napovedi, Potisk burje, zemljevid postaj, spletne kamere in spoti od Gradeža do Istre.</span></a></li>
+          <!-- sul telefono (20 dic 2026, Alberto: "tante persone non hanno ancora la web app"): apre la finestra
+               di /vt-app.js coi passi del telefono in uso, nella lingua scelta qui; senza JavaScript va alla guida -->
+          <li><a href="/guida/app/" data-vt-app><b data-i18n="appTitolo">Vento Trieste na začetnem zaslonu</b><span data-i18n="appTesto">Ikona, ki se odpre kot aplikacija, z burjo v tem trenutku. Brezplačno, brez trgovine z aplikacijami.</span></a></li>
+        </ul>
+      </section>
     </main>
 
     <footer>
@@ -483,7 +473,7 @@
         v_calma: "Calma piatta", s_calma: "Niente bora: oggi l'aria è ferma.", c_calma: "Giornata perfetta per una passeggiata sul Molo Audace.",
         v_niente: "Niente bora", s_niente: "Oggi c'è {vento}.", s_brezza: "Solo un filo d'aria da {dir}.", c_niente: "La bora è tutta un'altra cosa: quando arriva, la senti subito.",
         v_borin: "Borin", s_borin: "Bora leggera, da {dir}.", c_borin: "Piacevole: rinfresca e pulisce il cielo.",
-        v_bora: "Bora", s_bora: "Si sente! Da {dir}.", c_bora: "Tieni stretto il cappello e chiudi l'ombrello.",
+        v_bora: "Bora", s_bora: "Si sente, da {dir}.", c_bora: "Tieni stretto il cappello e chiudi l'ombrello.",
         v_forte: "Bora forte", s_forte: "Refoli forti da {dir}.", c_forte: "Sulle Rive si cammina storti. Apri piano le portiere dell'auto.",
         v_fortissima: "Bora fortissima", s_fortissima: "Refoli oltre i 100 km/h, da {dir}.", c_fortissima: "Stai lontano dal mare e dagli alberi, tieniti ai corrimano.",
         v_storica: "Bora storica", s_storica: "Una bora da libri di storia, da {dir}.", c_storica: "Resta al riparo e goditela dalla finestra.",
@@ -511,7 +501,7 @@
         legBora: "raffiche di bora", legAltro: "altro vento", legMedia: "vento medio",
         classTitolo: "La classifica delle grandi bore", classAttesa: "Aspetto il dato di oggi…", oggi: "Oggi",
         posto: "La raffica di bora più forte di oggi, <strong>{v}</strong>, sarebbe <strong>{n}ª</strong> su {tot} grandi bore.",
-        primo: "Con <strong>{v}</strong> oggi saremmo <strong>davanti a tutte</strong>: più del record del 2012!",
+        primo: "Con <strong>{v}</strong> oggi saremmo <strong>davanti a tutte</strong>: più del record del 2012.",
         fuori: "Oggi la raffica di bora più forte è <strong>{v}</strong>: <strong>fuori classifica</strong>. Per entrare ne servono {min}.",
         fuoriPos: "fuori",
         n_rec: "record", n_ursus: "la gru Ursus", n_anno: "un anno fa", n_nov26: "4 giorni di bora", n_set26: "inizio autunno",
@@ -534,6 +524,17 @@
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         unitaLabel: "Unità di misura", temaLabel: "Tema chiaro o scuro", condividi: "Condividi", aggiorna: "Aggiorna",
         meteoLabel: "Meteo adesso a Trieste", graficoLabel: "Raffiche di oggi a Trieste",
+        maxOggi: "la più forte di oggi", maxOra: "la più forte di oggi, alle {ora}", adessoMolo: "Adesso al molo",
+        ovArriva: "Arriva {da} ({g}°), {luogo}.", ovCalma: "Quasi niente vento: un filo d'aria {da} ({g}°).", ovNum: "Vento medio {m}, raffiche {r}.",
+        ovOggi: "Da mezzanotte ha soffiato soprattutto {nome}: raffica più forte {v}, alle {ora}.",
+        ovOggiCalma: "Da mezzanotte quasi sempre calma: raffica più forte {v}, alle {ora}.",
+        da8: ["da nord", "da nord-est", "da est", "da sud-est", "da sud", "da sud-ovest", "da ovest", "da nord-ovest"],
+        luoghi: { bora: "giù dal Carso, alle spalle della città", scirocco: "dal mare, risalendo l'Adriatico", garbin: "dal mare aperto, dalla parte dell'Istria", maestral: "dal golfo, dalla parte di Grado e Venezia", tramontana: "dall'altopiano e dalle Alpi" },
+        generici: { bora: "la bora", scirocco: "lo scirocco", garbin: "il garbin", maestral: "il maestral", tramontana: "la tramontana" },
+        rosaNomi: { bora: "Bora", scirocco: "Scirocco", garbin: "Garbin", maestral: "Maestral", tramontana: "Tramontana" },
+        rosaTitolo: "Rosa dei venti di oggi a Trieste",
+        rosaLeg: "La freccia indica da dove arriva il vento adesso. I petali grigi sono il vento di oggi: più è lungo il petalo, più quarti d'ora da quella direzione.",
+        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora",
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
@@ -542,7 +543,7 @@
         v_calma: "Dead calm", s_calma: "No Bora: the air is still today.", c_calma: "A perfect day for a stroll on the Molo Audace.",
         v_niente: "No Bora", s_niente: "Today it's {vento}.", s_brezza: "Just a light breeze from {dir}.", c_niente: "The Bora is something else: when it comes, you'll feel it at once.",
         v_borin: "Borin", s_borin: "A light Bora, from {dir}.", c_borin: "Pleasant: it cools you down and clears the sky.",
-        v_bora: "Bora", s_bora: "You can feel it! From {dir}.", c_bora: "Hold on to your hat and close your umbrella.",
+        v_bora: "Bora", s_bora: "You can feel it, from {dir}.", c_bora: "Hold on to your hat and close your umbrella.",
         v_forte: "Strong Bora", s_forte: "Strong gusts from {dir}.", c_forte: "People walk sideways on the seafront. Open car doors slowly.",
         v_fortissima: "Very strong Bora", s_fortissima: "Gusts above 100 km/h, from {dir}.", c_fortissima: "Keep away from the sea and from trees, hold on to the handrails.",
         v_storica: "Historic Bora", s_storica: "A Bora for the history books, from {dir}.", c_storica: "Stay indoors and enjoy it from the window.",
@@ -570,7 +571,7 @@
         legBora: "Bora gusts", legAltro: "other wind", legMedia: "average wind",
         classTitolo: "The great Bora league table", classAttesa: "Waiting for today's data…", oggi: "Today",
         posto: "Today's strongest Bora gust, <strong>{v}</strong>, would rank <strong>{n} of {tot}</strong> among the great Boras.",
-        primo: "With <strong>{v}</strong> today would be <strong>ahead of them all</strong>: above the 2012 record!",
+        primo: "With <strong>{v}</strong> today would be <strong>ahead of them all</strong>: above the 2012 record.",
         fuori: "Today's strongest Bora gust is <strong>{v}</strong>: <strong>off the table</strong>. It takes {min} to get in.",
         fuoriPos: "out",
         n_rec: "record", n_ursus: "the Ursus crane", n_anno: "a year ago", n_nov26: "4 days of Bora", n_set26: "early autumn",
@@ -593,6 +594,17 @@
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         unitaLabel: "Unit", temaLabel: "Light or dark theme", condividi: "Share", aggiorna: "Refresh",
         meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
+        maxOggi: "today's strongest", maxOra: "today's strongest, at {ora}", adessoMolo: "Now at the pier",
+        ovArriva: "It blows {da} ({g}°), {luogo}.", ovCalma: "Hardly any wind: a breath of air {da} ({g}°).", ovNum: "Average wind {m}, gusts {r}.",
+        ovOggi: "Since midnight it has mostly been {nome}: strongest gust {v}, at {ora}.",
+        ovOggiCalma: "Since midnight it has been mostly calm: strongest gust {v}, at {ora}.",
+        da8: ["from the north", "from the north-east", "from the east", "from the south-east", "from the south", "from the south-west", "from the west", "from the north-west"],
+        luoghi: { bora: "down from the Karst plateau behind the city", scirocco: "off the sea, up the Adriatic", garbin: "off the open sea, from the direction of Istria", maestral: "across the gulf, from the direction of Grado and Venice", tramontana: "from the plateau and the Alps" },
+        generici: { bora: "the Bora", scirocco: "the sirocco", garbin: "the libeccio", maestral: "the maestral", tramontana: "the tramontana" },
+        rosaNomi: { bora: "Bora", scirocco: "Sirocco", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
+        rosaTitolo: "Today's wind rose in Trieste",
+        rosaLeg: "The arrow shows where the wind is coming from now. The grey petals are today's wind: the longer the petal, the more quarter-hours from that direction.",
+        fuoriRiga: "off the table", altroTitolo: "More about the Bora",
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
@@ -601,7 +613,7 @@
         v_calma: "Windstille", s_calma: "Keine Bora: heute steht die Luft.", c_calma: "Ein perfekter Tag für einen Spaziergang auf dem Molo Audace.",
         v_niente: "Keine Bora", s_niente: "Heute weht {vento}.", s_brezza: "Nur ein leichter Hauch aus {dir}.", c_niente: "Die Bora ist etwas ganz anderes: wenn sie kommt, spürst du sie sofort.",
         v_borin: "Borin", s_borin: "Leichte Bora, aus {dir}.", c_borin: "Angenehm: sie kühlt und macht den Himmel klar.",
-        v_bora: "Bora", s_bora: "Man spürt sie! Aus {dir}.", c_bora: "Halt den Hut fest und klapp den Schirm zu.",
+        v_bora: "Bora", s_bora: "Man spürt sie, aus {dir}.", c_bora: "Halt den Hut fest und klapp den Schirm zu.",
         v_forte: "Starke Bora", s_forte: "Starke Böen aus {dir}.", c_forte: "An der Uferpromenade geht man schief. Autotüren langsam öffnen.",
         v_fortissima: "Sehr starke Bora", s_fortissima: "Böen über 100 km/h, aus {dir}.", c_fortissima: "Halte Abstand vom Meer und von Bäumen, halte dich an den Geländern fest.",
         v_storica: "Historische Bora", s_storica: "Eine Bora für die Geschichtsbücher, aus {dir}.", c_storica: "Bleib drinnen und genieße sie vom Fenster aus.",
@@ -629,7 +641,7 @@
         legBora: "Bora-Böen", legAltro: "anderer Wind", legMedia: "Mittelwind",
         classTitolo: "Die Rangliste der großen Boras", classAttesa: "Warte auf die Daten von heute…", oggi: "Heute",
         posto: "Die stärkste Bora-Böe von heute, <strong>{v}</strong>, wäre auf <strong>Platz {n}</strong> von {tot} großen Boras.",
-        primo: "Mit <strong>{v}</strong> wäre heute <strong>vor allen</strong>: über dem Rekord von 2012!",
+        primo: "Mit <strong>{v}</strong> wäre heute <strong>vor allen</strong>: über dem Rekord von 2012.",
         fuori: "Die stärkste Bora-Böe heute: <strong>{v}</strong>, <strong>außerhalb der Rangliste</strong>. Dafür braucht es {min}.",
         fuoriPos: "raus",
         n_rec: "Rekord", n_ursus: "der Kran Ursus", n_anno: "vor einem Jahr", n_nov26: "4 Tage Bora", n_set26: "Frühherbst",
@@ -652,6 +664,17 @@
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         unitaLabel: "Einheit", temaLabel: "Helles oder dunkles Design", condividi: "Teilen", aggiorna: "Neu laden",
         meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
+        maxOggi: "stärkste heute", maxOra: "stärkste heute, um {ora}", adessoMolo: "Jetzt an der Mole",
+        ovArriva: "Wind {da} ({g}°), {luogo}.", ovCalma: "Kaum Wind: ein Hauch {da} ({g}°).", ovNum: "Mittelwind {m}, Böen {r}.",
+        ovOggi: "Seit Mitternacht wehte vor allem {nome}: stärkste Böe {v} um {ora}.",
+        ovOggiCalma: "Seit Mitternacht meist windstill: stärkste Böe {v} um {ora}.",
+        da8: ["aus Norden", "aus Nordosten", "aus Osten", "aus Südosten", "aus Süden", "aus Südwesten", "aus Westen", "aus Nordwesten"],
+        luoghi: { bora: "vom Karst herab, der hinter der Stadt liegt", scirocco: "vom Meer, die Adria herauf", garbin: "vom offenen Meer, aus Richtung Istrien", maestral: "über den Golf, aus Richtung Grado und Venedig", tramontana: "von der Hochebene und den Alpen" },
+        generici: { bora: "die Bora", scirocco: "der Schirokko", garbin: "der Libeccio", maestral: "der Maestral", tramontana: "die Tramontana" },
+        rosaNomi: { bora: "Bora", scirocco: "Schirokko", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
+        rosaTitolo: "Windrose von heute in Triest",
+        rosaLeg: "Der Pfeil zeigt, woher der Wind jetzt kommt. Die grauen Blätter sind der Wind von heute: je länger das Blatt, desto mehr Viertelstunden aus dieser Richtung.",
+        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora",
         share: "Wie viel Bora in Triest? Gerade: {v}, Böen {r}"
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
@@ -661,7 +684,7 @@
         v_calma: "Brezvetrje", s_calma: "Ni burje: danes zrak miruje.", c_calma: "Popoln dan za sprehod po pomolu Audace.",
         v_niente: "Ni burje", s_niente: "Danes piha {vento}.", s_brezza: "Le rahel vetrič iz smeri {dir}.", c_niente: "Burja je nekaj povsem drugega: ko pride, jo takoj začutiš.",
         v_borin: "Borin", s_borin: "Šibka burja, iz smeri {dir}.", c_borin: "Prijetna: osveži zrak in razjasni nebo.",
-        v_bora: "Burja", s_bora: "Čuti se! Iz smeri {dir}.", c_bora: "Drži klobuk in zapri dežnik.",
+        v_bora: "Burja", s_bora: "Čuti se, iz smeri {dir}.", c_bora: "Drži klobuk in zapri dežnik.",
         v_forte: "Močna burja", s_forte: "Močni sunki iz smeri {dir}.", c_forte: "Na nabrežju se hodi postrani. Vrata avtomobila odpiraj počasi.",
         v_fortissima: "Zelo močna burja", s_fortissima: "Sunki nad 100 km/h, iz smeri {dir}.", c_fortissima: "Ne hodi blizu morja in dreves, drži se ograj.",
         v_storica: "Zgodovinska burja", s_storica: "Burja za zgodovinske knjige, iz smeri {dir}.", c_storica: "Ostani na varnem in jo opazuj skozi okno.",
@@ -689,7 +712,7 @@
         legBora: "sunki burje", legAltro: "drug veter", legMedia: "povprečni veter",
         classTitolo: "Lestvica velikih burij", classAttesa: "Čakam na današnji podatek…", oggi: "Danes",
         posto: "Današnji najmočnejši sunek burje, <strong>{v}</strong>, bi bil na <strong>{n}. mestu</strong> med {tot} velikimi burjami.",
-        primo: "S <strong>{v}</strong> bi bil današnji dan <strong>pred vsemi</strong>: več kot rekord iz leta 2012!",
+        primo: "S <strong>{v}</strong> bi bil današnji dan <strong>pred vsemi</strong>: več kot rekord iz leta 2012.",
         fuori: "Današnji najmočnejši sunek burje je <strong>{v}</strong>: <strong>zunaj lestvice</strong>. Za uvrstitev je treba {min}.",
         fuoriPos: "zunaj",
         n_rec: "rekord", n_ursus: "žerjav Ursus", n_anno: "pred enim letom", n_nov26: "4 dnevi burje", n_set26: "začetek jeseni",
@@ -712,6 +735,17 @@
         firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
         unitaLabel: "Enota", temaLabel: "Svetla ali temna tema", condividi: "Deli", aggiorna: "Osveži",
         meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
+        maxOggi: "najmočnejši danes", maxOra: "najmočnejši danes, ob {ora}", adessoMolo: "Zdaj na pomolu",
+        ovArriva: "Piha {da} ({g}°), {luogo}.", ovCalma: "Skoraj brez vetra: le dih zraka {da} ({g}°).", ovNum: "Povprečni veter {m}, sunki {r}.",
+        ovOggi: "Od polnoči je bil najpogostejši veter {nome}: najmočnejši sunek {v}, ob {ora}.",
+        ovOggiCalma: "Od polnoči večinoma brez vetra: najmočnejši sunek {v}, ob {ora}.",
+        da8: ["s severa", "s severovzhoda", "z vzhoda", "z jugovzhoda", "z juga", "z jugozahoda", "z zahoda", "s severozahoda"],
+        luoghi: { bora: "s Krasa nad mestom", scirocco: "z morja, po Jadranu navzgor", garbin: "z odprtega morja, iz smeri Istre", maestral: "čez zaliv, iz smeri Gradeža in Benetk", tramontana: "s planote in Alp" },
+        generici: { bora: "burja", scirocco: "jugo", garbin: "lebič", maestral: "maestral", tramontana: "tramontana" },
+        rosaNomi: { bora: "Burja", scirocco: "Jugo", garbin: "Lebič", maestral: "Maestral", tramontana: "Tramontana" },
+        rosaTitolo: "Današnja vetrovna roža v Trstu",
+        rosaLeg: "Puščica kaže, od kod piha veter zdaj. Sivi listi so današnji veter: daljši kot je list, več četrt ur je pihalo iz te smeri.",
+        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji",
         share: "Koliko burje piha v Trstu? Zdaj: {v}, sunki {r}"
       }
     };
@@ -729,8 +763,6 @@
       neve: '<path class="nuvola" d="M7 15h10.5a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8-1.2A4.4 4.4 0 0 0 7 15z"/><path class="acqua" d="M8 19h.01M12 21h.01M16 19h.01M10 22.5h.01M14 22.5h.01"/>',
       temporale: '<path class="nuvola" d="M7 15h10.5a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8-1.2A4.4 4.4 0 0 0 7 15z"/><path class="sole" d="M12.8 16l-2.6 3.6h3.2l-1.8 3.4"/>'
     };
-    var ICO_CHIARA = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>';
-    var ICO_SCURA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15h10.5a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8-1.2A4.4 4.4 0 0 0 7 15z"/><path d="M9 18.5l-1 2.5M13 18.5l-1 2.5M17 18.5l-1 2.5"/></svg>';
 
     function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function salva(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -783,6 +815,9 @@
     // c'è stata bora oggi? almeno un quarto d'ora di bora con raffiche da 15 km/h
     function boraOggi() { var m = maxBora(); return !!(m && m.v * KMH >= 15); }
     function eBora(deg) { return deg != null && deg >= BORA_DA && deg < BORA_A; }
+    // il vento di Trieste per qualunque direzione (bora compresa) e la direzione a parole, in 8 spicchi
+    function nomeDa(deg) { return eBora(deg) ? "bora" : nomeVento(deg); }
+    function daParole(deg) { return t("da8")[Math.round((((deg % 360) + 360) % 360) / 45) % 8]; }
     function gradiTxt(v) { return Math.round(v) + "°"; }
 
     /* ---------------- testi fissi ---------------- */
@@ -796,7 +831,6 @@
       $("condividi").setAttribute("aria-label", t("condividi"));
       $("aggiorna").setAttribute("aria-label", t("aggiorna"));
       // il titolo della scheda resta quello scritto nell'HTML di ogni lingua (lingue.mjs)
-      if (!camAperta) mettiAnteprima();
     }
 
     /* ---------------- dati: Protezione Civile FVG, stazione 212 ---------------- */
@@ -894,8 +928,8 @@
       var banda = $("banda");
       document.querySelectorAll(".u").forEach(function (el) { el.textContent = u(); });
       document.querySelectorAll("[data-unita]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-unita") === unita)); });
-      [["t50", 50], ["t100", 100], ["t150", 150]].forEach(function (x) { $(x[0]).textContent = Math.round(unita === "kt" ? x[1] / KMH * KT : x[1]); });
-      $("tRec").textContent = Math.round(unita === "kt" ? 168 / KMH * KT : 168) + " ★";
+      // tacche della barra: le soglie dei livelli e il record, nell'unità scelta
+      $("tacche").querySelectorAll("span").forEach(function (el, i) { var v = [0, 40, 70, 100, 130, 168][i]; el.textContent = Math.round(unita === "kt" ? v / KMH * KT : v); });
       classifica();
       meteo();
       grafico();
@@ -908,29 +942,30 @@
       banda.setAttribute("data-livello", L.k);
       var nv = L.k === "niente" && dati.deg != null ? nomeVento(dati.deg) : null, fz = nv ? forzaAltro(dati) : 0;
       $("verdetto").textContent = nv ? t("nomi")[nv][fz] : t("v_" + L.k);
-      $("sotto").textContent = L.k === "vecchio" ? fmt(t("s_vecchio"), { min: L.eta })
+      // bora chiara o scura, solo quando c'è bora: apre la frase sotto il verdetto
+      var cs = /borin|bora|forte|fortissima|storica/.test(L.k) ? chiaraScura() : null;
+      $("sotto").textContent = (cs ? t(cs) + ". " : "") + (L.k === "vecchio" ? fmt(t("s_vecchio"), { min: L.eta })
         : nv ? fmt(t("s_altro"), { dir: dir, descr: t("descr")[nv] })
         : L.k === "niente" ? fmt(t("s_brezza"), { dir: dir })
-        : fmt(t("s_" + L.k), { dir: dir });
+        : fmt(t("s_" + L.k), { dir: dir }));
       $("vRaff").textContent = num(dati.raff);
       $("vMedia").textContent = num(dati.media);
-      // bora chiara o scura, solo quando c'è bora
-      var cs = /borin|bora|forte|fortissima|storica/.test(L.k) ? chiaraScura() : null;
-      $("cieloBora").hidden = !cs;
-      if (cs) $("cieloBora").innerHTML = (cs === "chiara" ? ICO_CHIARA : ICO_SCURA) + t(cs);
+      // la raffica più forte di oggi: il numero piccolo accanto e il segno sopra la barra
+      $("numMax").hidden = !dati.max || dati.max.t === dati.t;
+      if (dati.max) { $("vMax").textContent = num(dati.max.v); $("maxQuando").textContent = fmt(t("maxOra"), { ora: ora(dati.max.t) }); }
       var c = L.k === "vecchio" ? "" : nv ? (fz === 2 ? t("c_forteAltro") : t("c_vento")[nv]) : t("c_" + L.k);
       $("consiglio").hidden = !c;
-      $("consiglioTesto").textContent = c || "";
+      $("consiglio").textContent = c || "";
       var pct = function (msv) { return Math.max(0, Math.min(100, msv * KMH / MAX_SCALA * 100)); };
       var scala = $("scala");
       if (window.VTScala) scala.style.background = window.VTScala.gradiente(MAX_SCALA / KMH * KT);
       var pr = pct(dati.raff != null ? dati.raff : dati.media);
-      scala.style.clipPath = "inset(0 " + (100 - pr) + "% 0 0 round 999px)";
+      scala.style.clipPath = "inset(0 " + (100 - pr) + "% 0 0)";
       $("segnoRaff").style.left = pr + "%";
       if (dati.max) { $("segnoMax").hidden = false; $("segnoMax").style.left = pct(dati.max.v) + "%"; }
       var vivo = L.k !== "vecchio", st = $("statoTesto");
       st.className = "stato" + (vivo ? " vivo" : "");
-      st.innerHTML = '<span class="punto"></span>' + (vivo ? t("vivo") : t("vecchio")) + " · " + fmt(t("alle"), { ora: ora(dati.t) });
+      st.textContent = (vivo ? t("vivo") : t("vecchio")) + " · " + fmt(t("alle"), { ora: ora(dati.t) });
     }
 
     /* ---------------- meteo ora (senza barometro) ---------------- */
@@ -950,7 +985,7 @@
       casella("mPerc", p != null && p < aria - 0.5 ? gradiTxt(p) : "");
       casella("mMare", dati && dati.mare != null ? gradiTxt(dati.mare) : "");
       $("meteo").hidden = !$("meteo").querySelector("div:not([hidden])");
-      $("banda").style.borderRadius = $("meteo").hidden ? "22px" : "";
+      $("banda").style.borderRadius = $("meteo").hidden ? "12px" : "";
     }
 
     /* ---------------- grafico della bora o, senza bora, i venti di Trieste ---------------- */
@@ -959,12 +994,86 @@
       var bora = boraOggi();
       $("sezGrafico").hidden = !!dati && !bora;
       $("sezVenti").hidden = !dati || bora;
-      var nv = dati && dati.deg != null && !eBora(dati.deg) && livello(dati).k === "niente" ? nomeVento(dati.deg) : null;
+      if (!dati || bora) return;
+      var k = livello(dati).k, nv = dati.deg != null && k !== "calma" && k !== "vecchio" ? nomeDa(dati.deg) : null;
       document.querySelectorAll("#venti li").forEach(function (li) {
         var qui = li.getAttribute("data-vento") === nv;
         li.classList.toggle("qui", qui);
         var b = li.querySelector(".ora-qui"); if (b) b.hidden = !qui;
       });
+      ventoOra(k, nv);
+      rosa(k, nv);
+    }
+
+    // il vento di adesso a parole: nome, da dove arriva, quanto; e com'è andata da mezzanotte
+    // (21 dic 2026, Alberto: "metti il vento che c'è oggi, la direzione, spiega da dove arriva")
+    function ventoOra(k, nv) {
+      var d = dati, g = d.deg != null ? Math.round(((d.deg % 360) + 360) % 360) : null;
+      $("ovNome").textContent = k === "vecchio" ? t("v_vecchio") : k === "calma" ? t("v_calma")
+        : nv === "bora" ? t("v_" + k) : nv ? t("nomi")[nv][forzaAltro(d)] : "–";
+      $("ovDir").textContent = g == null || k === "vecchio" ? ""
+        : k === "calma" ? fmt(t("ovCalma"), { da: daParole(g), g: g })
+        : fmt(t("ovArriva"), { da: daParole(g), g: g, luogo: t("luoghi")[nv] });
+      $("ovNum").textContent = k === "vecchio" ? "" : fmt(t("ovNum"), { m: conU(d.media * KMH), r: conU((d.raff != null ? d.raff : d.media) * KMH) });
+      // il vento più frequente da mezzanotte; i quarti d'ora quasi calmi (sotto 3 nodi di media) contano a parte
+      var conti = {}, calmi = 0, tot = 0, dom = null;
+      (d.serie || []).forEach(function (p) {
+        if (p.deg == null) return;
+        tot++;
+        if (p.media * KT < 3) { calmi++; return; }
+        var n = nomeDa(p.deg);
+        conti[n] = (conti[n] || 0) + 1;
+        if (!dom || conti[n] > conti[dom]) dom = n;
+      });
+      var o = $("ovOggi");
+      o.hidden = !tot || !d.max;
+      if (o.hidden) return;
+      var x = { v: conU(d.max.v * KMH), ora: ora(d.max.t) };
+      if (!dom || calmi > tot * 0.6) o.textContent = fmt(t("ovOggiCalma"), x);
+      else { x.nome = t("generici")[dom]; o.textContent = fmt(t("ovOggi"), x); }
+    }
+
+    /* ---------------- rosa dei venti di oggi ---------------- */
+    // anello: i cinque venti di Trieste coi loro spicchi (gli stessi di nomeVento e della regola della bora);
+    // petali: i quarti d'ora di oggi da ognuna delle 16 direzioni; freccia: da dove arriva il vento adesso, verso il centro
+    var SETTORI = [["tramontana", -20, 20], ["bora", 20, 100], ["scirocco", 100, 200], ["garbin", 200, 250], ["maestral", 250, 340]];
+    var CX = 160, CY = 124, RA = 92, RP = 70;
+    function pt(gradi, r) { var a = gradi * Math.PI / 180; return [+(CX + r * Math.sin(a)).toFixed(1), +(CY - r * Math.cos(a)).toFixed(1)]; }
+    function arco(r, a1, a2) { var p = pt(a1, r), q = pt(a2, r); return "M" + p[0] + " " + p[1] + "A" + r + " " + r + " 0 " + (a2 - a1 > 180 ? 1 : 0) + " 1 " + q[0] + " " + q[1]; }
+    function rosa(k, nv) {
+      var svg = $("rosa"), s = "";
+      [24, 47, RP].forEach(function (r) { s += '<circle class="guida" cx="' + CX + '" cy="' + CY + '" r="' + r + '"/>'; });
+      var conti = [], max = 0;
+      for (var i = 0; i < 16; i++) conti.push(0);
+      (dati.serie || []).forEach(function (p) {
+        if (p.deg == null || p.media * KT < 1) return;
+        var j = Math.round((((p.deg % 360) + 360) % 360) / 22.5) % 16;
+        if (++conti[j] > max) max = conti[j];
+      });
+      conti.forEach(function (c, j) {
+        if (!c) return;
+        var r = +(6 + (RP - 6) * c / max).toFixed(1), p = pt(j * 22.5 - 9.5, r);
+        s += '<path class="petalo" d="M' + CX + " " + CY + "L" + p[0] + " " + p[1] + arco(r, j * 22.5 - 9.5, j * 22.5 + 9.5).replace(/^M[^A]+/, "") + 'Z"/>';
+      });
+      SETTORI.forEach(function (z) {
+        var qui = z[0] === nv ? " qui" : "", m = (z[1] + z[2]) / 2, l = pt(m, RA + 14), sx = Math.sin(m * Math.PI / 180);
+        s += '<path class="anello' + qui + '" d="' + arco(RA, z[1] + 1.5, z[2] - 1.5) + '"/>';
+        s += '<text class="nome' + qui + '" x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + (sx > 0.3 ? "start" : sx < -0.3 ? "end" : "middle") +
+          '" dominant-baseline="middle">' + t("rosaNomi")[z[0]] + "</text>";
+      });
+      [0, 90, 180, 270].forEach(function (g, j) {
+        var p = pt(g, RP + 10);
+        s += '<text class="card" x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">' + CARD[lingua][j * 4] + "</text>";
+      });
+      if (dati.deg != null && k !== "vecchio") {
+        var g = dati.deg, rad = g * Math.PI / 180, vx = Math.cos(rad) * 6, vy = Math.sin(rad) * 6;
+        var a = pt(g, RA - 10), base = pt(g, 22), tip = pt(g, 9), da = pt(g, RA);
+        s += '<line class="freccia' + (k === "calma" ? " debole" : "") + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + base[0] + '" y2="' + base[1] + '"/>';
+        s += '<path class="punta" d="M' + tip[0] + " " + tip[1] + "L" + (base[0] + vx).toFixed(1) + " " + (base[1] + vy).toFixed(1) + "L" + (base[0] - vx).toFixed(1) + " " + (base[1] - vy).toFixed(1) + 'Z"/>';
+        s += '<circle class="da" cx="' + da[0] + '" cy="' + da[1] + '" r="5.5"/>';
+      }
+      svg.innerHTML = s;
+      svg.setAttribute("aria-label", t("rosaTitolo") + ". " + [$("ovNome").textContent + ".", $("ovDir").textContent, $("ovOggi").hidden ? "" : $("ovOggi").textContent].join(" ").trim());
     }
 
     /* ---------------- grafico di oggi ---------------- */
@@ -1007,6 +1116,8 @@
     }
 
     /* ---------------- classifica a barre ---------------- */
+    // (21 dic 2026, Alberto: "il fuori giallo sul cerchio è bruttino") niente più cerchio col posto: una frase sopra e,
+    // se oggi c'è bora, la riga di oggi dentro la classifica o, quando non basta, sotto, fuori classifica, con la sua barra
     function classifica() {
       var mb = maxBora(), oggi = mb ? mb.v * KMH : null, ol = $("classifica");
       var minimo = STORICHE[STORICHE.length - 1].kmh, dentro = oggi != null && Math.round(oggi) >= minimo;
@@ -1015,64 +1126,57 @@
       if (dentro) {
         pos = righe.filter(function (r) { return r.kmh > Math.round(oggi); }).length;
         righe.splice(pos, 0, { q: t("oggi"), kmh: Math.round(oggi), oggi: true });
+      } else if (dati && oggi != null && oggi >= 15) {
+        righe.push({ q: t("oggi"), kmh: Math.round(oggi), oggi: true, fuori: true, nota: t("fuoriRiga") });
       }
       ol.innerHTML = "";
       righe.forEach(function (r, i) {
         var li = document.createElement("li");
-        if (r.oggi) li.className = "oggi";
+        if (r.oggi) li.className = r.fuori ? "oggi fuori" : "oggi";
         // stessi colori dei livelli della banda: forte arancio, fortissima rosso, storica viola
         var col = r.kmh >= 130 ? "#7a3cf0" : r.kmh >= 100 ? "#eb4449" : r.kmh >= 70 ? "#f3a63f" : r.kmh >= 40 ? "#b9f24d" : "#9ff2ee";
         li.innerHTML = '<span class="n"></span><span class="q"></span><span class="v"></span><span class="barra"><i></i></span>';
-        li.querySelector(".n").textContent = i + 1;
+        li.querySelector(".n").textContent = r.fuori ? "" : i + 1;
         li.querySelector(".q").textContent = r.q;
         if (r.nota) { var em = document.createElement("em"); em.textContent = " · " + r.nota; li.querySelector(".q").appendChild(em); }
-        li.querySelector(".v").textContent = conU(r.kmh) + (i === 0 && !r.oggi ? " ★" : "");
+        li.querySelector(".v").textContent = conU(r.kmh);
         var barra = li.querySelector(".barra i");
         barra.style.width = Math.min(100, r.kmh / MAX_SCALA * 100) + "%";
         barra.style.background = col;
         ol.appendChild(li);
       });
-      var p = $("podioTesto"), pp = $("podioPos");
-      pp.classList.remove("fuori");
-      if (!dati) { p.textContent = t("classAttesa"); pp.textContent = "–"; return; }
-      if (!dentro) {
-        pp.classList.add("fuori"); pp.textContent = t("fuoriPos");
-        p.innerHTML = oggi != null && oggi >= 15 ? fmt(t("fuori"), { v: conU(oggi), min: conU(minimo) }) : t("fuoriNo");
-        return;
-      }
-      var tot = righe.length, v = conU(oggi);
-      if (pos === 0) { p.innerHTML = fmt(t("primo"), { v: v }); pp.textContent = "1°"; }
-      else { p.innerHTML = fmt(t("posto"), { v: v, n: pos + 1, tot: tot }); pp.textContent = (pos + 1) + "°"; }
+      var p = $("podioTesto");
+      if (!dati) { p.textContent = t("classAttesa"); return; }
+      if (!dentro) { p.innerHTML = oggi != null && oggi >= 15 ? fmt(t("fuori"), { v: conU(oggi), min: conU(minimo) }) : t("fuoriNo"); return; }
+      p.innerHTML = pos === 0 ? fmt(t("primo"), { v: conU(oggi) }) : fmt(t("posto"), { v: conU(oggi), n: pos + 1, tot: righe.length });
     }
 
-    /* ---------------- webcam a schede: YouTube solo al tocco ---------------- */
-    var camAperta = false;
-    function camSel() { return document.querySelector('.schede [aria-selected="true"]'); }
-    function mettiAnteprima() {
-      var b = camSel(), id = b.getAttribute("data-yt"), box = $("camBox");
-      box.innerHTML = '<button type="button" style="background-image:url(\'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg\')"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>' + t("play") + "</span></button>";
-      box.firstChild.setAttribute("aria-label", t("play") + ": " + b.textContent);
-      box.firstChild.addEventListener("click", function () {
-        camAperta = true;
-        conta("quanta-bora:webcam-" + b.getAttribute("data-cam"));
-        var f = document.createElement("iframe");
-        f.title = b.textContent;
-        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        f.allowFullscreen = true;
-        f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0";
-        box.innerHTML = "";
-        box.appendChild(f);
-      });
+    /* ---------------- webcam: sempre aperte, partono da sole ---------------- */
+    // (21 dic 2026, Alberto: "le webcam live on open, sempre aperte") come /webcam-trieste/: la diretta YouTube, muta,
+    // si accende quando la webcam sta per arrivare sullo schermo; fino ad allora si vede la sua anteprima
+    var cams = [].slice.call(document.querySelectorAll(".cam"));
+    function monta(fig) {
+      if (fig.dataset.montata) return;
+      fig.dataset.montata = "1";
+      var f = document.createElement("iframe");
+      f.title = fig.querySelector("figcaption").textContent;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.src = "https://www.youtube-nocookie.com/embed/" + fig.getAttribute("data-yt") + "?autoplay=1&mute=1&playsinline=1&rel=0";
+      fig.querySelector(".cam-box").appendChild(f);
     }
-    document.querySelectorAll(".schede button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".schede button").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
-        var giaAperta = camAperta;
-        camAperta = false;
-        mettiAnteprima();
-        if (giaAperta) $("camBox").firstChild.click();       // se la diretta era già accesa, passa subito all'altra
-      });
-    });
+    cams.forEach(function (fig) { fig.querySelector(".cam-box").style.backgroundImage = "url('https://i.ytimg.com/vi/" + fig.getAttribute("data-yt") + "/hqdefault.jpg')"; });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) { if (v.isIntersecting) { monta(v.target); io.unobserve(v.target); } });
+      }, { rootMargin: "600px 0px" });
+      cams.forEach(function (f) { io.observe(f); });
+      // quante visite arrivano davvero alle webcam (una volta per visita: prima si contava il tocco su "Guarda in diretta")
+      var vista = new IntersectionObserver(function (voci) {
+        if (voci.some(function (v) { return v.isIntersecting; })) { conta("quanta-bora:webcam-vista"); vista.disconnect(); }
+      }, { threshold: 0.5 });
+      cams.forEach(function (f) { vista.observe(f); });
+    } else cams.forEach(monta);
 
     /* ---------------- comandi ---------------- */
     // IT EN DE SL sono link: qui solo si ricorda la scelta (per /bora) e si conta il clic

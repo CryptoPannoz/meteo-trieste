@@ -89,7 +89,7 @@ function classifica(l) {
   return '<ol class="barre" id="classifica">' + STORICHE.map(function (s, i) {
     const nota = s.n ? "<em> · " + esc(tt(l, "n_" + s.n)) + "</em>" : "";
     return '\n          <li><span class="n">' + (i + 1) + '</span><span class="q">' + esc(data(s.g, s.dal, l)) + nota +
-      '</span><span class="v">' + s.kmh + " km/h" + (i === 0 ? " ★" : "") + '</span><span class="barra"><i style="width:' +
+      '</span><span class="v">' + s.kmh + " km/h" + '</span><span class="barra"><i style="width:' +
       Math.min(100, s.kmh / MAX_SCALA * 100).toFixed(1) + "%;background:" + colore(s.kmh) + '"></i></span></li>';
   }).join("") + "\n        </ol>";
 }
