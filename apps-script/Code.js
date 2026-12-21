@@ -539,6 +539,13 @@ function datiValidi(d) {
   return false;
 }
 
+/* Nel payload pubblico va solo «non disponibile»: il messaggio tecnico resta nei log di Apps Script
+   (21/12/2026, segnalazione esterna). La pagina guarda solo se il campo ...Error c'è. */
+function erroreBreve(fonte, e) {
+  console.warn(fonte + ': ' + e);
+  return 'non disponibile';
+}
+
 function buildData() {
   var out = {};
   var keys = Object.keys(STATIONS);
@@ -550,8 +557,9 @@ function buildData() {
   requests.push({ url: BARCOLA_URL, headers: { Referer: 'https://www.windguru.cz/station/5307' }, muteHttpExceptions: true });
   // penultima+1: bollettino testuale OSMER FVG
   requests.push({ url: OSMER_URL, muteHttpExceptions: true, followRedirects: true });
-  // penultima+2: boa Vida NIB (Pirano). nib.si invia una catena cert incompleta -> disattivo la validazione
-  requests.push({ url: PIRAN_URL, muteHttpExceptions: true, followRedirects: true, validateHttpsCertificates: false });
+  // penultima+2: boa Vida NIB (Pirano). Fino al 2026 nib.si mandava una catena di certificati incompleta e qui la
+  // verifica era spenta; il 21/12/2026 la catena è completa: verifica TLS di nuovo attiva (segnalazione esterna).
+  requests.push({ url: PIRAN_URL, muteHttpExceptions: true, followRedirects: true });
   // penultima+3: stazione meteo Grado (temperatura aria/mare, pressione, umidità, marea)
   requests.push({ url: METEOGRADO_URL, muteHttpExceptions: true, followRedirects: true });
   // penultima+4: feed API vetercek (dato corrente di tutte le stazioni + coordinate)
@@ -586,7 +594,7 @@ function buildData() {
   try {
     feed = parseApiFeed(responses[keys.length + 4].getContentText());
   } catch (e) {
-    out.apiError = String(e);
+    out.apiError = erroreBreve('apiError', e);
   }
 
   out.gps = {};
@@ -595,7 +603,7 @@ function buildData() {
     try {
       rows = parseStation(responses[i].getContentText(), k);
     } catch (e) {
-      htmlErr = String(e);
+      htmlErr = erroreBreve(k, e);
     }
     var api = feed[STATIONS[k].postaja] || null;
     if (STATIONS[k].lat) out.gps[k] = { lat: STATIONS[k].lat, lon: STATIONS[k].lon };
@@ -616,41 +624,41 @@ function buildData() {
     out.barcola = b;
   } catch (e) {
     out.barcola = null;
-    out.barcolaError = String(e);
+    out.barcolaError = erroreBreve('barcolaError', e);
   }
   try {
     var b10 = barcolaDieciMinuti(JSON.parse(responses[iBarcola10].getContentText()), out.barcola);
     if (b10) { out.barcola = b10; delete out.barcolaError; }
   } catch (e) {
-    out.barcola10Error = String(e);                    // resta il dato "current"
+    out.barcola10Error = erroreBreve('barcola10Error', e);                    // resta il dato "current"
   }
 
   try {
     out.osmer = parseOsmer(responses[keys.length + 1].getContentText());
   } catch (e) {
     out.osmer = [];
-    out.osmerError = String(e);
+    out.osmerError = erroreBreve('osmerError', e);
   }
 
   try {
     out.piran = parsePiran(responses[keys.length + 2].getContentText());
   } catch (e) {
     out.piran = null;
-    out.piranError = String(e);
+    out.piranError = erroreBreve('piranError', e);
   }
 
   try {
     out.meteogrado = parseMeteoGrado(responses[keys.length + 3].getContentText());
   } catch (e) {
     out.meteogrado = null;
-    out.meteogradoError = String(e);
+    out.meteogradoError = erroreBreve('meteogradoError', e);
   }
 
   try {
     out.lignanoLive = parseLignanoLive(responses[keys.length + 5].getContentText());
   } catch (e) {
     out.lignanoLive = null;
-    out.lignanoLiveError = String(e);
+    out.lignanoLiveError = erroreBreve('lignanoLiveError', e);
   }
 
   try {
@@ -660,14 +668,14 @@ function buildData() {
     var t = lm ? Date.parse(lm) : NaN;
     out.camBarcola = { lastModified: lm, etaMin: isNaN(t) ? null : Math.round((Date.now() - t) / 60000), http: rc.getResponseCode() };
   } catch (e) {
-    out.camBarcola = { lastModified: null, etaMin: null, error: String(e) };
+    out.camBarcola = { lastModified: null, etaMin: null, error: erroreBreve('camBarcola', e) };
   }
 
   try {
     out.cavazzo = parseCavazzo(responses[keys.length + 7].getContentText());
   } catch (e) {
     out.cavazzo = null;
-    out.cavazzoError = String(e);
+    out.cavazzoError = erroreBreve('cavazzoError', e);
   }
 
   // stazioni della rete regionale: righe a 15 minuti dall'API della Protezione Civile.
@@ -688,7 +696,7 @@ function buildData() {
       if (!righe.length) out[k + 'Error'] = 'nessun dato recente dalla Protezione Civile FVG';
     } catch (e) {
       out[k] = [];
-      out[k + 'Error'] = String(e);
+      out[k + 'Error'] = erroreBreve(k, e);
     }
   });
 

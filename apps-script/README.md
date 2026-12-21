@@ -19,8 +19,8 @@ Web app che espone come JSON per `index.html`:
   (payload `lignanoLive`: vento quasi in tempo reale in kt, direzione in gradi, temperatura
   aria/mare, umidità, pressione — la stazione OSMER via vetercek per Lignano è solo oraria)
 
-- Script: https://script.google.com/d/1P_ijzBLUXFrW1xc_bZ0n9fEXjBQhYPh44_Z9xnzRf2FYsY4aSjVeZG2S/edit
-- Account: bebroggi@gmail.com
+- Script: si apre con `clasp open` dalla cartella del sito (scriptId in `.clasp.json`)
+- Account: quello Google principale di Alberto
 - Endpoint usato dalla pagina: deployment `@1` (URL in `index.html`, costante `PROXY`)
 
 ## Modificare e rideployare

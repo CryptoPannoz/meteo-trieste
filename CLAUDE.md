@@ -3,7 +3,8 @@
 Vento/bora a Trieste in tempo reale, raffiche e previsioni.
 - **Repo:** github.com/CryptoPannoz/meteo-trieste
 - **Dominio:** ventotrieste.info
-- **Clasp:** ✅ account **bebroggi@gmail.com**. scriptId in `.clasp.json`.
+- **Clasp:** ✅ account Google principale di Alberto (il default di clasp; l'indirizzo è nel `PROJECTS.md` del
+  workspace, non in questo repo pubblico). scriptId in `.clasp.json`.
 - **GoatCounter:** sito `ventotrieste` (ventotrieste.goatcounter.com), senza cookie. Il token API per /admin sta nel
   Worker `ventotrieste-previsioni`, mai nei file.
 

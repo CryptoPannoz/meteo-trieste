@@ -811,10 +811,17 @@
     stats.dataset.versione = "1";
     var CHIAVE = "vt-versione-webapp", copia = null;
     try { copia = JSON.parse(sessionStorage.getItem(CHIAVE) || "null"); } catch (e) {}
+    // sha da GitHub o da sessionStorage: solo esadecimale, e il DOM si costruisce senza innerHTML
+    // (21/12/2026, segnalazione esterna)
     var scrivi = function (c) {
-      var quando = new Date(c.data);
-      document.getElementById("fsVersione").innerHTML = (c.n ? "n. " + Number(c.n).toLocaleString(sl ? "sl-SI" : "it-IT") + " · " : "") +
-        '<a href="https://github.com/CryptoPannoz/meteo-trieste/commit/' + c.sha + '" target="_blank" rel="noopener"><code>' + c.sha.slice(0, 7) + "</code></a>";
+      if (!c || !/^[0-9a-f]{7,40}$/i.test(String(c.sha || ""))) return;
+      var quando = new Date(c.data), box = document.getElementById("fsVersione");
+      var n = Number(c.n), a = document.createElement("a"), code = document.createElement("code");
+      box.textContent = n > 0 ? "n. " + n.toLocaleString(sl ? "sl-SI" : "it-IT") + " · " : "";
+      a.href = "https://github.com/CryptoPannoz/meteo-trieste/commit/" + c.sha;
+      a.target = "_blank"; a.rel = "noopener";
+      code.textContent = c.sha.slice(0, 7);
+      a.appendChild(code); box.appendChild(a);
       document.getElementById("fsAggiornato").textContent = quando.toLocaleString(sl ? "sl-SI" : "it-IT", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     };
     if (copia && Date.now() - copia.t < 10 * 60000) { scrivi(copia); return; }
