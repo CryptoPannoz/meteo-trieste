@@ -411,7 +411,8 @@
     // le versioni con indirizzo proprio (21 dic 2026): i clic contati sono i passaggi a quella lingua
     { percorso: "/quanta-bora/en/", nome: "Quanta bora c'è · inglese", dal: "2026-12-21", eventi: "lingua:en" },
     { percorso: "/quanta-bora/de/", nome: "Quanta bora c'è · tedesco", dal: "2026-12-21", eventi: "lingua:de" },
-    { percorso: "/quanta-bora/sl/", nome: "Quanta bora c'è · sloveno", dal: "2026-12-21", eventi: "lingua:sl" }
+    { percorso: "/quanta-bora/sl/", nome: "Quanta bora c'è · sloveno", dal: "2026-12-21", eventi: "lingua:sl" },
+    { percorso: "/webcam-trieste/", nome: "Webcam di Trieste", dal: "2026-12-21", eventi: "webcam-trieste" }
   ];
   function disegnaNuove(v) {
     const box = $("nuove");

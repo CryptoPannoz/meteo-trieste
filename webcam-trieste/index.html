@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Webcam di Trieste in diretta: porto, golfo, Barcola | Vento Trieste</title>
+  <meta name="description" content="Le webcam di Trieste in diretta in una pagina sola: Lanterna e porto, il golfo dal Monte Grisa, Barcola, la Sacchetta. Partono da sole, senza audio. Con la bora in tempo reale." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ventotrieste.info/webcam-trieste/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vento Trieste" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="Webcam di Trieste in diretta" />
+  <meta property="og:description" content="Porto, golfo, Barcola e Sacchetta in una pagina sola, con la bora del momento." />
+  <meta property="og:url" content="https://ventotrieste.info/webcam-trieste/" />
+  <meta property="og:image" content="https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#07090c" />
+  <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!--
+    Webcam di Trieste (21 dic 2026). Alberto: "mettiamo tutte le webcam che trovi in giro della città,
+    con autoplay in un'unica pagina". Ricerca del 21/12/2026 in
+    vento-trieste-materiali/espansione/webcam-trieste.md (repo privato).
+    - Incorporate solo quelle che il sito usava già o che il proprietario lascia incorporare:
+      CISAR su YouTube (due dirette, autoplay muto), SVBG Barcola (HLS), Surf Team Barcola (foto),
+      Canottieri Saturnia (rtsp.me: il proprietario ha tolto l'autoplay, parte al tocco).
+    - Le altre (Skyline, WhatsUpCams, Radio Punto Zero, Panomax) vietano o non dicono se si possono
+      incorporare: solo link al sito del proprietario.
+    - Gli id YouTube di CISAR cambiano quando ripartono le dirette: se una cam diventa nera,
+      prendere quelli nuovi da https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/streams
+    - Una cam che non risponde sparisce dalla griglia.
+  -->
+  <style>
+    :root {
+      --bg: #07090c; --surface: #10151a; --surface-2: #171e25; --line: #26313a;
+      --ink: #f4f7f8; --label: #a3aeb6; --link: #f0f43c; --focus: #f0f43c;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #eef2f3; --surface: #ffffff; --surface-2: #eef3f5; --line: #d3dcdf;
+        --ink: #16232c; --label: #50606a; --link: #0c5868; --focus: #0c5868; color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #eef2f3; --surface: #ffffff; --surface-2: #eef3f5; --line: #d3dcdf;
+      --ink: #16232c; --label: #50606a; --link: #0c5868; --focus: #0c5868; color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--link); font-weight: 700; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; }
+    .testata { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0 12px; }
+    .marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px; }
+    .marchio svg { width: 38px; height: 38px; flex: none; border-radius: 9px; }
+    .marchio b { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+    .marchio small { display: block; color: var(--label); font-size: .72rem; font-weight: 700; margin-top: 2px; }
+    .bora { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: .9rem; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; margin: 12px 0 6px; }
+    .intro { color: var(--label); margin: 0 0 18px; max-width: 62ch; }
+    .griglia { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 760px) { .griglia { grid-template-columns: 1fr 1fr; } }
+    .cam { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .schermo { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .schermo iframe, .schermo video, .schermo img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+    .schermo .avvia { position: absolute; inset: 0; width: 100%; border: 0; background: #0b1014; color: #f4f7f8; font: 800 1rem Manrope, sans-serif; cursor: pointer; }
+    figcaption { padding: 10px 14px 12px; font-size: .88rem; color: var(--label); }
+    figcaption b { display: block; color: var(--ink); font-size: 1rem; }
+    h2 { font-size: 1.2rem; letter-spacing: -.02em; margin: 34px 0 6px; }
+    ul.altre { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    ul.altre li { border-bottom: 1px solid var(--line); padding: 10px 0; color: var(--label); font-size: .92rem; }
+    ul.altre a { display: inline-block; min-height: 24px; }
+    footer { margin-top: 34px; color: var(--label); font-size: .85rem; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="testata">
+      <a class="marchio" href="/">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>Vento Trieste</b><small>webcam della città</small></span>
+      </a>
+      <a class="bora" href="/quanta-bora/">Quanta bora c'è</a>
+    </header>
+
+    <main>
+      <h1>Webcam di Trieste in diretta</h1>
+      <p class="intro">Porto, golfo, Barcola e Sacchetta in una pagina sola. I video partono da soli, senza audio. Con la bora il mare si riempie di schiuma bianca che corre verso il largo: la si vede bene dal Monte Grisa.</p>
+
+      <div class="griglia">
+        <figure class="cam" data-tipo="youtube" data-id="yCfDgISbKpo">
+          <div class="schermo"></div>
+          <figcaption><b>Lanterna e porto</b>Diretta di <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/streams" target="_blank" rel="noopener">CISAR Trieste</a></figcaption>
+        </figure>
+        <figure class="cam" data-tipo="youtube" data-id="FqMuciLH_m0">
+          <div class="schermo"></div>
+          <figcaption><b>Il golfo dal Monte Grisa</b>Diretta di <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/streams" target="_blank" rel="noopener">CISAR Trieste</a></figcaption>
+        </figure>
+        <figure class="cam" data-tipo="hls" data-src="https://webcam.svbg.it/webcam.m3u8">
+          <div class="schermo"></div>
+          <figcaption><b>Barcola, dal circolo</b>Diretta della <a href="https://www.svbg.it/" target="_blank" rel="noopener">Società Velica di Barcola e Grignano</a></figcaption>
+        </figure>
+        <figure class="cam" data-tipo="foto" data-src="https://content.meteobridge.com/cam/98c72e78ea6476e8074295ab40c6a429/camplus.jpg">
+          <div class="schermo"></div>
+          <figcaption><b>Barcola, il mare</b>Foto aggiornata ogni pochi minuti · <a href="https://www.surfteamtrieste.com/" target="_blank" rel="noopener">Surf Team Trieste</a></figcaption>
+        </figure>
+        <figure class="cam" data-tipo="tocco" data-src="https://rtsp.me/embed/kyztSFeT/">
+          <div class="schermo"></div>
+          <figcaption><b>Sacchetta</b>Parte al tocco · <a href="https://www.canottierisaturniatrieste.com/webcam/" target="_blank" rel="noopener">Canottieri Saturnia</a></figcaption>
+        </figure>
+      </div>
+
+      <h2>Altre webcam, sul sito di chi le gestisce</h2>
+      <ul class="altre">
+        <li><a href="https://www.skylinewebcams.com/it/webcam/italia/friuli-venezia-giulia/trieste/piazza-unita-italia.html" target="_blank" rel="noopener">Piazza Unità e Molo Audace</a> · SkylineWebcams</li>
+        <li><a href="https://trieste.panomax.com/" target="_blank" rel="noopener">Panorama a 360° da San Giusto</a> · Panomax, una foto ogni 10 minuti</li>
+        <li><a href="https://www.radiopuntozero.it/cam/" target="_blank" rel="noopener">Centro città e golfo dall'alto</a> · Radio Punto Zero</li>
+        <li><a href="https://www.cisartrieste.it/meteo/" target="_blank" rel="noopener">Monte Grisa e Lanterna in foto, con vento e temperatura</a> · CISAR Trieste</li>
+        <li><a href="https://www.whatsupcams.com/it/webcams/italia/friuli-venezia-giulia-it/trieste/" target="_blank" rel="noopener">Santa Croce verso Miramare, Sistiana</a> · WhatsUpCams</li>
+        <li><a href="/#webcam">Grado e Monfalcone</a> · su Vento Trieste</li>
+      </ul>
+
+      <h2>E il vento?</h2>
+      <p class="intro">Quanta bora c'è adesso, le raffiche di oggi e la classifica delle grandi bore: <a href="/quanta-bora/">Quanta bora c'è a Trieste</a>. Per vela, surf e kite, tutto il golfo: <a href="/">Vento Trieste</a>.</p>
+    </main>
+
+    <footer>
+      <p>Le immagini sono dei rispettivi proprietari, indicati sotto ogni webcam. Un progetto di <a href="https://bebroggi.it/" rel="author">Alberto Broggi</a>.</p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    function conta(n) { try { if (window.vtConta) window.vtConta(n); } catch (e) {} }
+    function sparisci(fig) { fig.hidden = true; }
+    var HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js", hlsPronto = null;
+    function caricaHlsJs() {
+      if (!hlsPronto) hlsPronto = new Promise(function (ok, no) {
+        var s = document.createElement("script"); s.src = HLS_JS; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+      });
+      return hlsPronto;
+    }
+    function titolo(fig) { return fig.querySelector("figcaption b").textContent; }
+
+    var MONTA = {
+      youtube: function (fig, box) {
+        var f = document.createElement("iframe");
+        f.title = titolo(fig);
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.src = "https://www.youtube-nocookie.com/embed/" + fig.getAttribute("data-id") + "?autoplay=1&mute=1&playsinline=1&rel=0";
+        box.appendChild(f);
+      },
+      hls: function (fig, box) {
+        var src = fig.getAttribute("data-src"), v = document.createElement("video");
+        v.muted = true; v.autoplay = true; v.playsInline = true; v.controls = true;
+        v.setAttribute("aria-label", titolo(fig));
+        box.appendChild(v);
+        v.addEventListener("loadedmetadata", function () { v.play().catch(function () {}); });
+        if (v.canPlayType("application/vnd.apple.mpegurl")) {
+          v.addEventListener("error", function () { sparisci(fig); });
+          v.src = src;
+        } else {
+          caricaHlsJs().then(function () {
+            if (!window.Hls || !Hls.isSupported()) { sparisci(fig); return; }
+            var h = new Hls(); h.loadSource(src); h.attachMedia(v);
+            h.on(Hls.Events.ERROR, function (e, d) { if (d && d.fatal) { h.destroy(); sparisci(fig); } });
+          }).catch(function () { sparisci(fig); });
+        }
+      },
+      foto: function (fig, box) {
+        var src = fig.getAttribute("data-src"), img = document.createElement("img");
+        img.alt = titolo(fig);
+        img.onerror = function () { sparisci(fig); };
+        img.src = src + "?t=" + Date.now();
+        box.appendChild(img);
+        setInterval(function () { if (document.visibilityState === "visible") img.src = src + "?t=" + Date.now(); }, 60000);
+      },
+      tocco: function (fig, box) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "avvia"; b.textContent = "Avvia la webcam";
+        b.setAttribute("aria-label", "Avvia la webcam: " + titolo(fig));
+        b.addEventListener("click", function () {
+          conta("webcam-trieste:" + titolo(fig));
+          var f = document.createElement("iframe");
+          f.title = titolo(fig);
+          f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          f.allowFullscreen = true;
+          f.src = fig.getAttribute("data-src");
+          box.innerHTML = ""; box.appendChild(f);
+        });
+        box.appendChild(b);
+      }
+    };
+    // ogni webcam si accende quando arriva sullo schermo
+    var figure = document.querySelectorAll(".cam");
+    function monta(fig) { if (fig.dataset.montata) return; fig.dataset.montata = "1"; MONTA[fig.getAttribute("data-tipo")](fig, fig.querySelector(".schermo")); }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) { if (v.isIntersecting) { monta(v.target); io.unobserve(v.target); } });
+      }, { rootMargin: "200px" });
+      figure.forEach(function (f) { io.observe(f); });
+    } else figure.forEach(monta);
+  })();
+  </script>
+  <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
+  <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="/eventi.js?v=20261107" defer></script>
+</body>
+</html>

@@ -215,6 +215,17 @@
     .legenda .l-altro { background: var(--grigio-barra); }
     .legenda .l-media { height: 2px; background: var(--ink); vertical-align: 3px; }
 
+    /* i venti di Trieste (senza bora) */
+    ul.venti { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+    ul.venti li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 10px 8px; border-radius: 12px; font-size: .92rem; line-height: 1.4; color: var(--label); }
+    ul.venti li b { color: var(--ink); font-size: 1rem; }
+    ul.venti li.qui { background: var(--accent); color: var(--accent-ink); }
+    ul.venti li.qui b { color: inherit; }
+    ul.venti .ora-qui { font-style: normal; font-weight: 700; }
+    ul.venti .ora-qui::before { content: "· "; }
+    ul.venti .freccia { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-weight: 800; transform: rotate(var(--r)); }
+    ul.venti li.qui .freccia { background: var(--accent-ink); color: var(--accent); }
+
     /* classifica a barre */
     .podio { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
     .podio .pos { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center;
@@ -346,10 +357,23 @@
       </dl>
 
       <!-- OGGI ORA PER ORA -->
-      <section class="sez grafico" aria-labelledby="t-oggi">
+      <section class="sez grafico" id="sezGrafico" aria-labelledby="t-oggi">
         <div class="sez-testa"><h2 id="t-oggi" data-i18n="oggiTitolo">Koliko burje je bilo danes</h2><span class="sez-sub" id="oggiSub"></span></div>
         <div id="graficoOggi" role="img" aria-label="Današnji sunki v Trstu"><svg viewBox="0 0 340 130" aria-hidden="true"></svg></div>
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">sunki burje</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">drug veter</span></span><span><i class="l-media"></i><span data-i18n="legMedia">povprečni veter</span></span></div>
+      </section>
+
+      <!-- SENZA BORA: I VENTI DI TRIESTE (al posto del grafico) -->
+      <section class="sez" id="sezVenti" aria-labelledby="t-venti" hidden>
+        <div class="sez-testa"><h2 id="t-venti" data-i18n="ventiTitolo">Danes ni burje: vetrovi v Trstu</h2><span class="sez-sub" data-i18n="ventiSub">od kod pihajo</span></div>
+        <ul class="venti" id="venti">
+          <li data-vento="bora"><span class="freccia" style="--r:225deg" aria-hidden="true">↑</span><span><b data-i18n="vbN">Burja</b> <span data-i18n="vbD">S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.</span></span></li>
+          <li data-vento="scirocco"><span class="freccia" style="--r:315deg" aria-hidden="true">↑</span><span><b data-i18n="vsN">Jugo</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vsD">Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.</span></span></li>
+          <li data-vento="garbin"><span class="freccia" style="--r:45deg" aria-hidden="true">↑</span><span><b data-i18n="vgN">Lebič</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vgD">Z jugozahoda, z odprtega morja: redek, a ko je močan, prinese visoke valove.</span></span></li>
+          <li data-vento="maestral"><span class="freccia" style="--r:110deg" aria-hidden="true">↑</span><span><b data-i18n="vmN">Maestral</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vmD">Z zahoda in severozahoda. Vetrič poletnih popoldnevov.</span></span></li>
+          <li data-vento="tramontana"><span class="freccia" style="--r:180deg" aria-hidden="true">↑</span><span><b data-i18n="vtN">Tramontana</b> <em class="ora-qui" data-i18n="adesso" hidden>zdaj</em> <span data-i18n="vtD">S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.</span></span></li>
+        </ul>
+        <p class="piccolo" data-i18n="ventiNota">Ime vetra je odvisno od smeri, izmerjene na pomolu, moč pa od sunkov.</p>
       </section>
 
       <!-- CLASSIFICA -->
@@ -377,7 +401,7 @@
           <button type="button" role="tab" aria-selected="false" aria-controls="camBox" data-cam="monte-grisa" data-yt="FqMuciLH_m0" data-i18n="cam2">Zaliv z Vejne</button>
         </div>
         <div class="cam-box" id="camBox" role="tabpanel"></div>
-        <p class="piccolo"><span data-i18n="camIntro">Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.</span> <span data-i18n="camFonte">Kamere:</span> <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/live" target="_blank" rel="noopener">CISAR Trieste</a> · <a href="/#webcam" data-i18n="camAltre">druge kamere</a></p>
+        <p class="piccolo"><span data-i18n="camIntro">Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.</span> <span data-i18n="camFonte">Kamere:</span> <a href="https://www.youtube.com/channel/UCfYlFRRwaw3aS230U7Zz5qA/live" target="_blank" rel="noopener">CISAR Trieste</a> · <a href="/webcam-trieste/" data-i18n="camAltre">vse kamere v Trstu</a></p>
       </section>
 
       <!-- DOMANDE -->
@@ -468,20 +492,33 @@
         chiara: "Bora chiara", scura: "Bora scura",
         vivo: "In diretta", vecchio: "Vecchio", alle: "dato delle {ora}",
         venti: { scirocco: "scirocco, il vento umido da sud-est", libeccio: "libeccio (garbin), da sud-ovest", ponente: "vento da ovest", maestrale: "maestrale, da nord-ovest", tramontana: "tramontana, da nord" },
+        nomi: { scirocco: ["Scirocchetto", "Scirocco", "Scirocco forte"], garbin: ["Garbin leggero", "Garbin", "Garbin forte"], maestral: ["Maestralin", "Maestral", "Maestral forte"], tramontana: ["Tramontana leggera", "Tramontana", "Tramontana forte"] },
+        s_altro: "Niente bora. Vento da {dir}: {descr}.",
+        descr: { scirocco: "lo scirocco, umido, arriva dal mare", garbin: "il garbin (libeccio), dal mare aperto", maestral: "la brezza dal mare", tramontana: "aria fresca da nord" },
+        c_vento: { scirocco: "Aria umida e cielo spesso coperto. Con lo scirocco forte e l'alta marea le Rive a volte vanno sott'acqua.", garbin: "A Trieste è raro: quando rinforza porta mareggiate sulla costa.", maestral: "È la brezza che porta in acqua i velisti, soprattutto nei pomeriggi d'estate.", tramontana: "Fredda come la bora, ma di solito più debole e più regolare." },
+        c_forteAltro: "Raffiche oltre i 50 km/h: attenzione sulle Rive e sul molo, gli spruzzi arrivano fino alla strada.",
+        ventiTitolo: "Oggi niente bora: i venti di Trieste", ventiSub: "da dove arrivano", adesso: "adesso",
+        vbN: "Bora", vbD: "Da nord-est. Fredda e secca, scende dal Carso a raffiche: è il vento di Trieste.",
+        vsN: "Scirocco", vsD: "Da sud-est. Umido e mite, porta nuvole e pioggia. Quello leggero è lo scirocchetto.",
+        vgN: "Garbin", vgD: "Da sud-ovest, il libeccio. Arriva dal mare aperto: raro, ma quando è forte porta mareggiate.",
+        vmN: "Maestral", vmD: "Da ovest e nord-ovest. La brezza dei pomeriggi d'estate; quella leggera è il maestralin.",
+        vtN: "Tramontana", vtD: "Da nord. Aria fredda, di solito più debole e regolare della bora.",
+        ventiNota: "Il nome del vento dipende dalla direzione misurata al molo; la forza dalle raffiche.",
+        fuoriNo: "Oggi la bora non soffia: la giornata resta <strong>fuori classifica</strong>.",
         mCielo: "Cielo", mAria: "Aria", mPerc: "Percepita", mMare: "Mare", pioggiaOggi: "{mm} mm oggi", notte: "notte",
         cieli: { sereno: "Sereno", poco: "Poco nuvoloso", variabile: "Variabile", nuvoloso: "Nuvoloso", pioggia: "Pioggia", rovesci: "Rovesci", pioviggine: "Pioviggine", temporale: "Temporali", neve: "Neve" },
         oggiTitolo: "Quanta bora c'è stata oggi", oggiSub: "max {v} alle {ora}", oggiAria: "Raffiche di oggi a Trieste ogni 15 minuti: la più forte {v} alle {ora}",
         legBora: "raffiche di bora", legAltro: "altro vento", legMedia: "vento medio",
         classTitolo: "La classifica delle grandi bore", classAttesa: "Aspetto il dato di oggi…", oggi: "Oggi",
-        posto: "La raffica più forte di oggi, <strong>{v}</strong>, sarebbe al <strong>{n}° posto</strong> su {tot} grandi bore.",
+        posto: "La raffica di bora più forte di oggi, <strong>{v}</strong>, sarebbe <strong>{n}ª</strong> su {tot} grandi bore.",
         primo: "Con <strong>{v}</strong> oggi saremmo <strong>davanti a tutte</strong>: più del record del 2012!",
-        fuori: "Oggi la raffica più forte è <strong>{v}</strong>: per entrare in classifica ne servono <strong>{min}</strong>.",
+        fuori: "Oggi la raffica di bora più forte è <strong>{v}</strong>: <strong>fuori classifica</strong>. Per entrare ne servono {min}.",
         fuoriPos: "fuori",
         n_rec: "record", n_ursus: "la gru Ursus", n_anno: "un anno fa", n_nov26: "4 giorni di bora", n_set26: "inizio autunno",
         classNota: "Non è una classifica ufficiale completa: sono le grandi bore misurate alla stazione del molo (serie ARPA FVG-OSMER dagli anni Novanta), più due di quest'anno per confronto. Strumenti diversi danno valori diversi.",
         classLink: "Storie e fonti →",
         camTitolo: "Guarda Trieste adesso", camSub: "webcam in diretta", cam1: "Lanterna e porto", cam2: "Golfo dal Monte Grisa", play: "Guarda in diretta",
-        camIntro: "Con la bora il mare si riempie di schiuma bianca che corre verso il largo.", camFonte: "Webcam di", camAltre: "altre webcam",
+        camIntro: "Con la bora il mare si riempie di schiuma bianca che corre verso il largo.", camFonte: "Webcam di", camAltre: "tutte le webcam di Trieste",
         camOff: "La diretta non è disponibile adesso.", camCanale: "Apri il canale",
         faqTitolo: "Domande sulla bora",
         q1: "Cos'è la bora?", a1: "È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i <em>refoli</em>. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il <em>borin</em>.",
@@ -514,20 +551,33 @@
         chiara: "Light Bora", scura: "Dark Bora",
         vivo: "Live", vecchio: "Old", alle: "data from {ora}",
         venti: { scirocco: "the sirocco, a humid wind from the south-east", libeccio: "the libeccio, a south-westerly", ponente: "a westerly wind", maestrale: "the mistral, from the north-west", tramontana: "the tramontana, from the north" },
+        nomi: { scirocco: ["Light sirocco", "Sirocco", "Strong sirocco"], garbin: ["Light libeccio", "Libeccio", "Strong libeccio"], maestral: ["Light sea breeze", "Maestral", "Strong maestral"], tramontana: ["Light tramontana", "Tramontana", "Strong tramontana"] },
+        s_altro: "No Bora. Wind from {dir}: {descr}.",
+        descr: { scirocco: "the sirocco, a humid wind from the sea", garbin: "the libeccio (garbin), from the open sea", maestral: "the sea breeze", tramontana: "cool air from the north" },
+        c_vento: { scirocco: "Humid air and often an overcast sky. A strong sirocco with a high tide sometimes floods the seafront.", garbin: "Rare in Trieste: when it picks up it brings rough seas to the coast.", maestral: "The breeze that takes sailors out, above all on summer afternoons.", tramontana: "Cold like the Bora, but usually weaker and steadier." },
+        c_forteAltro: "Gusts above 50 km/h: take care on the seafront and the pier, spray reaches the road.",
+        ventiTitolo: "No Bora today: the winds of Trieste", ventiSub: "where they come from", adesso: "now",
+        vbN: "Bora", vbD: "From the north-east. Cold and dry, it rushes down from the Karst in gusts: the wind of Trieste.",
+        vsN: "Sirocco", vsD: "From the south-east. Humid and mild, it brings clouds and rain. A light one is the scirocchetto.",
+        vgN: "Libeccio (garbin)", vgD: "From the south-west, off the open sea: rare, but when strong it brings rough seas.",
+        vmN: "Maestral", vmD: "From the west and north-west. The breeze of summer afternoons; a light one is the maestralin.",
+        vtN: "Tramontana", vtD: "From the north. Cold air, usually weaker and steadier than the Bora.",
+        ventiNota: "The wind's name comes from the direction measured at the pier; its strength from the gusts.",
+        fuoriNo: "No Bora today: the day stays <strong>off the table</strong>.",
         mCielo: "Sky", mAria: "Air", mPerc: "Feels like", mMare: "Sea", pioggiaOggi: "{mm} mm today", notte: "night",
         cieli: { sereno: "Clear", poco: "Partly cloudy", variabile: "Variable", nuvoloso: "Cloudy", pioggia: "Rain", rovesci: "Showers", pioviggine: "Drizzle", temporale: "Thunderstorms", neve: "Snow" },
         oggiTitolo: "How much Bora today", oggiSub: "peak {v} at {ora}", oggiAria: "Today's gusts in Trieste every 15 minutes: the strongest {v} at {ora}",
         legBora: "Bora gusts", legAltro: "other wind", legMedia: "average wind",
         classTitolo: "The great Bora league table", classAttesa: "Waiting for today's data…", oggi: "Today",
-        posto: "Today's strongest gust, <strong>{v}</strong>, would rank <strong>{n} of {tot}</strong> among the great Boras.",
+        posto: "Today's strongest Bora gust, <strong>{v}</strong>, would rank <strong>{n} of {tot}</strong> among the great Boras.",
         primo: "With <strong>{v}</strong> today would be <strong>ahead of them all</strong>: above the 2012 record!",
-        fuori: "Today's strongest gust is <strong>{v}</strong>: to make the table it needs <strong>{min}</strong>.",
+        fuori: "Today's strongest Bora gust is <strong>{v}</strong>: <strong>off the table</strong>. It takes {min} to get in.",
         fuoriPos: "out",
         n_rec: "record", n_ursus: "the Ursus crane", n_anno: "a year ago", n_nov26: "4 days of Bora", n_set26: "early autumn",
         classNota: "Not a complete official ranking: these are the great Boras measured at the pier station (ARPA FVG-OSMER series since the 1990s), plus two from this year for comparison. Different instruments give different values.",
         classLink: "Stories and sources (IT) →",
         camTitolo: "See Trieste now", camSub: "live webcams", cam1: "Lighthouse and port", cam2: "Gulf from Monte Grisa", play: "Watch live",
-        camIntro: "With the Bora the sea fills with white foam racing out to sea.", camFonte: "Webcams by", camAltre: "more webcams",
+        camIntro: "With the Bora the sea fills with white foam racing out to sea.", camFonte: "Webcams by", camAltre: "all the Trieste webcams",
         camOff: "The live stream isn't available right now.", camCanale: "Open the channel",
         faqTitolo: "Questions about the Bora",
         q1: "What is the Bora?", a1: "It's the cold wind that rushes down from the Karst plateau to the sea, from the north-east. In Trieste it comes in gusts, the <em>refoli</em>. It's called a light Bora (bora chiara) with sunshine and a dark Bora (bora scura) with clouds and rain. A gentle one, in Triestine dialect, is the <em>borin</em>.",
@@ -560,20 +610,33 @@
         chiara: "Helle Bora", scura: "Dunkle Bora",
         vivo: "Live", vecchio: "Alt", alle: "Daten von {ora}",
         venti: { scirocco: "Schirokko, der feuchte Südostwind", libeccio: "Libeccio, ein Südwestwind", ponente: "Westwind", maestrale: "Mistral, aus Nordwest", tramontana: "Tramontana, aus Norden" },
+        nomi: { scirocco: ["Leichter Schirokko", "Schirokko", "Starker Schirokko"], garbin: ["Leichter Libeccio", "Libeccio", "Starker Libeccio"], maestral: ["Leichte Seebrise", "Maestral", "Starker Maestral"], tramontana: ["Leichte Tramontana", "Tramontana", "Starke Tramontana"] },
+        s_altro: "Keine Bora. Wind aus {dir}: {descr}.",
+        descr: { scirocco: "der Schirokko, feucht, vom Meer", garbin: "der Libeccio (Garbin), vom offenen Meer", maestral: "die Seebrise", tramontana: "kühle Luft aus Norden" },
+        c_vento: { scirocco: "Feuchte Luft, oft bedeckt. Starker Schirokko mit Hochwasser setzt manchmal die Uferpromenade unter Wasser.", garbin: "In Triest selten: wenn er auffrischt, bringt er Wellen an die Küste.", maestral: "Die Brise, mit der die Segler hinausfahren, vor allem an Sommernachmittagen.", tramontana: "Kalt wie die Bora, aber meist schwächer und gleichmäßiger." },
+        c_forteAltro: "Böen über 50 km/h: Vorsicht an der Uferpromenade und auf der Mole, die Gischt reicht bis zur Straße.",
+        ventiTitolo: "Heute keine Bora: die Winde von Triest", ventiSub: "woher sie kommen", adesso: "jetzt",
+        vbN: "Bora", vbD: "Aus Nordosten. Kalt und trocken, stürzt in Böen vom Karst herab: der Wind von Triest.",
+        vsN: "Schirokko", vsD: "Aus Südosten. Feucht und mild, bringt Wolken und Regen. Der leichte heißt scirocchetto.",
+        vgN: "Libeccio (Garbin)", vgD: "Aus Südwesten, vom offenen Meer: selten, aber wenn stark, bringt er hohe Wellen.",
+        vmN: "Maestral", vmD: "Aus West und Nordwest. Die Brise der Sommernachmittage; die leichte heißt maestralin.",
+        vtN: "Tramontana", vtD: "Aus Norden. Kalte Luft, meist schwächer und gleichmäßiger als die Bora.",
+        ventiNota: "Der Name des Windes kommt von der an der Mole gemessenen Richtung, die Stärke von den Böen.",
+        fuoriNo: "Heute weht keine Bora: der Tag bleibt <strong>außerhalb der Rangliste</strong>.",
         mCielo: "Himmel", mAria: "Luft", mPerc: "Gefühlt", mMare: "Meer", pioggiaOggi: "{mm} mm heute", notte: "Nacht",
         cieli: { sereno: "Klar", poco: "Leicht bewölkt", variabile: "Wechselhaft", nuvoloso: "Bewölkt", pioggia: "Regen", rovesci: "Schauer", pioviggine: "Niesel", temporale: "Gewitter", neve: "Schnee" },
         oggiTitolo: "Wie viel Bora heute", oggiSub: "max. {v} um {ora}", oggiAria: "Böen heute in Triest alle 15 Minuten: die stärkste {v} um {ora}",
         legBora: "Bora-Böen", legAltro: "anderer Wind", legMedia: "Mittelwind",
         classTitolo: "Die Rangliste der großen Boras", classAttesa: "Warte auf die Daten von heute…", oggi: "Heute",
-        posto: "Die stärkste Böe von heute, <strong>{v}</strong>, wäre auf <strong>Platz {n}</strong> von {tot} großen Boras.",
+        posto: "Die stärkste Bora-Böe von heute, <strong>{v}</strong>, wäre auf <strong>Platz {n}</strong> von {tot} großen Boras.",
         primo: "Mit <strong>{v}</strong> wäre heute <strong>vor allen</strong>: über dem Rekord von 2012!",
-        fuori: "Die stärkste Böe heute: <strong>{v}</strong>. Für die Rangliste braucht es <strong>{min}</strong>.",
+        fuori: "Die stärkste Bora-Böe heute: <strong>{v}</strong>, <strong>außerhalb der Rangliste</strong>. Dafür braucht es {min}.",
         fuoriPos: "raus",
         n_rec: "Rekord", n_ursus: "der Kran Ursus", n_anno: "vor einem Jahr", n_nov26: "4 Tage Bora", n_set26: "Frühherbst",
         classNota: "Keine vollständige offizielle Rangliste: die großen Boras, gemessen an der Station auf der Mole (Messreihe ARPA FVG-OSMER seit den 1990er Jahren), dazu zwei aus diesem Jahr zum Vergleich. Verschiedene Instrumente liefern verschiedene Werte.",
         classLink: "Geschichten und Quellen (IT) →",
         camTitolo: "Triest jetzt sehen", camSub: "Live-Webcams", cam1: "Leuchtturm und Hafen", cam2: "Golf vom Monte Grisa", play: "Live ansehen",
-        camIntro: "Bei Bora füllt sich das Meer mit weißem Schaum, der hinaus aufs offene Meer jagt.", camFonte: "Webcams von", camAltre: "weitere Webcams",
+        camIntro: "Bei Bora füllt sich das Meer mit weißem Schaum, der hinaus aufs offene Meer jagt.", camFonte: "Webcams von", camAltre: "alle Webcams von Triest",
         camOff: "Der Livestream ist gerade nicht verfügbar.", camCanale: "Kanal öffnen",
         faqTitolo: "Fragen zur Bora",
         q1: "Was ist die Bora?", a1: "Der kalte Wind, der vom Karst hinunter zum Meer stürzt, aus Nordosten. In Triest kommt er in Böen, den <em>refoli</em>. Bei Sonne heißt sie helle Bora (bora chiara), bei Wolken und Regen dunkle Bora (bora scura). Die leichte heißt im Triester Dialekt <em>borin</em>.",
@@ -607,20 +670,33 @@
         chiara: "Jasna burja", scura: "Temna burja",
         vivo: "V živo", vecchio: "Staro", alle: "podatek ob {ora}",
         venti: { scirocco: "jugo, vlažen veter z jugovzhoda", libeccio: "lebič, z jugozahoda", ponente: "veter z zahoda", maestrale: "maestral, s severozahoda", tramontana: "tramontana, s severa" },
+        nomi: { scirocco: ["Šibek jugo", "Jugo", "Močan jugo"], garbin: ["Šibek lebič", "Lebič", "Močan lebič"], maestral: ["Šibek maestral", "Maestral", "Močan maestral"], tramontana: ["Šibka tramontana", "Tramontana", "Močna tramontana"] },
+        s_altro: "Ni burje. Veter iz smeri {dir}: {descr}.",
+        descr: { scirocco: "jugo, vlažen veter z morja", garbin: "lebič, z odprtega morja", maestral: "morski vetrič", tramontana: "hladen zrak s severa" },
+        c_vento: { scirocco: "Vlažen zrak in pogosto oblačno. Močan jugo ob plimi včasih poplavi nabrežje.", garbin: "V Trstu je redek: ko se okrepi, prinese valove na obalo.", maestral: "Vetrič, s katerim jadralci odplujejo, predvsem poleti popoldne.", tramontana: "Hladna kot burja, a običajno šibkejša in enakomernejša." },
+        c_forteAltro: "Sunki nad 50 km/h: previdno na nabrežju in pomolu, pršec seže do ceste.",
+        ventiTitolo: "Danes ni burje: vetrovi v Trstu", ventiSub: "od kod pihajo", adesso: "zdaj",
+        vbN: "Burja", vbD: "S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.",
+        vsN: "Jugo", vsD: "Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.",
+        vgN: "Lebič", vgD: "Z jugozahoda, z odprtega morja: redek, a ko je močan, prinese visoke valove.",
+        vmN: "Maestral", vmD: "Z zahoda in severozahoda. Vetrič poletnih popoldnevov.",
+        vtN: "Tramontana", vtD: "S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.",
+        ventiNota: "Ime vetra je odvisno od smeri, izmerjene na pomolu, moč pa od sunkov.",
+        fuoriNo: "Danes ni burje: dan ostaja <strong>zunaj lestvice</strong>.",
         mCielo: "Nebo", mAria: "Zrak", mPerc: "Občutek", mMare: "Morje", pioggiaOggi: "{mm} mm danes", notte: "noč",
         cieli: { sereno: "Jasno", poco: "Delno oblačno", variabile: "Spremenljivo", nuvoloso: "Oblačno", pioggia: "Dež", rovesci: "Plohe", pioviggine: "Rosenje", temporale: "Nevihte", neve: "Sneg" },
         oggiTitolo: "Koliko burje je bilo danes", oggiSub: "največ {v} ob {ora}", oggiAria: "Današnji sunki v Trstu vsakih 15 minut: najmočnejši {v} ob {ora}",
         legBora: "sunki burje", legAltro: "drug veter", legMedia: "povprečni veter",
         classTitolo: "Lestvica velikih burij", classAttesa: "Čakam na današnji podatek…", oggi: "Danes",
-        posto: "Današnji najmočnejši sunek, <strong>{v}</strong>, bi bil na <strong>{n}. mestu</strong> med {tot} velikimi burjami.",
+        posto: "Današnji najmočnejši sunek burje, <strong>{v}</strong>, bi bil na <strong>{n}. mestu</strong> med {tot} velikimi burjami.",
         primo: "S <strong>{v}</strong> bi bil današnji dan <strong>pred vsemi</strong>: več kot rekord iz leta 2012!",
-        fuori: "Današnji najmočnejši sunek je <strong>{v}</strong>: za uvrstitev na lestvico je treba <strong>{min}</strong>.",
+        fuori: "Današnji najmočnejši sunek burje je <strong>{v}</strong>: <strong>zunaj lestvice</strong>. Za uvrstitev je treba {min}.",
         fuoriPos: "zunaj",
         n_rec: "rekord", n_ursus: "žerjav Ursus", n_anno: "pred enim letom", n_nov26: "4 dnevi burje", n_set26: "začetek jeseni",
         classNota: "To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.",
         classLink: "Zgodbe in viri (IT) →",
         camTitolo: "Poglej Trst zdaj", camSub: "spletne kamere v živo", cam1: "Svetilnik in pristanišče", cam2: "Zaliv z Vejne", play: "Poglej v živo",
-        camIntro: "Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.", camFonte: "Kamere:", camAltre: "druge kamere",
+        camIntro: "Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.", camFonte: "Kamere:", camAltre: "vse kamere v Trstu",
         camOff: "Prenos v živo trenutno ni na voljo.", camCanale: "Odpri kanal",
         faqTitolo: "Vprašanja o burji",
         q1: "Kaj je burja?", a1: "Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo <em>refoli</em>. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo <em>borin</em>.",
@@ -688,13 +764,24 @@
     function num(ms) { return ms == null ? "–" : String(Math.round(inU(ms))); }
     function conU(kmh) { return Math.round(unita === "kt" ? kmh / KMH * KT : kmh) + " " + u(); }
     function dirTxt(deg) { var g = Math.round(((deg % 360) + 360) % 360) % 360; return String(g).padStart(3, "0") + "° " + CARD[lingua][Math.round(g / 22.5) % 16]; }
+    // nomi dei venti come si dicono a Trieste (21 dic 2026, Alberto: "est-sud-est lo chiamiamo scirocchetto")
     function nomeVento(deg) {
       if (deg >= 100 && deg < 200) return "scirocco";
-      if (deg >= 200 && deg < 250) return "libeccio";
-      if (deg >= 250 && deg < 300) return "ponente";
-      if (deg >= 300 && deg < 340) return "maestrale";
+      if (deg >= 200 && deg < 250) return "garbin";
+      if (deg >= 250 && deg < 340) return "maestral";
       return "tramontana";
     }
+    // forza del vento non di bora, sulla raffica: 0 leggero (< 25 km/h), 1 normale, 2 forte (≥ 50 km/h)
+    function forzaAltro(d) { var r = (d.raff != null ? d.raff : d.media) * KMH; return r < 25 ? 0 : r < 50 ? 1 : 2; }
+    // la raffica di bora più forte di oggi (solo i quarti d'ora con vento da 20° a 100°)
+    function maxBora() {
+      var m = null;
+      if (!dati || !dati.serie) return null;
+      dati.serie.forEach(function (p) { var v = p.raff != null ? p.raff : p.media; if (eBora(p.deg) && (!m || v > m.v)) m = { t: p.t, v: v }; });
+      return m;
+    }
+    // c'è stata bora oggi? almeno un quarto d'ora di bora con raffiche da 15 km/h
+    function boraOggi() { var m = maxBora(); return !!(m && m.v * KMH >= 15); }
     function eBora(deg) { return deg != null && deg >= BORA_DA && deg < BORA_A; }
     function gradiTxt(v) { return Math.round(v) + "°"; }
 
@@ -812,15 +899,18 @@
       classifica();
       meteo();
       grafico();
+      sezioni();
       if (!dati) {
         if (errore) { banda.setAttribute("data-livello", "vecchio"); $("verdetto").textContent = t("v_errore"); $("sotto").textContent = t("s_errore"); $("statoTesto").textContent = ""; }
         return;
       }
       var L = livello(dati), dir = dati.deg != null ? dirTxt(dati.deg) : "";
       banda.setAttribute("data-livello", L.k);
-      $("verdetto").textContent = t("v_" + L.k);
+      var nv = L.k === "niente" && dati.deg != null ? nomeVento(dati.deg) : null, fz = nv ? forzaAltro(dati) : 0;
+      $("verdetto").textContent = nv ? t("nomi")[nv][fz] : t("v_" + L.k);
       $("sotto").textContent = L.k === "vecchio" ? fmt(t("s_vecchio"), { min: L.eta })
-        : L.k === "niente" ? (L.brezza ? fmt(t("s_brezza"), { dir: dir }) : fmt(t("s_niente"), { vento: t("venti")[nomeVento(dati.deg)] }))
+        : nv ? fmt(t("s_altro"), { dir: dir, descr: t("descr")[nv] })
+        : L.k === "niente" ? fmt(t("s_brezza"), { dir: dir })
         : fmt(t("s_" + L.k), { dir: dir });
       $("vRaff").textContent = num(dati.raff);
       $("vMedia").textContent = num(dati.media);
@@ -828,7 +918,7 @@
       var cs = /borin|bora|forte|fortissima|storica/.test(L.k) ? chiaraScura() : null;
       $("cieloBora").hidden = !cs;
       if (cs) $("cieloBora").innerHTML = (cs === "chiara" ? ICO_CHIARA : ICO_SCURA) + t(cs);
-      var c = L.k === "vecchio" ? "" : t("c_" + L.k);
+      var c = L.k === "vecchio" ? "" : nv ? (fz === 2 ? t("c_forteAltro") : t("c_vento")[nv]) : t("c_" + L.k);
       $("consiglio").hidden = !c;
       $("consiglioTesto").textContent = c || "";
       var pct = function (msv) { return Math.max(0, Math.min(100, msv * KMH / MAX_SCALA * 100)); };
@@ -861,6 +951,20 @@
       casella("mMare", dati && dati.mare != null ? gradiTxt(dati.mare) : "");
       $("meteo").hidden = !$("meteo").querySelector("div:not([hidden])");
       $("banda").style.borderRadius = $("meteo").hidden ? "22px" : "";
+    }
+
+    /* ---------------- grafico della bora o, senza bora, i venti di Trieste ---------------- */
+    // (21 dic 2026, Alberto: "togli il grafico della bora se non c'è bora, racconta qualcosa sugli altri venti")
+    function sezioni() {
+      var bora = boraOggi();
+      $("sezGrafico").hidden = !!dati && !bora;
+      $("sezVenti").hidden = !dati || bora;
+      var nv = dati && dati.deg != null && !eBora(dati.deg) && livello(dati).k === "niente" ? nomeVento(dati.deg) : null;
+      document.querySelectorAll("#venti li").forEach(function (li) {
+        var qui = li.getAttribute("data-vento") === nv;
+        li.classList.toggle("qui", qui);
+        var b = li.querySelector(".ora-qui"); if (b) b.hidden = !qui;
+      });
     }
 
     /* ---------------- grafico di oggi ---------------- */
@@ -904,10 +1008,11 @@
 
     /* ---------------- classifica a barre ---------------- */
     function classifica() {
-      var ol = $("classifica"), oggi = dati && dati.max ? dati.max.v * KMH : null;
+      var mb = maxBora(), oggi = mb ? mb.v * KMH : null, ol = $("classifica");
+      var minimo = STORICHE[STORICHE.length - 1].kmh, dentro = oggi != null && Math.round(oggi) >= minimo;
       var righe = STORICHE.map(function (s) { return { q: data(s.g, s.dal), kmh: s.kmh, nota: s.n ? t("n_" + s.n) : "" }; });
       var pos = null;
-      if (oggi != null) {
+      if (dentro) {
         pos = righe.filter(function (r) { return r.kmh > Math.round(oggi); }).length;
         righe.splice(pos, 0, { q: t("oggi"), kmh: Math.round(oggi), oggi: true });
       }
@@ -929,10 +1034,14 @@
       });
       var p = $("podioTesto"), pp = $("podioPos");
       pp.classList.remove("fuori");
-      if (oggi == null) { p.textContent = t("classAttesa"); pp.textContent = "–"; return; }
+      if (!dati) { p.textContent = t("classAttesa"); pp.textContent = "–"; return; }
+      if (!dentro) {
+        pp.classList.add("fuori"); pp.textContent = t("fuoriPos");
+        p.innerHTML = oggi != null && oggi >= 15 ? fmt(t("fuori"), { v: conU(oggi), min: conU(minimo) }) : t("fuoriNo");
+        return;
+      }
       var tot = righe.length, v = conU(oggi);
       if (pos === 0) { p.innerHTML = fmt(t("primo"), { v: v }); pp.textContent = "1°"; }
-      else if (pos >= STORICHE.length) { p.innerHTML = fmt(t("fuori"), { v: v, min: conU(STORICHE[STORICHE.length - 1].kmh) }); pp.textContent = (pos + 1) + "°"; }
       else { p.innerHTML = fmt(t("posto"), { v: v, n: pos + 1, tot: tot }); pp.textContent = (pos + 1) + "°"; }
     }
 
