@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <title>Quanta bora c'è a Trieste? | Vento Trieste</title>
-  <!-- indirizzo corto da dire a voce e stampare: ventotrieste.info/bora → /quanta-bora/ (13 nov 2026) -->
+  <!-- indirizzo corto da dire a voce e stampare: ventotrieste.info/bora → /quanta-bora/ (13 nov 2026).
+       21 dic 2026: la pagina ha un indirizzo per lingua; qui si sceglie quello della lingua scelta
+       l'ultima volta su /quanta-bora/ o, se non c'è, del telefono (inglese per chi non parla
+       italiano, tedesco o sloveno). Senza JavaScript: italiano. -->
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://ventotrieste.info/quanta-bora/" />
+  <script>
+    (function () {
+      var P = { it: "/quanta-bora/", en: "/quanta-bora/en/", de: "/quanta-bora/de/", sl: "/quanta-bora/sl/" }, l = "";
+      try { l = localStorage.getItem("vt-qb-lingua") || ""; } catch (e) {}
+      if (!P[l]) {
+        l = ((navigator.languages && navigator.languages[0]) || navigator.language || "it").slice(0, 2).toLowerCase();
+        if (!P[l]) l = "en";
+      }
+      location.replace(P[l] + location.search + location.hash);
+    })();
+  </script>
   <meta http-equiv="refresh" content="0; url=/quanta-bora/" />
-  <script>location.replace("/quanta-bora/" + location.search + location.hash);</script>
 </head>
 <body><p><a href="/quanta-bora/">Quanta bora c'è a Trieste? →</a></p></body>
 </html>

@@ -7,11 +7,17 @@
   <meta name="description" content="Quanta bora c'è a Trieste ora e oggi: raffiche in km/h dal molo ogni 15 minuti, bora chiara o scura, il grafico della giornata, la classifica delle grandi bore e le webcam della città." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://ventotrieste.info/quanta-bora/" />
+  <link rel="alternate" hreflang="it" href="https://ventotrieste.info/quanta-bora/" />
+  <link rel="alternate" hreflang="en" href="https://ventotrieste.info/quanta-bora/en/" />
+  <link rel="alternate" hreflang="de" href="https://ventotrieste.info/quanta-bora/de/" />
+  <link rel="alternate" hreflang="sl" href="https://ventotrieste.info/quanta-bora/sl/" />
+  <link rel="alternate" hreflang="x-default" href="https://ventotrieste.info/quanta-bora/en/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vento Trieste" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:locale:alternate" content="en_GB" />
   <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="sl_SI" />
   <meta property="og:title" content="Quanta bora c'è a Trieste ora?" />
   <meta property="og:description" content="Raffiche live in km/h, il grafico di oggi, la classifica delle grandi bore e le webcam della città. Per triestini e turisti." />
   <meta property="og:url" content="https://ventotrieste.info/quanta-bora/" />
@@ -51,18 +57,19 @@
     - Classifica: le grandi bore documentate nell'articolo bora-forte (serie ufficiale al molo), NON una
       classifica completa: lo dice anche la pagina. Se l'articolo cambia, cambiare STORICHE.
     - ?prova=<gradi>,<raffica km/h>[,<media km/h>][,chiara|scura] mostra un livello finto.
+    Lingue con indirizzi propri (21 dic 2026, Alberto: "indicizza al massimo la pagina della bora").
+    Prima la lingua veniva dal telefono sullo stesso indirizzo: Google, che legge in inglese, vedeva
+    /quanta-bora/ in inglese e non l'ha mai indicizzata. Adesso:
+    - questa pagina è l'italiano; /quanta-bora/en/, /de/ e /sl/ sono copie tradotte, con titolo,
+      descrizione, hreflang e testi già scritti nell'HTML. La lingua è quella di <html lang>.
+    - QUESTO file è il modello: dopo ogni modifica, dalla cartella del sito
+        node quanta-bora/lingue.mjs
+      rifà le tre copie (e qui la classifica scritta e i dati strutturati). Non toccare a mano en/, de/, sl/.
+    - IT EN DE SL sono link alle altre versioni. ?lang=xx porta alla versione xx (vecchi link).
+    - /bora sceglie la versione dalla lingua del telefono (o dall'ultima scelta qui).
   -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[
-    {"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/","url":"https://ventotrieste.info/quanta-bora/","name":"Quanta bora c'è a Trieste ora?","description":"Quanta bora c'è a Trieste ora e oggi: raffiche in km/h e nodi dalla centralina sul molo, il grafico della giornata, la classifica delle grandi bore e le webcam della città.","inLanguage":"it-IT","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora_(vento)"},"spatialCoverage":{"@type":"Place","name":"Trieste","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},
-    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Quanta bora c'è","item":"https://ventotrieste.info/quanta-bora/"}]},
-    {"@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"Quanta bora c'è a Trieste ora?","acceptedAnswer":{"@type":"Answer","text":"Questa pagina lo dice in diretta: legge ogni 15 minuti la centralina di Trieste sul molo (Protezione Civile della Regione Friuli Venezia Giulia) e scrive la raffica in km/h e nodi, con una parola sola: borin, bora, bora forte, bora fortissima o bora storica. Se il vento non arriva da nord-est dice quale vento c'è."}},
-      {"@type":"Question","name":"Cos'è la bora di Trieste?","acceptedAnswer":{"@type":"Answer","text":"È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i refoli. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il borin."}},
-      {"@type":"Question","name":"Quanto forte può soffiare la bora a Trieste?","acceptedAnswer":{"@type":"Answer","text":"Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010."}},
-      {"@type":"Question","name":"Cosa fare quando c'è bora forte?","acceptedAnswer":{"@type":"Answer","text":"Tenersi ai corrimano, aprire piano le portiere dell'auto, lasciare l'ombrello in albergo, stare lontani dal bordo del mare e da alberi e impalcature."}}
-    ]}
-  ]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/","url":"https://ventotrieste.info/quanta-bora/","name":"Quanta bora c'è a Trieste ora?","description":"Quanta bora c'è a Trieste ora e oggi: raffiche in km/h dal molo ogni 15 minuti, bora chiara o scura, il grafico della giornata, la classifica delle grandi bore e le webcam della città.","inLanguage":"it-IT","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora_(vento)"},"spatialCoverage":{"@type":"Place","name":"Trieste","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Quanta bora c'è","item":"https://ventotrieste.info/quanta-bora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cos'è la bora?","acceptedAnswer":{"@type":"Answer","text":"È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i refoli. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il borin."}},{"@type":"Question","name":"Quanto forte può soffiare la bora a Trieste?","acceptedAnswer":{"@type":"Answer","text":"Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010."}},{"@type":"Question","name":"Come fate a dire quanta bora c'è?","acceptedAnswer":{"@type":"Answer","text":"Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica."}},{"@type":"Question","name":"Cosa fare con la bora forte?","acceptedAnswer":{"@type":"Answer","text":"Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature."}}]}]}
   </script>
   <style>
     :root {
@@ -101,9 +108,12 @@
     .marchio small { display: block; color: var(--label); font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
     .comandi { display: flex; gap: 6px; align-items: center; }
     .lingue { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-    .lingue button, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 800 .76rem Manrope, sans-serif;
-      min-width: 38px; min-height: 40px; padding: 0 7px; cursor: pointer; }
-    .lingue button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 800 .76rem Manrope, sans-serif;
+      min-width: 34px; min-height: 40px; padding: 0 6px; cursor: pointer; }
+    .lingue a { display: inline-grid; place-items: center; text-decoration: none; }
+    .lingue a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+    /* telefoni stretti: con quattro lingue il motto sotto il logo andava a capo */
+    @media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } .marchio small { white-space: nowrap; } }
     .tema { border: 1px solid var(--line); border-radius: 999px; display: inline-grid; place-items: center; min-width: 40px; }
     .tema svg { width: 18px; height: 18px; }
 
@@ -283,11 +293,12 @@
         <span><b>Vento Trieste</b><small data-i18n="marchio">la bora in diretta</small></span>
       </a>
       <div class="comandi">
-        <div class="lingue" role="group" aria-label="Lingua · Language · Sprache">
-          <button type="button" data-lingua="it" aria-pressed="true" lang="it">IT</button>
-          <button type="button" data-lingua="en" aria-pressed="false" lang="en">EN</button>
-          <button type="button" data-lingua="de" aria-pressed="false" lang="de">DE</button>
-        </div>
+        <nav class="lingue" aria-label="Lingua · Language · Sprache · Jezik">
+          <a href="/quanta-bora/" hreflang="it" lang="it" data-lingua="it" aria-current="page">IT</a>
+          <a href="/quanta-bora/en/" hreflang="en" lang="en" data-lingua="en">EN</a>
+          <a href="/quanta-bora/de/" hreflang="de" lang="de" data-lingua="de">DE</a>
+          <a href="/quanta-bora/sl/" hreflang="sl" lang="sl" data-lingua="sl">SL</a>
+        </nav>
         <button class="tema" id="tema" type="button" aria-label="Tema chiaro o scuro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
         </button>
@@ -344,7 +355,16 @@
       <section class="sez" aria-labelledby="t-class">
         <div class="sez-testa"><h2 id="t-class" data-i18n="classTitolo">La classifica delle grandi bore</h2></div>
         <div class="podio"><span class="pos" id="podioPos">–</span><p id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Aspetto il dato di oggi…</p></div>
-        <ol class="barre" id="classifica"></ol>
+        <ol class="barre" id="classifica">
+          <li><span class="n">1</span><span class="q">11 feb 2012<em> · record</em></span><span class="v">168 km/h ★</span><span class="barra"><i style="width:98.8%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">2</span><span class="q">1–2 mar 2011<em> · la gru Ursus</em></span><span class="v">163 km/h</span><span class="barra"><i style="width:95.9%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">3</span><span class="q">5–6 feb 2015</span><span class="v">157 km/h</span><span class="barra"><i style="width:92.4%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">4</span><span class="q">10 mar 2010</span><span class="v">152 km/h</span><span class="barra"><i style="width:89.4%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">5</span><span class="q">6 mar 2008</span><span class="v">142 km/h</span><span class="barra"><i style="width:83.5%;background:#7a3cf0"></i></span></li>
+          <li><span class="n">6</span><span class="q">22 nov 2025<em> · un anno fa</em></span><span class="v">119 km/h</span><span class="barra"><i style="width:70.0%;background:#eb4449"></i></span></li>
+          <li><span class="n">7</span><span class="q">2 nov 2026<em> · 4 giorni di bora</em></span><span class="v">109 km/h</span><span class="barra"><i style="width:64.1%;background:#eb4449"></i></span></li>
+          <li><span class="n">8</span><span class="q">9 set 2026<em> · inizio autunno</em></span><span class="v">90 km/h</span><span class="barra"><i style="width:52.9%;background:#f3a63f"></i></span></li>
+        </ol>
         <p class="piccolo"><span data-i18n="classNota">Non è una classifica ufficiale completa: sono le grandi bore misurate alla stazione del molo (serie ARPA FVG-OSMER dagli anni Novanta), più due di quest'anno per confronto. Strumenti diversi danno valori diversi.</span> <a href="/guida/bora-forte/" data-i18n="classLink">Storie e fonti →</a></p>
       </section>
 
@@ -363,6 +383,7 @@
       <section class="sez" aria-labelledby="t-faq">
         <div class="sez-testa"><h2 id="t-faq" data-i18n="faqTitolo">Domande sulla bora</h2></div>
         <details><summary data-i18n="q1">Cos'è la bora?</summary><p data-i18n="a1">È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i <em>refoli</em>. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il <em>borin</em>.</p></details>
+        <details><summary data-i18n="q2">Quanto forte può soffiare la bora a Trieste?</summary><p data-i18n="a2">Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010.</p></details>
         <details><summary data-i18n="q3">Come fate a dire quanta bora c'è?</summary><p data-i18n="a3">Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica.</p></details>
         <details><summary data-i18n="q4">Cosa fare con la bora forte?</summary><p data-i18n="a4">Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature.</p></details>
         <details><summary data-i18n="q5">E domani?</summary><p data-i18n="a5">Le previsioni del vento, la Spinta della Bora e il radar della pioggia sono nella <a href="/">home di Vento Trieste</a>.</p></details>
@@ -463,6 +484,7 @@
         camOff: "La diretta non è disponibile adesso.", camCanale: "Apri il canale",
         faqTitolo: "Domande sulla bora",
         q1: "Cos'è la bora?", a1: "È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i <em>refoli</em>. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il <em>borin</em>.",
+        q2: "Quanto forte può soffiare la bora a Trieste?", a2: "Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010.",
         q3: "Come fate a dire quanta bora c'è?", a3: "Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica.",
         q4: "Cosa fare con la bora forte?", a4: "Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature.",
         q5: "E domani?", a5: "Le previsioni del vento, la Spinta della Bora e il radar della pioggia sono nella <a href=\"/\">home di Vento Trieste</a>.",
@@ -473,6 +495,7 @@
         fonteVento: "Vento, aria, mare e pioggia:", elaborati: "dati elaborati, stazione di Trieste sul molo, ogni 15 minuti", fonteCielo: "Cielo:", modello: "modello",
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         unitaLabel: "Unità di misura", temaLabel: "Tema chiaro o scuro", condividi: "Condividi", aggiorna: "Aggiorna",
+        meteoLabel: "Meteo adesso a Trieste", graficoLabel: "Raffiche di oggi a Trieste",
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
@@ -507,6 +530,7 @@
         camOff: "The live stream isn't available right now.", camCanale: "Open the channel",
         faqTitolo: "Questions about the Bora",
         q1: "What is the Bora?", a1: "It's the cold wind that rushes down from the Karst plateau to the sea, from the north-east. In Trieste it comes in gusts, the <em>refoli</em>. It's called a light Bora (bora chiara) with sunshine and a dark Bora (bora scura) with clouds and rain. A gentle one, in Triestine dialect, is the <em>borin</em>.",
+        q2: "How strong can the Bora blow in Trieste?", a2: "The record in the official series at the Trieste pier is 168 km/h, on 11 February 2012. Other great Boras: 163 km/h on 2 March 2011, 157 km/h in February 2015, 152 km/h on 10 March 2010.",
         q3: "How do you know how much Bora there is?", a3: "Every 15 minutes we read the Trieste weather station on the pier. If the wind comes from the north-east, between 20° and 100°, it's Bora; if it comes from elsewhere we tell you which wind it is. The verdict is based on gusts: below 40 km/h it's a borin, from 40 Bora, from 70 strong, from 100 very strong, from 130 historic.",
         q4: "What to do in a strong Bora?", a4: "Hold on to the handrails, open car doors slowly, leave your umbrella at the hotel and keep away from the water's edge, trees and scaffolding.",
         q5: "What about tomorrow?", a5: "Wind forecasts, the Bora Push indicator and the rain radar are on the <a href=\"/\">Vento Trieste home page</a> (in Italian).",
@@ -517,6 +541,7 @@
         fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model",
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         unitaLabel: "Unit", temaLabel: "Light or dark theme", condividi: "Share", aggiorna: "Refresh",
+        meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
@@ -551,6 +576,7 @@
         camOff: "Der Livestream ist gerade nicht verfügbar.", camCanale: "Kanal öffnen",
         faqTitolo: "Fragen zur Bora",
         q1: "Was ist die Bora?", a1: "Der kalte Wind, der vom Karst hinunter zum Meer stürzt, aus Nordosten. In Triest kommt er in Böen, den <em>refoli</em>. Bei Sonne heißt sie helle Bora (bora chiara), bei Wolken und Regen dunkle Bora (bora scura). Die leichte heißt im Triester Dialekt <em>borin</em>.",
+        q2: "Wie stark kann die Bora in Triest wehen?", a2: "Der Rekord der offiziellen Messreihe an der Mole von Triest liegt bei 168 km/h, am 11. Februar 2012. Weitere große Boras: 163 km/h am 2. März 2011, 157 km/h im Februar 2015, 152 km/h am 10. März 2010.",
         q3: "Woher wisst ihr, wie viel Bora weht?", a3: "Alle 15 Minuten lesen wir die Wetterstation von Triest auf der Mole. Kommt der Wind aus Nordosten, zwischen 20° und 100°, ist es Bora; kommt er von woanders, sagen wir, welcher Wind weht. Das Urteil richtet sich nach den Böen: unter 40 km/h ein Borin, ab 40 Bora, ab 70 stark, ab 100 sehr stark, ab 130 historisch.",
         q4: "Was tun bei starker Bora?", a4: "Halte dich an Geländern fest, öffne Autotüren langsam, lass den Schirm im Hotel und halte Abstand vom Wasser, von Bäumen und Gerüsten.",
         q5: "Und morgen?", a5: "Windvorhersagen, der Bora-Schub und das Regenradar stehen auf der <a href=\"/\">Startseite von Vento Trieste</a> (auf Italienisch).",
@@ -561,12 +587,62 @@
         fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell",
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         unitaLabel: "Einheit", temaLabel: "Helles oder dunkles Design", condividi: "Teilen", aggiorna: "Neu laden",
+        meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
         share: "Wie viel Bora in Triest? Gerade: {v}, Böen {r}"
+      },
+      // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
+      sl: {
+        titolo: "Koliko burje piha v Trstu zdaj?", marchio: "burja v živo",
+        attesa: "Preverjam pomol…", raffiche: "sunki", media: "povprečni veter", caricamento: "Nalagam podatke…",
+        v_calma: "Brezvetrje", s_calma: "Ni burje: danes zrak miruje.", c_calma: "Popoln dan za sprehod po pomolu Audace.",
+        v_niente: "Ni burje", s_niente: "Danes piha {vento}.", s_brezza: "Le rahel vetrič iz smeri {dir}.", c_niente: "Burja je nekaj povsem drugega: ko pride, jo takoj začutiš.",
+        v_borin: "Borin", s_borin: "Šibka burja, iz smeri {dir}.", c_borin: "Prijetna: osveži zrak in razjasni nebo.",
+        v_bora: "Burja", s_bora: "Čuti se! Iz smeri {dir}.", c_bora: "Drži klobuk in zapri dežnik.",
+        v_forte: "Močna burja", s_forte: "Močni sunki iz smeri {dir}.", c_forte: "Na nabrežju se hodi postrani. Vrata avtomobila odpiraj počasi.",
+        v_fortissima: "Zelo močna burja", s_fortissima: "Sunki nad 100 km/h, iz smeri {dir}.", c_fortissima: "Ne hodi blizu morja in dreves, drži se ograj.",
+        v_storica: "Zgodovinska burja", s_storica: "Burja za zgodovinske knjige, iz smeri {dir}.", c_storica: "Ostani na varnem in jo opazuj skozi okno.",
+        v_vecchio: "Podatek zamuja", s_vecchio: "Postaja se ne oglaša že {min} minut: številke so stare.",
+        v_errore: "Ni podatkov", s_errore: "Postaja se ne oglaša. Poskusi znova čez nekaj trenutkov.",
+        chiara: "Jasna burja", scura: "Temna burja",
+        vivo: "V živo", vecchio: "Staro", alle: "podatek ob {ora}",
+        venti: { scirocco: "jugo, vlažen veter z jugovzhoda", libeccio: "lebič, z jugozahoda", ponente: "veter z zahoda", maestrale: "maestral, s severozahoda", tramontana: "tramontana, s severa" },
+        mCielo: "Nebo", mAria: "Zrak", mPerc: "Občutek", mMare: "Morje", pioggiaOggi: "{mm} mm danes", notte: "noč",
+        cieli: { sereno: "Jasno", poco: "Delno oblačno", variabile: "Spremenljivo", nuvoloso: "Oblačno", pioggia: "Dež", rovesci: "Plohe", pioviggine: "Rosenje", temporale: "Nevihte", neve: "Sneg" },
+        oggiTitolo: "Koliko burje je bilo danes", oggiSub: "največ {v} ob {ora}", oggiAria: "Današnji sunki v Trstu vsakih 15 minut: najmočnejši {v} ob {ora}",
+        legBora: "sunki burje", legAltro: "drug veter", legMedia: "povprečni veter",
+        classTitolo: "Lestvica velikih burij", classAttesa: "Čakam na današnji podatek…", oggi: "Danes",
+        posto: "Današnji najmočnejši sunek, <strong>{v}</strong>, bi bil na <strong>{n}. mestu</strong> med {tot} velikimi burjami.",
+        primo: "S <strong>{v}</strong> bi bil današnji dan <strong>pred vsemi</strong>: več kot rekord iz leta 2012!",
+        fuori: "Današnji najmočnejši sunek je <strong>{v}</strong>: za uvrstitev na lestvico je treba <strong>{min}</strong>.",
+        fuoriPos: "zunaj",
+        n_rec: "rekord", n_ursus: "žerjav Ursus", n_anno: "pred enim letom", n_nov26: "4 dnevi burje", n_set26: "začetek jeseni",
+        classNota: "To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.",
+        classLink: "Zgodbe in viri (IT) →",
+        camTitolo: "Poglej Trst zdaj", camSub: "spletne kamere v živo", cam1: "Svetilnik in pristanišče", cam2: "Zaliv z Vejne", play: "Poglej v živo",
+        camIntro: "Ob burji se morje napolni z belo peno, ki drvi proti odprtemu morju.", camFonte: "Kamere:", camAltre: "druge kamere",
+        camOff: "Prenos v živo trenutno ni na voljo.", camCanale: "Odpri kanal",
+        faqTitolo: "Vprašanja o burji",
+        q1: "Kaj je burja?", a1: "Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo <em>refoli</em>. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo <em>borin</em>.",
+        q2: "Kako močna je lahko burja v Trstu?", a2: "Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010.",
+        q3: "Kako veste, koliko burje piha?", a3: "Vsakih 15 minut preberemo tržaško postajo na pomolu. Če veter piha s severovzhoda, med 20° in 100°, je burja; če piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska.",
+        q4: "Kaj storiti ob močni burji?", a4: "Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom.",
+        q5: "Kaj pa jutri?", a5: "Napovedi vetra, Potisk burje in radar padavin so na <a href=\"/\">domači strani Vento Trieste</a> (v italijanščini).",
+        vtTesto: "Ves veter v zalivu: napovedi, Potisk burje, zemljevid postaj, spletne kamere in spoti od Gradeža do Istre.", vtVai: "Odpri Vento Trieste →",
+        arKick: "Arhiv", arTitolo: "Velike burje na fotografijah", arTesto: "Od leta 1929 do danes: dnevi burje, ki so pisali zgodovino Trsta, s fotografijami in resničnimi zgodbami.", arVai: "Odpri arhiv →",
+        museoKick: "Vredno obiska", museoTitolo: "Muzej burje", museoTesto: "Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.", museoLink: "Odkrij muzej →",
+        appKick: "Na telefonu", appTitolo: "Vento Trieste na začetnem zaslonu", appTesto: "Ikona, ki se odpre kot aplikacija, z burjo v tem trenutku. Brezplačno, brez trgovine z aplikacijami.", appVai: "Kako to narediš →",
+        fonteVento: "Veter, zrak, morje in dež:", elaborati: "obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut", fonteCielo: "Nebo:", modello: "model",
+        firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
+        unitaLabel: "Enota", temaLabel: "Svetla ali temna tema", condividi: "Deli", aggiorna: "Osveži",
+        meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
+        share: "Koliko burje piha v Trstu? Zdaj: {v}, sunki {r}"
       }
     };
     var CARD = { it: ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"],
                  en: ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"],
-                 de: ["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"] };
+                 de: ["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"],
+                 sl: ["S","SSV","SV","VSV","V","VJV","JV","JJV","J","JJZ","JZ","ZJZ","Z","ZSZ","SZ","SSZ"] };
+    var PAGINE = { it: "/quanta-bora/", en: "/quanta-bora/en/", de: "/quanta-bora/de/", sl: "/quanta-bora/sl/" };
     var ICONE = {
       sole: '<circle class="sole" cx="12" cy="12" r="4.2"/><path class="sole" d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/>',
       luna: '<path class="luna" d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
@@ -585,8 +661,16 @@
     function $(id) { return document.getElementById(id); }
 
     var q = new URLSearchParams(location.search);
-    var lingua = (q.get("lang") || leggi("vt-qb-lingua") || (navigator.language || "it")).slice(0, 2).toLowerCase();
-    if (!T[lingua]) lingua = "en";
+    // la lingua è quella della pagina (<html lang>), mai quella del telefono: così Google legge
+    // ogni indirizzo nella sua lingua. ?lang=xx (vecchi link) porta alla versione xx.
+    var lingua = (document.documentElement.lang || "it").slice(0, 2).toLowerCase();
+    if (!T[lingua]) lingua = "it";
+    var chiesta = (q.get("lang") || "").slice(0, 2).toLowerCase();
+    if (chiesta && chiesta !== lingua && PAGINE[chiesta]) {
+      q.delete("lang");
+      location.replace(PAGINE[chiesta] + (q.toString() ? "?" + q.toString() : "") + location.hash);
+      return;
+    }
     var unita = q.get("u") === "kt" ? "kt" : (leggi("vt-qb-unita") === "kt" ? "kt" : "kmh");
     var dati = null, cielo = null, errore = false, PROVA = q.get("prova");
 
@@ -617,13 +701,13 @@
     function traduci() {
       document.documentElement.lang = lingua;
       document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = t(el.getAttribute("data-i18n")); if (/<[a-z]/.test(v)) el.innerHTML = v; else el.textContent = v; });
-      document.querySelectorAll("[data-lingua]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lingua") === lingua)); });
-      $("vaiArchivio").href = "/guida/quanta-bora/" + (lingua === "it" ? "" : "?lang=" + lingua) + "#archivio";
+      // l'archivio è in italiano, inglese e tedesco
+      $("vaiArchivio").href = "/guida/quanta-bora/" + (lingua === "en" || lingua === "de" ? "?lang=" + lingua : "") + "#archivio";
       document.querySelector(".unita").setAttribute("aria-label", t("unitaLabel"));
       $("tema").setAttribute("aria-label", t("temaLabel"));
       $("condividi").setAttribute("aria-label", t("condividi"));
       $("aggiorna").setAttribute("aria-label", t("aggiorna"));
-      document.title = t("titolo") + " " + (lingua === "it" ? "Raffiche di oggi in km/h, live" : lingua === "de" ? "Böen von heute in km/h, live" : "Today's gusts in km/h, live") + " | Vento Trieste";
+      // il titolo della scheda resta quello scritto nell'HTML di ogni lingua (lingue.mjs)
       if (!camAperta) mettiAnteprima();
     }
 
@@ -881,8 +965,9 @@
     });
 
     /* ---------------- comandi ---------------- */
-    document.querySelectorAll("[data-lingua]").forEach(function (b) {
-      b.addEventListener("click", function () { lingua = b.getAttribute("data-lingua"); salva("vt-qb-lingua", lingua); conta("lingua:" + lingua); traduci(); mostra(); });
+    // IT EN DE SL sono link: qui solo si ricorda la scelta (per /bora) e si conta il clic
+    document.querySelectorAll("[data-lingua]").forEach(function (a) {
+      a.addEventListener("click", function () { salva("vt-qb-lingua", a.getAttribute("data-lingua")); conta("lingua:" + a.getAttribute("data-lingua")); });
     });
     document.querySelectorAll("[data-unita]").forEach(function (b) {
       b.addEventListener("click", function () { unita = b.getAttribute("data-unita"); salva("vt-qb-unita", unita); conta("quanta-bora:unita-" + unita); mostra(); });

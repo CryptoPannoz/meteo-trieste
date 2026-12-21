@@ -407,7 +407,11 @@
      dal giorno in cui è nata: lì, toccando la pagina, ci sono le provenienze. */
   const PAGINE_NUOVE = [
     { percorso: "/quanta-bora/", nome: "Quanta bora c'è", dal: "2026-11-13", eventi: "quanta-bora" },
-    { percorso: "/guida/quanta-bora/", nome: "Guida · Quanta bora c'è e archivio", dal: "2026-11-14", eventi: "archivio-bora" }
+    { percorso: "/guida/quanta-bora/", nome: "Guida · Quanta bora c'è e archivio", dal: "2026-11-14", eventi: "archivio-bora" },
+    // le versioni con indirizzo proprio (21 dic 2026): i clic contati sono i passaggi a quella lingua
+    { percorso: "/quanta-bora/en/", nome: "Quanta bora c'è · inglese", dal: "2026-12-21", eventi: "lingua:en" },
+    { percorso: "/quanta-bora/de/", nome: "Quanta bora c'è · tedesco", dal: "2026-12-21", eventi: "lingua:de" },
+    { percorso: "/quanta-bora/sl/", nome: "Quanta bora c'è · sloveno", dal: "2026-12-21", eventi: "lingua:sl" }
   ];
   function disegnaNuove(v) {
     const box = $("nuove");

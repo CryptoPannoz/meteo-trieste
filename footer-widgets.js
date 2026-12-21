@@ -527,10 +527,11 @@
     ["/marinajulia/", "Marina Julia"], ["/grado/", "Grado"], ["/lignano/", "Lignano"],
     ["/lago-di-cavazzo/", sl ? "Jezero Cavazzo" : "Lago di Cavazzo"]
   ];
+  // Quanta bora c'è (21 dic 2026): la pagina della bora in città, nella lingua del menu
   var GUIDA = sl ? [
-    ["/mappa/", "Zemljevid čez cel zaslon"], ["/registro/", "Dnevnik vetra"]
+    ["/quanta-bora/sl/", "Koliko burje je zdaj"], ["/mappa/", "Zemljevid čez cel zaslon"], ["/registro/", "Dnevnik vetra"]
   ] : [
-    ["/mappa/", "Mappa a schermo intero"], ["/registro/", "Registro completo"]
+    ["/quanta-bora/", "Quanta bora c'è"], ["/mappa/", "Mappa a schermo intero"], ["/registro/", "Registro completo"]
   ];
   function chip(v, extra) {
     var attuale = v[0] === qui;

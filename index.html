@@ -1002,6 +1002,13 @@
     .surf-testa > h2 { min-width: 0; }
     .sun-times { font-size: .78rem; font-weight: 600; color: #6b7480; white-space: nowrap; }
     /* Meteo ora: quattro caselle allineate, etichetta piccola sopra e valore sotto */
+    /* link a Quanta bora c'è nei giorni di bora (21 dic 2026): colore dei link del tema */
+    .qb-richiamo { display: flex; align-items: center; gap: .45rem; min-height: 44px; margin: .55rem 0 0; padding: .5rem .7rem;
+      border: 1px solid var(--bordo); border-radius: 10px; font-size: .9rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+    .qb-richiamo[hidden] { display: none; }
+    .qb-richiamo strong { color: var(--testo); white-space: nowrap; }
+    .qb-richiamo .qb-freccia { margin-left: auto; }
+    .qb-richiamo:hover span:not(.qb-freccia) { text-decoration: underline; }
     .meteo-ora { display: flex; margin: .8rem 0 0; padding: 0; border: 1px solid var(--bordo); border-radius: 10px; }
     .meteo-ora:not(:has(> div:not([hidden]))) { display: none; }
     .meteo-ora > div { flex: 1 1 0; min-width: 0; padding: .45rem .5rem; }
@@ -2121,6 +2128,9 @@
           <div id="moMare" hidden><dt>Mare</dt><dd></dd></div>
           <div id="moBaro" hidden><dt>Barometro</dt><dd></dd></div>
         </dl>
+        <!-- QUANTA BORA (21 dic 2026, Alberto): con la bora a Barcola (da 20° a 100°, raffica da 40 km/h,
+             le soglie di /quanta-bora/) compare il link alla pagina della bora in città. richiamoQuantaBora() -->
+        <a class="qb-richiamo" id="qbRichiamo" href="/quanta-bora/" hidden><strong id="qbLivello">Bora</strong><span>quanta ce n'è in città, in km/h</span><span class="qb-freccia" aria-hidden="true">→</span></a>
         <!-- In fondo una tendina (9 nov 2026, Alberto): nel titolo lo stato del dato ("⚠️ Surfometro su
              Monte Grisa – Barcola offline"), dentro cos'è il surfometro e le fonti con i link
              (dicitura della Protezione Civile FVG richiesta dalla licenza CC BY 4.0) -->
@@ -3211,6 +3221,24 @@
     // il vento del surfometro va anche alla Spinta della Bora: se lì c'è bora, il box non dice "niente bora" (22 ott 2026)
     function ventoPerSpinta(nome, kt, gust, dir) {
       if (window.SpintaBora && window.SpintaBora.vento) window.SpintaBora.vento(nome, kt, gust, dir);
+      richiamoQuantaBora(gust, dir);
+    }
+    /* Quanta bora c'è (21 dic 2026): stesso vento del surfometro (raffica in nodi), stesse soglie della
+       pagina: bora da 20° a 100°, raffica da 40 km/h; forte da 70, fortissima da 100. Senza bora, niente. */
+    function richiamoQuantaBora(gust, dir) {
+      const el = document.getElementById("qbRichiamo");
+      if (!el) return;
+      const kmh = gust != null && !isNaN(gust) ? gust * 1.852 : NaN;
+      const bora = dir != null && !isNaN(dir) && dir >= 20 && dir < 100 && kmh >= 40;
+      el.hidden = !bora;
+      if (!bora) return;
+      const livello = kmh >= 100 ? "Bora fortissima" : kmh >= 70 ? "Bora forte" : "Bora";
+      document.getElementById("qbLivello").textContent = livello;
+      el.dataset.livello = livello.toLowerCase().replace(/\s+/g, "-");
+      if (!el.dataset.ascolta) {
+        el.dataset.ascolta = "1";
+        el.addEventListener("click", function () { if (window.vtConta) window.vtConta("quanta-bora:home-" + el.dataset.livello); });
+      }
     }
     /* Offline (5 nov 2026, regola dell'8 ott già in uso su /barcolana2026/): l'ultimo dato
        ricevuto resta in vista, grigio e sbiadito, con ora ed età e "vecchio, non usato".
@@ -4640,7 +4668,7 @@
 
   <footer class="site-footer" aria-label="Informazioni, supporto e crediti">
   <div class="footer-widgets" id="footerWidgets" data-lang="it"></div>
-  <script src="./footer-widgets.js?v=20261205"></script>
+  <script src="./footer-widgets.js?v=20261221"></script>
 
   <div class="site-credits">
     <section class="seo-footer-copy" aria-labelledby="ventoTriesteSeo">
@@ -4649,6 +4677,8 @@
       <p>Una webapp veloce per leggere a colpo d’occhio velocità, raffiche e direzione del vento nel Golfo di Trieste, dalle centraline di Barcola, Monte Grisa, Muggia, Marina Julia e Grado.</p>
       <h2>Vento a Trieste oggi: dati live e previsioni</h2>
       <p>Consulta il <a href="#bora">grafico della Bora</a>, il <a href="#aladin">modello ALADIN</a>, le condizioni del mare e le <a href="#webcam">webcam live</a> per windsurf, wingfoil, vela e attività in mare.</p>
+      <h2>Quanta bora c'è a Trieste adesso</h2>
+      <p>Per chi non va in mare e vuole solo sapere quanta bora c'è in città c'è una pagina a parte: <a href="/quanta-bora/">Quanta bora c'è a Trieste</a>, con la raffica in km/h dal molo ogni 15 minuti, il grafico della giornata, la classifica delle grandi bore e le webcam. È anche in <a href="/quanta-bora/en/" hreflang="en" lang="en">English</a>, <a href="/quanta-bora/de/" hreflang="de" lang="de">Deutsch</a> e <a href="/quanta-bora/sl/" hreflang="sl" lang="sl">slovenščina</a>.</p>
       <section class="seo-spot-pages" aria-labelledby="pagineSpotSeo">
         <h2 id="pagineSpotSeo">Pagine meteo dedicate agli spot del Golfo di Trieste</h2>
         <p>Vento Trieste offre pagine dedicate con vento in tempo reale, raffiche, direzione e previsioni per gli spot di Trieste e Barcola, Muggia, Žusterna, Marina Julia, Grado, Lignano e il Lago di Cavazzo.</p>
