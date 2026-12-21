@@ -1,5 +1,5 @@
 # Worker ventotrieste-api: API JSON per i partner (RAI, Barcolana 2026).
-# Deploy: npx wrangler deploy  (da questa cartella, account bebroggi@gmail.com)
+# Deploy: npx wrangler deploy  (da questa cartella, account Cloudflare di Alberto)
 # Chiavi: npx wrangler secret put CHIAVI  (separate da virgola; in locale: file .dev.vars)
 name = "ventotrieste-api"
 main = "ventotrieste-api.js"

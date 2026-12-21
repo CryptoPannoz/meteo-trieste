@@ -1836,7 +1836,8 @@
       if (!sw) return;
       var nomi = Array.prototype.map.call(sw.querySelectorAll(".supporters-group:first-child .supporter-name"), function (n) { return n.textContent; });
       var box = document.getElementById("bcSostenitori");
-      if (box) box.innerHTML = nomi.map(function (n) { return "<span>" + n + "</span>"; }).join("");
+      // textContent, non innerHTML: i nomi arrivano da PayPal (21/12/2026, revisione di sicurezza)
+      if (box) { box.textContent = ""; nomi.forEach(function (n) { var sp = document.createElement("span"); sp.textContent = n; box.appendChild(sp); }); }
       var det = document.createElement("details");
       det.className = "bc-albo bc-fonti";
       det.innerHTML = '<summary><span class="l-it">Partner, dati e fonti</span><span class="l-en">Partners, data and sources</span></summary>';
@@ -1876,6 +1877,9 @@
   <script>
   (function () {
     "use strict";
+
+    /* l'ora delle centraline va in innerHTML: solo cifre e due punti (21/12/2026, revisione di sicurezza) */
+    const soloOra = t => String(t == null ? "" : t).replace(/[^0-9:]/g, "").slice(0, 5);
 
     /* ---------- lingua ---------- */
     let LANG = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "it";
@@ -2510,8 +2514,8 @@
         const st = STAZIONI.find(x => "s" + x.id === stato.sel), v = vivo(st), vecchio = datoVecchio(st);
         box.innerHTML = "<strong>" + st.nome + "</strong> — " + tr(st.ruolo[0], st.ruolo[1]) + (v ? "<br>" + Math.round(v.kt) + " kt" +
           (!isNaN(v.raffica) ? ", " + tr("raffica ", "gust ") + Math.round(v.raffica) + " kt" : "") + (v.deg != null ? tr(", da ", ", from ") + cardinale(v.deg) + " (" + Math.round(v.deg) + "°)" : "") +
-          (v.ora ? " · " + tr("agg. ", "updated ") + v.ora : "") :
-          vecchio ? "<br>" + tr("Ultimo dato delle ", "Last reading at ") + vecchio.ora + " (" + etaTesto(etaMin(vecchio)) + tr(" fa): ", " ago): ") + intensita(vecchio) +
+          (v.ora ? " · " + tr("agg. ", "updated ") + soloOra(v.ora) : "") :
+          vecchio ? "<br>" + tr("Ultimo dato delle ", "Last reading at ") + soloOra(vecchio.ora) + " (" + etaTesto(etaMin(vecchio)) + tr(" fa): ", " ago): ") + intensita(vecchio) +
             (vecchio.deg != null ? tr(" da ", " from ") + cardinale(vecchio.deg) : "") + ". " + tr("Troppo vecchio: è sbiadito e non entra nella stima.", "Too old: shown faded and left out of the estimate.") :
           "<br>" + tr("Dato al momento non disponibile.", "No data right now."));
       }
@@ -2536,8 +2540,8 @@
         const w = vivo(st), vecchio = datoVecchio(st), eta = etaMin(w), d = w || vecchio;
         const cls = !w ? "" : (eta != null && eta > st.fresco ? "warn" : "ok");
         // l'ora del dato su una riga, "x min fa" sotto
-        const quando = w ? "<small>" + (w.ora || "") + "</small>" + (eta != null ? "<small>" + (eta < 1 ? tr("adesso", "just now") : eta + tr(" min fa", " min ago")) + "</small>" : "") :
-          vecchio ? "<small>" + vecchio.ora + "</small><small>" + etaTesto(etaMin(vecchio)) + tr(" fa · vecchio, non usato", " ago · stale, not used") + "</small>" :
+        const quando = w ? "<small>" + soloOra(w.ora) + "</small>" + (eta != null ? "<small>" + (eta < 1 ? tr("adesso", "just now") : eta + tr(" min fa", " min ago")) + "</small>" : "") :
+          vecchio ? "<small>" + soloOra(vecchio.ora) + "</small><small>" + etaTesto(etaMin(vecchio)) + tr(" fa · vecchio, non usato", " ago · stale, not used") + "</small>" :
           "<small>offline</small>";
         const pos = st.pos || [st.lat, st.lon];
         const pin = '<a class="bc-pin" href="https://www.google.com/maps/search/?api=1&query=' + pos[0] + "," + pos[1] +

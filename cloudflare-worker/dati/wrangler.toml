@@ -1,5 +1,5 @@
 # Worker ventotrieste-dati: payload del proxy Apps Script servito da Cloudflare.
-# Deploy: npx wrangler deploy  (da questa cartella, account bebroggi@gmail.com)
+# Deploy: npx wrangler deploy  (da questa cartella, account Cloudflare di Alberto)
 name = "ventotrieste-dati"
 main = "ventotrieste-dati.js"
 compatibility_date = "2026-09-01"

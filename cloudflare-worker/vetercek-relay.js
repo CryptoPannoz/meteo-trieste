@@ -23,8 +23,8 @@
  * ufficiale rtsp.me (tasto play). "poster" è l'anteprima jpg firmata (non
  * legata all'IP), usabile come immagine di attesa.
  *
- * Sicurezza: accetta SOLO URL di vetercek.com e id webcam rtsp.me (non è un
- * proxy aperto).
+ * Sicurezza: accetta SOLO i due indirizzi vetercek che usa il proxy (feed e pagina
+ * «danes» di una stazione) e id webcam rtsp.me (non è un proxy aperto).
  * Cache: 60s al bordo Cloudflare, così il traffico del sito non martella vetercek
  * (è proprio il picco di richieste ad aver probabilmente fatto scattare il blocco).
  */
@@ -80,7 +80,8 @@ export default {
           }
         }
       } catch (err) {
-        return new Response('Upstream error: ' + err, { status: 502, headers: CORS });
+        console.warn('rtspme: ' + err);
+        return new Response('Upstream error', { status: 502, headers: CORS });
       }
       return new Response(JSON.stringify(out), {
         headers: {
@@ -93,9 +94,11 @@ export default {
 
     const target = params.get('url');
 
-    // Solo vetercek.com: niente proxy aperto.
-    if (!target || !/^https:\/\/(www\.)?vetercek\.com\//i.test(target)) {
-      return new Response('Forbidden: solo vetercek.com', { status: 403, headers: CORS });
+    // Solo i due indirizzi che usa il proxy (21/12/2026, revisione di sicurezza): il feed delle stazioni e la
+    // pagina «danes» di una stazione. Prima passava qualsiasi pagina di vetercek.com, e il Worker poteva
+    // essere usato da altri per leggerla con uno User-Agent da browser, aggirando l'anti-bot di Jaka.
+    if (!target || !/^https:\/\/(www\.)?vetercek\.com\/(xml\/podatki\.php|danes\/index\.php\?(id=\d{1,6}&)?postaja=[a-z0-9_-]{1,40})$/.test(target)) {
+      return new Response('Forbidden', { status: 403, headers: CORS });
     }
 
     let upstream;
@@ -110,14 +113,18 @@ export default {
         cf: { cacheTtl: 60, cacheEverything: true },
       });
     } catch (err) {
-      return new Response('Upstream error: ' + err, { status: 502, headers: CORS });
+      console.warn('relay: ' + err);
+      return new Response('Upstream error', { status: 502, headers: CORS });
     }
 
     const body = await upstream.text();
+    // text/plain + nosniff: la pagina di vetercek non viene mai interpretata come HTML su questo dominio.
+    // Il proxy Apps Script legge solo il testo (getContentText), il tipo non gli serve.
     return new Response(body, {
       status: upstream.status,
       headers: {
-        'Content-Type': upstream.headers.get('Content-Type') || 'text/html; charset=utf-8',
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'public, max-age=60',
         ...CORS,
       },

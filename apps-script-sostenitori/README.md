@@ -4,9 +4,9 @@ Web app che legge le email PayPal **"Hai ricevuto denaro"** (da `assistenza@payp
 restituisce i nomi di chi ha pagato, per aggiungerli da soli all'elenco "Chi sostiene il
 progetto" del footer (`footer-widgets.js`, costante `SOSTENITORI_URL`).
 
-- Script: https://script.google.com/d/1TJ07Y_BvBDK5pV1lVcgLGbtGY4M36OCe5Fk4cfDhlgNDUHSuItKm0-a5/edit
+- Script: si apre con `clasp open` da questa cartella (scriptId in `.clasp.json`)
 - Web app (acceso sul sito il 28 ott 2026; `@2` del 29 ott: maiuscole): https://script.google.com/macros/s/AKfycbx09_Q0STvkwW4vl2q8molo_Q--kwG2H2hwq0CfsQA69PgSIONZY0y7AH2CLaDkdP-3/exec
-- Account: bebroggi@gmail.com. Progetto **separato** dal proxy dei dati (`apps-script/`):
+- Account: quello Google principale di Alberto. Progetto **separato** dal proxy dei dati (`apps-script/`):
   il proxy non ha e non deve avere accesso a Gmail.
 - Gmail in **sola lettura** (`gmail.readonly`): lo script non segna, sposta né cancella email.
 - Escono solo i nomi: niente importi, indirizzi email o date dei pagamenti.
@@ -37,7 +37,8 @@ Il log mostra i nomi trovati.
 L'URL della web app è `https://script.google.com/macros/s/<ID del deployment>/exec`
 (`clasp list-deployments` mostra l'ID). Va scritto in `SOSTENITORI_URL` in `footer-widgets.js`.
 
-Prova: `<URL>?diag=1` → `{ "sostenitori": [...], "emailLette": N, "errore": null }`.
+Prova: `<URL>?diag=<chiave>` → `{ "sostenitori": [...], "emailLette": N, "errore": null }`. La chiave è la proprietà
+dello script `DIAG_KEY` (editor → Impostazioni progetto → Proprietà script); senza, `diag` non risponde (21/12/2026).
 
 ## Aggiornare
 

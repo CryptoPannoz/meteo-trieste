@@ -1,6 +1,6 @@
 # Cloudflare Worker del progetto
 
-Tre worker sull'account Cloudflare **bebroggi@gmail.com** (`*.bebroggi.workers.dev`):
+Tre worker sull'account Cloudflare di Alberto (`*.bebroggi.workers.dev`):
 
 - **`vetercek-relay`** (questa cartella): ponte verso vetercek.com, descritto sotto.
 - **`ventotrieste-dati`** ([`dati/`](dati/), set 2026): copia del payload del proxy Apps

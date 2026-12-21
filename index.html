@@ -3327,7 +3327,7 @@
       return '<div class="pannello">' +
         '<div class="tws-dir"><span class="wind-direction-main">' + arrow + '<span>' +
           (dirDeg != null ? gradi3(dirDeg) + " " : "") + escHtml(dirTxt || "–") + '</span></span></div>' +
-        '<div class="tws-hero"><span class="lcd"><span class="lcd-ghost">' + ghost + '</span>' +
+        '<div class="tws-hero"><span class="lcd"><span class="lcd-ghost">' + escHtml(ghost) + '</span>' +
           '<span class="lcd-lit">' + escHtml(twsStr) + '</span></span><span class="u">kt</span></div>' +
         '<div class="tws-raffica"><b>' + escHtml(ventoTesto(tws, gust) || "–") + '</b></div>' +
       '</div>';

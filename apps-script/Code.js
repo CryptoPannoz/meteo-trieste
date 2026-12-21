@@ -145,7 +145,7 @@ function fetchGoatViews() {
       var resp = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
       if (resp.getResponseCode() === 200) { data = JSON.parse(resp.getContentText()); break; }
       lastErr = 'http_' + resp.getResponseCode();
-    } catch (err) { lastErr = String(err); }
+    } catch (err) { lastErr = erroreBreve('views', err); }
   }
   if (!data) return { series: [], error: lastErr || 'fail' };
 
@@ -262,6 +262,10 @@ function rawJson(json) {
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 
+function chiaveFresh_() {
+  try { return PropertiesService.getScriptProperties().getProperty('FRESH_KEY') || ''; } catch (ignore) { return ''; }
+}
+
 function doGet(e) {
   // Endpoint separato per il grafico visite (GoatCounter), cache 3h, key server-side.
   if (e && e.parameter && e.parameter.views) {
@@ -281,7 +285,9 @@ function doGet(e) {
   }
 
   var cache = CacheService.getScriptCache();
-  var forza = !!(e && e.parameter && e.parameter.fresh);   // ?fresh=1 forza il ricalcolo (debug/test)
+  // ?fresh=<chiave> forza il ricalcolo (debug/test). Dal 21/12/2026 serve la chiave FRESH_KEY delle proprietà
+  // dello script: prima chiunque poteva chiamarlo in loop, 23 UrlFetch ogni volta, e finire la quota del giorno.
+  var forza = !!(e && e.parameter && e.parameter.fresh && chiaveFresh_() && e.parameter.fresh === chiaveFresh_());
   var copia = leggiCacheDati(cache);
   if (copia && !forza && copia.eta < DATI_FRESCO_S) return rawJson(copia.json);
 
@@ -310,7 +316,7 @@ function doGet(e) {
   } catch (fatal) {
     // ricostruzione fallita: se abbiamo una copia vecchia è comunque meglio di un errore
     if (copia) return rawJson(copia.json);
-    return jsonOut({ fatal: String(fatal), updated: new Date().toISOString() });
+    return jsonOut({ fatal: erroreBreve('doGet', fatal), updated: new Date().toISOString() });
   } finally {
     try { lock.releaseLock(); } catch (ignore) {}
   }
@@ -380,7 +386,7 @@ function riscalda() {
   } catch (err) {
     console.warn('riscalda: ' + err);
     if (t0 && copia) return rawJson(copia.json);
-    return jsonOut({ fatal: String(err), updated: new Date().toISOString() });
+    return jsonOut({ fatal: erroreBreve('riscalda', err), updated: new Date().toISOString() });
   } finally {
     if (preso) { try { lock.releaseLock(); } catch (ignore) {} }
     if (t0) {
@@ -454,9 +460,12 @@ function statoRiscaldamento() {
    6 ore per i giorni passati: il registro si ricostruisce spesso, Windguru si legge poco. */
 var BARCOLA_STORICO_URL = 'https://www.windguru.cz/int/iapi.php?q=station_data&id_station=5307&avg_minutes=5';
 function storicoBarcola(giorno) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(giorno)) return { errore: 'giorno non valido' };
+  // Solo giorni veri, da oggi a 15 giorni fa: Windguru più indietro non risponde, e una data inventata
+  // (2026-99-99) costava un UrlFetch a ogni richiesta, senza cache (21/12/2026, revisione di sicurezza).
+  if (!giornoStoricoValido_(giorno)) return { errore: 'giorno non valido' };
   var cache = CacheService.getScriptCache(), chiave = 'wg619_' + giorno;   // chiave nuova: le copie 8-18 in cache non valgono più
   try { var c = cache.get(chiave); if (c) return JSON.parse(c); } catch (ignore) {}
+  try { if (cache.get(chiave + '_err')) return { giorno: giorno, errore: 'non disponibile', updated: new Date().toISOString() }; } catch (ignore3) {}
   var url = BARCOLA_STORICO_URL + '&from=' + encodeURIComponent(giorno + ' 05:40') + '&to=' + encodeURIComponent(giorno + ' 19:05');
   try {
     var r = UrlFetchApp.fetch(url, { headers: { Referer: 'https://www.windguru.cz/station/5307' }, muteHttpExceptions: true });
@@ -468,8 +477,17 @@ function storicoBarcola(giorno) {
     try { cache.put(chiave, JSON.stringify(out), giorno === oggi ? 240 : 21600); } catch (ignore2) {}
     return out;
   } catch (err) {
-    return { giorno: giorno, errore: String(err), updated: new Date().toISOString() };
+    try { cache.put(chiave + '_err', '1', 600); } catch (ignore4) {}   // un errore si riprova dopo 10 minuti
+    return { giorno: giorno, errore: erroreBreve('storicoBarcola', err), updated: new Date().toISOString() };
   }
+}
+
+function giornoStoricoValido_(giorno) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(giorno)) return false;
+  for (var i = 0; i <= 15; i++) {
+    if (Utilities.formatDate(new Date(Date.now() - i * 86400000), 'Europe/Rome', 'yyyy-MM-dd') === giorno) return true;
+  }
+  return false;
 }
 
 /* Media e raffica di Barcola sugli ultimi BARCOLA_FINESTRA_MIN minuti (vedi BARCOLA_10MIN_URL).
@@ -557,8 +575,9 @@ function buildData() {
   requests.push({ url: BARCOLA_URL, headers: { Referer: 'https://www.windguru.cz/station/5307' }, muteHttpExceptions: true });
   // penultima+1: bollettino testuale OSMER FVG
   requests.push({ url: OSMER_URL, muteHttpExceptions: true, followRedirects: true });
-  // penultima+2: boa Vida NIB (Pirano). Fino al 2026 nib.si mandava una catena di certificati incompleta e qui la
-  // verifica era spenta; il 21/12/2026 la catena è completa: verifica TLS di nuovo attiva (segnalazione esterna).
+  // penultima+2: boa Vida NIB (Pirano). nib.si manda un certificato intermedio sbagliato e qui la verifica TLS era
+  // spenta. Dal 21/12/2026 (segnalazione esterna, v53) è di nuovo attiva: UrlFetch completa la catena da solo e i
+  // dati arrivano. Se un giorno non ci riuscisse, la boa risulta «non disponibile»: non rispegnere la verifica.
   requests.push({ url: PIRAN_URL, muteHttpExceptions: true, followRedirects: true });
   // penultima+3: stazione meteo Grado (temperatura aria/mare, pressione, umidità, marea)
   requests.push({ url: METEOGRADO_URL, muteHttpExceptions: true, followRedirects: true });
@@ -810,15 +829,23 @@ function parseApiFeed(text) {
       lat: parseFloat(s.lat) || 0,
       lon: parseFloat(s.lon) || 0,
       row: {
-        ora: String(s.cas || '').slice(0, 5),
-        direzione: s.smer || '-',
-        kt: s.veter != null ? String(s.veter) : '-',
-        sunki: s.sunki != null ? String(s.sunki) : '-',
-        temp: s.temperatura != null ? String(s.temperatura) : '-'
+        ora: campoStazione(String(s.cas || '').slice(0, 5)),
+        direzione: campoStazione(s.smer),
+        kt: campoStazione(s.veter),
+        sunki: campoStazione(s.sunki),
+        temp: campoStazione(s.temperatura)
       }
     };
   });
   return map;
+}
+
+/* Valori delle centraline che finiscono nelle pagine (21/12/2026, revisione di sicurezza): ore, numeri e sigle
+   di direzione. Restano solo lettere, cifre, spazio e . , : + -, al massimo 12 caratteri: un feed manomesso
+   o una stazione guasta non può infilare HTML nelle pagine, che in alcuni punti usano innerHTML. */
+function campoStazione(v) {
+  var s = String(v == null ? '' : v).replace(/[^0-9A-Za-z.,:+\- ]/g, '').trim().slice(0, 12);
+  return s || '-';
 }
 
 function parseStation(html, label) {
@@ -841,11 +868,11 @@ function parseStation(html, label) {
   // riga 0 = intestazione (nome stazione, smer, vel, sunki, tmp, ...)
   return rows.slice(1).map(function (c) {
     return {
-      ora: c[0] || '-',
-      direzione: c[1] || '-',
-      kt: c[2] || '-',
-      sunki: c[3] || '-',
-      temp: c[4] || '-'
+      ora: campoStazione(c[0]),
+      direzione: campoStazione(c[1]),
+      kt: campoStazione(c[2]),
+      sunki: campoStazione(c[3]),
+      temp: campoStazione(c[4])
     };
   });
 }

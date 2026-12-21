@@ -390,15 +390,29 @@ async function costruisciRegistro(env, giorno) {
 async function salvaRegistro(env, reg) {
   await env.DATI.put('registro:' + reg.giorno, JSON.stringify(reg), { metadata: { aggiornato: reg.aggiornato, completo: reg.completo } });
 }
-/* registro di un giorno: da KV se definitivo o abbastanza fresco, altrimenti ricalcolato */
+/* registro di un giorno: da KV se definitivo o abbastanza fresco, altrimenti ricalcolato.
+   Scritture nel KV (21 dic 2026, revisione di sicurezza): /registro è pubblico e ogni giorno mai visto
+   costava una scrittura, quindi chiunque, chiedendo centinaia di date diverse, finiva le ~1000 scritture
+   al giorno del piano gratuito (payload fermo, campioni di Monte Grisa persi). Adesso:
+   - al massimo REG_NUOVI_AL_GIORNO giorni passati nuovi al giorno; oltre, «riprova domani»;
+   - un giorno salvato più vecchio di 2 settimane non si ricostruisce più (Windguru non ridà Barcola). */
+const REG_NUOVI_AL_GIORNO = 60;
 async function registro(env, ctx, giorno) {
   const adesso = roma(Date.now());
   if (giorno > adesso.giorno) return costruisciRegistro(env, giorno);        // futuro: vuoto, non si salva
   const salvato = await env.DATI.get('registro:' + giorno, { type: 'json', cacheTtl: 60 });
+  if (!salvato && giorno < sposta(adesso.giorno, -1)) {
+    const k = 'lim:registro-nuovi:' + adesso.giorno;
+    const n = parseInt((await env.DATI.get(k)) || '0', 10);
+    if (n >= REG_NUOVI_AL_GIORNO) throw new Error('troppi giorni nuovi oggi');
+    ctx.waitUntil(env.DATI.put(k, String(n + 1), { expirationTtl: 90000 }));
+  }
   if (salvato && salvato.versione === REG_VERSIONE) {
     const eta = (Date.now() - Date.parse(salvato.aggiornato)) / 60000;
-    // oggi nella finestra del cron lo tiene fresco il cron; fuori da lì (o giorno con fonti in errore) si ricalcola ogni 30 min
-    const max = salvato.completo ? Infinity : (giorno === adesso.giorno && adesso.hhmm >= REG_CRON_DA && adesso.hhmm <= REG_CRON_A) ? 7 : 30;
+    // oggi nella finestra del cron lo tiene fresco il cron; fuori da lì (o giorno con fonti in errore) si ricalcola ogni 30 min;
+    // oltre le 2 settimane mai: ricostruito perderebbe Barcola
+    const vecchio = giorno < sposta(adesso.giorno, -14);
+    const max = (salvato.completo || vecchio) ? Infinity : (giorno === adesso.giorno && adesso.hhmm >= REG_CRON_DA && adesso.hhmm <= REG_CRON_A) ? 7 : 30;
     if (eta <= max) {
       // giorno passato senza la spinta intera: la aggiungo senza ricostruire il vento
       // (ricostruito oltre le 2 settimane perderebbe Barcola)
@@ -534,7 +548,7 @@ async function riepilogo(env) {
    Richiesto da Alberto (21 ott 2026): "salviamo i dati per i prossimi mesi e anni in un punto
    sicuro". Il KV non scade ma non ha copie: un errore che riscrive un giorno oltre le 2 settimane
    perde Barcola per sempre (Windguru non lo ridà). Ogni giorno chiuso va quindi anche su Postgres:
-   Neon, account bebroggi@gmail.com, progetto "vento-trieste" (dark-haze-82155996, Francoforte,
+   Neon, account di Alberto, progetto "vento-trieste" (Francoforte,
    piano free: ripristino a un istante delle ultime 6 ore), database neondb. Tabella registri = il registro intero (jsonb),
    tabella giorni = la riga del riepilogo; viste leggibili v_giorni, v_quarti, v_spinta_ore.
    Quando: a minuti dispari col payload invariato (i pari sono del riepilogo). Un giorno entra
@@ -645,7 +659,8 @@ export default {
       try {
         return json(await registro(env, ctx, giorno), { 'Cache-Control': 'public, max-age=60' });
       } catch (err) {
-        return json({ giorno, errore: 'registro non disponibile: ' + err });
+        console.warn('registro ' + giorno + ': ' + ((err && err.message) || err));   // il dettaglio solo nei log (21 dic 2026)
+        return json({ giorno, errore: /troppi giorni/.test(String(err)) ? 'registro non disponibile oggi per questo giorno: riprova domani' : 'registro non disponibile' });
       }
     }
 

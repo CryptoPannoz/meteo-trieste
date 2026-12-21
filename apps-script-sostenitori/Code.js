@@ -45,7 +45,10 @@ function doGet(e) {
     }
   }
   var out = { sostenitori: elenco(), aggiornato: new Date(Number(props.getProperty('aggiornato')) || 0).toISOString(), dal: DAL.slice(0, 10) };
-  if (e && e.parameter && e.parameter.diag) {
+  // ?diag=<chiave>: solo con la chiave DIAG_KEY delle proprietà dello script (21/12/2026, revisione di sicurezza).
+  // Prima era pubblico e diceva a chiunque quante email «Hai ricevuto denaro» erano arrivate.
+  var chiaveDiag = props.getProperty('DIAG_KEY') || '';
+  if (e && e.parameter && chiaveDiag && e.parameter.diag === chiaveDiag) {
     out.emailLette = Object.keys(props.getProperties()).filter(function (k) { return k.indexOf('m_') === 0; }).length;
     out.errore = props.getProperty('errore') || null;
   }

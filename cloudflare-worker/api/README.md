@@ -63,7 +63,7 @@ si rimette il secret senza quella chiave. La chiave RAI è in `.auth/rai-api-key
 
 ```bash
 cd cloudflare-worker/api
-npx wrangler login                                       # una volta, account bebroggi@gmail.com
+npx wrangler login                                       # una volta, account Cloudflare di Alberto
 npx wrangler deploy
 npx wrangler secret put CHIAVI < ../../.auth/rai-api-key.txt
 ```
