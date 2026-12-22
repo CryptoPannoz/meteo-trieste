@@ -71,7 +71,8 @@ una pagina nuova che non ha né lo script né il commento.
 - **Link nelle mail** (22/12/2026): `?da=<gruppo>` su `/attivita/` e `/schermo/`. Il sito manda gli eventi anonimi
   `mail:<gruppo>` (aperto), `-compila`, `-pdf`, `-schermo`; il gruppo va anche con i dati del modulo. L'elenco dei gruppi
   è in `vento-previsioni/src/giri.js`; i numeri sono in /admin, scheda «Mail: chi apre il link». Si conta il gruppo, mai
-  la persona: la pagina promette visite anonime.
+  la persona: la pagina promette visite anonime. Le mail del 21 e 22/12 sono partite senza `da`: `/attivita/` le riconosce
+  dal solo `?tipo=`, quindi altrove quel link si mette sempre con `da`.
 - `/schermo/` è la bora a tutto schermo per televisori e tablet (`?a=<sigla>`, `?l=<lingua>`). Codice ES5 e misure
   fisse ingrandite da JavaScript, perché i browser dei televisori sono vecchi. `schermo/testi.js` lo scrive `lingue.mjs`.
 

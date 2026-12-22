@@ -192,7 +192,7 @@
        -pdf, -schermo. Il gruppo va anche con i dati del modulo. L'elenco dei gruppi è in vento-previsioni/src/giri.js. */
     var da = (new URLSearchParams(location.search).get("da") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30), cominciato = false;
     // le mail partite il 21 e 22 dic non hanno «da»: il link con solo ?tipo= sta in quelle e in nessun altro posto
-    if (!da) da = { hotel: "hotel-1", locale: "natale-locali", negozio: "natale-1-negozi" }[new URLSearchParams(location.search).get("tipo")] || "";
+    if (!da) da = new Map([["hotel", "hotel-1"], ["locale", "natale-locali"], ["negozio", "natale-1-negozi"]]).get(new URLSearchParams(location.search).get("tipo")) || "";
     function passo(p) { if (da) conta("mail:" + da + p); }
     document.addEventListener("DOMContentLoaded", function () { passo(""); });   // eventi.js è «defer»: a questo punto c'è
 
