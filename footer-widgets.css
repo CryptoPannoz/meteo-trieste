@@ -657,81 +657,7 @@ footer { color: var(--label); }
 }
 .theme-toggle-icon,
 .menu-toggle-icon { font-size: 1rem; line-height: 1; }
-.topbar > #topnav {
-  position: absolute;
-  top: calc(100% + .45rem);
-  right: max(1rem, calc((100vw - 1160px) / 2));
-  width: min(420px, calc(100vw - 1.4rem));
-  max-width: none;
-  margin: 0;
-  padding: .55rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .4rem;
-  overflow: visible;
-  border: 1px solid #354047;
-  border-radius: 10px;
-  background: #0b0f13;
-  box-shadow: 0 18px 45px rgba(0,0,0,.38);
-}
-.topbar > #topnav[hidden] { display: none !important; }
-.topbar > #topnav a,
-.topbar > #topnav .topnav-birra {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: .65rem .75rem;
-  border: 1px solid #2f3942;
-  border-radius: 7px;
-  background: #151b21;
-  color: var(--ink);
-  box-shadow: none;
-  font-size: .8rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.topbar > #topnav a:hover {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: #090b0d;
-}
-.topbar > #topnav .topnav-guides { grid-column: 1 / -1; }
-.topbar > #topnav .topnav-guides > summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: .65rem .75rem;
-  border: 1px solid #2f3942;
-  border-radius: 7px;
-  background: #151b21;
-  color: var(--ink);
-  font-size: .8rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.topbar > #topnav .topnav-guides > summary::-webkit-details-marker { display: none; }
-.topbar > #topnav .topnav-guides > summary::after {
-  content: "+";
-  color: var(--signal);
-  font-size: 1rem;
-  line-height: 1;
-}
-.topbar > #topnav .topnav-guides[open] > summary::after { content: "−"; }
-.topbar > #topnav .topnav-guides > summary:hover {
-  background: #1c242b;
-  border-color: var(--signal);
-}
-.topnav-guides-menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .4rem;
-  padding-top: .4rem;
-}
-.topbar > #topnav .topnav-guides-menu a { min-height: 40px; font-size: .74rem; }
-.topbar > #topnav .topnav-birra { grid-column: 1 / -1; justify-content: center; }
+.topbar > #topnav[hidden] { display: none !important; }   /* lo stile del pannello è più sotto, "Menu" */
 
 /* Variante chiara: mantiene il linguaggio nautico e il segnale giallo. */
 :root[data-theme="light"] {
@@ -952,20 +878,6 @@ footer { color: var(--label); }
   border-color: #c7d1d5;
   color: var(--ink);
 }
-:root[data-theme="light"] .topbar > #topnav {
-  background: #ffffff;
-  border-color: var(--line);
-  box-shadow: 0 18px 45px rgba(22,35,44,.18);
-}
-:root[data-theme="light"] .topbar > #topnav a,
-:root[data-theme="light"] .topbar > #topnav .topnav-birra,
-:root[data-theme="light"] .topbar > #topnav .topnav-guides > summary {
-  background: #f3f6f7;
-  border-color: #d2dade;
-  color: var(--ink);
-}
-:root[data-theme="light"] .topbar > #topnav a:hover,
-:root[data-theme="light"] .topbar > #topnav .topnav-guides > summary:hover,
 :root[data-theme="light"] .theme-toggle:hover,
 :root[data-theme="light"] .menu-toggle:hover {
   background: var(--signal);
@@ -1014,13 +926,6 @@ footer { color: var(--label); }
   .topbar-live { display: none; }
   .theme-toggle-label { display: none; }
   .theme-toggle { width: 42px; padding: .5rem; }
-  .topbar > #topnav {
-    right: .7rem;
-    width: calc(100vw - 1.4rem);
-    grid-template-columns: 1fr;
-  }
-  .topnav-guides-menu { grid-template-columns: 1fr; }
-  .topbar > #topnav .topnav-birra { grid-column: auto; }
   .meteo-phase { align-items: flex-start; gap: .7rem; padding: .75rem .8rem; }
   .meteo-phase-kicker { margin-top: .08rem; }
   .bora-only-badge { display: flex; width: max-content; margin: .35rem 0 0; }
@@ -1113,12 +1018,6 @@ html.ux-enhanced #btnAggiorna {
 
 html.ux-enhanced .topnav:not([hidden]) {
   animation: ux-menu-in .2s cubic-bezier(.2,.75,.25,1) both;
-}
-html.ux-enhanced .topnav a.is-active {
-  color: #090b0d;
-  border-color: var(--signal);
-  background: var(--signal);
-  box-shadow: 0 0 0 3px rgba(240,244,60,.1);
 }
 
 /* I richiami restano visibili, senza rimbalzi continui che distraggono dai dati. */
@@ -1402,77 +1301,124 @@ html.ux-enhanced.ux-motion-ready .ux-reveal.is-visible {
 :root[data-theme="light"] .sb-mappa-qui { border-color: var(--line); }
 
 /* ======================================================================
-   Menu raggruppato (footer-widgets.js, 13 ott 2026)
-   Sezioni a riquadri su 2 colonne, Spot e Guida a pastiglie, azioni in fondo.
-   Specificità "#topnav.mn" per battere le regole storiche di .topnav.
+   Menu (footer-widgets.js, rifatto il 22 dic 2026)
+   Un elenco su due colonne con fili sottili, poi righe "nome a sinistra, comando a destra", poi l'insegna
+   della birra. Sul telefono prende tutta la pagina sotto la barra in alto, sul computer è un pannello a
+   destra. La voce della pagina aperta è solo scritta in giallo; l'unica cosa accesa è la birra.
    ====================================================================== */
+.topbar:has(> #topnav) .theme-toggle { display: none; }   /* il tema sta nel menu */
+.menu-toggle-icon { display: inline-flex; }
+.menu-toggle-icon svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+html.vt-compatto.vt-compatto .topbar .menu-toggle { padding-inline: .8rem; border-color: var(--line); background: transparent; color: var(--ink); font-size: .88rem; }
+html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--label); background: transparent; color: var(--ink); }
+
 .topbar > #topnav.mn {
-  display: block;
-  width: min(440px, calc(100vw - 1.2rem));
+  --filo: #232c34;
+  --acceso: var(--signal);
+  position: absolute; top: calc(100% + .45rem); right: max(1rem, calc((100vw - 1160px) / 2));
+  display: block; width: 440px; max-width: none; margin: 0; padding: 1rem 1.15rem 0;
   max-height: calc(100vh - var(--section-sticky-top, 78px) - 10px);
   max-height: calc(100dvh - var(--section-sticky-top, 78px) - 10px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: .7rem .7rem .75rem;
-  border-radius: 14px;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line); border-radius: 12px; background: #0b0f13; box-shadow: 0 18px 45px rgba(0,0,0,.38);
 }
-#topnav.mn .mn-gruppo + .mn-gruppo { margin-top: .7rem; padding-top: .65rem; border-top: 1px solid #222b33; }
-#topnav.mn .mn-titolo { margin: 0 0 .42rem; color: var(--label); font-size: .62rem; font-weight: 600; letter-spacing: .12em; line-height: 1; text-transform: uppercase; }
-#topnav.mn .mn-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
-.topbar > #topnav.mn a { box-shadow: none; }
-.topbar > #topnav.mn a.mn-sez {
-  min-height: 42px; gap: .5rem; padding: .4rem .55rem; border-radius: 9px;
-  font-size: .8rem; font-weight: 600; line-height: 1.15;
+#topnav.mn a, #topnav.mn button {
+  min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none;
+  color: var(--ink); font: inherit; font-weight: 500; letter-spacing: 0; text-align: left; text-decoration: none; white-space: normal; cursor: pointer;
 }
-.topbar > #topnav.mn a.mn-sez > span:last-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-.topbar > #topnav.mn a.mn-sez { text-align: left; }
-#topnav.mn .mn-ico {
-  display: inline-flex; flex: none; align-items: center; justify-content: center;
-  width: 26px; height: 26px; border-radius: 7px; background: rgba(240,244,60,.1); color: var(--signal);
+#topnav.mn small { display: block; margin-top: .1rem; color: var(--label); font-size: .8rem; font-weight: 400; line-height: 1.35; }
+#topnav.mn b { font-weight: 600; }
+
+/* Prima volta qui? */
+#topnav.mn a.mn-inizia {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem;
+  border-radius: 10px; background: var(--surface-soft); font-size: 1rem; line-height: 1.3;
 }
-#topnav.mn .mn-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.topbar > #topnav.mn a.mn-sez.is-active { border-color: rgba(240,244,60,.55); background: rgba(240,244,60,.12); color: var(--ink); }
-:root[data-theme="light"] .topbar > #topnav.mn a.mn-sez.is-active { border-color: var(--sea); background: rgba(23,111,128,.1); }
-.topbar > #topnav.mn a.mn-sez:hover .mn-ico { background: rgba(0,0,0,.13); color: #090b0d; }
-#topnav.mn .mn-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
-.topbar > #topnav.mn a.mn-chip {
-  min-height: 34px; padding: .32rem .66rem; border-radius: 999px;
-  font-size: .74rem; font-weight: 600; line-height: 1.1;
+#topnav.mn a.mn-inizia::after {
+  content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .2rem;
+  border: solid var(--label); border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
-.topbar > #topnav.mn a.mn-chip.is-qui { border-color: var(--signal); background: rgba(240,244,60,.09); color: var(--signal); }
-/* "📖 Guida" (20 ott 2026): una pastiglia come le altre, col bordo giallo perché porta al blog */
-.topbar > #topnav.mn a.mn-chip-guida { gap: .3rem; border-color: rgba(240,244,60,.45); font-weight: 600; }
-/* "Nuovo qui? Inizia da qui" (7 nov 2026): prima voce del pannello, a tutta larghezza, bordo giallo */
-.topbar > #topnav.mn a.mn-inizia {
-  display: flex; align-items: center; gap: .6rem; min-height: 56px; margin: 0 0 .7rem; padding: .5rem .7rem .5rem .55rem;
-  border: 1px solid var(--signal); border-radius: 11px; background: rgba(240,244,60,.1); color: var(--ink);
-  text-align: left; text-decoration: none; line-height: 1.2;
+
+/* elenchi */
+#topnav.mn .mn-gruppo { margin-top: 1.15rem; }
+#topnav.mn .mn-titolo { margin: 0; padding-bottom: .4rem; border-bottom: 1px solid var(--filo); color: var(--label); font-size: .8rem; font-weight: 400; line-height: 1.3; }
+#topnav.mn .mn-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+#topnav.mn .mn-griglia a {
+  display: flex; align-items: center; gap: .65rem; min-height: 46px; padding: .35rem 0;
+  border-bottom: 1px solid var(--filo); font-size: .94rem; line-height: 1.2;
 }
-.topbar > #topnav.mn a.mn-inizia:hover { background: rgba(240,244,60,.18); }
-.topbar > #topnav.mn a.mn-inizia .mn-ico { width: 32px; height: 32px; border-radius: 8px; background: var(--signal); color: #090b0d; }
-.mn-inizia-testo { display: flex; flex: 1 1 auto; flex-direction: column; gap: .12rem; min-width: 0; }
-.mn-inizia-testo b { font-size: .9rem; font-weight: 600; }
-.mn-inizia-testo small { color: var(--label); font-size: .72rem; font-weight: 500; }
-.mn-inizia-freccia { flex: none; color: var(--signal); font-size: 1.1rem; font-weight: 600; }
-:root[data-theme="light"] .topbar > #topnav.mn a.mn-inizia { border-color: var(--sea); background: rgba(23,111,128,.08); }
-:root[data-theme="light"] .topbar > #topnav.mn a.mn-inizia .mn-ico { background: var(--sea); color: #fff; }
-:root[data-theme="light"] .mn-inizia-freccia { color: var(--sea-dark); }
-#topnav.mn .mn-azioni { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; margin-top: .75rem; }
-.topbar > #topnav.mn .mn-azioni a { min-height: 42px; justify-content: center; padding: .4rem .45rem; font-size: .78rem; text-align: center; }
-.topbar > #topnav.mn .mn-azioni .topnav-birra { grid-column: auto; }
-.topbar > #topnav.mn .mn-azioni a:only-child { grid-column: 1 / -1; }
-.topbar > #topnav.mn .mn-azioni .mn-app { border-color: var(--signal); background: var(--signal); color: #090b0d; }
-.topbar > #topnav.mn .mn-azioni .mn-app:hover { background: #fff; border-color: #fff; }
+#topnav.mn .mn-griglia a > span { min-width: 0; overflow-wrap: break-word; }
+#topnav.mn .mn-griglia a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#topnav.mn .mn-griglia svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--label); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#topnav.mn .mn-griglia a.is-qui, #topnav.mn .mn-griglia a.is-active, #topnav.mn a.mn-inizia.is-qui b { color: var(--acceso); }
+#topnav.mn .mn-griglia a.is-active svg { stroke: var(--acceso); }
+
+/* tema, versione, app, social */
+#topnav.mn .mn-righe { margin-top: .9rem; }
+#topnav.mn .mn-riga { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 60px; padding: .5rem 0; border-bottom: 1px solid var(--filo); }
+#topnav.mn .mn-riga:last-child { border-bottom: 0; }
+#topnav.mn .mn-riga-testo { min-width: 0; font-size: .94rem; line-height: 1.25; }
+#topnav.mn .mn-riga-testo b { font-weight: 500; }
+#topnav.mn .mn-scelta { display: grid; flex: none; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--surface-soft); }
+#topnav.mn .mn-scelta button { min-width: 4.6rem; min-height: 40px; padding: .3rem .7rem; border-radius: 8px; color: var(--label); font-size: .88rem; line-height: 1.1; text-align: center; }
+#topnav.mn .mn-scelta button[aria-pressed="true"] { background: #333f49; color: #fff; }
+#topnav.mn a.mn-app { display: flex; flex: none; align-items: center; justify-content: center; min-height: 44px; padding: .3rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; }
+#topnav.mn .mn-riga:has(> .mn-app[hidden]) { display: none; }
+#topnav.mn .mn-social { display: flex; flex: none; gap: .5rem; }
+#topnav.mn .mn-social a { display: grid; place-content: center; width: 46px; height: 46px; border-radius: 10px; background: var(--surface-soft); }
+#topnav.mn .mn-social svg { width: 24px; height: 24px; }
+@media (hover: hover) {
+  #topnav.mn .mn-griglia a:hover, #topnav.mn a.mn-inizia:hover b, #topnav.mn .mn-social a:hover { color: var(--acceso); }
+  #topnav.mn .mn-griglia a:hover svg { stroke: var(--acceso); }
+  #topnav.mn .mn-scelta button[aria-pressed="false"]:hover { color: var(--ink); }
+  #topnav.mn a.mn-app:hover { border-color: var(--acceso); }
+}
+#topnav.mn a:focus-visible, #topnav.mn button:focus-visible { outline: 2px solid var(--acceso); outline-offset: 2px; }
+
+/* L'insegna della birra: neon giallo su nero, anche col tema chiaro. I cali di luce sono due di fila ogni
+   cinque secondi, sotto il limite di tre lampi al secondo. */
+#topnav.mn .mn-insegna { position: sticky; bottom: 0; z-index: 1; margin: 0 -1.15rem; padding: .7rem 1.15rem .9rem; border-top: 1px solid var(--filo); background: #0b0f13; }
+#topnav.mn a.mn-birra {
+  display: flex; align-items: center; justify-content: center; gap: .7rem; min-height: 56px; padding: .4rem 1rem;
+  border: 2px solid #f0f43c; border-radius: 12px; background: #07090c; color: #f6f88a; font-size: 1.08rem; font-weight: 600; line-height: 1.2;
+  text-shadow: 0 0 6px rgba(240,244,60,.75), 0 0 18px rgba(240,244,60,.5);
+  box-shadow: 0 0 12px rgba(240,244,60,.35), inset 0 0 14px rgba(240,244,60,.22);
+}
+#topnav.mn .mn-birra svg { flex: none; width: 32px; height: 32px; fill: none; stroke: #f0f43c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(240,244,60,.8)); }
+#topnav.mn .mn-birra .mn-schiuma { stroke: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  #topnav.mn a.mn-birra { animation: mn-neon-accende 1.4s linear, mn-neon 5s linear 1.4s infinite; }
+}
+@keyframes mn-neon-accende {
+  0%, 18% { opacity: .3; }
+  22%, 34% { opacity: 1; }
+  38%, 60% { opacity: .35; }
+  64%, 100% { opacity: 1; }
+}
+@keyframes mn-neon {
+  0%, 58% { opacity: 1; }
+  60%, 63% { opacity: .4; }
+  65%, 72% { opacity: 1; }
+  74%, 76% { opacity: .55; }
+  78%, 100% { opacity: 1; }
+}
+
+:root[data-theme="light"] .topbar > #topnav.mn { --filo: #dde4e7; --acceso: var(--sea-dark); background: #fff; box-shadow: 0 18px 45px rgba(22,35,44,.18); }
+:root[data-theme="light"] #topnav.mn .mn-insegna { background: #fff; }
+:root[data-theme="light"] #topnav.mn a.mn-inizia, :root[data-theme="light"] #topnav.mn .mn-social a { background: #f0f4f5; }
+:root[data-theme="light"] #topnav.mn .mn-scelta button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(22,35,44,.25); }
 .mn-velo { position: fixed; inset: 0; z-index: 140; background: rgba(0,0,0,.52); }
 .mn-velo[hidden] { display: none; }
-:root[data-theme="light"] #topnav.mn .mn-gruppo + .mn-gruppo { border-top-color: var(--line); }
-:root[data-theme="light"] #topnav.mn .mn-ico { background: rgba(23,111,128,.1); color: var(--sea-dark); }
-:root[data-theme="light"] .topbar > #topnav.mn a.mn-chip.is-qui { border-color: var(--sea); background: rgba(23,111,128,.08); color: var(--sea-dark); }
-:root[data-theme="light"] .topbar > #topnav.mn a.mn-chip-guida:not(.is-qui) { border-color: #c9cd5a; }
 :root[data-theme="light"] .mn-velo { background: rgba(18,31,39,.35); }
-@media (max-width: 560px) {
-  .topbar > #topnav.mn { left: .55rem; right: .55rem; width: auto; }
+
+@media (max-width: 700px) {
+  html.mn-aperto { overflow: hidden; }
+  html.mn-aperto .ux-mobile-dock { visibility: hidden; }
+  .topbar > #topnav.mn {
+    top: 100%; left: 0; right: 0; width: auto; padding: 1rem 1rem 0; border: 0; border-radius: 0; box-shadow: none; max-height: none;
+    height: calc(100vh - var(--section-sticky-top, 78px) + 10px); height: calc(100dvh - var(--section-sticky-top, 78px) + 10px);
+  }
+  #topnav.mn .mn-insegna { margin: 0 -1rem; padding: .7rem 1rem calc(.8rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ======================================================================
@@ -1632,44 +1578,10 @@ html .console-card .surf2-verdetto small.surf-base {
 .cam-play .vt-ico { vertical-align: -.18em; }
 
 /* ======================================================================
-   Versione Lite (28 ott 2026): html.vt-lite, interruttore Lite · Pro nella barra in alto
+   Versione Lite (28 ott 2026): html.vt-lite; la scelta Lite · Pro sta nel menu
    (footer-widgets.js). Per chi comincia: vento, raffica, da dove arriva, c'è bora o no, webcam,
    il tempo dei prossimi giorni (testo OSMER senza mappa), Aladin e Windguru. Il resto resta nella Pro.
    ====================================================================== */
-.modo-switch {
-  position: relative; display: inline-flex; align-items: stretch; gap: 2px; min-height: 42px;
-  padding: 3px; border: 1px solid #47513c; border-radius: 10px; background: #151b20;
-}
-html .modo-switch button {
-  min-width: 0; min-height: 0; margin: 0; padding: 0 .62rem; border: 0; border-radius: 7px;
-  background: transparent; color: #aeb9bf; box-shadow: none; transform: none;
-  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: .76rem; font-weight: 600; letter-spacing: .02em; line-height: 1; cursor: pointer;
-}
-html .modo-switch button:hover { background: #202930; color: #fff; }
-html .modo-switch button[aria-pressed="true"],
-html .modo-switch button[aria-pressed="true"]:hover { background: var(--signal); color: #090b0d; }
-:root[data-theme="light"] .modo-switch { border-color: #c3ccd2; background: #fff; }
-:root[data-theme="light"] .modo-switch button { color: #52636d; }
-:root[data-theme="light"] .modo-switch button:hover { background: #eef2f4; color: var(--ink); }
-:root[data-theme="light"] .modo-switch button[aria-pressed="true"],
-:root[data-theme="light"] .modo-switch button[aria-pressed="true"]:hover { background: var(--signal); color: #17200a; }
-/* "Nuovo" che saltella sopra l'interruttore, fino al 15 nov 2026 o alla prima prova */
-.modo-nuovo {
-  position: absolute; top: -10px; left: -8px; z-index: 1; padding: 3px 6px 2px; border-radius: 999px;
-  background: #d13a39; color: #fff; box-shadow: 0 3px 10px rgba(209,58,57,.45);
-  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: .56rem; font-weight: 600; letter-spacing: .06em; line-height: 1; text-transform: uppercase;
-  pointer-events: none; animation: modo-salta 1.6s cubic-bezier(.36,.07,.19,.97) infinite;
-}
-@keyframes modo-salta {
-  0%, 55%, 100% { transform: translateY(0); }
-  15% { transform: translateY(-6px); }
-  30% { transform: translateY(0); }
-  42% { transform: translateY(-2.5px); }
-}
-@media (prefers-reduced-motion: reduce) { .modo-nuovo { animation: none; } }
-
 .solo-lite { display: none; }
 html.vt-lite .solo-lite { display: inline; }
 html.vt-lite .solo-pro { display: none; }
@@ -1692,8 +1604,7 @@ html.vt-lite #topnav a[href$="#radarLive"],
 html.vt-lite #topnav a[href$="#boe"],
 html.vt-lite #topnav a[href$="#registro"],
 html.vt-lite #topnav a[href$="#istria"],
-html.vt-lite #topnav a.mn-chip[href="/mappa/"],
-html.vt-lite #topnav a.mn-chip[href="/registro/"],
+html.vt-lite #topnav a[href="/mappa/"],
 html.vt-lite .ux-mobile-dock a[href="#radarLive"] { display: none !important; }
 html.vt-lite .ux-mobile-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -1732,13 +1643,6 @@ html.vt-lite #barcolaLive .sb-grafico,
 html.vt-lite #barcolaLive .sb-legenda,
 html.vt-lite #barcolaLive .sb-trend .sb-oss { display: none !important; }
 html.vt-lite #barcolaLive .sb-verdetto { font-size: 1.45rem; }
-/* telefono stretto: con Lite · Pro la barra non ci sta e il marchio va a capo; "Menu" resta solo
-   l'icona (sul telefono c'è anche "Altro" nel dock) */
-@media (max-width: 430px) {
-  html.vt-modi .menu-toggle { width: 44px; padding-inline: 0; gap: 0; font-size: 0; }
-  html.vt-modi .menu-toggle-icon { font-size: 1.05rem; }
-  html .modo-switch button { padding: 0 .5rem; }
-}
 
 /* ======================================================================
    Audit UI/UX (5 nov 2026): contrasto, bersagli da dito, caratteri minimi.
@@ -1756,9 +1660,7 @@ html.vt-compatto[data-theme="light"] .side-card .tws-raffica { color: var(--labe
 /* etichette della barra in basso e dei partner: almeno 11 px */
 html.vt-compatto .ux-mobile-dock .ux-dock-label { font-size: .69rem; }
 html.vt-compatto .partner-card small { font-size: .69rem; }
-/* Lite · Pro, righe "agg. … min fa" che aprono la fonte, badge del barometro: ≥ 40 px al tocco */
-html .modo-switch button { position: relative; }   /* larghezza invariata: il marchio non deve andare a capo */
-html .modo-switch button::after { content: ""; position: absolute; inset: -4px 0; }
+/* Righe "agg. … min fa" che aprono la fonte, badge del barometro: ≥ 40 px al tocco */
 .surf-note > summary, .fonte-note > summary { position: relative; }
 .surf-note > summary::after, .fonte-note > summary::after { content: ""; position: absolute; inset: -11px 0; }
 .pressione-badge { position: relative; }
@@ -1880,27 +1782,20 @@ html.vt-lite .vt-buffer-dx { width: min(220px, 60%); }
    Benvenuto per chi è nuovo (7 nov 2026, footer-widgets.js): una riga sopra il surfometro verso
    /guida/inizia-da-qui/. Tutta la riga è il link (>= 56px), la ✕ è un bottone a parte da 44px.
    ====================================================================== */
-.vt-benvenuto { position: relative; display: flex; align-items: stretch; margin: 0 0 .7rem; border: 1px solid var(--signal);
-  border-radius: 12px; background: linear-gradient(105deg, rgba(240,244,60,.14), rgba(240,244,60,.04) 75%); }
-.vt-benvenuto .vb-link { display: flex; flex: 1 1 auto; align-items: center; gap: .65rem; min-width: 0; min-height: 56px;
-  padding: .5rem .3rem .5rem .65rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
-.vt-benvenuto .vb-ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px;
-  border-radius: 9px; background: var(--signal); color: #090b0d; }
-.vt-benvenuto .vb-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.vt-benvenuto .vb-testo { display: flex; flex: 1 1 auto; flex-direction: column; gap: .12rem; min-width: 0; line-height: 1.2; }
-.vt-benvenuto .vb-testo b { font-size: .92rem; font-weight: 600; }
-.vt-benvenuto .vb-testo small { color: var(--label); font-size: .76rem; font-weight: 500; }
-.vt-benvenuto .vb-freccia { flex: none; color: var(--signal); font-size: 1.15rem; font-weight: 600; }
-.vt-benvenuto .vb-link:hover .vb-testo b { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.vt-benvenuto { display: flex; align-items: center; box-sizing: border-box; width: 100%; max-width: 1160px; margin: 0 auto .75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.vt-benvenuto .vb-link { display: flex; flex: 1 1 auto; align-items: center; gap: .75rem; min-width: 0; min-height: 60px;
+  padding: .6rem .5rem .6rem 1rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.vt-benvenuto .vb-ico { display: none; }   /* lo mette ancora l'invito a installare l'app (vt-app.js) */
+.vt-benvenuto .vb-testo { flex: 1 1 auto; min-width: 0; line-height: 1.3; }
+.vt-benvenuto .vb-testo b { display: block; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.vt-benvenuto .vb-testo small { display: block; margin-top: .1rem; color: var(--label); font-size: .84rem; font-weight: 400; }
+.vt-benvenuto .vb-freccia { flex: none; width: .55rem; height: .55rem; border: solid var(--label); border-width: 2px 2px 0 0; font-size: 0; transform: rotate(45deg); }
+.vt-benvenuto .vb-link:hover .vb-testo b { text-decoration: underline; text-underline-offset: 3px; }
 .vt-benvenuto .vb-link:focus-visible, html .vt-benvenuto .vb-x:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
-html .vt-benvenuto .vb-x { flex: none; align-self: center; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0 .2rem 0 0; padding: 0;
-  display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; box-shadow: none; transform: none;
-  color: var(--label); font-size: 1rem; line-height: 1; cursor: pointer; }
-html .vt-benvenuto .vb-x:hover { background: rgba(255,255,255,.08); color: var(--ink); }
-:root[data-theme="light"] .vt-benvenuto { border-color: var(--sea); background: linear-gradient(105deg, #fdfee9, #fff 75%); }
-:root[data-theme="light"] .vt-benvenuto .vb-ico { background: var(--sea); color: #fff; }
-:root[data-theme="light"] .vt-benvenuto .vb-freccia { color: var(--sea-dark); }
-:root[data-theme="light"] html .vt-benvenuto .vb-x:hover, :root[data-theme="light"] .vt-benvenuto .vb-x:hover { background: rgba(0,0,0,.06); }
+html .vt-benvenuto .vb-x { flex: none; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0 .35rem; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 9px; background: none; box-shadow: none; transform: none;
+  color: var(--label); font-size: .95rem; line-height: 1; cursor: pointer; }
+html .vt-benvenuto .vb-x:hover, :root[data-theme="light"] .vt-benvenuto .vb-x:hover { background: var(--surface-soft); color: var(--ink); }
 
 /* Stats (9 nov 2026): visitatori, versione Git e aggiornamenti in una tendina del footer */
 .footer-widgets > .footer-stats { border: 1px solid #2a343d; border-radius: 12px; margin: 0 0 .6rem; }
@@ -1952,25 +1847,9 @@ html .vt-benvenuto .vb-x:hover { background: rgba(255,255,255,.08); color: var(-
 .sb-mappa-posto { display: grid; gap: .6rem; }
 .sb-mappa-posto .mappa-legenda { margin: 0; }
 
-.mn-tema { display: none; }
-
 @media (max-width: 700px) {
-  /* barra in alto: il nome sempre intero; il tema sta nel menu */
-  html.vt-tema-menu .topbar .theme-toggle { display: none; }
-  .topbar > #topnav.mn .mn-azioni .mn-tema {
-    display: flex; grid-column: 1 / -1; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: .4rem .6rem;
-    border: 1px solid #2f3942; border-radius: 7px; background: #151b21; color: var(--ink); font: inherit; font-size: .8rem; font-weight: 500; cursor: pointer;
-  }
-  :root[data-theme="light"] .topbar > #topnav.mn .mn-azioni .mn-tema { border-color: var(--line); background: #fff; color: var(--ink); }
+  /* barra in alto: il nome sempre intero */
   html.vt-compatto .topbar { gap: .6rem; }
-
-  /* menu aperto: la barra in basso si toglie, copriva le ultime voci; titoletti normali e voci alte 44 px */
-  html:has(#topnav.mn:not([hidden])) .ux-mobile-dock { visibility: hidden; }
-  .topbar > #topnav.mn { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
-  #topnav.mn .mn-titolo { margin-bottom: .5rem; font-size: .82rem; font-weight: 400; letter-spacing: 0; line-height: 1.3; text-transform: none; }
-  #topnav.mn .mn-griglia, #topnav.mn .mn-chips, #topnav.mn .mn-azioni { gap: .5rem; }
-  .topbar > #topnav.mn a.mn-sez, .topbar > #topnav.mn .mn-azioni a { min-height: 46px; font-weight: 500; }
-  .topbar > #topnav.mn a.mn-chip { min-height: 44px; padding: .4rem .75rem; border-radius: 9px; font-size: .8rem; font-weight: 500; }
 
   html.vt-compatto .topbar a.brand.brand-con-logo { flex: 0 0 auto; }
   html.vt-compatto .topbar a.brand.brand-con-logo > strong { overflow: visible; white-space: nowrap; font-size: 1rem; }
@@ -1980,9 +1859,6 @@ html .vt-benvenuto .vb-x:hover { background: rgba(255,255,255,.08); color: var(-
   html.vt-compatto .vt-sr + .hero, html.vt-compatto .vt-sr + .vt-benvenuto { margin-top: 0; }
   html.vt-compatto .hero { gap: .75rem; }
   html.vt-compatto.vt-compatto .console-card, html.vt-compatto.vt-compatto .side-card { padding: 1rem; border-top: 1px solid var(--line); }
-  html.vt-compatto .vt-benvenuto { margin-bottom: .75rem; border-color: var(--line); background: var(--surface); }
-  html.vt-compatto .vt-benvenuto .vb-ico, html.vt-compatto .vt-benvenuto .vb-testo small { display: none; }
-  html.vt-compatto .vt-benvenuto .vb-link { min-height: 48px; padding-left: 1rem; }
 
   /* titoli delle schede: scritti normali, non in maiuscoletto spaziato */
   html.vt-compatto .console-card h2, html.vt-compatto .side-card h2 {
@@ -2047,7 +1923,4 @@ html .vt-benvenuto .vb-x:hover { background: rgba(255,255,255,.08); color: var(-
   .ux-mobile-dock { display: flex; }
   .ux-mobile-dock a, .ux-mobile-dock button { flex: 1 1 auto; }
   html.vt-compatto .ux-mobile-dock .ux-dock-label { overflow: visible; letter-spacing: -.01em; }
-}
-@media (max-width: 340px) {
-  html.vt-modi.vt-compatto .topbar .brand-logo { display: none; }
 }

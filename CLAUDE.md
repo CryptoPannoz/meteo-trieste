@@ -67,7 +67,17 @@ una pagina nuova che non ha né lo script né il commento.
   (`text-size-adjust: 130%`): molti telefoni sono così, e a dimensione normale i tagli non si vedono.
 - `/barcolana2026/` ha una copia ferma del CSS comune (`barcolana2026/footer-widgets.css`): la grafica è approvata dai
   partner e non segue i cambi del sito. I JavaScript comuni invece li usa ancora.
-- Sul telefono il cambio di tema sta nel menu (`/quanta-bora/`: in fondo alla pagina), per lasciare intero il nome.
+- Il cambio di tema sta nel menu, anche sul computer (`/quanta-bora/`: in fondo alla pagina).
+
+## Menu (22/12/2026)
+- Nella barra in alto ci sono solo il nome, l'ora dell'ultimo dato (computer) e «Menu». Lite · Pro e tema stanno nel
+  menu, su richiesta di Alberto: non rimetterli in alto.
+- Lo costruisce `footer-widgets.js` (blocco «Menu») dai link di `<nav id="topnav">`: Prima volta qui?, Sezioni, Luoghi,
+  Altre pagine, righe (tema, versione, app, Instagram e LinkedIn), birra. Elenco su due colonne con fili sottili: niente
+  pastiglie, riquadri per voce o emoji. Una pagina nuova va in `SPOT` o `ALTRE`.
+- La birra è un'insegna al neon che lampeggia, voluta da Alberto: due cali di luce ogni 5 secondi, mai più di tre al
+  secondo, ferma con «riduci movimento». È l'unica cosa accesa del menu.
+- La Barcolana (`data-menu-semplice`) tiene il vecchio elenco.
 
 ## Instagram e LinkedIn (22/12/2026)
 In evidenza in fondo a tutte le pagine: `SOCIAL` e `segui` in `vt-app.js` (la firma comune, si vede anche dall'app) e la

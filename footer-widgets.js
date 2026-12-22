@@ -55,75 +55,51 @@
 })();
 
 /* Lite · Pro (28 ott 2026). Alberto: "Trieste è fantastica per chi mastica di meteo, per i principianti
-   è troppo complicata". Accanto a Scuro/Chiaro un interruttore Lite · Pro. La Lite tiene il surfometro
-   senza giudizio (vento medio, raffica, da dove arriva), la Spinta della Bora senza grafico (c'è bora o
-   no), le webcam (in home senza Barcola e S.V.B.G.) e le previsioni (testo OSMER senza mappa, con icona
-   e temperature di Open-Meteo, poi Aladin e Windguru); via mappa e centraline, radar, boe, registro, Spot Istria. Le regole stanno in footer-widgets.css sotto
-   html.vt-lite; la classe la mette lo script in testa alla pagina, che mette anche html.vt-modi: solo
-   quelle pagine hanno l'interruttore (per ora la home). Badge "Nuovo" che saltella fino al 15 nov 2026
-   o finché la Lite non la si è provata. */
+   è troppo complicata". La Lite tiene il surfometro senza giudizio (vento medio, raffica, da dove
+   arriva), la Spinta della Bora senza grafico (c'è bora o no), le webcam (in home senza Barcola e
+   S.V.B.G.) e le previsioni (testo OSMER senza mappa, con icona e temperature di Open-Meteo, poi Aladin
+   e Windguru); via mappa e centraline, radar, boe, registro, Spot Istria. Le regole stanno in
+   footer-widgets.css sotto html.vt-lite; la classe la mette lo script in testa alla pagina, che mette
+   anche html.vt-modi: solo quelle pagine hanno le due versioni (per ora la home). Dal 22 dic 2026 la
+   scelta sta nel menu e non più nella barra in alto (Alberto: "non so se ha senso mettere Lite o Pro
+   nell'header"): qui c'è solo il cambio, window.vtVersione, che usa il menu più sotto. */
 (function () {
   var doc = document.documentElement;
-  var tema = document.getElementById("themeToggle");
-  if (!tema || !doc.classList.contains("vt-modi") || document.body.classList.contains("bcn")) return;
-  var CHIAVE = "vento-trieste-modo", PROVATA = "vt-lite-provata";
-  var FINE_NUOVO = Date.parse("2026-11-15T00:00:00+01:00");
-  var sl = doc.lang === "sl";
-  function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function salva(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  if (!doc.classList.contains("vt-modi") || document.body.classList.contains("bcn")) return;
   function lite() { return doc.classList.contains("vt-lite"); }
+  function salva(modo) { try { localStorage.setItem("vento-trieste-modo", modo); } catch (e) {} }
   // ?lite / ?pro nel link: lo script in testa ha già scelto, qui si ricorda
-  if (/[?&](lite|pro)\b/.test(location.search)) salva(CHIAVE, lite() ? "lite" : "pro");
-
-  var sw = document.createElement("div");
-  sw.className = "modo-switch";
-  sw.setAttribute("role", "group");
-  sw.setAttribute("aria-label", sl ? "Različica strani" : "Versione del sito");
-  sw.innerHTML =
-    '<button type="button" data-versione="lite" title="' + (sl ? "Preprosto: samo veter in napovedi" : "Semplice: solo vento e previsioni") + '">Lite</button>' +
-    '<button type="button" data-versione="pro" title="' + (sl ? "Vsa orodja" : "Tutti gli strumenti") + '">Pro</button>';
-  if (lite()) salva(PROVATA, "1");
-  if (Date.now() < FINE_NUOVO && !leggi(PROVATA)) {
-    sw.insertAdjacentHTML("beforeend", '<span class="modo-nuovo" aria-hidden="true">' + (sl ? "Novo" : "Nuovo") + "</span>");
-  }
-  tema.parentNode.insertBefore(sw, tema);
-
-  function sync() {
-    Array.prototype.forEach.call(sw.querySelectorAll("button"), function (b) {
-      b.setAttribute("aria-pressed", String((b.getAttribute("data-versione") === "lite") === lite()));
-    });
-  }
-  sync();
-  sw.addEventListener("click", function (ev) {
-    // data-versione e non data-modo: eventi.js conta [data-modo] come i bottoni della pagina Barcolana
-    var b = ev.target.closest("button[data-versione]");
-    if (!b) return;
-    var modo = b.getAttribute("data-versione");
-    var nuovo = sw.querySelector(".modo-nuovo");
-    if (nuovo && modo === "lite") { nuovo.remove(); salva(PROVATA, "1"); }
-    if ((modo === "lite") === lite()) return;
-    doc.classList.toggle("vt-lite", modo === "lite");
-    salva(CHIAVE, modo);
-    sync();
-    if (window.SpintaBora && window.SpintaBora.ridisegna) window.SpintaBora.ridisegna();
-    if (window.vtConta) window.vtConta("versione: passa a " + modo);
-    if (window.vtSessione) window.vtSessione();   // eventi.js: "giorno:lite" / "giorno:pro" di oggi
-    // si riparte dall'inizio: sotto, metà delle sezioni può essere appena sparita o comparsa
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  if (/[?&](lite|pro)\b/.test(location.search)) salva(lite() ? "lite" : "pro");
+  window.vtVersione = {
+    attuale: function () { return lite() ? "lite" : "pro"; },
+    imposta: function (modo) {
+      if ((modo === "lite") === lite()) return;
+      doc.classList.toggle("vt-lite", modo === "lite");
+      salva(modo);
+      if (window.SpintaBora && window.SpintaBora.ridisegna) window.SpintaBora.ridisegna();
+      if (window.vtConta) window.vtConta("versione: passa a " + modo);
+      if (window.vtSessione) window.vtSessione();   // eventi.js: "giorno:lite" / "giorno:pro" di oggi
+      // si riparte dall'inizio: sotto, metà delle sezioni può essere appena sparita o comparsa
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  };
 })();
 
 (function () {
   var menuToggle = document.getElementById("menuToggle");
   var topnav = document.getElementById("topnav");
   if (!menuToggle || !topnav) return;
+  var icon = menuToggle.querySelector(".menu-toggle-icon");
+  var semplice = topnav.hasAttribute("data-menu-semplice");   // Barcolana: tiene i caratteri di prima
 
   function impostaMenu(aperto) {
     topnav.hidden = !aperto;
     menuToggle.setAttribute("aria-expanded", String(aperto));
-    var icon = menuToggle.querySelector(".menu-toggle-icon");
-    if (icon) icon.textContent = aperto ? "×" : "☰";
+    if (!icon) return;
+    if (semplice) icon.textContent = aperto ? "×" : "☰";
+    else icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (aperto ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16") + '"/></svg>';
   }
+  if (!semplice) impostaMenu(false);
 
   menuToggle.addEventListener("click", function (evento) {
     evento.stopPropagation();
@@ -136,7 +112,9 @@
     if (!evento.target.closest(".topbar")) impostaMenu(false);
   });
   document.addEventListener("keydown", function (evento) {
-    if (evento.key === "Escape") impostaMenu(false);
+    if (evento.key !== "Escape" || topnav.hidden) return;
+    impostaMenu(false);
+    menuToggle.focus({ preventScroll: true });
   });
 })();
 
@@ -418,37 +396,40 @@
   });
 })();
 
-/* Menu raggruppato (13 ott 2026, Alberto: "compatta e ragiona meglio su come costruire il menu").
-   Prima era una colonna di 13 pulsanti a tutta larghezza in ordine sparso, con le guide nascoste
-   dietro un "+". Ora il pannello è diviso per domanda:
-     Sezioni  — dove vado in questa pagina (riquadri a 2 colonne con icona, i link reali della pagina)
-     Spot     — le altre pagine locali, quella aperta evidenziata
-     Guida    — una riga sola (20 ott 2026, Alberto: "compatta l'accesso alla guida"): la pastiglia
-                "📖 Guida" verso il blog /guida/ (accesa anche dentro i suoi articoli), più mappa e
-                registro a pagina intera. I capitoli non stanno più qui: sono articoli dell'indice.
-     in fondo — Installa l'app e Offrimi una birra, affiancati.
-   Il menu si costruisce dai link che ogni pagina ha già in <nav id="topnav">, quindi home, spot e
-   pagina slovena restano allineati. data-menu-semplice sul nav lascia il vecchio elenco (Barcolana).
-   La voce "Installa l'app" la creiamo qui con data-vt-app: vt-app.js la trova e non ne aggiunge
-   un'altra (inserirla accanto alla birra, che ora sta in un gruppo, darebbe errore). */
+/* Menu (rifatto il 22 dic 2026, Alberto: "ristruttura completamente il menu, è troppo incasinato").
+   Prima erano cinque gruppi di riquadri, pastiglie e pulsanti colorati, col registro ripetuto due volte e
+   Lite · Pro nella barra in alto. Ora è un elenco su due colonne, separato da fili sottili:
+     Prima volta qui?  — la guida di 2 minuti
+     Sezioni           — i link reali della pagina, con le stesse icone della barra in basso
+     Luoghi            — le altre pagine locali e gli spot dell'Istria
+     Altre pagine      — Quanta bora c'è, la guida, la mappa grande
+     righe             — tema, versione (Lite · Pro, solo in home), app, Instagram e LinkedIn
+     birra             — l'insegna al neon, sempre visibile in fondo al pannello
+   Si costruisce dai link che ogni pagina ha già in <nav id="topnav">, quindi home, spot e pagina slovena
+   restano allineati. data-menu-semplice sul nav lascia il vecchio elenco (Barcolana).
+   "Installa" la creiamo qui con data-vt-app: vt-app.js la trova e non ne aggiunge un'altra. */
 (function () {
   var nav = document.getElementById("topnav");
-  if (!nav || nav.hasAttribute("data-menu-semplice") || nav.querySelector(".mn-gruppo")) return;
+  if (!nav || nav.hasAttribute("data-menu-semplice") || nav.classList.contains("mn")) return;
   var doc = document.documentElement;
   var sl = doc.lang === "sl" ||
     ((document.getElementById("footerWidgets") || { dataset: {} }).dataset.lang === "sl");
   var T = sl ? {
-    sezioni: "Razdelki", spot: "Spoti", guida: "Vodnik in orodja",
-    guidaChip: "Vodnik", guidaTitolo: "Vodnik Vento Trieste (v italijanščini)",
-    app: "Namesti aplikacijo", birra: "Plačaj mi pivo", segui: "Sledi Vento Trieste",
-    tema: "Videz:", mappaCentraline: "Zemljevid in postaje", radar: "Radar padavin", boe: "Boje in valovi",
-    inizia: "Prvič tukaj? Začni tukaj", iniziaSotto: "Vento Trieste v 2 minutah (v italijanščini)"
+    sezioni: "Razdelki", luoghi: "Kraji", altre: "Druge strani",
+    mappaCentraline: "Zemljevid in postaje", radar: "Radar padavin", boe: "Boje in valovi",
+    inizia: "Prvič tukaj?", iniziaSotto: "Kako brati stran, v 2 minutah (v italijanščini)",
+    tema: "Videz", scuro: "Temno", chiaro: "Svetlo",
+    versione: "Različica", lite: "Samo osnovno", pro: "Vsa orodja",
+    app: "Aplikacija", appSotto: "Na začetnem zaslonu", installa: "Namesti",
+    segui: "Sledi nam", su: "Vento Trieste na ", birra: "Plačaj mi pivo"
   } : {
-    sezioni: "Sezioni", spot: "Spot", guida: "Guida e strumenti",
-    guidaChip: "Guida", guidaTitolo: "Guida di Vento Trieste: un articolo per strumento",
-    app: "Installa l'app", birra: "Offrimi una birra", segui: "Segui Vento Trieste",
-    tema: "Passa al tema", mappaCentraline: "Mappa e centraline", radar: "Radar pioggia", boe: "Boe e onde",
-    inizia: "Nuovo qui? Inizia da qui", iniziaSotto: "Cos'è Vento Trieste e come si usa, in 2 minuti"
+    sezioni: "Sezioni", luoghi: "Luoghi", altre: "Altre pagine",
+    mappaCentraline: "Mappa e centraline", radar: "Radar pioggia", boe: "Boe e onde",
+    inizia: "Prima volta qui?", iniziaSotto: "Come si legge il sito, in 2 minuti",
+    tema: "Tema", scuro: "Scuro", chiaro: "Chiaro",
+    versione: "Versione", lite: "Solo l'essenziale", pro: "Tutti gli strumenti",
+    app: "App", appSotto: "Sulla schermata Home", installa: "Installa",
+    segui: "Seguici", su: "Vento Trieste su ", birra: "Offrimi una birra"
   };
   var ICONE = {
     vento: '<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 18h7"/>',
@@ -459,8 +440,7 @@
     previsioni: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     registro: '<path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/>',
     spot: '<path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
-    guida: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
-    lago: '<path d="M3 16c2 0 2.5-1.5 4.5-1.5S10 16 12 16s2.5-1.5 4.5-1.5S19 16 21 16"/><path d="M5 12l4-6 3 4 2-2 5 4"/>',
+    lago:'<path d="M3 16c2 0 2.5-1.5 4.5-1.5S10 16 12 16s2.5-1.5 4.5-1.5S19 16 21 16"/><path d="M5 12l4-6 3 4 2-2 5 4"/>',
     partner: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
     punto: '<circle cx="12" cy="12" r="3"/>'
   };
@@ -491,6 +471,7 @@
   var sezioni = Array.prototype.filter.call(nav.querySelectorAll(":scope > a"), function (a) {
     return a !== birra && !a.hasAttribute("data-vt-app");
   });
+  var istria = sezioni.find(function (a) { return /#istria$/.test(a.getAttribute("href") || ""); });
   // centraline e mappa sono una sezione sola ("Mappa e centraline live"): basta una voce
   var mappaLink = sezioni.find(function (a) { return /#mappaVento$/.test(a.getAttribute("href") || ""); });
   var centralineLink = sezioni.find(function (a) { return /#centraline$/.test(a.getAttribute("href") || ""); });
@@ -518,7 +499,8 @@
     if (h === "#radarLive") testo = T.radar;
     if (h === "#boe") testo = T.boe;
     a.classList.add("mn-sez");
-    a.innerHTML = '<span class="mn-ico">' + svg(iconaPer(a)) + "</span><span>" + testo + "</span>";
+    // Spot Istria sta tra i luoghi, che non hanno icona
+    a.innerHTML = (a === istria ? "" : svg(iconaPer(a))) + "<span>" + testo + "</span>";
   });
 
   var qui = location.pathname.replace(/index\.html$/, "");
@@ -527,85 +509,115 @@
     ["/marinajulia/", "Marina Julia"], ["/grado/", "Grado"], ["/lignano/", "Lignano"],
     ["/lago-di-cavazzo/", sl ? "Jezero Cavazzo" : "Lago di Cavazzo"]
   ];
-  // Quanta bora c'è (21 dic 2026): la pagina della bora in città, nella lingua del menu
-  var GUIDA = sl ? [
-    ["/quanta-bora/sl/", "Kako močno piha burja zdaj"], ["/mappa/", "Zemljevid čez cel zaslon"], ["/registro/", "Dnevnik vetra"]
-  ] : [
-    ["/quanta-bora/", "Quanta bora c'è"], ["/mappa/", "Mappa a schermo intero"], ["/registro/", "Registro completo"]
+  // il registro non c'è: è già tra le sezioni, e quella della home porta alla pagina completa
+  var ALTRE = [
+    sl ? ["/quanta-bora/sl/", "Kako močno piha burja"] : ["/quanta-bora/", "Quanta bora c'è"],
+    ["/guida/", sl ? "Vodnik" : "Guida"],
+    ["/mappa/", sl ? "Zemljevid čez cel zaslon" : "Mappa a schermo intero"]
   ];
-  function chip(v, extra) {
-    var attuale = v[0] === qui;
-    return '<a class="mn-chip' + (extra || "") + (attuale ? " is-qui" : "") + '" href="' + v[0] + '"' +
-      (attuale ? ' aria-current="page"' : "") + ">" + v[1] + "</a>";
+  function voce(v) {
+    // la guida resta accesa anche dentro i suoi articoli; aria-current solo sulla pagina esatta
+    var esatta = v[0] === qui, accesa = esatta || (v[0] === "/guida/" && qui.indexOf("/guida/") === 0);
+    return '<a class="mn-voce' + (accesa ? " is-qui" : "") + '" href="' + v[0] + '"' +
+      (esatta ? ' aria-current="page"' : "") + "><span>" + v[1] + "</span></a>";
   }
-  var gruppoSez = document.createElement("div");
-  gruppoSez.className = "mn-gruppo mn-gruppo-sezioni";
-  gruppoSez.innerHTML = '<p class="mn-titolo">' + T.sezioni + '</p><div class="mn-griglia"></div>';
-  var griglia = gruppoSez.querySelector(".mn-griglia");
-  sezioni.forEach(function (a) { griglia.appendChild(a); });
-
-  var gruppoSpot = document.createElement("div");
-  gruppoSpot.className = "mn-gruppo";
-  gruppoSpot.innerHTML = '<p class="mn-titolo">' + T.spot + '</p><div class="mn-chips">' +
-    SPOT.map(function (v) { return chip(v); }).join("") + "</div>";
-
-  var gruppoGuida = document.createElement("div");
-  gruppoGuida.className = "mn-gruppo";
-  // dentro la guida (indice o un articolo) la pastiglia resta accesa; aria-current solo sull'indice
-  var inGuida = qui.indexOf("/guida/") === 0;
-  gruppoGuida.innerHTML = '<p class="mn-titolo">' + T.guida + '</p><div class="mn-chips">' +
-    '<a class="mn-chip mn-chip-guida' + (inGuida ? " is-qui" : "") + '" href="/guida/" title="' + T.guidaTitolo + '"' +
-    (qui === "/guida/" ? ' aria-current="page"' : "") + '><span aria-hidden="true">📖</span> ' + T.guidaChip + "</a>" +
-    GUIDA.map(function (v) { return chip(v); }).join("") + "</div>";
-
-  // Instagram e LinkedIn anche nel menu (22 dic 2026); in evidenza sono in fondo, nella firma comune
-  var gruppoSegui = document.createElement("div");
-  gruppoSegui.className = "mn-gruppo";
-  gruppoSegui.innerHTML = '<p class="mn-titolo">' + T.segui + '</p><div class="mn-chips">' +
-    '<a class="mn-chip" href="https://www.instagram.com/ventotrieste.info/" target="_blank" rel="noopener">Instagram</a>' +
-    '<a class="mn-chip" href="https://www.linkedin.com/company/ventotrieste/" target="_blank" rel="noopener">LinkedIn</a></div>';
-
-  var azioni = document.createElement("div");
-  azioni.className = "mn-azioni";
-  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  if (!standalone) azioni.insertAdjacentHTML("beforeend", '<a href="#" class="mn-app vt-app-voce" data-vt-app>📲 ' + T.app + "</a>");
-  if (birra) {
-    birra.textContent = "♥ " + T.birra;
-    azioni.appendChild(birra);
+  function gruppo(titolo, voci) {
+    var g = document.createElement("div");
+    g.className = "mn-gruppo";
+    g.innerHTML = '<p class="mn-titolo">' + titolo + '</p><div class="mn-griglia">' + voci.map(voce).join("") + "</div>";
+    return g;
   }
-  /* Tema chiaro/scuro (22 dic 2026): sul telefono il pulsante sta qui e non nella barra in alto, dove col testo
-     ingrandito di Android tagliava "Vento Trieste". Sul computer resta nella barra (footer-widgets.css). */
+  var gruppoSez = gruppo(T.sezioni, []), gruppoLuoghi = gruppo(T.luoghi, SPOT), gruppoAltre = gruppo(T.altre, ALTRE);
+  sezioni.forEach(function (a) { (a === istria ? gruppoLuoghi : gruppoSez).lastChild.appendChild(a); });
+
+  /* Righe in fondo: nome a sinistra, comando a destra. Tema e versione sono due scelte affiancate, quella
+     attiva è piena (aria-pressed). Il pulsante #themeToggle delle pagine resta nel codice, nascosto: è lui
+     che cambia e ricorda il tema. */
+  var righe = document.createElement("div");
+  righe.className = "mn-righe";
+  function riga(titolo, sotto, comando) {
+    var r = document.createElement("div");
+    r.className = "mn-riga";
+    r.innerHTML = '<div class="mn-riga-testo"><b>' + titolo + "</b>" + (sotto ? "<small>" + sotto + "</small>" : "") + "</div>" + comando;
+    righe.appendChild(r);
+    return r;
+  }
+  function scelta(titolo, sotto, attributo, voci, attuale, cambia) {
+    var r = riga(titolo, sotto, '<div class="mn-scelta" role="group" aria-label="' + titolo + '">' + voci.map(function (v) {
+      return '<button type="button" ' + attributo + '="' + v[0] + '">' + v[1] + "</button>";
+    }).join("") + "</div>");
+    function segna() {
+      Array.prototype.forEach.call(r.lastChild.children, function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute(attributo) === attuale()));
+      });
+    }
+    r.lastChild.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b || b.getAttribute(attributo) === attuale()) return;
+      cambia(b.getAttribute(attributo));
+      segna();
+    });
+    segna();
+    return r;
+  }
   var temaBarra = document.getElementById("themeToggle");
-  if (temaBarra && !document.body.classList.contains("bcn")) {
-    var temaMenu = document.createElement("button");
-    temaMenu.type = "button";
-    temaMenu.className = "mn-tema";
-    var scriviTema = function () { temaMenu.textContent = T.tema + " " + (temaBarra.getAttribute("aria-label") || "").toLowerCase(); };
-    scriviTema();
-    temaMenu.addEventListener("click", function () { temaBarra.click(); scriviTema(); });
-    azioni.appendChild(temaMenu);
-    document.documentElement.classList.add("vt-tema-menu");
+  if (temaBarra) {
+    scelta(T.tema, "", "data-tema-scelto", [["dark", T.scuro], ["light", T.chiaro]],
+      function () { return doc.getAttribute("data-theme") === "light" ? "light" : "dark"; },
+      function () { temaBarra.click(); });
+    doc.classList.add("vt-tema-menu");
   }
+  var versione = window.vtVersione;
+  if (versione) {
+    // data-versione e non data-modo: eventi.js conta [data-modo] come i bottoni della pagina Barcolana
+    var rigaVersione = scelta(T.versione, T[versione.attuale()], "data-versione", [["lite", "Lite"], ["pro", "Pro"]],
+      versione.attuale, function (modo) {
+        versione.imposta(modo);
+        rigaVersione.querySelector("small").textContent = T[modo];
+      });
+  }
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (!standalone) riga(T.app, T.appSotto, '<a href="#" class="mn-app vt-app-voce" data-vt-app>' + T.installa + "</a>");
+  // Instagram e LinkedIn coi loro marchi; in evidenza sono anche in fondo, nella firma comune
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/ventotrieste.info/",
+      '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/>'],
+    ["LinkedIn", "https://www.linkedin.com/company/ventotrieste/",
+      '<path fill="currentColor" fill-rule="evenodd" d="M4.600 2.500h14.800a2.100 2.100 0 0 1 2.100 2.100v14.800a2.100 2.100 0 0 1-2.100 2.100H4.600a2.100 2.100 0 0 1-2.100-2.100V4.600a2.100 2.100 0 0 1 2.100-2.100zM5.500 9.700v8.800h2.800V9.700zM6.900 5.400a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200zM10.100 9.700v8.800h2.800v-4.600c0-1.300.6-2 1.700-2s1.500.8 1.500 2.100v4.500h2.800v-5.200c0-2.500-1.200-3.800-3.100-3.800-1.400 0-2.300.7-2.900 1.600V9.700z"/>']
+  ];
+  riga(T.segui, "", '<div class="mn-social">' + SOCIAL.map(function (s) {
+    return '<a href="' + s[1] + '" target="_blank" rel="noopener" aria-label="' + T.su + s[0] + '" title="' + s[0] + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + s[2] + "</svg></a>";
+  }).join("") + "</div>");
 
-  /* "Inizia da qui" (7 nov 2026, Alberto: "mettilo in evidenza nel menu: sei nuovo sulla piattaforma,
-     leggi qui"): prima voce del pannello, a tutta larghezza, verso /guida/inizia-da-qui/ */
+  /* Prima voce del pannello, verso /guida/inizia-da-qui/ (7 nov 2026, Alberto: "mettilo in evidenza nel menu") */
   var inizia = document.createElement("a");
   var suInizia = qui === "/guida/inizia-da-qui/";
   inizia.className = "mn-inizia" + (suInizia ? " is-qui" : "");
   inizia.href = "/guida/inizia-da-qui/";
   inizia.setAttribute("data-inizia", "menu");
   if (suInizia) inizia.setAttribute("aria-current", "page");
-  inizia.innerHTML = '<span class="mn-ico">' + svg("guida") + '</span><span class="mn-inizia-testo"><b>' + T.inizia +
-    "</b><small>" + T.iniziaSotto + '</small></span><span class="mn-inizia-freccia" aria-hidden="true">→</span>';
+  inizia.innerHTML = "<span><b>" + T.inizia + "</b><small>" + T.iniziaSotto + "</small></span>";
 
   nav.innerHTML = "";
   nav.classList.add("mn");
-  nav.appendChild(inizia);
-  nav.appendChild(gruppoSez);
-  nav.appendChild(gruppoSpot);
-  nav.appendChild(gruppoGuida);
-  nav.appendChild(gruppoSegui);
-  if (azioni.children.length) nav.appendChild(azioni);
+  [inizia, gruppoSez, gruppoLuoghi, gruppoAltre, righe].forEach(function (el) { nav.appendChild(el); });
+
+  /* La birra (22 dic 2026, Alberto: "magari un bel effetto che lampeggia"): un'insegna al neon da bar. Si
+     accende tremolando quando si apre il menu, poi ogni tanto ha un calo di luce, mai più di tre al secondo;
+     con "riduci movimento" resta accesa e ferma (footer-widgets.css). */
+  if (birra) {
+    birra.classList.add("mn-birra");
+    birra.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<path d="M7 13v13.500A2.500 2.500 0 0 0 9.500 29h9a2.500 2.500 0 0 0 2.500-2.500V13"/>' +
+      '<path d="M21 16h3a3 3 0 0 1 3 3v3.500a3 3 0 0 1-3 3h-3M11.500 18v6.500M16.500 18v6.500"/>' +
+      '<path class="mn-schiuma" d="M8 13a3.800 3.800 0 0 1-.500-7.500A4.500 4.500 0 0 1 15 4a4.200 4.200 0 0 1 6.500 3A3.100 3.100 0 0 1 21 13z"/></svg>' +
+      "<span>" + T.birra + "</span>";
+    var insegna = document.createElement("div");
+    insegna.className = "mn-insegna";
+    insegna.appendChild(birra);
+    nav.appendChild(insegna);
+  }
 
   // velo scuro sotto il pannello aperto: un tocco fuori lo chiude (lo fa già il gestore dei clic)
   var velo = document.createElement("div");
@@ -653,8 +665,7 @@
   box.setAttribute("aria-label", "Benvenuto su Vento Trieste");
   box.innerHTML =
     '<a class="vb-link" href="/guida/inizia-da-qui/" data-inizia="banner">' +
-      '<span class="vb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>' +
-      '<span class="vb-testo"><b>Prima volta qui? Inizia da qui</b><small>Cos\'è Vento Trieste e come si legge, in 2 minuti</small></span>' +
+      '<span class="vb-testo"><b>Prima volta qui?</b><small>Come si legge il sito, in 2 minuti</small></span>' +
       '<span class="vb-freccia" aria-hidden="true">→</span>' +
     "</a>" +
     '<button type="button" class="vb-x" data-inizia="banner-chiudi" aria-label="Chiudi il benvenuto" title="Chiudi">✕</button>';
@@ -1072,8 +1083,8 @@
 
   var nav = document.getElementById("topnav");
   var menuButton = document.getElementById("menuToggle");
-  // solo le voci di sezione: non chip degli spot, guida, "Installa l'app" del menu raggruppato
-  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a:not(.topnav-birra):not(.topnav-guide-link):not(.mn-chip):not([data-vt-app])')) : [];
+  // solo le voci di sezione, non i luoghi, la guida o "Installa" (Barcolana ha ancora l'elenco semplice)
+  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll(nav.classList.contains("mn") ? "a.mn-sez" : "a:not(.topnav-birra):not([data-vt-app])")) : [];
   function trovaLink(parola) {
     return navLinks.find(function (link) {
       return (link.getAttribute("href") || "").toLowerCase().indexOf(parola.toLowerCase()) !== -1;
