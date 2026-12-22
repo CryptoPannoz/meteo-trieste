@@ -25,12 +25,16 @@
  *  - GET /riepilogo: media di ogni giornata dal 1° settembre 2026, per il riepilogo dei
  *    giorni ventosi sopra la tabella del registro (vedi "RIEPILOGO" sotto).
  *  - GET /backup: quanti giorni sono già copiati nel database Neon (vedi "BACKUP" sotto).
+ *  - GET /osmer?l=it|en|de|sl: previsioni ARPA FVG – OSMER per la costa, tre giorni da domani
+ *    (vedi osmer.js). Le usa «I prossimi giorni» di /quanta-bora/.
  *
  * Il frontend (/dati-live.js) usa questo Worker per primo e torna al proxy Apps Script
  * se il Worker non risponde o ha un payload vecchio: il sito non dipende da Cloudflare.
  *
  * Deploy: dalla cartella cloudflare-worker/dati →  npx wrangler deploy
  */
+
+import { osmer, LINGUE_OSMER } from './osmer.js';
 
 const PROXY = 'https://script.google.com/macros/s/AKfycbxev3jcFdaCa1MM8lAx56sMBWYCkoUprA7C3Q_uGyCxNEYEjgKF6P3BiDaadr4zvUTpPg/exec';
 const CHIAVE = 'payload';
@@ -693,6 +697,16 @@ export default {
       } catch (err) {
         console.warn('vincitore: ' + err);
         return json({ anno: +anno, vincitore: null, errore: 'classifica non disponibile' });
+      }
+    }
+
+    // /osmer?l=it — previsioni OSMER per la costa, in quattro lingue (22 dic 2026, osmer.js)
+    if (indirizzo.pathname === '/osmer') {
+      const l = LINGUE_OSMER.includes(params.get('l')) ? params.get('l') : 'it';
+      try {
+        return json(await osmer(env, ctx, l), { 'Cache-Control': 'public, max-age=600' });
+      } catch (err) {
+        return json({ lingua: l, giorni: [], errore: 'previsione non disponibile' });
       }
     }
 
