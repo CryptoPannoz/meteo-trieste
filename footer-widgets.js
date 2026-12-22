@@ -562,7 +562,7 @@
   var gruppoSegui = document.createElement("div");
   gruppoSegui.className = "mn-gruppo";
   gruppoSegui.innerHTML = '<p class="mn-titolo">' + T.segui + '</p><div class="mn-chips">' +
-    '<a class="mn-chip" href="https://www.instagram.com/vento.trieste.info/" target="_blank" rel="noopener">Instagram</a>' +
+    '<a class="mn-chip" href="https://www.instagram.com/ventotrieste.info/" target="_blank" rel="noopener">Instagram</a>' +
     '<a class="mn-chip" href="https://www.linkedin.com/company/ventotrieste/" target="_blank" rel="noopener">LinkedIn</a></div>';
 
   var azioni = document.createElement("div");

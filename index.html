@@ -2829,8 +2829,8 @@
 
   <!-- JS -->
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
-  <script src="./station-chart.js?v=20261222m"></script>
-  <script src="./spinta-bora.js?v=20261222m"></script>
+  <script src="./station-chart.js?v=20261222n"></script>
+  <script src="./spinta-bora.js?v=20261222n"></script>
   <script src="/pressione-trieste.js?v=20261109c"></script>
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
@@ -4668,7 +4668,7 @@
 
   <footer class="site-footer" aria-label="Informazioni, supporto e crediti">
   <div class="footer-widgets" id="footerWidgets" data-lang="it"></div>
-  <script src="./footer-widgets.js?v=20261222m"></script>
+  <script src="./footer-widgets.js?v=20261222n"></script>
 
   <div class="site-credits">
     <section class="seo-footer-copy" aria-labelledby="ventoTriesteSeo">
@@ -4726,7 +4726,7 @@
         if (!pronto) pronto = new Promise(function (ok, ko) {
           if (window.RegistroVento) return ok();
           var s = document.createElement("script");
-          s.src = "/registro-vento.js?v=20261222m";
+          s.src = "/registro-vento.js?v=20261222n";
           s.onload = ok;
           s.onerror = function () { pronto = null; ko(); };
           document.head.appendChild(s);
@@ -4784,6 +4784,6 @@
       svgs.forEach(function (svg) { ro.observe(svg); });
     })();
   </script>
-<script src="/vt-app.js?v=20261222m" defer></script>
+<script src="/vt-app.js?v=20261222n" defer></script>
 </body>
 </html>
