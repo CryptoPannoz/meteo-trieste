@@ -38,6 +38,16 @@ una pagina nuova che non ha né lo script né il commento.
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
 
+## Per hotel, bar e attività (22/12/2026)
+- `/attivita/` fa il cartoncino col QR (A6, A5, A4, A3; nero o bianco; nome e logo) e presenta lo schermo.
+  `/hotel/qr/` (l'indirizzo nella mail agli hotel) rimanda lì con `?tipo=hotel`.
+- Il foglio lo disegna solo `attivita/cartoncino.js`: lo usa anche `vento-trieste-materiali/espansione/hotel-qr/genera.mjs`
+  per i PDF pronti. Dopo una modifica si rifanno anche quelli. Oltre l'A3 niente: il PDF è vettoriale, si ingrandisce.
+- QR: hotel → `/hotel/?h=<sigla>` (campagna «hotel»); gli altri → `/bora/?a=<sigla>` (campagna «attivita»). La regola
+  della sigla è in `cartoncino.js` e in `vento-previsioni/src/hotel.js`: se cambia, i QR stampati non tornano più.
+- `/schermo/` è la bora a tutto schermo per televisori e tablet (`?a=<sigla>`, `?l=<lingua>`). Codice ES5 e misure
+  fisse ingrandite da JavaScript, perché i browser dei televisori sono vecchi. `schermo/testi.js` lo scrive `lingue.mjs`.
+
 ## Articoli sulla bora per chi visita Trieste (21/12/2026)
 - Dieci articoli brevi, ognuno in IT/EN/DE/SL, con indirizzo nella cartella della sua lingua: `/quanta-bora/<slug>/`,
   `/quanta-bora/en/<slug>/`… La pagina live della stessa lingua fa da indice (sezione «Capire la bora», `#capire`).

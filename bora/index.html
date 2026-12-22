@@ -17,7 +17,12 @@
         l = ((navigator.languages && navigator.languages[0]) || navigator.language || "it").slice(0, 2).toLowerCase();
         if (!P[l]) l = "en";
       }
-      location.replace(P[l] + location.search + location.hash);
+      // ?a=<sigla>: QR dei cartoncini e degli schermi di bar, negozi ed enti (/attivita/, 22 dic 2026) →
+      // campagna GoatCounter «attivita» con la sigla, come /hotel/ fa per gli hotel
+      var q = new URLSearchParams(location.search), a = (q.get("a") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+      if (a) { q.delete("a"); q.set("campaign", "attivita"); q.set("ref", a); }
+      q = q.toString();
+      location.replace(P[l] + (q ? "?" + q : "") + location.hash);
     })();
   </script>
   <meta http-equiv="refresh" content="0; url=/quanta-bora/" />

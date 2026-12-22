@@ -183,4 +183,20 @@ for (const l of ["en", "de", "sl"]) {
   writeFileSync(join(CARTELLA, l, "index.html"), html);
   console.log("scritta /quanta-bora/" + l + "/");
 }
+
+/* ---------- 3. i testi dello schermo per i locali (/schermo/), presi dallo stesso dizionario ---------- */
+const SCHERMO = {
+  it: { molo: "dal molo di Trieste", invito: "Sul telefono, con le webcam" },
+  en: { molo: "from Trieste pier", invito: "On your phone, with webcams" },
+  de: { molo: "von der Mole in Triest", invito: "Auf dem Handy, mit Webcams" },
+  sl: { molo: "s pomola v Trstu", invito: "Na telefonu, s kamerami" }
+};
+const CHIAVI = ["titolo", "raffiche", "media", "vivo", "vecchio", "alle", "da8", "nomi", "s_errore", "v_errore", "v_vecchio", "v_calma", "v_niente",
+  "v_borin", "v_bora", "v_forte", "v_fortissima", "v_storica"];
+const testi = Object.fromEntries(Object.keys(PAGINE).map(function (l) {
+  return [l, Object.assign(Object.fromEntries(CHIAVI.map(function (k) { return [k, tt(l, k)]; })), SCHERMO[l])];
+}));
+writeFileSync(join(CARTELLA, "..", "schermo", "testi.js"),
+  "/* scritto da quanta-bora/lingue.mjs dal dizionario di /quanta-bora/: non modificare a mano */\nwindow.VT_TESTI = " + JSON.stringify(testi, null, 1) + ";\n");
+console.log("scritto /schermo/testi.js");
 console.log("pagina italiana: " + (italiano !== sorgente ? "aggiornata (classifica e dati strutturati)" : "invariata"));
