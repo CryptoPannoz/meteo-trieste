@@ -172,7 +172,7 @@
 
     <details class="privacy" id="privacy">
       <summary>Come usiamo i dati</summary>
-      <p>Titolare: Alberto Broggi, Vento Trieste (contatto: <a href="mailto:bebroggi@gmail.com?subject=Cartoncino">bebroggi@gmail.com</a>). Conserviamo nome e tipo dell'attività, nome di chi se ne occupa, email e telefono se lo date, per sapere chi usa il cartoncino e poterlo ricontattare su questo servizio (per esempio se cambia l'indirizzo del QR). Non li diamo a nessuno e non li usiamo per pubblicità. Per vedere, correggere o cancellare i dati basta una mail. Le visite dal QR sono contate in forma anonima, senza cookie.</p>
+      <p>Titolare: Alberto Broggi, Vento Trieste (contatto: <a href="mailto:bebroggi@gmail.com?subject=Cartoncino">bebroggi@gmail.com</a>). Conserviamo nome e tipo dell'attività, nome di chi se ne occupa, email, telefono se lo date e l'invito da cui arrivate, per sapere chi usa il cartoncino e poterlo ricontattare su questo servizio (per esempio se cambia l'indirizzo del QR). Non li diamo a nessuno e non li usiamo per pubblicità. Per vedere, correggere o cancellare i dati basta una mail. Le visite dal QR e dai link delle nostre mail sono contate in forma anonima, senza cookie.</p>
     </details>
   </div>
 
@@ -188,6 +188,11 @@
     function valore(nome) { var x = document.querySelector('input[name="' + nome + '"]:checked'); return x ? x.value : ""; }
     function segna(nome, v) { var x = document.querySelector('input[name="' + nome + '"][value="' + v + '"]'); if (x) x.checked = true; return !!x; }
     $("stileFoglio").textContent = C.CSS;
+    /* ?da=<gruppo>: arrivo dal link di una mail (22 dic 2026). Quattro eventi senza nomi: mail:<gruppo> e poi -compila,
+       -pdf, -schermo. Il gruppo va anche con i dati del modulo. L'elenco dei gruppi è in vento-previsioni/src/giri.js. */
+    var da = (new URLSearchParams(location.search).get("da") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30), cominciato = false;
+    function passo(p) { if (da) conta("mail:" + da + p); }
+    document.addEventListener("DOMContentLoaded", function () { passo(""); });   // eventi.js è «defer»: a questo punto c'è
 
     function opzioni() {
       return { tipo: valore("tipo"), nome: $("hotel").value.trim(), mostraNome: $("offerto").checked, tema: valore("tema"), formato: valore("formato") };
@@ -221,6 +226,7 @@
 
     document.querySelectorAll("#modulo input").forEach(function (i) {
       i.addEventListener("input", function () {
+        if (!cominciato && i.type !== "radio" && i.type !== "checkbox") { cominciato = true; passo("-compila"); }
         if (i.name === "formato") formatoScelto = true;
         if (i.name === "tipo" && !formatoScelto) segna("formato", PROPOSTO[i.value]);
         aggiorna();
@@ -228,10 +234,10 @@
     });
     window.addEventListener("resize", scala);
     $("codice").addEventListener("focus", function () { this.select(); });
-    $("linkSchermo").addEventListener("click", function () { conta("attivita:schermo"); });
+    $("linkSchermo").addEventListener("click", function () { conta("attivita:schermo"); passo("-schermo"); });
 
     function registra(d) {
-      var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+      var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
       return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { clearTimeout(t); return r.ok; }, function () { clearTimeout(t); return false; });
     }
@@ -239,7 +245,7 @@
       ev.preventDefault();
       var esito = $("esito"), o = opzioni();
       var d = { tipo: o.tipo, formato: o.formato, hotel: o.nome, responsabile: $("responsabile").value.trim(), email: $("email").value.trim(),
-                telefono: $("telefono").value.trim(), sito: $("sito").value, tema: o.tema, consenso: $("consenso").checked };
+                telefono: $("telefono").value.trim(), sito: $("sito").value, da: da, tema: o.tema, consenso: $("consenso").checked };
       var manca = !d.hotel ? "hotel" : !d.responsabile ? "responsabile" : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email) ? "email" : !d.consenso ? "consenso" : "";
       if (manca) {
         esito.className = "esito errore";
@@ -249,7 +255,7 @@
       $("crea").disabled = true; esito.className = "esito"; esito.textContent = "Preparo il cartoncino…";
       // il PDF esce comunque; se la registrazione non riesce si riprova una volta e poi lo si dice (prima si perdeva in silenzio)
       registra(d).then(function (ok) { return ok || registra(d); }).then(function (ok) {
-        conta("attivita:pdf-" + o.formato + "-" + o.tema + "-" + o.tipo);
+        conta("attivita:pdf-" + o.formato + "-" + o.tema + "-" + o.tipo); passo("-pdf");
         if (!ok) conta("attivita:non-registrato");
         $("crea").disabled = false;
         esito.textContent = "Fatto. Nella finestra di stampa scegliete «Salva come PDF» per tenerlo, o stampatelo subito." +

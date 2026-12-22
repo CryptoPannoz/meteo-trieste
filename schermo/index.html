@@ -15,6 +15,8 @@
     Lo schermo «Quanta bora c'è?» (22 dic 2026): per il televisore o il tablet di hotel, bar e attività, e per i siti
     che lo mettono in un iframe. Si presenta in /attivita/.
     - ?a=<sigla>: chi lo espone; il QR in basso porta a /bora/?a=<sigla>-schermo (GoatCounter, campagna «attivita»).
+    - ?da=<gruppo>: arrivo dal link di una mail, evento «mail:<gruppo>-schermo» (vento-previsioni/src/giri.js). Poi si
+      toglie dall'indirizzo: lo schermo si ricarica ogni giorno e conterebbe sempre la stessa persona.
     - ?l=it|en|de|sl: una lingua fissa. Senza, le quattro si alternano ogni 12 secondi.
     - ?prova=<gradi>,<raffica>,<media>: dati finti, come su /quanta-bora/.
     - Il foglio è disegnato in misure fisse (1600×900, o 900×1400 in verticale) e ingrandito da JavaScript: i browser
@@ -190,6 +192,11 @@
     sveglio(); document.addEventListener("visibilitychange", sveglio);
     // chi lo tiene acceso: evento «schermo:<sigla>» (dentro un iframe GoatCounter non conta)
     window.addEventListener("load", function () { setTimeout(function () { try { if (window.vtConta && chi !== "anteprima") window.vtConta("schermo:" + (chi || "senza-nome")); } catch (e) {} }, 1500); });
+    var da = parametro("da").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+    if (da) window.addEventListener("load", function () { setTimeout(function () { try {
+      if (window.vtConta) window.vtConta("mail:" + da + "-schermo");
+      history.replaceState(null, "", location.pathname + location.search.replace(/([?&])da=[^&]*&?/, "$1").replace(/[?&]$/, ""));
+    } catch (e) {} }, 1500); });
   })();
   </script>
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
