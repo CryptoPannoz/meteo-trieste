@@ -386,8 +386,8 @@
     ol.podio { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; border-bottom: 1px solid var(--line); }
     ol.podio li { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
     ol.podio li:nth-child(1) { order: 2; } ol.podio li:nth-child(2) { order: 1; } ol.podio li:nth-child(3) { order: 3; }
-    ol.podio .v { font-size: clamp(1.1rem, 5vw, 1.6rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
-    ol.podio li:nth-child(1) .v { font-size: clamp(1.35rem, 6.4vw, 2.1rem); }
+    ol.podio .v { font-size: calc(clamp(1.1rem, 5vw, 1.6rem) * var(--stretta, 1)); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+    ol.podio li:nth-child(1) .v { font-size: calc(clamp(1.35rem, 6.4vw, 2.1rem) * var(--stretta, 1)); }
     ol.podio .q { margin-top: 3px; padding: 3px 0; font-size: .86rem; font-weight: 600; color: var(--ink); }
     ol.podio a.q { text-decoration-color: var(--label); text-decoration-thickness: 1px; }
     ol.podio a.q:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
@@ -1724,6 +1724,18 @@
     /* ---------------- classifica a barre ---------------- */
     // (21 dic 2026, Alberto: "il fuori giallo sul cerchio è bruttino") niente più cerchio col posto: una frase sopra e,
     // se oggi c'è bora, la riga di oggi dentro la classifica o, quando non basta, sotto, fuori classifica, con la sua barra
+    // col testo ingrandito del telefono i numeri del podio non stavano nel gradino e si toccavano: si stringono, tutti
+    // e tre nella stessa proporzione, solo quando serve (23 dic 2026). A dimensione normale non cambia niente
+    function stringiPodio() {
+      var pod = $("podio"), li = [].slice.call(pod.children), k = 1;
+      pod.style.removeProperty("--stretta");
+      for (var giro = 0; giro < 3; giro++) {
+        var sta = Math.min.apply(null, li.map(function (x) { return x.clientWidth / (x.querySelector(".v").getBoundingClientRect().width || 1); }));
+        if (!(sta > 0 && sta < 1)) return;
+        k *= sta * .99;
+        pod.style.setProperty("--stretta", k.toFixed(3));
+      }
+    }
     function classifica() {
       var mb = maxBora(), oggi = mb ? mb.v * KMH : null, ol = $("classifica"), pod = $("podio");
       var minimo = STORICHE[STORICHE.length - 1].kmh, dentro = oggi != null && Math.round(oggi) >= minimo;
@@ -1747,6 +1759,7 @@
         if (r.nota) li.querySelector("em").textContent = r.nota; else li.querySelector("em").remove();
         pod.appendChild(li);
       });
+      stringiPodio();
       righe.forEach(function (r, i) {
         if (i < 3) return;
         var li = document.createElement("li");
@@ -1898,6 +1911,8 @@
       });
       window.addEventListener("scroll", function () { if (!aspetta) { aspetta = true; requestAnimationFrame(function () { segna(); }); } }, { passive: true });
       window.addEventListener("resize", function () { segna(); });
+      window.addEventListener("resize", stringiPodio);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(stringiPodio);
       segna();
     })();
     // clic sugli articoli (copertine e «Leggi») e sulle date della classifica
