@@ -9,7 +9,7 @@
    le illustrazioni in quanta-bora/articoli/img/ (fatte con Higgsfield, segnate come illustrazioni).
    Le pagine scritte qui non si toccano a mano: si cambia il JSON e si rilancia, dalla cartella del sito:
      node quanta-bora/articoli.mjs
-   Lo script controlla i testi, scrive le 40 pagine, aggiorna sitemap.xml e la lista di /admin, poi
+   Lo script controlla i testi, scrive le 40 pagine, aggiorna sitemap.xml e admin/pagine-nuove.json, poi
    lancia quanta-bora/lingue.mjs (che rifà le pagine live con l'elenco degli articoli). */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -365,15 +365,18 @@ writeFileSync(fileMappa, mappa);
 console.log("sitemap.xml: " + ARTICOLI.length * LINGUE.length + " indirizzi di articoli");
 
 /* ---------- 3. /admin, scheda «Pagine nuove»: una riga per articolo con le visite delle quattro lingue ---------- */
-const fileAdmin = join(RADICE, "admin", "admin.js");
+// admin/pagine-nuove.json (22 dic 2026): lo legge il Worker di /admin; le righe degli articoli hanno eventi "articolo-bora:…"
+const filePagine = join(RADICE, "admin", "pagine-nuove.json");
+const pagine = JSON.parse(readFileSync(filePagine, "utf8"));
+const diArticolo = function (p) { return String(p.eventi || "").indexOf("articolo-bora:") === 0; };
 const righe = ARTICOLI.map(function (a) {
-  return '\n    { percorso: "' + percorso(a, "it") + '", percorsi: ' + JSON.stringify(LINGUE.map(function (l) { return percorso(a, l); })).replace(/,/g, ", ") +
-    ', nome: "Bora spiegata · ' + a.it.titolo.replace(/"/g, '\\"') + '", dal: "' + PUBBLICATO + '", eventi: "articolo-bora:' + a.id + ':" },';
-}).join("");
-let admin = readFileSync(fileAdmin, "utf8");
-admin = blocco(admin, "// articoli sulla bora: scritti da quanta-bora/articoli.mjs (visite delle quattro lingue sommate)", "\n    // /articoli sulla bora", righe, "admin.js");
-writeFileSync(fileAdmin, admin);
-console.log("admin.js: " + ARTICOLI.length + " righe");
+  return { percorso: percorso(a, "it"), percorsi: LINGUE.map(function (l) { return percorso(a, l); }),
+    nome: "Bora spiegata · " + a.it.titolo, dal: PUBBLICATO, eventi: "articolo-bora:" + a.id + ":" };
+});
+const primo = pagine.findIndex(diArticolo), dove = primo < 0 ? pagine.length : primo;
+const nuove = pagine.slice(0, dove).concat(righe, pagine.slice(dove).filter(function (p) { return !diArticolo(p); }));
+writeFileSync(filePagine, "[\n" + nuove.map(function (p) { return "  " + JSON.stringify(p); }).join(",\n") + "\n]\n");
+console.log("pagine-nuove.json: " + ARTICOLI.length + " righe di articoli");
 
 /* ---------- 4. le pagine live con l'elenco degli articoli ---------- */
 await import("./lingue.mjs");

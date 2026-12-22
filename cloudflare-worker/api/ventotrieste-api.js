@@ -266,7 +266,8 @@ export default {
       try {
         return json(risposta(await stazioniSalvate(env)));
       } catch (err) {
-        return json({ errore: 'dati non disponibili: ' + err }, 503);
+        console.warn('barcolana: ' + err);
+        return json({ errore: 'dati non disponibili' }, 503);
       }
     }
 

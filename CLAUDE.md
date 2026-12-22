@@ -8,6 +8,12 @@ Vento/bora a Trieste in tempo reale, raffiche e previsioni.
 - **GoatCounter:** sito `ventotrieste` (ventotrieste.goatcounter.com), senza cookie. Il token API per /admin sta nel
   Worker `ventotrieste-previsioni`, mai nei file.
 
+## /admin non sta più nel sito (22/12/2026)
+L'area riservata la serve il Worker `ventotrieste-previsioni` (repo privato `vento-previsioni`, cartella
+`pagine/admin/`): <https://ventotrieste-previsioni.bebroggi.workers.dev/admin/>. Motivo: le pagine pubbliche caricano
+script di altri (Windguru, webcam, GoatCounter, hls.js) e su `ventotrieste.info` potevano leggere la sessione. Qui
+restano il rimando `admin/index.html` e l'elenco `admin/pagine-nuove.json`. Niente login o sessioni su questo dominio.
+
 ## Pagine nuove: sempre GoatCounter (regola di Alberto, 14/11/2026)
 Ogni pagina nuova del sito, articoli della guida compresi, prima del push ha:
 1. **GoatCounter + eventi dei clic**, prima di `</body>`, come in tutte le altre pagine:
@@ -16,8 +22,8 @@ Ogni pagina nuova del sito, articoli della guida compresi, prima del push ha:
    <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
    <script src="/eventi.js?v=20261107" defer></script>
    ```
-2. **Una riga in `PAGINE_NUOVE`** di `admin/admin.js` (percorso, nome, data, testo degli eventi): così Alberto la
-   vede nella scheda «Pagine nuove» di /admin, con le visite e il link a GoatCounter per le provenienze.
+2. **Una riga in `admin/pagine-nuove.json`** (percorso, nome, data, testo degli eventi): così Alberto la vede nella
+   scheda «Pagine nuove» di /admin, con le visite e il link a GoatCounter per le provenienze. Basta il push del sito.
 3. Se va indicizzata: la riga in `sitemap.xml`. Se è un articolo della guida: la carta e il `BlogPosting` in
    `guida/index.html` e la riga in «Altri articoli» di tutti gli altri articoli.
 
@@ -37,7 +43,7 @@ una pagina nuova che non ha né lo script né il commento.
 - I testi stanno in `quanta-bora/articoli/<id>.json` (quattro lingue per file), le illustrazioni in
   `quanta-bora/articoli/img/` (Higgsfield, dichiarate «Illustrazione, non è una fotografia»). Le pagine non si
   toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
-  pagine, il blocco in `sitemap.xml` e quello in `admin/admin.js`, poi lancia `lingue.mjs`.
+  pagine, il blocco in `sitemap.xml` e le righe in `admin/pagine-nuove.json`, poi lancia `lingue.mjs`.
 - Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
 - Nella pagina live «Capire la bora» è un riquadro «Lo sapevi?» (una curiosità a caso, il tasto passa alla
   prossima) più le copertine da scorrere. Ogni lingua del JSON ha `curiosita` (una o due frasi, solo fatti già

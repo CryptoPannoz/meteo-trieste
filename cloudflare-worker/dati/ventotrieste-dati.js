@@ -124,7 +124,9 @@ async function aggiorna(env, riscalda) {
 
    Conservazione: "registro:<giorno>" in KV. Oggi si ricalcola ogni 5 minuti dal cron
    (6-19:30); un giorno passato si calcola alla prima richiesta e resta salvato.
-   Scritture KV al giorno: ~290 payload + ~160 Monte Grisa + ~165 registro + 1-2 riepilogo (limite 1000). */
+   Scritture KV al giorno (contate il 22 dic 2026): 288 payload + 158 Monte Grisa + 163 registro + 1-2 riepilogo
+   = ~610, uguali con pochi o tanti visitatori. Nello stesso conto da 1000 dell'account ci sono anche
+   ventotrieste-api (cron ogni 5 minuti, scrive solo se cambia: 100-200) e ventotrieste-previsioni (20-40). */
 const REG_PRIMA = 6 * 60, REG_ULTIMA = 19 * 60, REG_PASSO = 15;
 const REG_VERSIONE = 3;                                  // 1 = 8-18, 2 = 6-19, 3 = + meteo del giorno
 const REG_CRON_DA = '05:55', REG_CRON_A = '19:30';       // quando il cron tiene fresco il registro di oggi
@@ -357,7 +359,7 @@ async function costruisciRegistro(env, giorno) {
   const slot = [];
   for (let m = REG_PRIMA; m <= REG_ULTIMA; m += REG_PASSO) slot.push(hhmm(m));
   const errori = {};
-  const prova = (id, p) => p.catch(e => { errori[id] = String(e).slice(0, 120); return []; });
+  const prova = (id, p) => p.catch(e => { console.warn('registro ' + giorno + ', ' + id + ': ' + e); errori[id] = 'fonte non disponibile'; return []; });   // il dettaglio solo nei log
   const vuoto = giorno > adesso.giorno;
   const giorniFa = (Date.parse(adesso.giorno + 'T12:00:00Z') - Date.parse(giorno + 'T12:00:00Z')) / 864e5;
   const senzaBarcola = giorniFa > BARCOLA_GIORNI;       // Windguru non ce l'ha più: non è un errore
@@ -370,7 +372,7 @@ async function costruisciRegistro(env, giorno) {
   REG_STAZIONI.forEach((s, i) => { serie[s.id] = vuoto ? slot.map(() => null) : inQuarti(campioni[i]); });
   // la spinta che manca non è un errore del registro (non lo lascia incompleto): si aggiunge dopo
   const [meteo, spinta] = vuoto ? [null, null] : await Promise.all([
-    meteoGiorno(giorno).catch(e => { errori.meteo = String(e).slice(0, 120); return null; }),
+    meteoGiorno(giorno).catch(e => { console.warn('meteo ' + giorno + ': ' + e); errori.meteo = 'fonte non disponibile'; return null; }),
     spintaGiorni(giorno, giorno).then(sp => sp[giorno] || null).catch(e => { console.warn('spinta: ' + e); return null; }),
   ]);
   // giorno chiuso: dopo le 21:30 (Mambo arriva in ritardo) o un giorno passato, e senza fonti in errore
@@ -676,7 +678,8 @@ export default {
       try {
         return json(await riepilogo(env), { 'Cache-Control': 'public, max-age=300' });
       } catch (err) {
-        return json({ errore: 'riepilogo non disponibile: ' + err });
+        console.warn('riepilogo: ' + err);
+        return json({ errore: 'riepilogo non disponibile' });
       }
     }
 
@@ -688,7 +691,8 @@ export default {
       try {
         return json(await vincitore(anno), { 'Cache-Control': 'public, max-age=120' });
       } catch (err) {
-        return json({ anno: +anno, vincitore: null, errore: 'classifica non disponibile: ' + err });
+        console.warn('vincitore: ' + err);
+        return json({ anno: +anno, vincitore: null, errore: 'classifica non disponibile' });
       }
     }
 
@@ -708,7 +712,8 @@ export default {
         d = await leggiProxy();
         ctx.waitUntil(env.DATI.put(CHIAVE, JSON.stringify(d), { metadata: { updated: d.updated, salvato: new Date().toISOString() } }));
       } catch (err) {
-        return json({ fatal: 'dati non disponibili: ' + err }, { 'X-Fonte': 'errore' });
+        console.warn('payload: ' + err);
+        return json({ fatal: 'dati non disponibili' }, { 'X-Fonte': 'errore' });
       }
     }
     return json(d, { 'X-Dati-Updated': d.updated });
