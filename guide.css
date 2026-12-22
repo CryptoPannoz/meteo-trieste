@@ -10,7 +10,7 @@
 .g.g-largo { max-width: 1080px; }
 .pg-testa { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin: .2rem 0 .65rem; }
 .pg-testa h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
-.pg-testa .pg-link { margin-left: auto; font-size: .8rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.pg-testa .pg-link { margin-left: auto; font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .pg-testa .pg-link:hover { text-decoration: underline; }
 
 /* la scheda che contiene lo strumento (mappa, registro) */
@@ -25,7 +25,7 @@
 .pg-info > summary h2 { margin: 0; font-size: 1.02rem; }
 .pg-info > summary::after {
   content: "apri ▾"; flex: none; padding: .24rem .6rem; border: 1px solid var(--signal); border-radius: 999px;
-  background: var(--signal); color: #090b0d; font-size: .74rem; font-weight: 800; white-space: nowrap;
+  background: var(--signal); color: #090b0d; font-size: .74rem; font-weight: 600; white-space: nowrap;
 }
 .pg-info[open] > summary::after { content: "chiudi ▴"; background: transparent; color: var(--signal); }
 .pg-info > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 8px; }
@@ -38,7 +38,7 @@
 .map-status { margin: 0; color: var(--label); font-size: .78rem; }
 .map-bar .refresh {
   min-height: 40px; padding: .45rem .8rem; border: 1px solid var(--signal); border-radius: 9px;
-  background: var(--signal); color: #090b0d; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer;
+  background: var(--signal); color: #090b0d; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer;
 }
 .map-bar .refresh:hover { background: #fff; border-color: #fff; }
 .map-bar .refresh:disabled { opacity: .6; cursor: default; }
@@ -73,7 +73,7 @@
 .g-scorri .g-tabella { min-width: 300px; }
 
 .page-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .9rem; margin-bottom: .45rem; }
-.page-footer nav a { font-weight: 750; }
+.page-footer nav a { font-weight: 600; }
 /* link corti: area di tocco più alta senza spostare il testo (10 nov 2026) */
 .pg-testa .pg-link, .page-footer nav a { position: relative; }
 .pg-testa .pg-link::after, .page-footer nav a::after { content: ""; position: absolute; inset: -11px -4px; }
@@ -86,7 +86,7 @@
   .reg-card > h2 { display: none; }
 }
 @media (max-width: 560px) {
-  .pg-testa { gap: .3rem .5rem; margin-bottom: .55rem; }
+  .pg-testa { gap: .3rem .5rem; margin-bottom: .8rem; }
   .pg-testa .g-kicker { display: none; }
   .pg-testa h1 { font-size: 1.16rem; }
   .pg-testa .pg-link { font-size: .76rem; }

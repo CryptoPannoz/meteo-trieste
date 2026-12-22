@@ -54,8 +54,8 @@
     invitoTocco: "En dotik in odpre se kot aplikacija, brezplačno.", invitoChiudi: "Zapri povabilo",
     nota: "Ikona vedno odpre spletno stran: potrebuješ povezavo, podatki so vedno sveži.",
     aperta: "To okno lahko ostane odprto, medtem ko slediš korakom.",
-    primoIntro: "Dodaj ga na začetni zaslon: en dotik in imaš veter v tem trenutku, čez cel zaslon. Brezplačno, brez trgovine.",
-    nonOra: "Ne zdaj", guida: ""
+    primoIntro: "Dodaj ga na začetni zaslon: odpre se kot aplikacija, brezplačno.",
+    nonOra: "Ne zdaj", come: "Kako to narediš", guida: ""
   };
   TESTI.it = {
     da: "Ideato e realizzato da", mestiere: "Dati, database e automazione",
@@ -90,8 +90,8 @@
     invitoTocco: "Un tocco e si apre come un'app, gratis, senza store.", invitoChiudi: "Chiudi l'invito",
     nota: "L'icona apre sempre il sito online: serve la connessione, e i dati sono quelli del momento.",
     aperta: "Questa finestra può restare aperta mentre segui i passi.",
-    primoIntro: "Mettilo nella schermata Home: un tocco e hai il vento del momento, a schermo intero. Gratis, senza store.",
-    nonOra: "Non ora", guida: "La guida passo passo"
+    primoIntro: "Mettilo nella schermata Home: si apre come un'app, gratis.",
+    nonOra: "Non ora", come: "Come si fa", guida: "La guida passo passo"
   };
   // inglese e tedesco (20 dic 2026): per /quanta-bora/, che è anche per i turisti
   TESTI.en = {
@@ -127,8 +127,8 @@
     invitoTocco: "One tap and it opens like an app, free, no app store.", invitoChiudi: "Close",
     nota: "The icon always opens the live website: you need a connection, and the data is always current.",
     aperta: "You can keep this window open while you follow the steps.",
-    primoIntro: "Put it on your Home Screen: one tap and you have the wind right now, full screen. Free, no app store.",
-    nonOra: "Not now", guida: ""
+    primoIntro: "Put it on your Home Screen: it opens like an app, free.",
+    nonOra: "Not now", come: "How to do it", guida: ""
   };
   TESTI.de = {
     da: "Entwickelt von", mestiere: "Daten, Datenbanken und Automatisierung",
@@ -163,8 +163,8 @@
     invitoTocco: "Ein Tipp und es öffnet sich wie eine App, kostenlos, ohne App Store.", invitoChiudi: "Schließen",
     nota: "Das Symbol öffnet immer die Website: du brauchst eine Verbindung, die Daten sind immer aktuell.",
     aperta: "Dieses Fenster kann offen bleiben, während du den Schritten folgst.",
-    primoIntro: "Leg es auf den Home-Bildschirm: ein Tipp und du hast den Wind von jetzt, im Vollbild. Kostenlos, ohne App Store.",
-    nonOra: "Nicht jetzt", guida: ""
+    primoIntro: "Leg es auf den Home-Bildschirm: Es öffnet sich wie eine App, kostenlos.",
+    nonOra: "Nicht jetzt", come: "So geht es", guida: ""
   };
   /* "Segui Vento Trieste" (22 dic 2026, Alberto: "mettilo in evidenza sia Instagram che LinkedIn in fondo,
      anche nella web app"): riga in fondo alla firma, su tutte le pagine, anche aperto dall'icona. Le pagine
@@ -217,28 +217,33 @@
   var st = document.createElement("style");
   st.textContent =
     ".vt-autore{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.2rem;max-width:1160px;margin:1.2rem auto;padding:1rem 1.15rem;" +
-      "background:#0b0f13;color:#eef2f5;border:1px solid #26313a;border-left:5px solid #f0f43c;border-radius:14px;box-sizing:border-box;font-family:inherit}" +
+      "background:#0b0f13;color:#eef2f5;border:1px solid #26313a;border-radius:12px;box-sizing:border-box;font-family:inherit}" +
     ".vt-autore-chi{display:flex;align-items:center;gap:.85rem;min-width:0;text-align:left}" +
     ".vt-autore-chi img{width:52px;height:52px;border-radius:12px;flex:none}" +
-    ".vt-autore-chi small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f0f43c}" +
-    ".vt-autore-chi strong{display:block;font-size:1.4rem;line-height:1.15;font-weight:800;color:#fff}" +
+    ".vt-autore-chi small{display:block;font-size:.8rem;font-weight:400;color:#b1bcc4}" +
+    ".vt-autore-chi strong{display:block;font-size:1.4rem;line-height:1.15;font-weight:600;color:#fff}" +
     ".vt-autore-chi span{display:block;font-size:.84rem;color:#b1bcc4}" +
     ".vt-autore-azioni{display:flex;flex-wrap:wrap;gap:.5rem}" +
     // "html .vt-autore …": devono battere ":root[data-theme=light] a/button" di footer-widgets.css
     "html .vt-autore .vt-autore-azioni a,html .vt-autore .vt-autore-azioni button{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;margin:0;padding:.45rem .95rem;border-radius:10px;" +
-      "border:1px solid #33414c;background:#151b21;color:#eef2f5;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:none}" +
+      "border:1px solid #33414c;background:#151b21;color:#eef2f5;font:inherit;font-size:.88rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:none}" +
     "html .vt-autore .vt-autore-azioni a:hover,html .vt-autore .vt-autore-azioni button:hover{border-color:#f0f43c;color:#fff;background:#1c242b}" +
     "html .vt-autore .vt-autore-azioni .vt-app-btn{background:#f0f43c;border-color:#f0f43c;color:#07090c}" +
     "html .vt-autore .vt-autore-azioni .vt-app-btn:hover{background:#fff;border-color:#fff;color:#07090c}" +
     ".vt-autore-social{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;padding-top:.9rem;border-top:1px solid #26313a;text-align:left}" +
     ".vt-autore-social>div:first-child{flex:1 1 320px;min-width:0}" +
-    "html .vt-autore .vt-autore-social b{display:block;font-size:1.05rem;line-height:1.25;font-weight:800;color:#fff}" +
+    "html .vt-autore .vt-autore-social b{display:block;font-size:1.05rem;line-height:1.25;font-weight:600;color:#fff}" +
     "html .vt-autore .vt-autore-social p{margin:.15rem 0 0;font-size:.88rem;line-height:1.45;color:#b1bcc4}" +
     "html .vt-autore .vt-autore-social .vt-autore-azioni a{min-height:46px;padding:.5rem 1.1rem;font-size:.95rem}" +
     ".vt-autore-social svg{width:22px;height:22px;flex:none;color:#f0f43c}" +
     "@media (max-width:560px){html .vt-autore .vt-autore-social .vt-autore-azioni a{flex:1 1 0;padding:.5rem .6rem}}" +
     ".vt-autore [hidden],.vt-app-dlg [hidden]{display:none!important}" +
-    "@media (max-width:560px){.vt-autore{margin:1rem .75rem}.vt-autore-azioni{width:100%}.vt-autore-azioni>*{flex:1 1 auto;justify-content:center}}" +
+    "@media (max-width:560px){.vt-autore{margin:1rem .75rem;padding:1rem}html.vt-compatto .vt-autore{margin-left:0;margin-right:0}" +
+      // due colonne uguali (22 dic 2026): prima i quattro pulsanti andavano a capo in modo diverso su ogni telefono
+      ".vt-autore-azioni{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}" +
+      "html .vt-autore .vt-autore-azioni>*{justify-content:center;min-height:46px;padding:.4rem .5rem;text-align:center;line-height:1.2;overflow-wrap:anywhere}" +
+      // solo testo: con l'icona "Suggerimenti" toccava i bordi col testo ingrandito
+      "html .vt-autore .vt-autore-azioni>*>span[aria-hidden]{display:none}}" +
     // la finestra (6 dic 2026): "html .vt-app-dlg …" batte ":root[data-theme=light] h3/button" del sito,
     // che col tema chiaro faceva il titolo blu scuro sul nero
     ".vt-app-dlg{width:min(560px,calc(100vw - 24px));max-height:min(90vh,760px);padding:0;border:1px solid #2a343d;border-top:4px solid #f0f43c;border-radius:14px;" +
@@ -247,7 +252,7 @@
     ".vt-app-dlg::backdrop{background:rgba(0,0,0,.6)}" +
     ".vt-app-testa{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem .65rem 1rem;border-bottom:1px solid #2a343d}" +
     ".vt-app-testa img{width:36px;height:36px;border-radius:9px;flex:none}" +
-    "html .vt-app-dlg .vt-app-testa h3{flex:1 1 auto;min-width:0;margin:0;font-size:1.05rem;line-height:1.2;font-weight:800;color:#fff}" +
+    "html .vt-app-dlg .vt-app-testa h3{flex:1 1 auto;min-width:0;margin:0;font-size:1.05rem;line-height:1.2;font-weight:600;color:#fff}" +
     "html .vt-app-dlg .vt-app-x{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:50%;border:1px solid #33414c;" +
       "background:#151b21;color:#fff;font-size:1rem;cursor:pointer;box-shadow:none}" +
     ".vt-app-corpo{min-height:0;overflow-y:auto;padding:.8rem 1rem 1rem;font-size:.95rem;line-height:1.5;color:#c9d3da}" +
@@ -257,12 +262,12 @@
     "html .vt-app-dlg .vt-app-intro{font-size:.88rem;color:#b1bcc4}" +
     ".vt-app-ora{margin:.8rem 0 0}" +
     "html .vt-app-dlg .vt-app-ora button{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:52px;margin:0;padding:.6rem 1rem;border:0;border-radius:12px;" +
-      "background:#f0f43c;color:#07090c;font:inherit;font-size:1.05rem;font-weight:850;cursor:pointer;box-shadow:none}" +
+      "background:#f0f43c;color:#07090c;font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:none}" +
     "html .vt-app-dlg .vt-app-ora p{margin-top:.35rem;text-align:center;font-size:.8rem;color:#9aa7b1}" +
     "html .vt-app-dlg .vt-app-ora p strong{color:#c9d3da}" +
     ".vt-app-os{margin-top:.8rem;padding:.75rem .85rem .8rem;border:1px solid #2a343d;border-radius:12px}" +
     ".vt-app-os.tuo{border-color:#f0f43c;background:#141b21}" +
-    "html .vt-app-dlg .vt-app-os h4{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .55rem;font-size:.76rem;font-weight:800;letter-spacing:.08em;" +
+    "html .vt-app-dlg .vt-app-os h4{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .55rem;font-size:.76rem;font-weight:600;letter-spacing:.08em;" +
       "text-transform:uppercase;color:#f0f43c}" +
     ".vt-app-tuo{padding:.1rem .5rem;border-radius:999px;background:#f0f43c;color:#07090c;font-size:.66rem;letter-spacing:.06em}" +
     // i passi: numeri tondi gialli; i tasti da cercare disegnati come sul telefono
@@ -270,15 +275,15 @@
     "html .vt-app-dlg .vt-app-passi li{counter-increment:vtp;position:relative;margin:.55rem 0 0;padding-left:2.2rem;min-height:1.6rem;color:#e7edf1}" +
     "html .vt-app-dlg .vt-app-passi li:first-child{margin-top:0}" +
     ".vt-app-passi li::before{content:counter(vtp);position:absolute;left:0;top:.02rem;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;" +
-      "background:#f0f43c;color:#07090c;font-size:.82rem;font-weight:850;line-height:1}" +
+      "background:#f0f43c;color:#07090c;font-size:.82rem;font-weight:600;line-height:1}" +
     ".vt-tasto{display:inline-flex;align-items:center;justify-content:center;min-width:1.95em;height:1.65em;padding:0 .35em;margin:0 .1em;border:1px solid #556572;border-radius:8px;" +
-      "background:#222c35;color:#fff;font-weight:800;line-height:1;vertical-align:-.4em;white-space:nowrap}" +
+      "background:#222c35;color:#fff;font-weight:600;line-height:1;vertical-align:-.4em;white-space:nowrap}" +
     ".vt-tasto svg{width:1.05em;height:1.05em}" +
     ".vt-app-avviso{margin-top:.8rem;padding:.7rem .85rem;border-radius:12px;border:1px solid #f0f43c;background:rgba(240,244,60,.07)}" +
     "html .vt-app-dlg .vt-app-copia{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin:.55rem 0 0;padding:.45rem .95rem;border-radius:10px;" +
-      "border:1px solid #f0f43c;background:transparent;color:#fff;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:none}" +
+      "border:1px solid #f0f43c;background:transparent;color:#fff;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:none}" +
     "html .vt-app-dlg .vt-app-poi{margin-top:.7rem;font-size:.85rem;color:#9aa7b1}" +
-    "html .vt-app-dlg details>summary{display:flex;align-items:center;justify-content:flex-start;gap:0;min-height:44px;cursor:pointer;color:#f0f43c;font-weight:700;font-size:.9rem;list-style:none}" +
+    "html .vt-app-dlg details>summary{display:flex;align-items:center;justify-content:flex-start;gap:0;min-height:44px;cursor:pointer;color:#f0f43c;font-weight:600;font-size:.9rem;list-style:none}" +
     ".vt-app-dlg details>summary::after{content:none}" +
     ".vt-app-dlg details>summary::-webkit-details-marker{display:none}" +
     ".vt-app-dlg details>summary::before{content:'▸';width:1.1rem}" +
@@ -286,13 +291,13 @@
     ".vt-app-menu{margin-top:.4rem}.vt-app-menu .vt-app-os,.vt-app-altro .vt-app-os{margin-top:.1rem}" +
     ".vt-app-altro{margin-top:.6rem;border-top:1px solid #2a343d}" +
     "html .vt-app-dlg .vt-app-pc{margin-top:.8rem}" +
-    "html .vt-app-dlg .vt-app-fatto{margin:.3rem 0;font-size:1.05rem;font-weight:800;color:#fff}" +
+    "html .vt-app-dlg .vt-app-fatto{margin:.3rem 0;font-size:1.05rem;font-weight:600;color:#fff}" +
     "html .vt-app-dlg .vt-app-nota,html .vt-app-dlg .vt-app-aperta{margin-top:.5rem;font-size:.78rem;color:#9aa7b1}" +
     // pannello del primo ingresso (20 dic 2026): "Non ora" e la guida sotto i passi
     ".vt-app-azioni{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;margin-top:.85rem}" +
     "html .vt-app-dlg .vt-app-azioni button{min-height:44px;margin:0;padding:.45rem 1.1rem;border-radius:10px;border:1px solid #33414c;background:#151b21;color:#eef2f5;" +
-      "font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:none}" +
-    "html .vt-app-dlg .vt-app-azioni a{display:inline-flex;align-items:center;min-height:44px;color:#f0f43c;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}" +
+      "font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:none}" +
+    "html .vt-app-dlg .vt-app-azioni a{display:inline-flex;align-items:center;min-height:44px;color:#f0f43c;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}" +
     "html .vt-app-dlg button:focus-visible,html .vt-app-dlg summary:focus-visible,html .vt-app-dlg a:focus-visible{outline:3px solid #f0f43c;outline-offset:2px}" +
     ".vt-share-ico{width:1.15em;height:1.15em;vertical-align:-.2em}" +
     /* il pannello del primo ingresso non è modale: sta in basso e la pagina sopra resta visibile e si usa
@@ -414,10 +419,12 @@
     if (browser === "app") h += '<div class="vt-app-avviso"><p>' + tasti(T.inApp) + "</p>" + copia + '</div><p class="vt-app-poi">' + T.poi + "</p>";
     else if (browser === "altro") h += '<div class="vt-app-avviso"><p>' + (os === "ios" ? T.usaSafari : T.usaChrome) + "</p>" + copia + "</div>";
     var tuoi = sezione(mio[0], mio[1], true);
+    /* il pannello del primo ingresso è corto (22 dic 2026: copriva mezza pagina): una frase, i passi chiusi in
+       "Come si fa", "Non ora". Dentro le altre app l'avviso "apri nel browser" resta in vista (è già in h). */
+    if (primo) return h + '<details class="vt-app-menu"><summary>' + (richiesta ? T.daMenu : T.come) + "</summary>" + tuoi + "</details>" + azioni;
     h += richiesta ? '<details class="vt-app-menu"><summary>' + T.daMenu + "</summary>" + tuoi + "</details>" : tuoi;
     // i tasti Condividi e ⋮ sono del browser, fuori dalla pagina: si toccano anche con la finestra aperta
     if (!richiesta && browser !== "app" && browser !== "altro") h += '<p class="vt-app-aperta">' + T.aperta + "</p>";
-    if (primo) return h + azioni;
     return h + '<details class="vt-app-altro"><summary>' + T.altro + "</summary>" + (os === "ios" ? sezAndroid : sezIos) + "</details>" + nota;
   }
 

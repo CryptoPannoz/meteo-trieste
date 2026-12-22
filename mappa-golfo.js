@@ -24,7 +24,7 @@
     { nome: "Monfalcone", lon: 13.53,  lat: 45.805, dx: -8, dy: -10, anchor: "end" },
     { nome: "Trieste",    lon: 13.776, lat: 45.650, dx: 9, dy: 4, zoomMin: 1.6, zoomMax: 2.3 },
     { nome: "Koper",      lon: 13.730, lat: 45.548, dx: 9, dy: 4, zoomMin: 1.6, zoomMax: 2.3 },
-    { nome: "Umag",       lon: 13.545, lat: 45.435 },
+    { nome: "Umag",       lon: 13.545, lat: 45.435, zoomMax: 2.3 },
     { nome: "Pula",       lon: 13.85,  lat: 44.875 },
     { nome: "Opatija",    lon: 14.315, lat: 45.335, dx: -8, dy: 4, anchor: "end", zoomMin: 1.6 },
     { nome: "Učka 1401",  lon: 14.202, lat: 45.286, tipo: "vetta" },
@@ -192,16 +192,16 @@
     var style = document.createElement("style");
     style.id = "mappaGolfoStili";
     style.textContent =
-      ".mappa-beta{display:inline-block;font-size:.58em;font-weight:800;letter-spacing:.06em;background:#eef51f!important;color:#1f2933!important;border:0!important;border-radius:999px;padding:.16em .55em;vertical-align:middle;margin-left:.35rem}" +
+      ".mappa-beta{display:inline-block;font-size:.58em;font-weight:700;letter-spacing:.06em;background:#eef51f!important;color:#1f2933!important;border:0!important;border-radius:999px;padding:.16em .55em;vertical-align:middle;margin-left:.35rem}" +
       ".mappa-canvas{position:relative;overflow:hidden;border:1px solid #87b4bf;border-radius:14px;background:#c9eaf0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(31,82,94,.1)}" +
       ".mappa-canvas svg{display:block;width:100%;height:auto;border-radius:0!important;touch-action:manipulation}" +
       ".mappa-popover{--mappa-accent:#0f6f7e;position:absolute;z-index:2;width:min(320px,calc(100% - 24px));padding:.72rem .8rem .68rem;border:2px solid var(--mappa-accent);border-radius:13px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(26,62,69,.2);color:#1d3035;transform:translateY(-50%)}" +
-      ".mappa-popover[hidden]{display:none}.mappa-popover-head{display:flex;align-items:center;gap:.45rem;padding-right:1.7rem}.mappa-popover-dot{width:10px;height:10px;border-radius:50%;background:var(--mappa-dot,var(--mappa-accent));box-shadow:0 0 0 1.5px #15313a;flex:0 0 auto}.mappa-popover strong{font-size:.9rem}.mappa-popover-valore{margin:.28rem 0 .12rem;color:var(--mappa-accent);font-size:.88rem;font-weight:800}.mappa-popover-meta{margin:0;color:#5d7075;font-size:.72rem;font-weight:650}.mappa-popover-close{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0!important;border:0!important;border-radius:50%!important;background:#edf4f5!important;color:#4f6267!important;font:700 1rem/1 inherit!important;cursor:pointer}" +
-      ".mappa-popover-vai{display:inline-flex;align-items:center;min-height:36px;margin-top:.5rem;padding:.3rem .8rem!important;border:1.5px solid var(--mappa-accent)!important;border-radius:999px!important;background:#fff!important;color:#1d3035!important;font:800 .78rem/1.1 inherit!important;cursor:pointer}.mappa-popover-vai[hidden]{display:none}" +
+      ".mappa-popover[hidden]{display:none}.mappa-popover-head{display:flex;align-items:center;gap:.45rem;padding-right:1.7rem}.mappa-popover-dot{width:10px;height:10px;border-radius:50%;background:var(--mappa-dot,var(--mappa-accent));box-shadow:0 0 0 1.5px #15313a;flex:0 0 auto}.mappa-popover strong{font-size:.9rem}.mappa-popover-valore{margin:.28rem 0 .12rem;color:var(--mappa-accent);font-size:.88rem;font-weight:700}.mappa-popover-meta{margin:0;color:#5d7075;font-size:.72rem;font-weight:650}.mappa-popover-close{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0!important;border:0!important;border-radius:50%!important;background:#edf4f5!important;color:#4f6267!important;font:600 1rem/1 inherit!important;cursor:pointer}" +
+      ".mappa-popover-vai{display:inline-flex;align-items:center;min-height:36px;margin-top:.5rem;padding:.3rem .8rem!important;border:1.5px solid var(--mappa-accent)!important;border-radius:999px!important;background:#fff!important;color:#1d3035!important;font:700 .78rem/1.1 inherit!important;cursor:pointer}.mappa-popover-vai[hidden]{display:none}" +
       ".mappa-legenda{display:grid;grid-template-columns:auto 1fr;gap:.45rem;align-items:center;margin:.6rem 0 0}" +
-      ".mappa-legenda>b{font-size:.7rem;font-weight:800;color:var(--label,#5d7075)}" +
-      ".mg-leg{position:relative;height:22px;border:1px solid #15313a;border-radius:6px;background:#fff;overflow:hidden}" +
-      ".mg-leg span{position:absolute;top:50%;transform:translate(-50%,-50%);color:#15313a;font-size:.64rem;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}" +
+      ".mappa-legenda>b{font-size:.7rem;font-weight:700;color:var(--label,#5d7075)}" +
+      ".mg-leg{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:relative;height:22px;border:1px solid #15313a;border-radius:6px;background:#fff;overflow:hidden}" +
+      ".mg-leg span{position:absolute;top:50%;transform:translate(-50%,-50%);color:#15313a;font-size:.64rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}" +
       "#mappaVentoContenuto>.stato{margin-top:.55rem}" +
       "@media(max-width:540px){.mg-leg span{font-size:.6rem}.mg-halo{opacity:.06}}" +
       "@media(prefers-reduced-motion:no-preference){.mg-stazione{transition:opacity .15s ease}.mg-stazione:hover .mg-halo,.mg-stazione:focus .mg-halo{opacity:.9}.mappa-popover:not([hidden]){animation:mg-in .16s ease-out}@keyframes mg-in{from{opacity:0}to{opacity:1}}}";
@@ -210,12 +210,12 @@
       ".mappa-canvas svg{aspect-ratio:762/1000;-webkit-user-select:none;user-select:none}" +
       ".mg-ctrl{position:relative;z-index:3;padding:6px;border-bottom:1px solid #b9d6dd;background:#eef7f9}" +
       ".mg-viste{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #9cc3cc;border-radius:10px;overflow:hidden;background:#fff}" +
-      ".mappa-canvas .mg-ctrl .mg-viste button{min-width:0;min-height:42px;margin:0;padding:.3rem .5rem;border:0;border-left:1px solid #c7dde2;border-radius:0;background:transparent;color:#0f5c6c;box-shadow:none;font:inherit;font-size:.8rem;font-weight:800;line-height:1;cursor:pointer;transform:none}" +
+      ".mappa-canvas .mg-ctrl .mg-viste button{min-width:0;min-height:42px;margin:0;padding:.3rem .5rem;border:0;border-left:1px solid #c7dde2;border-radius:0;background:transparent;color:#0f5c6c;box-shadow:none;font:inherit;font-size:.8rem;font-weight:700;line-height:1;cursor:pointer;transform:none}" +
       ".mappa-canvas .mg-ctrl .mg-viste button:first-child{border-left:0}" +
       ".mappa-canvas .mg-ctrl .mg-viste button:hover{background:#f1f8fa;color:#15313a}" +
       ".mappa-canvas .mg-ctrl .mg-viste button[aria-pressed=true]{background:#15313a;color:#fff}" +
       ".mappa-canvas .mg-ctrl .mg-viste button:focus-visible{outline:3px solid #0f6f7e;outline-offset:-3px}" +
-      ".mg-nome{display:none;font-weight:850;fill:#15313a;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}" +
+      ".mg-nome{display:none;font-weight:700;fill:#15313a;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}" +
       ".mg-con-nome .mg-nome{display:inline}" +
       /* telefono: il dettaglio diventa una barra a tutta larghezza, in alto o in basso */
       ".mappa-canvas.mg-stretta .mappa-popover{left:8px!important;right:8px!important;width:auto;transform:none}";
@@ -258,10 +258,10 @@
       var g = el("g", {});
       var tipo = c.tipo || "citta";
       var stile = {
-        citta:   { size: 14, fill: "#3d5158", weight: 750, style: "normal", spazio: 0 },
-        vetta:   { size: 12.5, fill: "#5b4a36", weight: 750, style: "normal", spazio: 0 },
-        mare:    { size: 14, fill: "#2f6f7d", weight: 700, style: "italic", spazio: 0.5 },
-        regione: { size: 12.5, fill: "#6b6a55", weight: 800, style: "normal", spazio: 2.4 }
+        citta:   { size: 14, fill: "#3d5158", weight: 600, style: "normal", spazio: 0 },
+        vetta:   { size: 12.5, fill: "#5b4a36", weight: 600, style: "normal", spazio: 0 },
+        mare:    { size: 14, fill: "#2f6f7d", weight: 600, style: "italic", spazio: 0.5 },
+        regione: { size: 12.5, fill: "#6b6a55", weight: 700, style: "normal", spazio: 2.4 }
       }[tipo];
       if (tipo === "citta") g.appendChild(el("circle", { cx: 0, cy: 0, r: 2.9, fill: "#395a64", stroke: "#fff", "stroke-width": 1.2 }));
       if (tipo === "vetta") g.appendChild(el("path", { d: "M0 -5.5L5 3H-5Z", fill: "#7a654a", stroke: "#fff", "stroke-width": 1.2 }));
@@ -471,7 +471,7 @@
     speed.appendChild(el("circle", { cx: x, cy: y, r: 12.5,
       fill: colore, stroke: INCHIOSTRO, "stroke-width": 1.6 }));
     speed.appendChild(el("text", { x: x, y: y + 4.1,
-      fill: INCHIOSTRO, "font-size": 11.5, "font-weight": 900, "text-anchor": "middle" }, String(kt)));
+      fill: INCHIOSTRO, "font-size": 11.5, "font-weight": 700, "text-anchor": "middle" }, String(kt)));
     g.appendChild(speed);
     /* nome della centralina, visibile da vicino (classe mg-con-nome): il lato lo sceglie
        piazzaNome() a ogni zoom, lontano dalla freccia e dentro la mappa */
@@ -666,6 +666,11 @@
         o.px = Math.sin(a) * PUNTA / 12.5; o.py = -Math.cos(a) * PUNTA / 12.5;
       } else { o.px = o.py = null; }
       o.dentro = o.sx > -R && o.sx < m.w + R && o.sy > -R && o.sy < m.h + R;
+      // un simbolo tagliato a metà dal bordo in alto o in basso non si disegna (22 dic 2026: Sv. Ivan nella vista
+      // Golfo, col nome sopra quello di Umag); c'è nella vista Istria
+      var tagliato = o.dentro && (o.sy < R || o.sy > m.h - R * 1.9);
+      if (tagliato) o.dentro = false;
+      if (tagliato) o.g.setAttribute("display", "none"); else o.g.removeAttribute("display");
       lista.push(o);
     });
     dispostiSimboli(lista, 2 * R + (nomi ? 14 : 5), R, m);
@@ -745,6 +750,11 @@
       if (a === o || !a.dentro) continue;
       var nx = Math.max(b.x0, Math.min(a.qx, b.x1)), ny = Math.max(b.y0, Math.min(a.qy, b.y1));
       if ((nx - a.qx) * (nx - a.qx) + (ny - a.qy) * (ny - a.qy) < (R + 2) * (R + 2)) return false;
+      // nemmeno la punta della freccia di un vicino (22 dic 2026: "Trieste molo" sopra quella di Barcola)
+      if (a.px != null) {
+        var tx = a.qx + a.px * R, ty = a.qy + a.py * R;
+        if (tx > b.x0 - 2 && tx < b.x1 + 2 && ty > b.y0 - 2 && ty < b.y1 + 2) return false;
+      }
     }
     for (var j = 0; j < occupati.length; j++) {
       var c = occupati[j];

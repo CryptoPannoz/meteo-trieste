@@ -31,9 +31,9 @@
   <meta name="apple-mobile-web-app-title" content="Vento Trieste" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261110a" />
-  <link rel="stylesheet" href="/guida/guida.css?v=20261110a" />
-  <link rel="stylesheet" href="/guide.css?v=20261110a" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261222m" />
+  <link rel="stylesheet" href="/guida/guida.css?v=20261222m" />
+  <link rel="stylesheet" href="/guide.css?v=20261222m" />
   <!-- Pagina nella cornice della Guida (5 nov 2026, audit UI/UX G1): tema chiaro/scuro, menu a gruppi e
        barra in basso da /footer-widgets.css; si apre con la MAPPA in cima, la spiegazione sta nella
        tendina "Come si legge" sotto la mappa, fonti e attribuzioni sempre visibili. Stili in /guide.css. -->
@@ -44,7 +44,7 @@
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Mappa vento","item":"https://ventotrieste.info/mappa/"}]}
   ]}
   </script>
-  <script src="/mappa-golfo.js?v=20261109f" defer></script>
+  <script src="/mappa-golfo.js?v=20261222m" defer></script>
   <script src="/scala-vento.js?v=20261105"></script>
 </head>
 <body>
@@ -72,7 +72,7 @@
 
   <main class="g">
     <nav class="g-briciole pg-briciole" aria-label="Percorso"><a href="/">Home</a> / Mappa vento</nav>
-    <header class="pg-testa"><span class="g-kicker">Nowcasting</span><h1>Mappa del vento in tempo reale</h1></header>
+    <header class="pg-testa"><span class="g-kicker">Nowcasting</span><h1>Mappa del vento</h1></header>
 
     <section class="pg-card map-card" id="mappaLive" aria-label="Mappa vento Golfo di Trieste e Istria">
       <div class="map-quadro">
@@ -80,6 +80,8 @@
       </div>
       <div class="map-bar"><p class="map-status" id="statoMappa" aria-live="polite">Carico i dati…</p><button class="refresh" id="btnAggiorna" type="button">↻ Aggiorna</button></div>
     </section>
+
+    <p class="map-fonti">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile FVG</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a></p>
 
     <!-- la spiegazione resta nella pagina ma chiusa: la mappa viene prima -->
     <details class="g-sez pg-info">
@@ -90,12 +92,16 @@
       <h3>Per approfondire</h3><ul><li><a href="/come-leggere-surfometro/">Media, raffica e direzione</a></li><li><a href="/bora-trieste/">Come leggere la Bora</a></li><li><a href="/modelli-vento-trieste/">Confrontare i modelli</a></li><li><a href="/spot/">Pagine degli spot</a></li></ul>
     </details>
 
-    <p class="map-fonti">Dati: Vetercek, Barcola, OGS MAMBO1, NIB Vida e altre fonti locali; Trieste molo, Muggia, Marina Julia e boa Paloma: Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a> · dati elaborati. Costa © OpenStreetMap contributors. Rilievo: Terrain Tiles (AWS Open Data) — Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. Aggiornamento automatico ogni 5 minuti.</p>
+    <!-- le attribuzioni complete in tendina (22 dic 2026: sul telefono erano dieci righe sotto la mappa) -->
+    <details class="g-sez pg-info">
+      <summary><h2>Fonti dei dati</h2></summary>
+      <p>Dati: Vetercek, Barcola, OGS MAMBO1, NIB Vida e altre fonti locali; Trieste molo, Muggia, Marina Julia e boa Paloma: Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a> · dati elaborati. Costa © OpenStreetMap contributors. Rilievo: Terrain Tiles (AWS Open Data) — Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. Aggiornamento automatico ogni 5 minuti.</p>
+    </details>
   </main>
 
   <footer class="page-footer"><nav><a href="/">Vento Trieste</a><a href="/spot/">Spot</a><a href="/bora-trieste/">Guida alla Bora</a></nav>Dati live e fonti attribuite · ventotrieste.info</footer>
 
-  <script src="/footer-widgets.js?v=20261222"></script>
+  <script src="/footer-widgets.js?v=20261222m"></script>
   <script src="/dati-live.js?v=20260929b"></script>
   <script>
     "use strict";
@@ -135,6 +141,6 @@
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261222" defer></script>
+  <script src="/vt-app.js?v=20261222m" defer></script>
 </body>
 </html>

@@ -114,11 +114,12 @@
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased; }
-    a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+    a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
     button { font-family: inherit; }
+    h1, h2, h3, b, strong { font-weight: 600; }   /* un passo più leggero (22 dic 2026, Alberto: "il font è troppo spesso") */
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -126,11 +127,11 @@
     .testata { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0 12px; }
     .marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px; }
     .marchio svg { width: 36px; height: 36px; flex: none; border-radius: 8px; }
-    .marchio b { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
-    .marchio small { display: block; color: var(--label); font-size: .78rem; font-weight: 700; margin-top: 1px; }
+    .marchio b { display: block; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+    .marchio small { display: block; color: var(--label); font-size: .78rem; font-weight: 600; margin-top: 1px; }
     .comandi { display: flex; gap: 6px; align-items: center; }
     .lingue { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-    .lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 800 .76rem Manrope, sans-serif;
+    .lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 600 .76rem Manrope, sans-serif;
       min-width: 34px; min-height: 40px; padding: 0 6px; cursor: pointer; }
     .lingue a { display: inline-grid; place-items: center; text-decoration: none; }
     .lingue a + a { border-left: 1px solid var(--line); }
@@ -163,10 +164,10 @@
     .quadrante { grid-column: 2; grid-row: 1 / 3; width: 92px; text-align: center; }
     .quadrante[hidden] { display: none; }
     .quadrante svg { display: block; width: 84px; height: 84px; margin: 0 auto; }
-    .quadrante span { display: block; margin-top: 3px; font-size: .82rem; font-weight: 800; line-height: 1.2; }
+    .quadrante span { display: block; margin-top: 3px; font-size: .82rem; font-weight: 600; line-height: 1.2; }
     .quadrante .q-cerchio { fill: var(--p); stroke: currentColor; stroke-width: 2; }
     .quadrante .q-tacca { stroke: currentColor; stroke-width: 2; opacity: .7; }
-    .quadrante .q-nord { fill: currentColor; font: 800 13px Manrope, sans-serif; }
+    .quadrante .q-nord { fill: currentColor; font: 600 13px Manrope, sans-serif; }
     .quadrante .q-asta { stroke: currentColor; stroke-width: 7; stroke-linecap: round; }
     .quadrante .q-punta { fill: currentColor; }
     .quadrante .debole { opacity: .5; }
@@ -175,16 +176,16 @@
       .banda-testa .verdetto, .banda-testa .sotto { grid-column: 1; }
       .quadrante { grid-row: 1 / 5; width: 138px; } .quadrante svg { width: 128px; height: 128px; } .quadrante span { font-size: .95rem; }
     }
-    .banda h1 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; color: var(--s); }
-    .banda .dialetto { margin: 6px 0 0; font-size: 1.3rem; font-style: italic; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
-    .verdetto { margin: 2px 0 0; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: .98; font-weight: 800; letter-spacing: -.045em; }
-    .sotto { margin: 6px 0 0; font-size: 1.05rem; font-weight: 800; }
+    .banda h1 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; color: var(--s); }
+    .banda .dialetto { margin: 6px 0 0; font-size: 1.3rem; font-style: italic; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+    .verdetto { margin: 2px 0 0; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; }
+    .sotto { margin: 6px 0 0; font-size: 1.05rem; font-weight: 600; }
     .numeri { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; margin: 14px 0 4px; }
     .num { display: flex; flex-direction: column; }
     .num[hidden] { display: none; }
-    .num b { font-size: 2.2rem; line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-    .num b small { font-size: .95rem; font-weight: 800; letter-spacing: 0; margin-left: 3px; }
-    .num > span { font-size: .84rem; font-weight: 700; color: var(--s); margin-top: 3px; }
+    .num b { font-size: 2.2rem; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .num b small { font-size: .95rem; font-weight: 600; letter-spacing: 0; margin-left: 3px; }
+    .num > span { font-size: .84rem; font-weight: 600; color: var(--s); margin-top: 3px; }
     .num.max b { font-size: 1.5rem; }
     .num.max b small { font-size: .8rem; }
     /* la barra: da 0 a 170 km/h, tagliata alle soglie dei livelli (40, 70, 100, 130) */
@@ -193,15 +194,15 @@
     .metro .soglia { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--b); }
     .metro .raff { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--t); border-radius: 1px; }
     .metro .max { position: absolute; top: -12px; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--t); }
-    .metro-tacche { position: relative; height: 1.2em; font-size: .72rem; font-weight: 800; color: var(--s); font-variant-numeric: tabular-nums; }
+    .metro-tacche { position: relative; height: 1.2em; font-size: .72rem; font-weight: 600; color: var(--s); font-variant-numeric: tabular-nums; }
     .metro-tacche span { position: absolute; top: 0; transform: translateX(-50%); }
     .metro-tacche span:first-child { transform: none; }
     .metro-tacche span:last-child { transform: translateX(-100%); }
-    .consiglio { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--p); font-weight: 700; font-size: .98rem; line-height: 1.4; }
+    .consiglio { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--p); font-weight: 600; font-size: .98rem; line-height: 1.4; }
     .piede { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-    .stato { flex: 1; min-width: 0; margin: 0; font-size: .8rem; font-weight: 700; color: var(--s); line-height: 1.35; }
+    .stato { flex: 1; min-width: 0; margin: 0; font-size: .8rem; font-weight: 600; color: var(--s); line-height: 1.35; }
     .unita { display: flex; border: 1.5px solid currentColor; border-radius: 6px; overflow: hidden; flex: none; }
-    .unita button { appearance: none; border: 0; background: transparent; color: inherit; font: 800 .8rem Manrope, sans-serif; min-height: 40px; min-width: 46px; padding: 0 8px; cursor: pointer; }
+    .unita button { appearance: none; border: 0; background: transparent; color: inherit; font: 600 .8rem Manrope, sans-serif; min-height: 40px; min-width: 46px; padding: 0 8px; cursor: pointer; }
     .unita button[aria-pressed="true"] { background: var(--t); color: var(--b); }
     .tondo { appearance: none; flex: none; width: 42px; height: 42px; border-radius: 6px; border: 1.5px solid currentColor; background: transparent; color: inherit;
       display: inline-grid; place-items: center; cursor: pointer; }
@@ -215,10 +216,10 @@
     .meteo > div { padding: 9px 10px 10px; min-width: 0; }
     .meteo > div + div { border-left: 1px solid var(--line); }
     .meteo > div[hidden] { display: none; }
-    .meteo dt { margin: 0 0 2px; color: var(--label); font-size: .76rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .meteo dd { margin: 0; display: flex; align-items: center; gap: 5px; font-size: 1.05rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .meteo dt { margin: 0 0 2px; color: var(--label); font-size: .76rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meteo dd { margin: 0; display: flex; align-items: center; gap: 5px; font-size: 1.05rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .meteo dd .parola { font-size: .8rem; white-space: normal; line-height: 1.15; }
-    .meteo dd small { display: block; color: var(--label); font-size: .7rem; font-weight: 700; }
+    .meteo dd small { display: block; color: var(--label); font-size: .7rem; font-weight: 600; }
     .mi { width: 22px; height: 22px; flex: none; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .mi .sole { stroke: #f2b92a; } .mi .nuvola { stroke: currentColor; } .mi .acqua { stroke: #4ea7f5; } .mi .luna { stroke: #c9d3ff; }
     :root[data-theme="light"] .mi .sole { stroke: #c98a00; } :root[data-theme="light"] .mi .luna { stroke: #4b5a9a; } :root[data-theme="light"] .mi .acqua { stroke: #1f7ccc; }
@@ -231,7 +232,7 @@
     .sez { padding: 22px 0 20px; border-top: 1px solid var(--line); }
     .sez-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 8px; }
     .sez h2 { margin: 0; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
-    .sez-sub { color: var(--label); font-size: .86rem; font-weight: 700; }
+    .sez-sub { color: var(--label); font-size: .86rem; font-weight: 600; }
     .piccolo { font-size: .8rem; color: var(--label); margin: 10px 0 0; line-height: 1.45; }
 
     /* salti alle sezioni: link di testo, niente pillole */
@@ -244,20 +245,20 @@
     .giorni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 8px; }
     .g-card { appearance: none; margin: 0; min-width: 0; padding: 11px 6px 12px; text-align: center;
       display: grid; grid-row: span 8; grid-template: subgrid / minmax(0, 1fr); justify-items: center; align-items: center;   /* le righe delle tre card restano allineate */
-      background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 700 .82rem/1.35 Manrope, sans-serif; cursor: pointer; }
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 600 .82rem/1.35 Manrope, sans-serif; cursor: pointer; }
     .g-card:hover { border-color: var(--label); }
     .g-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-    .g-quando { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+    .g-quando { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
     .g-quando::first-letter { text-transform: uppercase; }
     .g-data, .g-cielo, .g-dato { color: var(--label); }
     .g-card .mi { width: 42px; height: 42px; margin: 7px 0 3px; }
-    .g-bora { font-size: .95rem; font-weight: 800; line-height: 1.25; margin: 5px 0 6px; }
+    .g-bora { font-size: .95rem; font-weight: 600; line-height: 1.25; margin: 5px 0 6px; }
     .g-bora i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-    .g-dato b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+    .g-dato b { color: var(--ink); font-weight: 600; white-space: nowrap; }
     .g-testo { margin: 12px 0 0; }
     .g-testo p { margin: 0 0 8px; line-height: 1.5; }
     .g-testo .g-largo { color: var(--label); font-size: .92rem; }
-    .giorni .g-attesa { grid-column: 1 / -1; margin: 0; padding: 18px 0; color: var(--label); font-weight: 700; }
+    .giorni .g-attesa { grid-column: 1 / -1; margin: 0; padding: 18px 0; color: var(--label); font-weight: 600; }
     @media (max-width: 350px) { .giorni { gap: 1px 6px; } .g-card { padding: 10px 3px; font-size: .76rem; } .g-quando { font-size: .88rem; } .g-bora { font-size: .84rem; } }
     @media (min-width: 640px) { .giorni { gap: 1px 12px; } .g-card { padding: 14px 12px 16px; font-size: .9rem; } }
 
@@ -265,7 +266,7 @@
     .scalini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; margin: 6px 0 14px; border-bottom: 1px solid var(--line); }
     .scalini[hidden] { display: none; }
     .scalini button { appearance: none; border: 0; background: transparent; color: var(--label); padding: 0 0 8px; cursor: pointer; display: flex; flex-direction: column;
-      justify-content: flex-end; min-height: 92px; font: 800 .86rem Manrope, sans-serif; font-variant-numeric: tabular-nums; position: relative; }
+      justify-content: flex-end; min-height: 92px; font: 600 .86rem Manrope, sans-serif; font-variant-numeric: tabular-nums; position: relative; }
     .scalini button i { display: block; border-radius: 3px 3px 0 0; margin-bottom: 7px; opacity: .5; }
     .scalini button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
     .scalini button[aria-pressed="true"] i, .scalini button:hover i { opacity: 1; }
@@ -274,31 +275,31 @@
     .liv[hidden] { display: none; }
     .liv + .liv { margin-top: 18px; }
     .liv h3 { margin: 0 0 4px; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.25; }
-    .liv h3 small { font-size: .88rem; font-weight: 700; color: var(--label); letter-spacing: 0; margin-left: 4px; }
+    .liv h3 small { font-size: .88rem; font-weight: 600; color: var(--label); letter-spacing: 0; margin-left: 4px; }
     .liv p { margin: 0 0 10px; line-height: 1.45; }
     .liv dl { margin: 0; display: grid; gap: 0 28px; }
     @media (min-width: 640px) { .liv dl { grid-template-columns: 1fr 1fr; } }
     .liv dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .95rem; }
-    .liv dt { color: var(--label); font-weight: 600; }
-    .liv dd { margin: 0; font-weight: 800; text-align: right; }
+    .liv dt { color: var(--label); font-weight: 500; }
+    .liv dd { margin: 0; font-weight: 600; text-align: right; }
 
     /* gli angoli della bora: due carte col rilievo, l'elenco accanto e la scheda con la foto (sezioni.mjs).
        Senza JavaScript le schede si leggono tutte sotto le carte; con .vivo si aprono nella finestra. */
     .cartina { position: relative; aspect-ratio: 1; border-radius: 8px; background: var(--mare) center / 100% 100% no-repeat; overflow: hidden; }
     .vicino .c-citta { background-image: var(--carta-citta); }
     .vicino .c-dintorni { background-image: var(--carta-dintorni); }
-    .cartina .scritta, .cartina .da-dove { position: absolute; font-size: .8rem; font-weight: 700; color: var(--ink); text-shadow: 0 0 3px var(--terra), 0 0 3px var(--terra), 0 0 6px var(--terra); pointer-events: none; }
+    .cartina .scritta, .cartina .da-dove { position: absolute; font-size: .8rem; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px var(--terra), 0 0 3px var(--terra), 0 0 6px var(--terra); pointer-events: none; }
     .cartina .scritta { transform: translate(-50%, -50%); }
     .cartina .da-dove { right: 10px; top: 8px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
     .da-dove svg { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-    .punto, .posti .n, .luogo .n { border-radius: 50%; background: var(--ink); color: var(--bg); font: 800 .82rem/1 Manrope, sans-serif; display: grid; place-items: center; }
+    .punto, .posti .n, .luogo .n { border-radius: 50%; background: var(--ink); color: var(--bg); font: 600 .82rem/1 Manrope, sans-serif; display: grid; place-items: center; }
     .punto { appearance: none; position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 2px solid var(--bg); cursor: pointer; }
     .punto.riparo, .n.riparo { background: var(--bg); color: var(--ink); border: 2px solid var(--ink); }
     .punto:hover, .punto.acceso { background: var(--accent); color: var(--accent-ink); z-index: 2; box-shadow: 0 0 0 3px var(--accent); }
     .punto:focus-visible { border-radius: 50%; z-index: 3; }
     .zone { display: flex; gap: 0; margin: 10px 0 12px; border-bottom: 1px solid var(--line); }
     .zone[hidden] { display: none; }
-    .zone button { appearance: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: transparent; color: var(--label); font-size: .95rem; font-weight: 700; padding: 10px 14px 9px; min-height: 44px; cursor: pointer; }
+    .zone button { appearance: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: transparent; color: var(--label); font-size: .95rem; font-weight: 600; padding: 10px 14px 9px; min-height: 44px; cursor: pointer; }
     .zone button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
     .zona + .zona { margin-top: 28px; }
     .z-nome { font-size: 1.05rem; margin: 0 0 10px; }
@@ -329,25 +330,25 @@
     .chiudi { appearance: none; position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
     .chiudi svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
     .l-giro { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 6px; }
-    .l-giro button { appearance: none; border: 0; background: transparent; color: var(--link); font-size: .98rem; font-weight: 700; min-height: 44px; padding: 0 4px; cursor: pointer; }
-    .l-conto { color: var(--label); font-size: .86rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .l-giro button { appearance: none; border: 0; background: transparent; color: var(--link); font-size: .98rem; font-weight: 600; min-height: 44px; padding: 0 4px; cursor: pointer; }
+    .l-conto { color: var(--label); font-size: .86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     @media (min-width: 640px) { dialog.luogo { width: 580px; margin: auto; border-radius: 12px; } .l-testo { padding: 18px 22px 14px; } }
 
     /* le parole */
     dl.parole { margin: 0; display: grid; gap: 0 28px; }
     @media (min-width: 640px) { dl.parole { grid-template-columns: 1fr 1fr; } }
     dl.parole > div { padding: 10px 0; border-top: 1px solid var(--line); }
-    dl.parole dt { font-weight: 800; font-size: 1.04rem; }
+    dl.parole dt { font-weight: 600; font-size: 1.04rem; }
     dl.parole dd { margin: 1px 0 0; color: var(--label); font-size: .94rem; line-height: 1.45; }
 
     /* grafico di oggi */
     .grafico svg { display: block; width: 100%; height: auto; max-height: 230px; margin: 0 auto; }
-    .grafico .asse { fill: var(--label); font: 800 9px Manrope, sans-serif; }
+    .grafico .asse { fill: var(--label); font: 600 9px Manrope, sans-serif; }
     .grafico .griglia { stroke: var(--line); stroke-width: .7; }
     .grafico .media { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; opacity: .85; }
     .grafico .adesso { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
-    .grafico .etmax { fill: var(--ink); font: 800 10px Manrope, sans-serif; }
-    .legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: .76rem; font-weight: 700; color: var(--label); }
+    .grafico .etmax { fill: var(--ink); font: 600 10px Manrope, sans-serif; }
+    .legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: .76rem; font-weight: 600; color: var(--label); }
     .legenda i { display: inline-block; width: 14px; height: 8px; border-radius: 1px; margin-right: 5px; vertical-align: 0; }
     .legenda .l-bora { background: linear-gradient(90deg, #87f5c9, #f8d548, #eb4449, #ea34d8); }
     .legenda .l-altro { background: var(--grigio-barra); }
@@ -369,20 +370,20 @@
     /* le scie vanno col vento, più veloci quanto più soffia */
     .rosa .scia { stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 14 32; opacity: .36; animation: scia linear infinite; }
     @keyframes scia { from { stroke-dashoffset: 46; } to { stroke-dashoffset: 0; } }
-    .rosa .luogo { font-size: 11.5px; font-weight: 700; }
-    .rosa .luogo.trieste { font-size: 14.5px; font-weight: 800; }
+    .rosa .luogo { font-size: 11.5px; font-weight: 600; }
+    .rosa .luogo.trieste { font-size: 14.5px; font-weight: 600; }
     .rosa .posto { fill: var(--ink); stroke: var(--alone); stroke-width: 1.5; }
     .rosa .molo { fill: #10181e; stroke: #fff; stroke-width: 2; }
-    .rosa .nome { font-size: 13px; font-weight: 700; }
-    .rosa .nome.qui { font-size: 15px; font-weight: 800; }
+    .rosa .nome { font-size: 13px; font-weight: 600; }
+    .rosa .nome.qui { font-size: 15px; font-weight: 600; }
     /* gialla col bordo scuro: si legge sul mare, sulla terra e nei due temi */
     .rosa .freccia { fill: #f0f43c; stroke: #10181e; stroke-width: 2.6; stroke-linejoin: round; }
     .rosa .freccia.debole { opacity: .8; }
     .ora-vento p { margin: 0 0 8px; }
-    .ora-vento .ov-quando { color: var(--label); font-size: .86rem; font-weight: 700; margin-bottom: 2px; }
-    .ora-vento .ov-nome { font-size: 2rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
-    .ora-vento .ov-dir { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
-    .ora-vento .ov-num { font-size: .95rem; font-weight: 700; color: var(--label); font-variant-numeric: tabular-nums; }
+    .ora-vento .ov-quando { color: var(--label); font-size: .86rem; font-weight: 600; margin-bottom: 2px; }
+    .ora-vento .ov-nome { font-size: 2rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+    .ora-vento .ov-dir { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+    .ora-vento .ov-num { font-size: .95rem; font-weight: 600; color: var(--label); font-variant-numeric: tabular-nums; }
     .ora-vento .ov-oggi { font-size: .95rem; color: var(--label); line-height: 1.45; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 
     /* il podio: le prime tre, i gradini del colore della bora storica (22 dic 2026, Alberto: "farei proprio un podio") */
@@ -392,29 +393,29 @@
     ol.podio { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; border-bottom: 1px solid var(--line); }
     ol.podio li { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
     ol.podio li:nth-child(1) { order: 2; } ol.podio li:nth-child(2) { order: 1; } ol.podio li:nth-child(3) { order: 3; }
-    ol.podio .v { font-size: clamp(1.1rem, 5vw, 1.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+    ol.podio .v { font-size: clamp(1.1rem, 5vw, 1.6rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
     ol.podio li:nth-child(1) .v { font-size: clamp(1.35rem, 6.4vw, 2.1rem); }
-    ol.podio .q { margin-top: 3px; padding: 3px 0; font-size: .86rem; font-weight: 800; color: var(--ink); }
+    ol.podio .q { margin-top: 3px; padding: 3px 0; font-size: .86rem; font-weight: 600; color: var(--ink); }
     ol.podio a.q { text-decoration-color: var(--label); text-decoration-thickness: 1px; }
     ol.podio a.q:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
-    ol.podio em { font-style: normal; font-size: .8rem; font-weight: 600; color: var(--label); line-height: 1.25; }
-    ol.podio .gradino { display: grid; place-items: center; width: 100%; margin-top: 8px; border-radius: 4px 4px 0 0; background: #6f2fe0; color: #fff; font-size: 1.7rem; font-weight: 800; height: 58px; }
+    ol.podio em { font-style: normal; font-size: .8rem; font-weight: 500; color: var(--label); line-height: 1.25; }
+    ol.podio .gradino { display: grid; place-items: center; width: 100%; margin-top: 8px; border-radius: 4px 4px 0 0; background: #6f2fe0; color: #fff; font-size: 1.7rem; font-weight: 600; height: 58px; }
     ol.podio li:nth-child(1) .gradino { height: 112px; font-size: 2.6rem; } ol.podio li:nth-child(2) .gradino { height: 82px; }
     ol.podio li.oggi .q::before { content: "→ "; }
 
     /* classifica a barre */
-    .esito { margin: 2px 0 14px; font-size: 1rem; font-weight: 600; line-height: 1.45; }
-    .esito strong { font-weight: 800; }
+    .esito { margin: 2px 0 14px; font-size: 1rem; font-weight: 500; line-height: 1.45; }
+    .esito strong { font-weight: 600; }
     ol.barre { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
     ol.barre li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 2px 8px; align-items: center; }
-    ol.barre .n { font-size: .8rem; font-weight: 800; color: var(--label); text-align: right; font-variant-numeric: tabular-nums; }
-    ol.barre .q { font-size: .9rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    ol.barre .q em { font-style: normal; font-weight: 600; color: var(--label); }
+    ol.barre .n { font-size: .8rem; font-weight: 600; color: var(--label); text-align: right; font-variant-numeric: tabular-nums; }
+    ol.barre .q { font-size: .9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    ol.barre .q em { font-style: normal; font-weight: 500; color: var(--label); }
     /* la data con foto e storia nell'archivio: un link sottolineato, alto abbastanza per il dito */
     ol.barre a.q { color: var(--ink); text-decoration: underline; text-decoration-color: var(--label); text-decoration-thickness: 1px;
       text-underline-offset: 3px; padding: 4px 0; margin: -4px 0; }
     ol.barre a.q:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
-    ol.barre .v { font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    ol.barre .v { font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
     ol.barre .barra { grid-column: 2 / 4; height: 8px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
     ol.barre .barra i { display: block; height: 100%; border-radius: 2px; }
     ol.barre li.oggi { margin: 0 -10px; padding: 8px 10px; background: var(--surface); box-shadow: inset 3px 0 0 var(--ink); }
@@ -439,15 +440,15 @@
     .pano-box img { display: block; height: 210px; width: auto; max-width: none; aspect-ratio: 2133 / 450; }
     @media (min-width: 640px) { .pano-box img { height: 260px; } }
     .pano figcaption { margin-top: 6px; font-size: .86rem; color: var(--label); line-height: 1.45; }
-    .pano figcaption b { color: var(--ink); font-size: .92rem; font-weight: 800; margin-right: 4px; }
+    .pano figcaption b { color: var(--ink); font-size: .92rem; font-weight: 600; margin-right: 4px; }
     .cam-box { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0b1014 center / cover no-repeat; }
     .cam-box iframe, .cam-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .cam figcaption { margin-top: 6px; font-weight: 800; font-size: .92rem; }
+    .cam figcaption { margin-top: 6px; font-weight: 600; font-size: .92rem; }
 
     /* domande: solo dentro le sezioni della pagina (la finestra di /vt-app.js ha le sue tendine) */
     .sez details { border-top: 1px solid var(--line); }
     .sez details:first-of-type { border-top: 0; }
-    .sez summary { cursor: pointer; font-weight: 800; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+    .sez summary { cursor: pointer; font-weight: 600; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
     .sez summary::-webkit-details-marker { display: none; }
     .sez summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
     .sez details[open] summary::after { content: "–"; }
@@ -456,13 +457,13 @@
     /* ancora sulla bora: archivio, museo, Vento Trieste, app (una lista, non dei riquadri) */
     /* Capire la bora: «Lo sapevi?» e le copertine degli articoli (21 dic 2026) */
     .sapevi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 12px; margin: 2px 0 16px; }
-    .sapevi-t { margin: 0 0 6px; color: var(--label); font-size: .84rem; font-weight: 800; }
+    .sapevi-t { margin: 0 0 6px; color: var(--label); font-size: .84rem; font-weight: 600; }
     ul.fatti { list-style: none; margin: 0; padding: 0; }
     ul.fatti li[hidden] { display: none; }
-    ul.fatti p { margin: 0 0 8px; font-size: 1.08rem; font-weight: 700; line-height: 1.42; letter-spacing: -.005em; }
+    ul.fatti p { margin: 0 0 8px; font-size: 1.08rem; font-weight: 600; line-height: 1.42; letter-spacing: -.005em; }
     ul.fatti a { display: inline-block; padding: 3px 0; font-size: .9rem; }
     button.altra { display: block; margin-top: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px;
-      background: transparent; color: var(--ink); font: 800 .86rem Manrope, sans-serif; cursor: pointer; }
+      background: transparent; color: var(--ink); font: 600 .86rem Manrope, sans-serif; cursor: pointer; }
     button.altra:hover { border-color: var(--label); }
     button.altra[hidden] { display: none; }
     ul.striscia { list-style: none; margin: -6px -16px -6px; padding: 6px 16px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -471,14 +472,14 @@
     ul.striscia li { flex: 0 0 58%; scroll-snap-align: start; }
     ul.striscia a { display: block; color: var(--ink); text-decoration: none; }
     ul.striscia img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--surface-2); }
-    ul.striscia b { display: block; margin-top: 7px; font-size: .92rem; line-height: 1.3; font-weight: 800; }
+    ul.striscia b { display: block; margin-top: 7px; font-size: .92rem; line-height: 1.3; font-weight: 600; }
     ul.striscia a:hover b { text-decoration: underline; text-underline-offset: 3px; }
     @media (min-width: 640px) {
       ul.striscia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 12px; margin: 0; padding: 0; overflow: visible; }
       ul.striscia b { font-size: .86rem; }
     }
     ul.altro { list-style: none; margin: 0; padding: 0; }
-    ul.altro a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
+    ul.altro a { display: block; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 400; }
     ul.altro li:first-child a { border-top: 0; padding-top: 4px; }
     ul.altro a[hidden] { display: none; }
     ul.altro a b { color: var(--link); font-size: 1.04rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -493,7 +494,7 @@
     .invito-locali h2 { margin: 0 0 6px; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
     .invito-locali p { margin: 0 0 14px; line-height: 1.5; }
     .tasto { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
-      font-weight: 800; text-decoration: none; }
+      font-weight: 600; text-decoration: none; }
     .tasto:hover { text-decoration: underline; }
     @media (max-width: 480px) { .tasto { display: flex; } }
 
@@ -505,7 +506,7 @@
         display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
         box-shadow: 0 2px 10px rgba(0, 0, 0, .16); }
       .dock a { min-width: 0; min-height: 50px; padding: 5px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        border-radius: 11px; color: var(--label); text-decoration: none; font-size: .72rem; font-weight: 800; line-height: 1.1; -webkit-tap-highlight-color: transparent; }
+        border-radius: 11px; color: var(--label); text-decoration: none; font-size: .72rem; font-weight: 600; line-height: 1.1; -webkit-tap-highlight-color: transparent; }
       .dock span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       .dock a[aria-current] { background: #f0f43c; color: #10181e; }
@@ -520,16 +521,85 @@
     .segui p { margin: 0 0 12px; color: var(--label); font-size: .92rem; line-height: 1.5; }
     .segui div { display: flex; flex-wrap: wrap; gap: 10px; }
     .segui a { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 800; text-decoration: none; }
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
     .segui a:hover { border-color: var(--link); }
     .segui svg { width: 22px; height: 22px; flex: none; color: var(--link); }
     @media (max-width: 480px) { .segui a { flex: 1 1 0; padding: 0 12px; } }
     footer { padding: 14px 0 28px; border-top: 1px solid var(--line); color: var(--label); font-size: .78rem; line-height: 1.5; }
     footer p { margin: 6px 0; }
     footer a { color: inherit; }
-    footer .progetto { font-size: .98rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    footer .progetto { font-size: .98rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
     footer .progetto a { color: var(--link); display: inline-block; padding: 4px 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* ---------- telefono, giro del 22 dic 2026 (Alberto: "da mobile la UX è imbarazzante") ----------
+       Provato a 320, 360, 390 e 412 px, anche col testo di Android al 130%: niente parole tagliate o una sopra
+       l'altra. Meno testo: quello che la schermata dice già altrove qui non si ripete. */
+    footer .tema { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 4px; padding: 0 14px; color: var(--ink); font-size: .86rem; }
+    footer .tema::after { content: attr(aria-label); }
+    @media (max-width: 639px) {
+      .marchio { gap: 9px; }
+      .marchio b { white-space: nowrap; font-size: 1rem; }
+      .marchio small { display: none; }
+      .testata .tema { display: none; }   /* il tema segue il telefono; il pulsante è in fondo alla pagina */
+      .lingue a { min-width: 34px; min-height: 44px; padding: 0 5px; font-weight: 500; }
+
+      .banda { padding: 18px 16px 16px; }
+      .banda-testa { grid-template-rows: auto 1fr; }
+      .banda h1 { font-size: .98rem; font-weight: 500; line-height: 1.35; }
+      .banda .dialetto { margin-top: 4px; font-size: 1.15rem; font-weight: 500; }
+      .quadrante { width: auto; } .quadrante svg { width: 58px; height: 58px; } .quadrante span { font-size: .78rem; font-weight: 400; white-space: nowrap; }
+      .verdetto { margin-top: 8px; font-size: clamp(2.2rem, 11vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; }
+      .sotto { margin-top: 10px; font-size: 1rem; font-weight: 400; line-height: 1.4; }
+      /* raffiche, media e massima su una riga sola, a colonne uguali */
+      .numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0 10px; margin: 18px 0 4px; }
+      .num b, .num.max b { font-size: 1.8rem; line-height: 1.1; white-space: nowrap; }
+      .num b small, .num.max b small { font-size: .78rem; font-weight: 500; margin-left: 2px; }
+      .num > span { font-size: .8rem; font-weight: 400; line-height: 1.3; overflow-wrap: anywhere; }
+      .metro { margin-top: 22px; }
+      .metro-tacche { font-weight: 500; }
+      .consiglio { margin-top: 16px; padding-top: 14px; font-weight: 400; line-height: 1.5; }
+      .piede { flex-wrap: wrap; gap: 10px 8px; margin-top: 16px; }
+      .stato { flex: 1 1 100%; font-weight: 400; }
+      .unita { margin-right: auto; } .unita button { min-height: 44px; min-width: 56px; font-weight: 500; }
+      .tondo { width: 47px; height: 47px; }
+
+      .meteo > div { padding: 11px 12px 12px; }
+      .meteo dt { font-weight: 400; overflow: visible; } .meteo dd small { font-weight: 400; }
+      /* col cielo le voci sono quattro: due per riga, così "Poco nuvoloso" e "Percepita" ci stanno */
+      .meteo:has(> #mCielo:not([hidden])) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meteo:has(> #mCielo:not([hidden])) > div { border-left: 0; box-shadow: 0 0 0 .5px var(--line); }
+      .meteo dd .parola { font-size: .92rem; overflow-wrap: anywhere; }
+
+      .salti { gap: 0 20px; margin-top: 14px; } .salti a { min-height: 44px; font-weight: 500; }
+      main > .sez:first-of-type { margin-top: 14px; }
+      .sez { padding: 28px 0 26px; }
+      .sez-testa { margin-bottom: 14px; }
+      .sez-sub, .legenda, .g-testo .g-largo { font-weight: 400; }
+      .piccolo { margin-top: 12px; line-height: 1.5; }
+
+      /* la carta: il nome del vento è già in testa alla pagina, qui resta da dove arriva */
+      .rosa figcaption { display: none; }
+      .vento-ora { gap: 14px; margin-bottom: 0; }
+      .ora-vento .ov-quando, .ora-vento .ov-nome { display: none; }
+      .ora-vento .ov-dir { font-size: 1rem; font-weight: 500; }
+
+      .g-card { padding: 12px 6px 14px; font-weight: 400; }
+      .g-quando, .g-bora { overflow-wrap: anywhere; }
+      .g-testo { margin-top: 16px; }
+      ul.fatti p { font-size: 1.02rem; font-weight: 500; line-height: 1.5; }
+      .cam figcaption, ul.striscia b, .pano figcaption b { font-weight: 500; }
+      /* il nome della giornata va a capo invece di finire coi puntini */
+      ol.barre .q { white-space: normal; overflow: visible; }
+      ul.altro a:not(.museo) span { display: none; }
+      ul.altro a { padding: 14px 0; }
+      ul.altro .logo-museo { width: 96px; }
+      .piccolo a, footer a, .liv dd, .luoghi button, .luoghi a, .esito strong { font-weight: 500; }
+      .sez summary { padding: 9px 0; font-weight: 500; line-height: 1.4; }
+      .dock a { font-weight: 500; }
+      .dock { display: flex; } .dock a { flex: 1 1 auto; } .dock span { overflow: visible; }
+    }
+    @media (max-width: 345px) { .marchio img, .marchio svg { display: none; } }   /* le quattro lingue devono starci */
   </style>
 </head>
 <body>
@@ -1612,6 +1682,9 @@
       }
       SETTORI.forEach(function (z) {
         var m = (z[1] + z[2]) / 2, l = pt(m, RC + 13), sx = Math.sin(m * Math.PI / 180);
+        // il nome resta dentro la carta: "Maestrale" usciva dal bordo sinistro
+        var lungo = t("rosaNomi")[z[0]].length * (z[0] === nv ? 8.6 : 7.4) + 4;
+        if (sx > 0.3) l[0] = Math.min(l[0], 360 - lungo); else if (sx < -0.3) l[0] = Math.max(l[0], lungo);
         s += '<text class="nome' + (z[0] === nv ? " qui" : "") + '" x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + (sx > 0.3 ? "start" : sx < -0.3 ? "end" : "middle") +
           '" dominant-baseline="middle">' + t("rosaNomi")[z[0]] + "</text>";
       });
@@ -1873,6 +1946,8 @@
       if (navigator.share) { navigator.share({ title: t("titolo"), text: testo, url: url }).catch(function () {}); }
       else window.open("https://wa.me/?text=" + encodeURIComponent(testo + " " + url), "_blank", "noopener");
     });
+    // sul telefono il pulsante del tema va in fondo: in alto toglieva spazio al nome (22 dic 2026)
+    if (window.matchMedia("(max-width: 639px)").matches) document.querySelector("footer").appendChild($("tema"));
     $("tema").addEventListener("click", function () {
       var r = document.documentElement, att = r.getAttribute("data-theme") ||
         (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
@@ -1909,6 +1984,6 @@
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261222" defer></script>
+  <script src="/vt-app.js?v=20261222m" defer></script>
 </body>
 </html>

@@ -68,11 +68,11 @@
     fonte: "Vir potiska: <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a>, tlak na morski gladini (MSLP), ocena modela vsakih 15 minut, ne meritev postaje · Izmerjeni veter, pomol v Trstu: Fonte: <a href=\"https://monitor.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/deed.it\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> · obdelani podatki",
     differenza: "Potisk = Maribor − Trst",
     guida: "", chiudi: "Zapri",
-    mappaTitolo: "Ni burje · veter zdaj", mappaBadge: "ZALIV · ISTRA",
+    mappaTitolo: "Ni burje · veter zdaj",
     mappaSotto: "",
     mappaSpinta: "Potisk burje", mappaGrafico: "📈 Graf potiska", mappaTorna: "🗺️ Ni burje: pokaži zemljevid",
     mappaIstria: "📍 Spoti v Istri",
-    mappaFonte: "Obala © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors · relief Copernicus EU-DEM, USGS, NOAA",
+    mappaFonte: "Obala © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> · relief Copernicus, USGS, NOAA",
     mappaQui: "Brez burje je zemljevid na vrhu strani.", mappaVai: "Na zemljevid ↑"
   } : {
     fasce: ["Nessuna spinta", "Spinta debole", "Genesi della Bora", "Bora consistente", "Bora forte"],
@@ -112,11 +112,11 @@
     fonte: "Spinta: <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a>, pressione al livello del mare (MSLP), stima di modello aggiornata ogni 15 minuti, non una misura di stazione · Vento misurato a Trieste molo: Fonte: <a href=\"https://monitor.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/deed.it\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> · dati elaborati",
     differenza: "Spinta = Maribor − Trieste",
     guida: "<p class=\"sb-guida-link\"><a href=\"/guida/spinta-bora/\">📖 Approfondisci nella guida →</a></p>", chiudi: "Chiudi",
-    mappaTitolo: "Niente bora · il vento adesso", mappaBadge: "GOLFO · ISTRIA",
+    mappaTitolo: "Niente bora · il vento adesso",
     mappaSotto: "",
     mappaSpinta: "Spinta della Bora", mappaGrafico: "📈 Grafico della spinta", mappaTorna: "🗺️ Niente bora: mostra la mappa",
     mappaIstria: "📍 Spot Istria",
-    mappaFonte: "Costa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors · rilievo Copernicus EU-DEM, USGS, NOAA",
+    mappaFonte: "Costa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> · rilievo Copernicus, USGS, NOAA",
     mappaQui: "Senza bora la mappa sta in cima alla pagina.", mappaVai: "Vai alla mappa ↑"
   };
 
@@ -540,7 +540,7 @@
     var m = document.createElement("div");
     m.className = "sb-mappa";
     m.innerHTML =
-      '<h2 class="sb-mappa-titolo">' + T.mappaTitolo + ' <span class="bora-only-badge">' + T.mappaBadge + "</span></h2>" +
+      '<h2 class="sb-mappa-titolo">' + T.mappaTitolo + "</h2>" +
       (T.mappaSotto ? '<p class="sb-mappa-sotto">' + T.mappaSotto + "</p>" : "") +
       '<div class="sb-mappa-posto"></div>' +
       '<p class="stato sb-mappa-fonte">' + T.mappaFonte + "</p>" +
@@ -618,8 +618,9 @@
     if (hero) hero.classList.toggle("hero-senza-bora", mappa);
     mp.torna.hidden = !rif.senzaBora || mappa || lite;
     if (mappa) {
-      mp.num.innerHTML = T.mappaSpinta + " <strong>" + fmt(d.ora) + " hPa</strong> · " + esc(sit.verdetto) + " · " + T.agg + " " + d.adesso.slice(11, 16);
-      mp.trend.textContent = sit.righe.join(" · ");
+      mp.num.innerHTML = T.mappaSpinta + " <strong>" + fmt(d.ora) + " hPa</strong> · " + T.agg + " " + d.adesso.slice(11, 16);
+      // il vento misurato è già nel surfometro e sulla mappa: qui solo cosa dice la spinta (22 dic 2026)
+      mp.trend.textContent = sit.righe.slice(sit.conOss ? 1 : 0).join(" · ");
     }
     return mappa;
   }

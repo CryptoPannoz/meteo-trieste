@@ -35,21 +35,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Le grandi bore di Trieste dal 1929 e come si legge la bora in diretta","description":"Le grandi bore di Trieste dal 1929 a oggi, con foto e storie vere in italiano, inglese e tedesco, e come si legge Quanta bora c'è: la raffica dal molo ogni 15 minuti, da borin a bora storica.","inLanguage":"it-IT","datePublished":"2026-11-14","dateModified":"2026-11-14","mainEntityOfPage":"https://ventotrieste.info/guida/quanta-bora/","image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg","articleSection":"In diretta","about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora"},"isPartOf":{"@type":"Blog","name":"Guida di Vento Trieste","url":"https://ventotrieste.info/guida/"},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"publisher":{"@type":"Organization","name":"Vento Trieste","url":"https://ventotrieste.info/","logo":{"@type":"ImageObject","url":"https://ventotrieste.info/icon-512.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Guida","item":"https://ventotrieste.info/guida/"},{"@type":"ListItem","position":3,"name":"Quanta bora c'è","item":"https://ventotrieste.info/guida/quanta-bora/"}]}]}</script>
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261110a" />
-  <link rel="stylesheet" href="/guida/guida.css?v=20261110a" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261222m" />
+  <link rel="stylesheet" href="/guida/guida.css?v=20261222m" />
   <style>
     /* Archivio fotografico delle grandi bore (14 nov 2026): solo in questo articolo */
     .ar-testa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem; margin-bottom: .2rem; }
     .ar-testa h2 { margin: 0 !important; }
     .ar-lingue { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
     .ar-lingue button { min-width: 44px; min-height: 36px; padding: 0 .6rem; border: 0; border-radius: 999px; background: none;
-      color: var(--label); font: inherit; font-size: .8rem; font-weight: 800; letter-spacing: .04em; cursor: pointer; }
+      color: var(--label); font: inherit; font-size: .8rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
     .ar-lingue button[aria-pressed="true"] { background: var(--signal); color: #090b0d; }
     .ar-anni { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .9rem; padding: 0; list-style: none; }
     .ar-anni li { margin: 0 !important; }
     .ar-anni a { display: inline-flex; align-items: center; gap: .3rem; min-height: 36px; padding: .3rem .7rem; border: 1px solid #2f3942;
-      border-radius: 999px; background: #151b21; color: var(--ink); font-size: .82rem; font-weight: 700; text-decoration: none; }
-    .ar-anni a small { color: var(--label); font-weight: 600; }
+      border-radius: 999px; background: #151b21; color: var(--ink); font-size: .82rem; font-weight: 600; text-decoration: none; }
+    .ar-anni a small { color: var(--label); font-weight: 500; }
     .ar-giornate { display: grid; gap: .9rem; margin: 0 !important; padding: 0 !important; list-style: none; }
     .ar-giornata { margin: 0 !important; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b0f13; scroll-margin-top: 80px; }
     .ar-foto { position: relative; margin: 0; background: #06080a; }
@@ -59,8 +59,8 @@
     .ar-foto figcaption a { color: inherit; }
     .ar-corpo { padding: .7rem .85rem .8rem; }
     .ar-data { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .6rem; margin: 0 0 .3rem !important;
-      color: var(--label) !important; font-size: .82rem !important; font-weight: 700; }
-    .ar-kmh { color: var(--signal); font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+      color: var(--label) !important; font-size: .82rem !important; font-weight: 600; }
+    .ar-kmh { color: var(--signal); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .ar-barra { height: 6px; margin: 0 0 .55rem; border-radius: 99px; background: #1d252c; overflow: hidden; }
     .ar-barra i { display: block; height: 100%; border-radius: inherit; background: var(--signal); }
     .ar-corpo h3 { margin: .1rem 0 .3rem !important; font-size: 1.02rem !important; }
@@ -74,7 +74,7 @@
     .ar-tessera { display: flex; flex-direction: column; justify-content: flex-end; gap: .1rem; min-height: 150px; padding: 1rem 1.1rem;
       background: radial-gradient(120% 90% at 0% 100%, rgba(240,244,60,.16), transparent 60%), linear-gradient(160deg, #141b22, #07090c); }
     .ar-tessera b { color: var(--ink); font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 3.4rem; line-height: .9; letter-spacing: -.01em; }
-    .ar-tessera span { color: var(--signal); font-size: 1.05rem; font-weight: 800; }
+    .ar-tessera span { color: var(--signal); font-size: 1.05rem; font-weight: 600; }
     .ar-sotto { margin-top: 1.3rem !important; }
     .ar-sapere { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .7rem; }
     .ar-sapere-voce { padding: 0 0 .6rem; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b0f13; }
@@ -434,11 +434,11 @@
     applica(lingua);
   })();
   </script>
-  <script src="/footer-widgets.js?v=20261222"></script>
+  <script src="/footer-widgets.js?v=20261222m"></script>
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261222" defer></script>
+  <script src="/vt-app.js?v=20261222m" defer></script>
 </body>
 </html>

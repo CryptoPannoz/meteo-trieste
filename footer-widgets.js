@@ -441,13 +441,13 @@
     sezioni: "Razdelki", spot: "Spoti", guida: "Vodnik in orodja",
     guidaChip: "Vodnik", guidaTitolo: "Vodnik Vento Trieste (v italijanščini)",
     app: "Namesti aplikacijo", birra: "Plačaj mi pivo", segui: "Sledi Vento Trieste",
-    mappaCentraline: "Zemljevid in postaje", radar: "Radar padavin", boe: "Boje in valovi",
+    tema: "Videz:", mappaCentraline: "Zemljevid in postaje", radar: "Radar padavin", boe: "Boje in valovi",
     inizia: "Prvič tukaj? Začni tukaj", iniziaSotto: "Vento Trieste v 2 minutah (v italijanščini)"
   } : {
     sezioni: "Sezioni", spot: "Spot", guida: "Guida e strumenti",
     guidaChip: "Guida", guidaTitolo: "Guida di Vento Trieste: un articolo per strumento",
     app: "Installa l'app", birra: "Offrimi una birra", segui: "Segui Vento Trieste",
-    mappaCentraline: "Mappa e centraline", radar: "Radar pioggia", boe: "Boe e onde",
+    tema: "Passa al tema", mappaCentraline: "Mappa e centraline", radar: "Radar pioggia", boe: "Boe e onde",
     inizia: "Nuovo qui? Inizia da qui", iniziaSotto: "Cos'è Vento Trieste e come si usa, in 2 minuti"
   };
   var ICONE = {
@@ -572,6 +572,19 @@
   if (birra) {
     birra.textContent = "♥ " + T.birra;
     azioni.appendChild(birra);
+  }
+  /* Tema chiaro/scuro (22 dic 2026): sul telefono il pulsante sta qui e non nella barra in alto, dove col testo
+     ingrandito di Android tagliava "Vento Trieste". Sul computer resta nella barra (footer-widgets.css). */
+  var temaBarra = document.getElementById("themeToggle");
+  if (temaBarra && !document.body.classList.contains("bcn")) {
+    var temaMenu = document.createElement("button");
+    temaMenu.type = "button";
+    temaMenu.className = "mn-tema";
+    var scriviTema = function () { temaMenu.textContent = T.tema + " " + (temaBarra.getAttribute("aria-label") || "").toLowerCase(); };
+    scriviTema();
+    temaMenu.addEventListener("click", function () { temaBarra.click(); scriviTema(); });
+    azioni.appendChild(temaMenu);
+    document.documentElement.classList.add("vt-tema-menu");
   }
 
   /* "Inizia da qui" (7 nov 2026, Alberto: "mettilo in evidenza nel menu: sei nuovo sulla piattaforma,

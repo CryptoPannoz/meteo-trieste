@@ -1,0 +1,1941 @@
+.site-footer {
+  width: min(100%, 1160px); margin: 2rem auto 0; padding: 1rem;
+  background: #0b0f13; border: 1px solid #2a343d; border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.3);
+}
+.footer-widgets { width: min(100%, 760px); margin: 0 auto 1rem; }
+.footer-widget {
+  background: #10151a; border: 1px solid var(--bordo); border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.26); padding: 1rem;
+  margin: 0 auto 1rem; text-align: center;
+}
+.footer-widget h2 { margin: 0 0 .7rem; font-size: 1.05rem; color: var(--slate); }
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+.support-widget { max-width: 760px; padding: 0; overflow: hidden; text-align: left; }
+.support-hero {
+  position: relative; padding: 2rem clamp(1.15rem, 4vw, 2.3rem) 1.8rem;
+  background:
+    radial-gradient(circle at 88% 16%, rgba(240,244,60,.18), transparent 26%),
+    linear-gradient(145deg, #151d23, #0d1217 72%);
+  text-align: center;
+}
+.support-kicker {
+  display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1rem;
+  padding: .3rem .65rem; border: 1px solid rgba(240,244,60,.42); border-radius: 999px;
+  color: var(--signal); font-size: .67rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase;
+}
+.support-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(240,244,60,.1); }
+.support-symbol {
+  display: block; width: max-content; height: auto; margin: 0 auto .8rem;
+  background: transparent; font-size: 3.35rem; line-height: 1;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.2)); transform: rotate(-4deg);
+}
+.support-widget .support-hero h2 { max-width: 560px; margin: 0 auto .7rem; color: var(--ink); font-size: clamp(1.35rem, 3.5vw, 1.9rem); line-height: 1.13; }
+.support-hero > p { max-width: 570px; margin: 0 auto 1.2rem; color: var(--label); font-size: .88rem; line-height: 1.55; }
+.support-primary {
+  width: min(100%, 390px); min-height: 58px; margin: 0 auto; padding: .85rem 1rem;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .7rem;
+  border: 1px solid var(--signal) !important; border-radius: 14px !important;
+  background: var(--signal) !important; color: #0b1013 !important;
+  box-shadow: 0 13px 28px rgba(240,244,60,.14); font-size: .96rem; font-weight: 900;
+  text-decoration: none;
+}
+.support-primary span:first-child { font-size: 1.05rem; }
+.support-primary span:last-child { font-size: 1.25rem; transition: transform .2s ease; }
+.support-primary:hover { background: #fff934 !important; box-shadow: 0 16px 34px rgba(240,244,60,.23) !important; }
+.support-primary:hover span:last-child { transform: translateX(3px); }
+.support-methods { display: block; margin-top: .65rem; color: #8f9ba3; font-size: .67rem; }
+.supporters, .sources { padding: 1.35rem clamp(1rem, 3vw, 1.8rem); border-top: 1px solid #2a343d; }
+.supporters-heading, .sources-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
+.supporters h3, .sources h3 { margin: 0; color: var(--ink); font-size: .9rem; }
+.supporter-total { flex-shrink: 0; padding: .27rem .55rem; border-radius: 999px; background: #1b2329; color: var(--label); font-size: .65rem; }
+.supporter-total strong { color: var(--signal); }
+.supporters-marquee {
+  position: relative; width: 100%; overflow: hidden; padding: .35rem 0;
+  border-radius: 11px; background: linear-gradient(90deg, #11171c, #182019);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.supporters-track { display: flex; width: max-content; animation: supporters-scroll 30s linear infinite; will-change: transform; }
+.supporters-marquee:hover .supporters-track,
+.supporters-marquee:focus-visible .supporters-track { animation-play-state: paused; }
+.supporters-group { display: flex; flex-shrink: 0; gap: .38rem; padding-right: .38rem; }
+.supporter-name {
+  display: inline-flex; align-items: center; min-height: 30px; padding: .34rem .58rem; white-space: nowrap;
+  border: 1px solid #2d3942; border-radius: 999px; background: #151b21;
+  color: #cbd3d7; font-size: .68rem; font-weight: 720; line-height: 1.15;
+}
+.supporter-name::before { content: "♥"; margin-right: .35rem; color: var(--signal); font-size: .58rem; }
+@keyframes supporters-scroll { to { transform: translateX(-50%); } }
+.sources-heading { align-items: end; }
+.sources-heading p { max-width: 430px; margin: 0; color: var(--label); font-size: .7rem; line-height: 1.45; text-align: right; }
+/* "Partner e riferimenti" a tendina chiusa (8 ott 2026): il titolo sta nel summary */
+.sources-tendina { border-top: 1px solid #2a343d; }
+.sources-tendina > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.8rem); list-style: none; cursor: pointer;
+}
+.sources-tendina > summary::-webkit-details-marker { display: none; }
+.sources-tendina-titolo { color: var(--ink); font-size: .9rem; font-weight: 800; }
+.sources-tendina-titolo small { display: block; margin-top: .2rem; color: var(--label); font-size: .68rem; font-weight: 600; }
+.sources-tendina > summary::after {   /* stessa pillola "apri ▾" delle sezioni della pagina */
+  content: "apri ▾"; flex: none; padding: .28rem .6rem; border: 1px solid var(--signal); border-radius: 999px;
+  background: var(--signal); color: #090b0d; font-size: .78rem; font-weight: 800;
+}
+.sources-tendina[open] > summary::after { content: "chiudi ▴"; }
+.sources-tendina-sl > summary::after { content: "odpri ▾"; }
+.sources-tendina-sl[open] > summary::after { content: "zapri ▴"; }
+.sources-tendina > summary:hover .sources-tendina-titolo { color: var(--signal); }
+.sources-tendina .sources { padding-top: 0; border-top: 0; }
+.sources-tendina .sources-heading h3 { display: none; }
+.sources-tendina .sources-heading p { max-width: none; text-align: left; }
+.partner-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin-bottom: 1.2rem; }
+.partner-card {
+  min-width: 0; min-height: 76px; padding: .7rem; display: flex; align-items: center; gap: .65rem;
+  border: 1px solid #34414a; border-radius: 12px; background: linear-gradient(145deg,#171f25,#12181d);
+  color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.partner-card:hover { transform: translateY(-2px); border-color: rgba(240,244,60,.58); background: #192127; }
+.partner-mark { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: var(--signal); color: #0a0e10; font-weight: 900; }
+.partner-card strong, .partner-card small { display: block; }
+.partner-card strong { overflow-wrap: anywhere; font-size: .72rem; line-height: 1.25; }
+.partner-card small { margin-top: .2rem; color: var(--label); font-size: .6rem; line-height: 1.3; }
+.sources h4 { margin: .95rem 0 .5rem; color: #98a6ae; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
+:root[data-theme="light"] .sources h4 { color: var(--label); }
+.source-pills { display: flex; flex-wrap: wrap; gap: .38rem; }
+.source-pill {
+  min-height: 32px; padding: .37rem .56rem; display: inline-flex; align-items: center; gap: .45rem;
+  border: 1px solid #2e3942; border-radius: 9px; background: #11171c; color: #c8d0d4;
+  font-size: .66rem; font-weight: 720; text-decoration: none; transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.source-pill span:last-child { color: var(--signal); }
+.source-pill:hover { border-color: rgba(240,244,60,.48); background: #182027; color: var(--ink); }
+.site-credits {
+  width: min(100%, 760px); margin: 1rem auto 0; padding: 1rem;
+  background: #10151a; border: 1px solid var(--bordo); border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.26); text-align: center;
+  color: var(--label); font-size: .78rem; line-height: 1.6;
+}
+.site-credits > p { margin: 0; }
+.site-credits .seo-footer-copy { max-width: 680px; margin: 0 auto 1rem; padding: 0 0 1rem; border-bottom: 1px solid #2a343d; text-align: left; color: var(--label); }
+.site-credits .seo-footer-copy h1 { margin: 0 0 .4rem; font-size: 1rem; line-height: 1.3; color: var(--ink); }
+.site-credits .seo-footer-copy h2 { margin: .75rem 0 .25rem; font-size: .88rem; color: var(--ink); }
+.site-credits .seo-footer-copy h2.seo-footer-title { margin: 0 0 .4rem; font-size: 1rem; line-height: 1.3; }
+.site-credits .seo-footer-copy p { margin: .25rem 0; font-size: .74rem; line-height: 1.5; }
+.seo-spot-pages { margin: .9rem 0; padding: .85rem; border: 1px solid #333e47; border-radius: 10px; background: #151b21; }
+.seo-spot-pages h2 { margin-top: 0 !important; }
+.seo-spot-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0; }
+.seo-spot-links .spot-btn { min-height: 38px; padding: .5rem .7rem; font-size: .74rem; text-decoration: none; }
+.seo-spot-pages .seo-spot-cta { display: inline-flex; margin-top: .65rem; text-decoration: none; }
+.story-kicker { display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .65rem; padding: .28rem .6rem; border-radius: 999px; background: var(--signal); color: #090b0d; font-size: .68rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+.origin-story { margin-top: .9rem; padding: .8rem; border-radius: 10px; background: linear-gradient(135deg, #151b21, #1a2018); border: 1px solid #333e47; }
+.origin-story h2 { margin-top: 0 !important; }
+.story-link { display: inline-block; margin-top: .45rem; font-weight: 800; font-size: .74rem; }
+.credits-meta { margin: 0 !important; }
+.credits-signoff { display: inline-block; margin-top: .65rem; padding: .18rem .55rem; border-radius: 999px; background: var(--signal); color: #090b0d; font-weight: 800; letter-spacing: .03em; }
+.site-page-title {
+  width: min(100%, 1160px); margin: .25rem auto .75rem; padding: 0 .2rem;
+  color: var(--ink); font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.12;
+  letter-spacing: -.025em; text-align: left;
+}
+.hero-copy .site-page-title {
+  margin: .25rem 0 .75rem !important; padding: 0 !important;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem) !important; line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
+}
+.site-page-title + .hero { margin-top: 0; }
+.windguru-section .sec-head { align-items: center; }
+.windguru-tabs { display: flex; gap: .45rem; flex-wrap: wrap; margin: .9rem 0; }
+.windguru-section .sec-head { flex-wrap: wrap; gap: .5rem; }
+.windguru-info { font-size: .8rem !important; padding: .38rem .7rem !important; border-radius: 999px !important; }
+.windguru-tab { min-height: 42px; padding: .55rem .8rem; border: 1px solid #3b4650; border-radius: 10px; background: #171d23; color: #c8d0d4; font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; }
+.windguru-tab:hover, .windguru-tab.is-active { border-color: var(--signal); background: var(--signal); color: #090b0d; }
+.windguru-stage { min-height: 92px; overflow-x: auto; padding: .7rem; border: 1px solid #303a43; border-radius: 11px; background: #0c1115; }
+.windguru-placeholder, .windguru-loading, .windguru-error { margin: .55rem; color: #b8c2c8; font-size: .78rem; }
+.windguru-panel[hidden] { display: none !important; }
+/* Invito visivo stile GIF: saltella solo il pulsante dei gruppi Spot ancora chiusi. */
+.gruppo-collapse:not([open]) .gruppo-sum::after { animation: spot-hop 1.8s cubic-bezier(.36,.07,.19,.97) infinite; transform-origin: 50% 100%; }
+.page-collapse > .gruppo-sum::after { content: "chiudi ▴"; }
+.page-collapse:not([open]) > .gruppo-sum::after { content: "apri ▾"; }
+.page-collapse-sl > .gruppo-sum::after { content: "zapri ▴"; }
+.page-collapse-sl:not([open]) > .gruppo-sum::after { content: "odpri ▾"; }
+/* Stessa larghezza per tutti i gruppi collassabili: anche #istria (senza .page-collapse) resta allineato. */
+.page-collapse, .gruppo-collapse { width: 100%; max-width: 1160px; margin-left: auto; margin-right: auto; }
+.page-collapse > .section:first-of-type { margin-top: 1rem; }
+.meteo-phase {
+  width: min(100%, 1160px);
+  margin: 1.65rem auto .8rem;
+  padding: .85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #33404a;
+  border-left: 6px solid var(--signal);
+  border-radius: 10px;
+  background: linear-gradient(105deg, #11181e, #0d1217);
+  box-shadow: 0 9px 26px rgba(0,0,0,.2);
+}
+.hero > .meteo-phase { grid-column: 1 / -1; width: 100%; margin: .15rem 0 .35rem; }
+.meteo-phase-kicker {
+  flex: 0 0 auto;
+  padding: .32rem .58rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #0b1013;
+  font-size: .66rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+.meteo-phase h2 { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.15; }
+.meteo-phase p { margin: .2rem 0 0; color: var(--label); font-size: .72rem; line-height: 1.4; }
+/* Le due fasi hanno colori propri su tutto il box (non solo il bordo sinistro),
+   così si leggono come intestazioni di sezione: Nowcasting = giallo segnale,
+   Forecasting = azzurro mare. */
+.meteo-phase--nowcast { border-color: rgba(240,244,60,.45); background: linear-gradient(105deg, #272a12, #161a0c); }
+.meteo-phase--nowcast h2 { color: var(--signal); }
+.meteo-phase--forecast { border-color: rgba(74,179,197,.5); border-left-color: #4ab3c5; background: linear-gradient(105deg, #0f2a33, #0b1b21); }
+.meteo-phase--forecast h2 { color: #8fdde9; }
+.meteo-phase--forecast .meteo-phase-kicker { background: #4ab3c5; color: #06242b; }
+.bora-only-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: .55rem;
+  padding: .24rem .45rem;
+  border: 1px solid rgba(240,244,60,.45);
+  border-radius: 999px;
+  color: var(--signal);
+  font-size: .69rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1;
+  vertical-align: middle;
+}
+#radarLive > .section { overflow: hidden; }
+@keyframes spot-hop {
+  0%, 55%, 100% { transform: translateY(0) scale(1); }
+  12% { transform: translateY(-7px) scale(1.04); }
+  22% { transform: translateY(0) scale(1); }
+  31% { transform: translateY(-4px) scale(1.02); }
+  40% { transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gruppo-sum::after, .supporters-track { animation: none !important; }
+  .supporters-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .supporters-group[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 560px) {
+  .footer-widgets { width: 100%; }
+  .footer-widget, .site-credits { border-radius: 12px; }
+  .supporters-heading, .sources-heading { display: block; }
+  .supporter-total { display: inline-block; margin-top: .45rem; }
+  .sources-heading p { margin-top: .35rem; text-align: left; }
+  .partner-grid { grid-template-columns: 1fr; }
+  .partner-card { min-height: 64px; }
+  .source-pill { flex: 1 1 calc(50% - .4rem); justify-content: space-between; }
+  .seo-spot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seo-spot-links .spot-btn { width: 100%; justify-content: center; }
+  .seo-spot-pages .seo-spot-cta { width: 100%; justify-content: center; }
+}
+
+/* Tema condiviso delle pagine spot: black marine UI con segnale giallo. */
+:root {
+  color-scheme: dark;
+  --ink: #f4f7f8;
+  --testo: #f4f7f8;
+  --paper: #07090c;
+  --sfondo: #07090c;
+  --surface: #10151a;
+  --surface-soft: #151b21;
+  --line: #2a343d;
+  --bordo: #2a343d;
+  --sea: #f0f43c;
+  --sea-dark: #f7f87a;
+  --azzurro: #f0f43c;
+  --azzurro-scuro: #f7f87a;
+  --signal: #f0f43c;
+  --slate: #f4f7f8;
+  --slate-2: #b1bcc4;
+  --label: #98a4ad;
+  --teal: #f0f43c;
+}
+body {
+  background:
+    radial-gradient(circle at 50% -180px, rgba(240,244,60,.09), transparent 420px),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--signal); }
+h1, h2, h3,
+.section h2,
+.section h3 { color: var(--ink); }
+.section,
+.console-card,
+.side-card,
+.dona,
+#altre-pagine,
+#viewsBox {
+  background: #10151a;
+  border-color: #2a343d;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,.26);
+}
+.console-card { border-top: 5px solid var(--signal); }
+.console-card h2,
+.side-card h2,
+.side-card .stato,
+.side-card .statbox .etichetta,
+.side-card .statbox .sub,
+.side-card .statbox .unita { color: var(--label); }
+.console-card .surf2-verdetto { color: var(--ink); }
+.console-card .surf2-verdetto small { color: #aeb8bf; }
+.sun-times { color: #aab4bc; }
+.tws-hero,
+.tws-hero .lcd-lit,
+.side-card .tws-hero,
+.side-card .tws-hero .lcd-lit,
+.tws-dir,
+.tws-raffica b,
+.statbox .valore { color: #fff; }
+.lcd-ghost,
+.side-card .tws-hero .lcd-ghost { color: rgba(255,255,255,.1); }
+.statbox,
+.side-card .statbox {
+  background: #171d23;
+  border-color: #333e47;
+  color: var(--ink);
+}
+.wind-direction-main { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.wind-arrow {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-block;
+  flex: 0 0 auto;
+  overflow: visible;
+  transform: rotate(var(--wind-deg, 0deg));
+  transform-origin: center;
+  color: var(--signal) !important;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+td .wind-arrow { width: 1.25rem; height: 1.25rem; margin-right: .22rem; vertical-align: -.27rem; }
+.wind-name-badge,
+.surf-wind-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: .25rem .62rem;
+  border: 1px solid var(--signal);
+  border-radius: 999px;
+  background: var(--signal);
+  color: #090b0d;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tws-dir { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem; }
+.pannello > .tws-dir:first-child { margin-top: 0; margin-bottom: .72rem; }
+.surf-wind-badge { gap: .38rem; margin-top: .72rem; }
+.surf-wind-badge .wind-arrow { width: 1.05rem; height: 1.05rem; color: #090b0d !important; stroke-width: 2.8; }
+.meter {
+  padding: .8rem .55rem 1.15rem;
+  border-color: #2d3740;
+  background: linear-gradient(180deg, rgba(23,29,35,.98), rgba(10,13,16,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.meter-pointer {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 .85rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  transform: none !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+  transition: opacity .3s ease;
+}
+.meter-pointer.no-gust { grid-template-columns: 1fr; }
+.meter-mean-readout,
+.meter-pointer .meter-gust-app {
+  min-width: 0;
+  min-height: 62px;
+  padding: .52rem .65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .32rem;
+  border-radius: 11px;
+}
+.meter-mean-readout {
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: #090b0d;
+}
+.meter-pointer .meter-gust-app {
+  margin: 0;
+  border: 1px solid #62d9ff;
+  background: rgba(98,217,255,.1);
+  color: #c8f3ff;
+}
+.meter-readout-label {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .69rem;
+  font-weight: 850;
+  letter-spacing: .075em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: .72;
+}
+.meter-readout-data {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .32rem;
+  white-space: nowrap;
+}
+.meter-pointer .meter-val,
+.meter-pointer .meter-gust-value {
+  color: inherit;
+  font-family: 'DSEG7-Classic', "SFMono-Regular", Consolas, monospace;
+  font-size: 1.55rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.meter-unit {
+  align-self: flex-end;
+  padding-bottom: .18rem;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .68rem;
+  font-weight: 800;
+  opacity: .72;
+}
+.meter-pointer .wind-arrow {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #090b0d !important;
+  stroke-width: 2.8;
+}
+.meter-bar {
+  height: 27px;
+  border-radius: 6px;
+  background: #242b31;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.65);
+}
+.meter-range {
+  background: linear-gradient(90deg, rgba(98,217,255,.22), rgba(98,217,255,.58));
+  border-left-color: rgba(240,244,60,.9);
+  border-right: 0;
+}
+.meter-mean-line {
+  top: -5px;
+  bottom: -5px;
+  width: 6px;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px #090b0d, 0 0 14px rgba(240,244,60,.88);
+}
+.meter-gust-line {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 6px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: #62d9ff;
+  box-shadow: 0 0 0 3px #090b0d, 0 0 14px rgba(98,217,255,.86);
+  pointer-events: none;
+  transition: left .5s ease, opacity .3s ease;
+}
+.meter-bar.gust-close .meter-mean-line {
+  width: 12px;
+  background: linear-gradient(90deg, var(--signal) 0 50%, #62d9ff 50% 100%);
+  box-shadow: 0 0 0 3px #090b0d, 0 0 15px rgba(181,235,130,.9);
+}
+/* scala del surfometro (5 nov 2026): i colori del vento di scala-vento.js, da 0 a 40 kt, gli stessi
+   della mappa delle centraline. Prima erano sei fasce fisse (grigio, verde acqua, tre verdi, rosso). */
+/* Scala dei colori del vento, 0-40 kt: la stessa di scala-vento.js (5 nov 2026). Una volta sola,
+   la usano la barra del surfometro e il caricamento (.vt-buffer-scala). */
+:root { --vt-scala-vento: linear-gradient(90deg,#ffffff 0%,#ffffff 12.5%,#b5f8f5 17.5%,#abf6f4 21.3%,#87f5c9 25%,#7cf78a 27.5%,#76f95f 30%,#75fb4c 33.8%,#80f74b 37.5%,#95f54b 40%,#c4f24d 42.5%,#dff14e 45%,#fced4f 47.5%,#f8d548 50%,#f3b341 52.5%,#ef8f3a 55%,#ed7538 57.5%,#ec5a38 60%,#eb4640 62.5%,#eb4449 65%,#ea3c7a 70%,#ea3a8e 72.5%,#ea36b6 77.5%,#ea35cb 81.3%,#ea34d8 85%,#ea34e7 90%,#ea33f4 95%,#da36f5 100%); }
+.meter-scala {
+  flex: 1;
+  background: var(--vt-scala-vento);
+  box-shadow: inset 0 0 0 1px rgba(9,11,13,.35);
+}
+/* fascia raffica tratteggiata: non cambia i colori della scala sotto */
+.meter-bar .meter-range {
+  background: repeating-linear-gradient(135deg, rgba(9,11,13,.34) 0 3px, transparent 3px 7px);
+  border-left: 0;
+}
+/* parola del surfometro: colore del vento su cui si sceglie; sul tema chiaro la versione scura */
+#verdettoBig { color: var(--surf-col, var(--label)); }
+:root[data-theme="light"] #verdettoBig { color: var(--surf-col-scuro, var(--label)); }
+.meter-over {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: max-content;
+  height: 22px;
+  margin: -.18rem 0 .55rem auto;
+  padding: 0 .48rem;
+  display: none;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #10151a;
+  color: #fff;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .6rem;
+  font-weight: 850;
+  letter-spacing: .055em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+.meter-over.active { display: inline-flex; }
+.meter-over.gust-over { color: #8ce7ff; }
+.meter-over.mean-over { color: var(--signal); }
+.meter-over.both-over {
+  border-color: #b6e4ab;
+  color: #f4f7f8;
+  background: linear-gradient(90deg, rgba(240,244,60,.14), rgba(98,217,255,.14));
+}
+@media (max-width: 390px) {
+  .meter-mean-readout,
+  .meter-pointer .meter-gust-app { padding: .48rem .55rem; }
+  .meter-pointer .meter-val,
+  .meter-pointer .meter-gust-value { font-size: 1.38rem; }
+}
+.trend { background: linear-gradient(90deg, #141a20, #10151a); border-color: #2d3740; }
+.trend-badge { background: #1b2229; color: var(--ink); border-color: #3a454f; }
+details.dettaglio > summary,
+.gruppo-sum,
+.spot-btn,
+.bd-info,
+.cam-play,
+.osmer-tab {
+  background: #171d23;
+  border-color: #333e47;
+  color: var(--ink);
+}
+details.dettaglio > summary:hover,
+.spot-btn:hover,
+.bd-info:hover,
+.cam-play:hover,
+.osmer-tab:hover,
+.osmer-tab.attivo,
+.osmer-tab.attivo:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #090b0d;
+}
+.gruppo-sum { border-left: 5px solid var(--signal); box-shadow: none; }
+.gruppo-sum-main span { color: var(--signal); }
+.gruppo-sum::after { background: var(--signal); border-color: var(--signal); color: #090b0d; }
+table { border-color: #303a43; }
+th { background: #171d23; color: var(--ink); }
+th, td { border-bottom-color: #2a343d; }
+tr.riga-recente td:first-child { background: #1b2229; }
+td.vento-calmo { color: #a4afb7; }
+td.vento-leggero { background: rgba(97,153,34,.18); color: #b9e579; }
+td.vento-buono { background: rgba(179,92,0,.20); color: #ffbd69; }
+td.vento-forte { background: rgba(194,2,2,.20); color: #ff7777; }
+.ora-now { background: var(--signal); color: #090b0d; }
+.modal { background: rgba(0,0,0,.78); }
+.modal .contenuto,
+.dona { background: #11171c; border-color: #303a43; color: var(--ink); }
+.modal-x { background: #1d242b; color: var(--ink); }
+.modal-x:hover { background: var(--signal); color: #090b0d; }
+.dona p { color: var(--label); }
+button,
+.dona-btn { background: #1a2128; border-color: #3a454f; color: var(--ink); }
+button:hover,
+.dona-btn:hover { background: var(--signal); border-color: var(--signal); color: #090b0d; }
+.spot-switcher .spot-pill { background: #171d23; border-color: #3a454f; color: var(--ink); box-shadow: none; }
+.spot-switcher .spot-pill:hover,
+.spot-switcher .spot-pill.primary { background: var(--signal); border-color: var(--signal); color: #090b0d; }
+.topbar { background: rgba(5,7,9,.96); border-bottom: 1px solid rgba(240,244,60,.35); box-shadow: 0 7px 24px rgba(0,0,0,.38); }
+.brand { color: #fff; }
+.brand span { color: #abb5bc; }
+.topbar > nav.topnav:not(#topnav) { background: #0b0f13; border-color: #354047; box-shadow: none; }
+.topbar > nav.topnav:not(#topnav) a { background: #151b21; border-color: #2f3942; color: var(--ink); box-shadow: none; }
+.topbar > nav.topnav:not(#topnav) a:hover { background: var(--signal); border-color: var(--signal); color: #090b0d; }
+.eyebrow,
+.webcam-luogo { color: var(--signal); }
+.gruppo-titolo { background: #0e1317; color: #fff; border-left-color: var(--signal); }
+#loader { background: var(--paper); }
+.loader-bar-track { background: #232b33; }
+.loader-txt { color: var(--ink); }
+.aladin-controlli span,
+footer { color: var(--label); }
+.errore { background: #251516; border-color: #633234; color: #ff9b9b; }
+#btcAddr { background: #171d23 !important; border-color: #333e47 !important; color: var(--ink) !important; }
+
+/* L'intestazione del gruppo aperto resta raggiungibile durante lo scroll.
+   L'offset viene aggiornato da footer-widgets.js in base all'altezza reale
+   della topbar, inclusi i layout mobile su due righe. */
+:root { --section-sticky-top: 78px; }
+.gruppo-collapse[open] > .gruppo-sum {
+  position: sticky;
+  top: var(--section-sticky-top);
+  z-index: 110;
+  background: rgba(23,29,35,.98);
+  box-shadow: 0 10px 26px rgba(0,0,0,.48), 0 0 0 1px rgba(240,244,60,.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Header condiviso: stesso menu collassabile su home e pagine spot. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  min-height: 62px;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  padding: .65rem max(1rem, calc((100vw - 1160px) / 2));
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: visible !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.brand {
+  min-width: 0;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.topbar-actions { display: flex; align-items: center; gap: .45rem; }
+.theme-toggle,
+.menu-toggle {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  padding: .5rem .7rem;
+  border: 1px solid #47513c;
+  border-radius: 7px;
+  background: #151b20;
+  color: var(--signal);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-toggle:hover,
+.menu-toggle:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #090b0d;
+}
+.theme-toggle-icon,
+.menu-toggle-icon { font-size: 1rem; line-height: 1; }
+.topbar > #topnav {
+  position: absolute;
+  top: calc(100% + .45rem);
+  right: max(1rem, calc((100vw - 1160px) / 2));
+  width: min(420px, calc(100vw - 1.4rem));
+  max-width: none;
+  margin: 0;
+  padding: .55rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  overflow: visible;
+  border: 1px solid #354047;
+  border-radius: 10px;
+  background: #0b0f13;
+  box-shadow: 0 18px 45px rgba(0,0,0,.38);
+}
+.topbar > #topnav[hidden] { display: none !important; }
+.topbar > #topnav a,
+.topbar > #topnav .topnav-birra {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: .65rem .75rem;
+  border: 1px solid #2f3942;
+  border-radius: 7px;
+  background: #151b21;
+  color: var(--ink);
+  box-shadow: none;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar > #topnav a:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #090b0d;
+}
+.topbar > #topnav .topnav-guides { grid-column: 1 / -1; }
+.topbar > #topnav .topnav-guides > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .65rem .75rem;
+  border: 1px solid #2f3942;
+  border-radius: 7px;
+  background: #151b21;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.topbar > #topnav .topnav-guides > summary::-webkit-details-marker { display: none; }
+.topbar > #topnav .topnav-guides > summary::after {
+  content: "+";
+  color: var(--signal);
+  font-size: 1rem;
+  line-height: 1;
+}
+.topbar > #topnav .topnav-guides[open] > summary::after { content: "−"; }
+.topbar > #topnav .topnav-guides > summary:hover {
+  background: #1c242b;
+  border-color: var(--signal);
+}
+.topnav-guides-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  padding-top: .4rem;
+}
+.topbar > #topnav .topnav-guides-menu a { min-height: 40px; font-size: .74rem; }
+.topbar > #topnav .topnav-birra { grid-column: 1 / -1; justify-content: center; }
+
+/* Variante chiara: mantiene il linguaggio nautico e il segnale giallo. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #16232c;
+  --testo: #16232c;
+  --paper: #eef2f3;
+  --sfondo: #eef2f3;
+  --surface: #ffffff;
+  --surface-soft: #e7edef;
+  --line: #cbd5d9;
+  --bordo: #cbd5d9;
+  --sea: #176f80;
+  --sea-dark: #0c5868;
+  --azzurro: #176f80;
+  --azzurro-scuro: #0c5868;
+  --signal: #e8ed35;
+  --slate: #16232c;
+  --slate-2: #4f606b;
+  --label: #56656f;
+  --teal: #176f80;
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 50% -180px, rgba(23,111,128,.11), transparent 430px),
+    var(--paper);
+  color: var(--ink);
+}
+:root[data-theme="light"] a { color: var(--sea-dark); }
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3,
+:root[data-theme="light"] .section h2,
+:root[data-theme="light"] .section h3 { color: var(--ink); }
+:root[data-theme="light"] .section,
+:root[data-theme="light"] .console-card,
+:root[data-theme="light"] .side-card,
+:root[data-theme="light"] .dona,
+:root[data-theme="light"] #altre-pagine,
+:root[data-theme="light"] #viewsBox,
+:root[data-theme="light"] .footer-widget,
+:root[data-theme="light"] .site-credits {
+  background: rgba(255,255,255,.96);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(22,35,44,.08);
+}
+:root[data-theme="light"] .console-card { border-top-color: var(--sea); }
+:root[data-theme="light"] .console-card h2,
+:root[data-theme="light"] .side-card h2,
+:root[data-theme="light"] .side-card .stato,
+:root[data-theme="light"] .side-card .statbox .etichetta,
+:root[data-theme="light"] .side-card .statbox .sub,
+:root[data-theme="light"] .side-card .statbox .unita,
+:root[data-theme="light"] .console-card .surf2-verdetto small,
+:root[data-theme="light"] .sun-times { color: var(--label); }
+:root[data-theme="light"] .tws-hero,
+:root[data-theme="light"] .tws-hero .lcd-lit,
+:root[data-theme="light"] .side-card .tws-hero,
+:root[data-theme="light"] .side-card .tws-hero .lcd-lit,
+:root[data-theme="light"] .tws-dir,
+:root[data-theme="light"] .tws-raffica b,
+:root[data-theme="light"] .statbox .valore { color: var(--ink); }
+:root[data-theme="light"] .lcd-ghost,
+:root[data-theme="light"] .side-card .tws-hero .lcd-ghost { color: rgba(22,35,44,.09); }
+:root[data-theme="light"] .statbox,
+:root[data-theme="light"] .side-card .statbox {
+  background: #f3f6f7;
+  border-color: #d3dce0;
+  color: var(--ink);
+}
+:root[data-theme="light"] .wind-arrow,
+:root[data-theme="light"] td .wind-arrow,
+:root[data-theme="light"] .side-card .wind-arrow { color: var(--sea-dark) !important; }
+:root[data-theme="light"] .wind-name-badge,
+:root[data-theme="light"] .surf-wind-badge {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #17200a;
+}
+:root[data-theme="light"] .surf-wind-badge .wind-arrow,
+:root[data-theme="light"] .meter-pointer .wind-arrow { color: #17200a !important; }
+:root[data-theme="light"] .meter {
+  border-color: #cbd5d9;
+  background: linear-gradient(180deg, #ffffff, #edf2f3);
+  box-shadow: inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] .meter-bar { background: #d7dddf; box-shadow: inset 0 1px 3px rgba(22,35,44,.18); }
+:root[data-theme="light"] .meter-pointer .meter-gust-app {
+  background: rgba(23,111,128,.08);
+  border-color: #167b91;
+  color: #0b5666;
+}
+:root[data-theme="light"] .meter-mean-line { box-shadow: 0 0 0 3px #10202a, 0 0 10px rgba(16,32,42,.35); }
+:root[data-theme="light"] .meter-gust-line { background: #62d9ff; box-shadow: 0 0 0 3px #10202a, 0 0 10px rgba(16,32,42,.35); }
+:root[data-theme="light"] .meter-bar.gust-close .meter-mean-line {
+  background: linear-gradient(90deg, var(--signal) 0 50%, #62d9ff 50% 100%);
+  box-shadow: 0 0 0 3px #10202a, 0 0 10px rgba(16,32,42,.35);
+}
+:root[data-theme="light"] .meter-over { background: #fff; color: var(--ink); }
+:root[data-theme="light"] .meter-over.gust-over { color: #0b6478; }
+:root[data-theme="light"] .meter-over.both-over { color: var(--ink); background: linear-gradient(90deg, rgba(232,237,53,.2), rgba(22,123,145,.12)); }
+:root[data-theme="light"] .trend { background: linear-gradient(90deg, #f4f7f8, #e9eff1); border-color: var(--line); }
+:root[data-theme="light"] .trend-badge { background: #fff; color: var(--ink); border-color: var(--line); }
+:root[data-theme="light"] details.dettaglio > summary,
+:root[data-theme="light"] .gruppo-sum,
+:root[data-theme="light"] .spot-btn,
+:root[data-theme="light"] .bd-info,
+:root[data-theme="light"] .cam-play,
+:root[data-theme="light"] .osmer-tab,
+:root[data-theme="light"] button,
+:root[data-theme="light"] .dona-btn,
+:root[data-theme="light"] .spot-switcher .spot-pill {
+  background: #f5f7f8;
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-theme="light"] details.dettaglio > summary:hover,
+:root[data-theme="light"] .spot-btn:hover,
+:root[data-theme="light"] .bd-info:hover,
+:root[data-theme="light"] .cam-play:hover,
+:root[data-theme="light"] .osmer-tab:hover,
+:root[data-theme="light"] .osmer-tab.attivo,
+:root[data-theme="light"] button:hover,
+:root[data-theme="light"] .dona-btn:hover,
+:root[data-theme="light"] .spot-switcher .spot-pill:hover,
+:root[data-theme="light"] .spot-switcher .spot-pill.primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #17200a;
+}
+:root[data-theme="light"] .gruppo-sum { border-left-color: var(--sea); }
+:root[data-theme="light"] .gruppo-sum-main span { color: var(--sea-dark); }
+:root[data-theme="light"] .gruppo-sum::after { background: var(--signal); border-color: var(--signal); color: #17200a; }
+:root[data-theme="light"] table { border-color: var(--line); }
+:root[data-theme="light"] th { background: #edf2f3; color: var(--ink); }
+:root[data-theme="light"] th,
+:root[data-theme="light"] td { border-bottom-color: #d7dfe2; }
+:root[data-theme="light"] tr.riga-recente td:first-child { background: #eef3f4; }
+/* nota fonti compatta (centraline e boe): dropdown chiuso, riassunto nel summary */
+.fonte-note { margin-top: .45rem; }
+.fonte-note summary { font-size: .8rem; font-weight: 600; color: var(--label); cursor: pointer; }
+.fonte-note summary:hover { color: var(--ink); }
+.fonte-note[open] summary { margin-bottom: .25rem; }
+.fonte-note .stato { margin: .25rem 0; }
+/* pulsante sotto la scala della pressione di bora: apre subito la finestra "come si legge" */
+.bora-note {
+  width: 100%; min-height: 38px; margin: .65rem 0 0; padding: .45rem .6rem; display: flex; align-items: center;
+  border: 1px solid var(--bordo); border-radius: 10px; background: rgba(21,27,33,.68); box-shadow: none;
+  color: var(--label); font: inherit; font-size: .78rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.bora-note:hover { color: var(--ink); border-color: #46535d; background: rgba(21,27,33,.68); }
+:root[data-theme="light"] .bora-note { background: #f3f6f7; border-color: var(--line); color: #56646d; }
+:root[data-theme="light"] .bora-note:hover { background: #f3f6f7; border-color: var(--sea); color: var(--ink); }
+/* frase breve e riga della fonte, spostate in testa alla finestra */
+#modalDeltaBora .bd-spiega { margin: .2rem 0 .35rem; font-size: .92rem; text-align: left; color: inherit; }
+#modalDeltaBora #deltaBoraStato { margin: 0 0 .8rem; font-size: .78rem; text-align: left; }
+/* verdetto "Bassa differenza di pressione": testo lungo, corpo ridotto per non andare a capo male */
+.bd-verdetto.assente { font-size: 1.3rem; }
+#barcolaLive .bd-verdetto.assente { font-size: 1.5rem; }
+/* legenda del popup "come si legge" della pressione di bora */
+.bd-legenda { margin: .5rem 0 .8rem; }
+.bd-legenda > div { display: flex; align-items: flex-start; gap: .55rem; margin: .5rem 0; line-height: 1.45; }
+.bd-legenda i { flex: none; width: 13px; height: 13px; border-radius: 4px; margin-top: .25em; }
+/* sostegno al progetto: contrasto su tema chiaro */
+:root[data-theme="light"] .support-hero {
+  background:
+    radial-gradient(circle at 88% 16%, rgba(212,219,26,.19), transparent 27%),
+    linear-gradient(145deg, #fff, #f4f7f7 72%);
+}
+:root[data-theme="light"] .support-kicker { color: var(--sea-dark); border-color: rgba(23,111,128,.3); }
+:root[data-theme="light"] .support-kicker::before { background: var(--sea); box-shadow: 0 0 0 4px rgba(23,111,128,.1); }
+:root[data-theme="light"] .support-methods { color: var(--label); }
+:root[data-theme="light"] .supporter-total { background: #eaf0f1; }
+:root[data-theme="light"] .supporters-marquee { background: linear-gradient(90deg, #edf2f3, #f5f6dc); }
+:root[data-theme="light"] .supporter-name { background: #f5f8f8; border-color: var(--line); color: var(--ink); }
+:root[data-theme="light"] .partner-card { background: linear-gradient(145deg,#fff,#f1f5f6); border-color: var(--line); color: var(--ink); }
+:root[data-theme="light"] .partner-card:hover { background: #fff; border-color: var(--sea); }
+:root[data-theme="light"] .source-pill { background: #f5f8f8; border-color: var(--line); color: var(--ink); }
+:root[data-theme="light"] .source-pill:hover { background: #fff; border-color: var(--sea); }
+/* pressione di bora: base scura del sito (le pagine definiscono la base chiara inline) */
+.bd-bar { background: #232b33; }
+.bd-marker { background: #f0f43c; box-shadow: 0 0 0 3px rgba(9,13,16,.6); }
+.bd-verdetto.assente { color: #9aa4ad; }
+.bd-verdetto.genesi { color: #ffcf4d; }
+.bd-verdetto.consistente { color: #ff9d4d; }
+.bd-verdetto.forte { color: #ff6a5e; }
+/* pressione di bora: scala e verdetto in palette chiara */
+:root[data-theme="light"] .bd-bar { background: #e7ebe5; }
+:root[data-theme="light"] .bd-marker { background: #122034; box-shadow: 0 0 0 3px rgba(255,255,255,.55); }
+:root[data-theme="light"] .bd-verdetto.assente { color: #5b6470; }
+:root[data-theme="light"] .bd-verdetto.genesi { color: #a07800; }
+:root[data-theme="light"] .bd-verdetto.consistente { color: #b35c00; }
+:root[data-theme="light"] .bd-verdetto.forte { color: #cf2e22; }
+/* avviso "centralina ferma" sopra il pannello vento: ambra leggibile su fondo chiaro */
+:root[data-theme="light"] .dato-vecchio {
+  background: rgba(179,92,0,.10);
+  border-color: rgba(179,92,0,.32);
+  color: #8a4b06;
+}
+:root[data-theme="light"] .modal { background: rgba(18,31,39,.62); }
+:root[data-theme="light"] .modal .contenuto,
+:root[data-theme="light"] .dona { background: #fff; border-color: var(--line); color: var(--ink); }
+:root[data-theme="light"] .modal-x { background: #edf2f3; color: var(--ink); }
+:root[data-theme="light"] #btcAddr { background: #f3f6f7 !important; border-color: var(--line) !important; color: var(--ink) !important; }
+:root[data-theme="light"] .topbar {
+  background: rgba(255,255,255,.94);
+  border-bottom-color: rgba(22,35,44,.16);
+  box-shadow: 0 7px 24px rgba(22,35,44,.12);
+}
+:root[data-theme="light"] .brand { color: var(--ink); }
+:root[data-theme="light"] .brand span,
+:root[data-theme="light"] .topbar-live { color: var(--label); }
+:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .menu-toggle {
+  background: #f2f5f6;
+  border-color: #c7d1d5;
+  color: var(--ink);
+}
+:root[data-theme="light"] .topbar > #topnav {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: 0 18px 45px rgba(22,35,44,.18);
+}
+:root[data-theme="light"] .topbar > #topnav a,
+:root[data-theme="light"] .topbar > #topnav .topnav-birra,
+:root[data-theme="light"] .topbar > #topnav .topnav-guides > summary {
+  background: #f3f6f7;
+  border-color: #d2dade;
+  color: var(--ink);
+}
+:root[data-theme="light"] .topbar > #topnav a:hover,
+:root[data-theme="light"] .topbar > #topnav .topnav-guides > summary:hover,
+:root[data-theme="light"] .theme-toggle:hover,
+:root[data-theme="light"] .menu-toggle:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #17200a;
+}
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .webcam-luogo { color: var(--sea-dark); }
+:root[data-theme="light"] .gruppo-titolo { background: #18313d; color: #fff; border-left-color: var(--signal); }
+:root[data-theme="light"] .gruppo-collapse[open] > .gruppo-sum {
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 10px 26px rgba(22,35,44,.16), 0 0 0 1px rgba(23,111,128,.12);
+}
+:root[data-theme="light"] #loader { background: var(--paper); }
+:root[data-theme="light"] .loader-bar-track { background: #d5dde0; }
+:root[data-theme="light"] .loader-txt { color: var(--ink); }
+:root[data-theme="light"] .site-footer { background: #e3eaec; border-color: var(--line); box-shadow: 0 12px 34px rgba(22,35,44,.1); }
+:root[data-theme="light"] .supporters,
+:root[data-theme="light"] .sources,
+:root[data-theme="light"] .sources-tendina { border-top-color: var(--line); }
+:root[data-theme="light"] .sources-tendina > summary::after { color: #17200a; }
+:root[data-theme="light"] .sources-tendina > summary:hover .sources-tendina-titolo { color: var(--sea-dark); }
+:root[data-theme="light"] .site-credits .seo-footer-copy { border-bottom-color: var(--line); }
+:root[data-theme="light"] .seo-spot-pages { background: #f3f6f7; border-color: var(--line); }
+:root[data-theme="light"] .origin-story { background: linear-gradient(135deg, #f1f5f6, #f6f7df); border-color: var(--line); }
+:root[data-theme="light"] .meteo-phase {
+  background: linear-gradient(105deg, #ffffff, #edf3f4);
+  border-color: var(--line);
+  border-left-color: var(--signal);
+  box-shadow: 0 9px 26px rgba(22,35,44,.1);
+}
+:root[data-theme="light"] .meteo-phase--nowcast { background: linear-gradient(105deg, #fdfee9, #f4f7c9); border-color: #d9dd7a; }
+:root[data-theme="light"] .meteo-phase--nowcast h2 { color: #4d5200; }
+:root[data-theme="light"] .meteo-phase--forecast { background: linear-gradient(105deg, #eaf6f9, #d6edf2); border-color: #9fcfd9; border-left-color: var(--sea); }
+:root[data-theme="light"] .meteo-phase--forecast h2 { color: var(--sea-dark); }
+:root[data-theme="light"] .meteo-phase--forecast .meteo-phase-kicker { background: var(--sea-dark); color: #fff; }
+:root[data-theme="light"] .bora-only-badge { border-color: #aeb42a; color: #596000; }
+
+@media (max-width: 560px) {
+  .topbar {
+    min-height: 58px;
+    margin-left: -.7rem;
+    margin-right: -.7rem;
+    padding: .55rem .7rem;
+  }
+  .topbar-live { display: none; }
+  .theme-toggle-label { display: none; }
+  .theme-toggle { width: 42px; padding: .5rem; }
+  .topbar > #topnav {
+    right: .7rem;
+    width: calc(100vw - 1.4rem);
+    grid-template-columns: 1fr;
+  }
+  .topnav-guides-menu { grid-template-columns: 1fr; }
+  .topbar > #topnav .topnav-birra { grid-column: auto; }
+  .meteo-phase { align-items: flex-start; gap: .7rem; padding: .75rem .8rem; }
+  .meteo-phase-kicker { margin-top: .08rem; }
+  .bora-only-badge { display: flex; width: max-content; margin: .35rem 0 0; }
+}
+
+/* ============ UX condivisa: orientamento, feedback e navigazione mobile ============ */
+html.ux-enhanced { scroll-padding-top: 80px; }
+
+html.ux-enhanced .topbar {
+  border-bottom-color: rgba(240,244,60,.22);
+  box-shadow: 0 9px 28px rgba(0,0,0,.32);
+}
+.ux-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255,255,255,.07);
+  pointer-events: none;
+}
+.ux-scroll-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #b9e735, var(--signal));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+html.ux-enhanced .topbar-live {
+  min-height: 30px;
+  padding: .32rem .58rem;
+  border: 1px solid #313b43;
+  border-radius: 999px;
+  background: #11171c;
+  white-space: nowrap;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+html.ux-enhanced .topbar-live[data-state="ok"] {
+  color: #e8f1f3;
+  border-color: rgba(240,244,60,.3);
+}
+html.ux-enhanced .topbar-live[data-state="syncing"] { color: var(--signal); }
+html.ux-enhanced .topbar-live[data-state="issue"] {
+  color: #ffd074;
+  border-color: rgba(255,208,116,.35);
+}
+html.ux-enhanced .topbar-live[data-state="syncing"]::before {
+  animation: ux-live-pulse 1.15s ease-in-out infinite;
+}
+
+html.ux-enhanced button,
+html.ux-enhanced .spot-btn,
+html.ux-enhanced .dona-btn,
+html.ux-enhanced .theme-toggle,
+html.ux-enhanced .menu-toggle,
+html.ux-enhanced .bd-info,
+html.ux-enhanced .osmer-tab {
+  border-radius: 10px;
+  transition:
+    transform .16s cubic-bezier(.2,.75,.25,1),
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    box-shadow .18s ease;
+}
+html.ux-enhanced button:focus-visible,
+html.ux-enhanced a:focus-visible,
+html.ux-enhanced summary:focus-visible,
+html.ux-enhanced [tabindex]:focus-visible {
+  outline: 3px solid rgba(240,244,60,.42);
+  outline-offset: 3px;
+}
+html.ux-enhanced button:active,
+html.ux-enhanced .spot-btn:active,
+html.ux-enhanced .dona-btn:active { transform: translateY(1px) scale(.985); }
+
+html.ux-enhanced #btnAggiorna {
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+.ux-spin { display: inline-block; line-height: 1; }
+.is-loading .ux-spin { animation: ux-button-spin .8s linear infinite; }
+
+html.ux-enhanced .topnav:not([hidden]) {
+  animation: ux-menu-in .2s cubic-bezier(.2,.75,.25,1) both;
+}
+html.ux-enhanced .topnav a.is-active {
+  color: #090b0d;
+  border-color: var(--signal);
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(240,244,60,.1);
+}
+
+/* I richiami restano visibili, senza rimbalzi continui che distraggono dai dati. */
+html.ux-enhanced .gruppo-collapse:not([open]) .gruppo-sum::after {
+  animation: none !important;
+}
+html.ux-enhanced .gruppo-sum {
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .2s cubic-bezier(.2,.75,.25,1),
+    box-shadow .2s ease;
+}
+html.ux-enhanced .gruppo-sum::after {
+  transition: transform .2s cubic-bezier(.2,.75,.25,1), background .2s ease;
+}
+
+html.ux-enhanced .section,
+html.ux-enhanced .console-card,
+html.ux-enhanced .side-card {
+  transition:
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s cubic-bezier(.2,.75,.25,1);
+}
+html.ux-enhanced.ux-motion-ready .ux-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+}
+html.ux-enhanced.ux-motion-ready .ux-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity .42s ease, transform .42s cubic-bezier(.2,.75,.25,1);
+}
+
+.ux-mobile-dock { display: none; }
+.ux-toast {
+  position: fixed;
+  z-index: 1300;
+  left: 50%;
+  bottom: 22px;
+  max-width: calc(100vw - 32px);
+  padding: .7rem .9rem;
+  border: 1px solid #3b4750;
+  border-radius: 999px;
+  background: rgba(20,27,33,.97);
+  color: #f5f8f9;
+  box-shadow: 0 14px 40px rgba(0,0,0,.42);
+  font-size: .8rem;
+  font-weight: 750;
+  opacity: 0;
+  transform: translate(-50%,12px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.2,.75,.25,1);
+}
+.ux-toast.is-visible { opacity: 1; transform: translate(-50%,0); }
+
+:root[data-theme="light"] .ux-scroll-progress { background: rgba(22,35,44,.09); }
+:root[data-theme="light"] .topbar-live {
+  background: #f2f5f6;
+  border-color: #c7d1d5;
+}
+:root[data-theme="light"] .topbar-live[data-state="ok"] { color: var(--ink); }
+:root[data-theme="light"] .topbar-live[data-state="syncing"] { color: var(--sea-dark); }
+:root[data-theme="light"] .topbar-live[data-state="issue"] { color: #87510a; }
+
+@media (hover: hover) {
+  html.ux-enhanced button:not(:disabled):hover,
+  html.ux-enhanced .spot-btn:hover,
+  html.ux-enhanced .dona-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  }
+  html.ux-enhanced .section:hover,
+  html.ux-enhanced .console-card:hover,
+  html.ux-enhanced .side-card:hover {
+    border-color: #3b4852;
+    box-shadow: 0 11px 30px rgba(0,0,0,.25);
+  }
+  html.ux-enhanced .gruppo-sum:hover {
+    border-color: rgba(240,244,60,.42);
+    box-shadow: 0 10px 26px rgba(0,0,0,.22);
+  }
+}
+
+@media (max-width: 700px) {
+  html.ux-enhanced body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  html.ux-enhanced .theme-toggle,
+  html.ux-enhanced .menu-toggle { min-width: 44px; min-height: 44px; }
+  html.ux-enhanced .menu-toggle { padding-inline: .72rem; }
+  html.ux-enhanced .gruppo-sum::after {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .ux-mobile-dock {
+    position: fixed;
+    z-index: 900;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: auto;
+    min-height: 62px;
+    margin: 0;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 3px;
+    overflow: visible;
+    border: 1px solid rgba(82,96,107,.7);
+    border-radius: 16px;
+    background: rgba(14,19,24,.94);
+    box-shadow: 0 18px 48px rgba(0,0,0,.48);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .ux-mobile-dock a,
+  .ux-mobile-dock button {
+    min-width: 0;
+    min-height: 50px;
+    padding: 5px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: #aeb9bf;
+    box-shadow: none;
+    text-decoration: none;
+    font-family: "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size: .62rem;
+    font-weight: 750;
+    line-height: 1.05;
+  }
+  .ux-mobile-dock .ux-dock-icon { display: inline-flex; line-height: 1; }
+  .ux-mobile-dock .ux-dock-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ux-mobile-dock .ux-dock-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ux-mobile-dock a.is-active { background: var(--signal); color: #090b0d; }
+  .ux-mobile-dock button:hover { background: #202930; color: #fff; }
+  .ux-toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+  :root[data-theme="light"] .ux-mobile-dock {
+    border-color: rgba(168,182,190,.9);
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 18px 48px rgba(22,35,44,.2);
+  }
+  :root[data-theme="light"] .ux-mobile-dock a,
+  :root[data-theme="light"] .ux-mobile-dock button { color: #52636d; }
+  :root[data-theme="light"] .ux-mobile-dock a.is-active { color: #17200a; }
+  :root[data-theme="light"] .ux-toast { background: rgba(255,255,255,.98); color: var(--ink); }
+}
+
+@keyframes ux-menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ux-button-spin { to { transform: rotate(360deg); } }
+@keyframes ux-live-pulse {
+  0%,100% { opacity: .55; transform: scale(.86); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ux-enhanced *,
+  html.ux-enhanced *::before,
+  html.ux-enhanced *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ======================================================================
+   Spinta della Bora con grafico (spinta-bora.js, 13 ott 2026)
+   Numero, colore e linea vanno nella stessa direzione: più alto = più bora.
+   Colori delle fasce come variabili, così il gradiente SVG segue il tema.
+   ====================================================================== */
+.sb-box, #modalDeltaBora { --sb-c1: #8d979f; --sb-c2: #f2c230; --sb-c3: #ff8a3d; --sb-c4: #ff5a4f; }
+:root[data-theme="light"] .sb-box,
+:root[data-theme="light"] #modalDeltaBora { --sb-c1: #7b858c; --sb-c2: #8a6800; --sb-c3: #d9620c; --sb-c4: #cf2e22; }
+.sb { display: grid; gap: .5rem; margin-top: .45rem; }
+.sb-ora { display: flex; align-items: center; gap: .85rem; min-height: 3.1rem; }
+.sb .tws-hero.sb-hero { margin: 0; flex: none; font-size: 2.45rem; line-height: 1; white-space: nowrap; }
+.sb .sb-hero .bd-sign { font-size: 1.8rem; }
+.sb .sb-hero .bd-sign:empty { display: none; }
+.sb .sb-hero .u { margin-left: .2rem; font-size: .85rem; }
+.sb-stato { display: grid; gap: .18rem; min-width: 0; }
+.sb-verdetto { font-size: 1.18rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.sb-v0, .sb-v1 { color: var(--label); }
+.sb-v2 { color: var(--sb-c2); }
+.sb-v3 { color: var(--sb-c3); }
+.sb-v4 { color: var(--sb-c4); }
+.sb-trend { color: var(--ink); opacity: .82; font-size: .78rem; font-weight: 650; line-height: 1.32; }
+.sb-grafico { position: relative; margin: 0 -.15rem; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: crosshair; }
+.sb-grafico svg { display: block; width: 100%; height: auto; overflow: visible; font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif; }
+.sb-fascia { opacity: .14; }
+.sb-f2 { fill: var(--sb-c2); }
+.sb-f3 { fill: var(--sb-c3); }
+.sb-f4 { fill: var(--sb-c4); }
+.sb-nome { font-size: 10px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.sb-t2 { fill: var(--sb-c2); }
+.sb-t3 { fill: var(--sb-c3); }
+.sb-t4 { fill: var(--sb-c4); }
+.sb-asse { fill: var(--label); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sb-asse.sb-giorno { fill: var(--ink); font-weight: 850; }
+.sb-zero { stroke: var(--label); stroke-opacity: .5; stroke-width: 1; }
+.sb-soglia { stroke: var(--sb-c2); stroke-width: 1; stroke-dasharray: 3 3; }
+.sb-notte { stroke: var(--label); stroke-opacity: .2; stroke-width: 1; }
+.sb-linea { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sb-futuro { stroke-width: 2; stroke-dasharray: 5 4; }
+.sb-area { opacity: .18; }
+.sb-adesso { stroke: var(--ink); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 2 3; }
+.sb-adesso-t { fill: var(--ink); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.sb-punto, .sb-cursore-p { stroke: #10151a; stroke-width: 2.5; }
+.sb-p1 { fill: var(--sb-c1); }
+.sb-p2 { fill: var(--sb-c2); }
+.sb-p3 { fill: var(--sb-c3); }
+.sb-p4 { fill: var(--sb-c4); }
+.sb-cursore { stroke: var(--ink); stroke-opacity: .55; stroke-width: 1; }
+.sb-tip {
+  position: absolute; z-index: 3; top: -4px; transform: translate(-50%, -100%);
+  padding: .32rem .55rem; border: 1px solid #3a454f; border-radius: 8px;
+  background: #0b0f13; color: #f4f7f8; box-shadow: 0 8px 22px rgba(0,0,0,.4);
+  font-size: .74rem; line-height: 1.25; white-space: nowrap; pointer-events: none;
+}
+.sb-tip small { display: block; color: #aab4bc; font-size: .66rem; font-weight: 700; }
+.sb-tip[hidden] { display: none; }
+.sb-legenda { display: flex; justify-content: space-between; gap: .6rem; margin-top: -.15rem; color: var(--label); font-size: .66rem; font-weight: 750; }
+.sb-legenda span { display: inline-flex; align-items: center; gap: .3rem; }
+.sb-legenda span::before { content: ""; width: 14px; border-top: 2.5px solid currentColor; }
+.sb-legenda .sb-leg-dopo::before { border-top-style: dashed; border-top-width: 2px; }
+.sb .bora-note { margin-top: .1rem; }
+#modalDeltaBora .sb-live { grid-template-columns: repeat(2, 1fr); margin: .6rem 0 .3rem; }
+#modalDeltaBora .sb-diff { text-align: center; margin: .2rem 0 .7rem; }
+#modalDeltaBora .sb-scala i { background: var(--sb-c1); }
+#modalDeltaBora .sb-scala i.sb-c2 { background: var(--sb-c2); }
+#modalDeltaBora .sb-scala i.sb-c3 { background: var(--sb-c3); }
+#modalDeltaBora .sb-scala i.sb-c4 { background: var(--sb-c4); }
+#modalDeltaBora .sb-fonte { margin: .8rem 0 0; font-size: .74rem; text-align: left; }
+#modalDeltaBora .sb-guida-link { margin: .6rem 0 0; font-weight: 800; }
+:root[data-theme="light"] .sb-punto,
+:root[data-theme="light"] .sb-cursore-p { stroke: #fff; }
+:root[data-theme="light"] .sb-tip { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 8px 22px rgba(22,35,44,.18); }
+:root[data-theme="light"] .sb-tip small { color: var(--label); }
+/* pagine spot: il box sta dentro la scheda del surfometro */
+.bora-delta.sb-box { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+/* Niente bora (spinta sotto zero): in home la mappa del Golfo e dell'Istria prende il posto
+   della spinta, che resta in una riga (spinta-bora.js, 20 ott 2026) */
+#barcolaLive:not(.sb-senza-bora) .sb-mappa,
+#barcolaLive.sb-senza-bora > div > h2,
+#barcolaLive.sb-senza-bora .sb,
+.sb-torna-mappa[hidden],
+.sb-mappa-qui[hidden],
+.section.sb-mappa-via { display: none; }
+.hero.hero-senza-bora { align-items: start; }
+.sb-mappa { display: grid; gap: .55rem; }
+.sb-mappa .sb-mappa-titolo { margin: 0; }
+.sb-mappa-sotto { margin: -.15rem 0 0; color: var(--ink); opacity: .85; font-size: .8rem; font-weight: 650; line-height: 1.35; }
+.sb-mappa .mappa-canvas { margin: 0; }
+.sb-mappa .mappa-legenda { margin: 0; }
+.sb-mappa .sb-mappa-fonte { margin: -.1rem 0 0; font-size: .68rem; line-height: 1.4; }
+.sb-mappa-spinta { display: grid; gap: .12rem; padding: .5rem .65rem; border: 1px solid var(--bordo, #2a343d); border-radius: 10px; background: #171d23; color: var(--label); font-size: .76rem; font-weight: 650; line-height: 1.35; }
+.sb-mappa-num strong { color: var(--ink); font-weight: 850; font-variant-numeric: tabular-nums; }
+.sb-mappa-azioni { display: flex; gap: .4rem; }
+.sb-mappa-azioni .bora-note { flex: 1 1 0; margin: 0; justify-content: center; text-align: center; }
+.sb .sb-torna-mappa { margin-top: 0; }
+.sb-mappa-qui { margin: .6rem 0; padding: .7rem .8rem; border: 1px dashed var(--bordo, #2a343d); border-radius: 10px; color: var(--ink); font-size: .86rem; font-weight: 650; line-height: 1.4; }
+.sb-mappa-qui a { font-weight: 800; white-space: nowrap; }
+:root[data-theme="light"] .sb-mappa-spinta { background: #f3f6f7; border-color: var(--line); }
+:root[data-theme="light"] .sb-mappa-qui { border-color: var(--line); }
+
+/* ======================================================================
+   Menu raggruppato (footer-widgets.js, 13 ott 2026)
+   Sezioni a riquadri su 2 colonne, Spot e Guida a pastiglie, azioni in fondo.
+   Specificità "#topnav.mn" per battere le regole storiche di .topnav.
+   ====================================================================== */
+.topbar > #topnav.mn {
+  display: block;
+  width: min(440px, calc(100vw - 1.2rem));
+  max-height: calc(100vh - var(--section-sticky-top, 78px) - 10px);
+  max-height: calc(100dvh - var(--section-sticky-top, 78px) - 10px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: .7rem .7rem .75rem;
+  border-radius: 14px;
+}
+#topnav.mn .mn-gruppo + .mn-gruppo { margin-top: .7rem; padding-top: .65rem; border-top: 1px solid #222b33; }
+#topnav.mn .mn-titolo { margin: 0 0 .42rem; color: var(--label); font-size: .62rem; font-weight: 850; letter-spacing: .12em; line-height: 1; text-transform: uppercase; }
+#topnav.mn .mn-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.topbar > #topnav.mn a { box-shadow: none; }
+.topbar > #topnav.mn a.mn-sez {
+  min-height: 42px; gap: .5rem; padding: .4rem .55rem; border-radius: 9px;
+  font-size: .8rem; font-weight: 750; line-height: 1.15;
+}
+.topbar > #topnav.mn a.mn-sez > span:last-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.topbar > #topnav.mn a.mn-sez { text-align: left; }
+#topnav.mn .mn-ico {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 7px; background: rgba(240,244,60,.1); color: var(--signal);
+}
+#topnav.mn .mn-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.topbar > #topnav.mn a.mn-sez.is-active { border-color: rgba(240,244,60,.55); background: rgba(240,244,60,.12); color: var(--ink); }
+:root[data-theme="light"] .topbar > #topnav.mn a.mn-sez.is-active { border-color: var(--sea); background: rgba(23,111,128,.1); }
+.topbar > #topnav.mn a.mn-sez:hover .mn-ico { background: rgba(0,0,0,.13); color: #090b0d; }
+#topnav.mn .mn-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.topbar > #topnav.mn a.mn-chip {
+  min-height: 34px; padding: .32rem .66rem; border-radius: 999px;
+  font-size: .74rem; font-weight: 750; line-height: 1.1;
+}
+.topbar > #topnav.mn a.mn-chip.is-qui { border-color: var(--signal); background: rgba(240,244,60,.09); color: var(--signal); }
+/* "📖 Guida" (20 ott 2026): una pastiglia come le altre, col bordo giallo perché porta al blog */
+.topbar > #topnav.mn a.mn-chip-guida { gap: .3rem; border-color: rgba(240,244,60,.45); font-weight: 850; }
+/* "Nuovo qui? Inizia da qui" (7 nov 2026): prima voce del pannello, a tutta larghezza, bordo giallo */
+.topbar > #topnav.mn a.mn-inizia {
+  display: flex; align-items: center; gap: .6rem; min-height: 56px; margin: 0 0 .7rem; padding: .5rem .7rem .5rem .55rem;
+  border: 1px solid var(--signal); border-radius: 11px; background: rgba(240,244,60,.1); color: var(--ink);
+  text-align: left; text-decoration: none; line-height: 1.2;
+}
+.topbar > #topnav.mn a.mn-inizia:hover { background: rgba(240,244,60,.18); }
+.topbar > #topnav.mn a.mn-inizia .mn-ico { width: 32px; height: 32px; border-radius: 8px; background: var(--signal); color: #090b0d; }
+.mn-inizia-testo { display: flex; flex: 1 1 auto; flex-direction: column; gap: .12rem; min-width: 0; }
+.mn-inizia-testo b { font-size: .9rem; font-weight: 850; }
+.mn-inizia-testo small { color: var(--label); font-size: .72rem; font-weight: 600; }
+.mn-inizia-freccia { flex: none; color: var(--signal); font-size: 1.1rem; font-weight: 800; }
+:root[data-theme="light"] .topbar > #topnav.mn a.mn-inizia { border-color: var(--sea); background: rgba(23,111,128,.08); }
+:root[data-theme="light"] .topbar > #topnav.mn a.mn-inizia .mn-ico { background: var(--sea); color: #fff; }
+:root[data-theme="light"] .mn-inizia-freccia { color: var(--sea-dark); }
+#topnav.mn .mn-azioni { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; margin-top: .75rem; }
+.topbar > #topnav.mn .mn-azioni a { min-height: 42px; justify-content: center; padding: .4rem .45rem; font-size: .78rem; text-align: center; }
+.topbar > #topnav.mn .mn-azioni .topnav-birra { grid-column: auto; }
+.topbar > #topnav.mn .mn-azioni a:only-child { grid-column: 1 / -1; }
+.topbar > #topnav.mn .mn-azioni .mn-app { border-color: var(--signal); background: var(--signal); color: #090b0d; }
+.topbar > #topnav.mn .mn-azioni .mn-app:hover { background: #fff; border-color: #fff; }
+.mn-velo { position: fixed; inset: 0; z-index: 140; background: rgba(0,0,0,.52); }
+.mn-velo[hidden] { display: none; }
+:root[data-theme="light"] #topnav.mn .mn-gruppo + .mn-gruppo { border-top-color: var(--line); }
+:root[data-theme="light"] #topnav.mn .mn-ico { background: rgba(23,111,128,.1); color: var(--sea-dark); }
+:root[data-theme="light"] .topbar > #topnav.mn a.mn-chip.is-qui { border-color: var(--sea); background: rgba(23,111,128,.08); color: var(--sea-dark); }
+:root[data-theme="light"] .topbar > #topnav.mn a.mn-chip-guida:not(.is-qui) { border-color: #c9cd5a; }
+:root[data-theme="light"] .mn-velo { background: rgba(18,31,39,.35); }
+@media (max-width: 560px) {
+  .topbar > #topnav.mn { left: .55rem; right: .55rem; width: auto; }
+}
+
+/* ======================================================================
+   Telefono: tutto più compatto (13 ott 2026, "ottimizza al 100% da mobile")
+   Le tendine chiuse erano alte ~120 px con 30 px di vuoto tra l'una e l'altra,
+   l'intestazione incollata della sezione aperta si prendeva 125 px di schermo.
+   html.vt-compatto: tutte le pagine tranne /barcolana2026/ (body.bcn), che ha la sua grafica approvata.
+   ====================================================================== */
+@media (max-width: 700px) {
+  html.vt-compatto .site-page-title { margin: .5rem 0 .45rem; font-size: 1.12rem; line-height: 1.2; letter-spacing: -.01em; }
+  html.vt-compatto .meteo-phase { margin: .95rem 0 .5rem; padding: .42rem .6rem; gap: .55rem; align-items: center; border-left-width: 4px; border-radius: 9px; box-shadow: none; }
+  html.vt-compatto .hero > .meteo-phase { margin: 0; }
+  html.vt-compatto .meteo-phase h2 { font-size: .88rem; }
+  html.vt-compatto .meteo-phase p { display: none; }
+  html.vt-compatto .meteo-phase-kicker { margin-top: 0; padding: .26rem .5rem; font-size: .66rem; }
+  html.vt-compatto .hero { gap: .6rem; margin-top: 0; }
+  html.vt-compatto .console-card,
+  html.vt-compatto .side-card { padding: .85rem .9rem; border-radius: 12px; }
+
+  /* tendine: una riga di titolo, sottotitolo su una riga, "apri" piccolo */
+  html.vt-compatto .gruppo-collapse { margin-top: .55rem; scroll-margin-top: 70px; }
+  html.vt-compatto .gruppo-sum {
+    min-height: 54px; margin-bottom: .55rem; padding: .5rem .65rem .5rem .8rem;
+    gap: .6rem; border-left-width: 4px; border-radius: 10px;
+  }
+  html.vt-compatto .gruppo-sum-main { min-width: 0; }
+  html.vt-compatto .gruppo-sum-main strong { font-size: .94rem; line-height: 1.15; letter-spacing: .03em; }
+  html.vt-compatto .gruppo-sum-main span {
+    font-size: .72rem; font-weight: 650; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html.vt-compatto .gruppo-sum::after { flex: none; min-height: 28px; padding: .2rem .6rem; font-size: .7rem; white-space: nowrap; }
+  /* aperta e incollata sotto la barra: solo il titolo */
+  html.vt-compatto .gruppo-collapse[open] > .gruppo-sum { min-height: 42px; padding-top: .35rem; padding-bottom: .35rem; }
+  html.vt-compatto .gruppo-collapse[open] > .gruppo-sum .gruppo-sum-main span { display: none; }
+
+  html.vt-compatto .section { margin-bottom: .6rem; padding: .8rem; border-radius: 10px; }
+  html.vt-compatto .page-collapse > .section:first-of-type { margin-top: .4rem; }
+  html.vt-compatto .section h2 { font-size: 1rem; }
+
+  /* badge "SOLO BORA · NE" sulla riga del titolo, non su una riga a sé */
+  html.vt-compatto .side-card h2 .bora-only-badge,
+  html.vt-compatto .bd-titolo .bora-only-badge { display: inline-flex; margin: 0 0 0 .45rem; }
+}
+/* blocco centraline dentro "Mappa e centraline live" */
+.centraline-titolo { margin: 1rem 0 .5rem; color: var(--label); font-size: .7rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.aggiorna-riga { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+
+/* ======================================================================
+   Webcam: tocco = schermo intero (footer-widgets.js) e telefono in orizzontale
+   ====================================================================== */
+.cam-zoom { position: relative; display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+/* 30 ott 2026, Alberto: "la scritta Schermo intero copre i dati meteo sotto la webcam". Ora è solo
+   l'icona, piccola e semitrasparente, in alto a destra: la barra dei dati in basso resta leggibile.
+   Misure in px: con il testo ingrandito del telefono non cresce. */
+.cam-zoom-badge {
+  position: absolute; top: 6px; right: 6px; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%; background: rgba(5,7,9,.4); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); opacity: .8; pointer-events: none;
+  transition: opacity .15s;
+}
+.cam-zoom-badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cam-zoom:hover .cam-zoom-badge, .cam-zoom:focus-visible .cam-zoom-badge { opacity: 1; }
+.cam-zoom:not(.cam-pronta) .cam-zoom-badge { display: none; }
+.cam-lb {
+  position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  background: #000; color: #fff; touch-action: pinch-zoom;
+}
+.cam-lb[hidden] { display: none; }
+.cam-lb img { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; width: auto; height: auto; object-fit: contain; }
+.cam-lb-barra {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: max(.6rem, env(safe-area-inset-top)) max(.8rem, env(safe-area-inset-right)) .6rem max(.8rem, env(safe-area-inset-left));
+  background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,0)); font-size: .85rem; font-weight: 800;
+}
+html .cam-lb .cam-lb-x {
+  flex: none; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; box-shadow: none;
+}
+.cam-lb-hint {
+  position: absolute; left: 50%; bottom: max(.8rem, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  margin: 0; padding: .35rem .7rem; border-radius: 999px; background: rgba(0,0,0,.55); color: #d8dee2;
+  font-size: .72rem; font-weight: 700; white-space: nowrap;
+}
+@media (orientation: landscape) { .cam-lb-hint { display: none; } }
+html.cam-lb-aperto, html.cam-lb-aperto body { overflow: hidden; }
+
+/* Telefono in orizzontale (poca altezza): prima barra in alto + intestazione incollata
+   della sezione coprivano un terzo dello schermo e la webcam non si vedeva mai intera.
+   Qui la barra scorre via con la pagina, niente intestazioni incollate né barra in basso,
+   e ogni webcam sta dentro lo schermo. */
+@media (orientation: landscape) and (max-height: 520px) {
+  html.vt-compatto .topbar { position: relative; }
+  html.vt-compatto .gruppo-collapse[open] > .gruppo-sum { position: static; }
+  html.vt-compatto .ux-mobile-dock { display: none !important; }
+  html.vt-compatto body { padding-bottom: 1rem; }
+  html.vt-compatto { scroll-padding-top: 8px; }
+  html.vt-compatto a > img.webcam { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); margin: 0 auto; object-fit: contain; }
+  html.vt-compatto .cam-video { display: block; width: min(100%, calc((100vh - 2rem) * 16 / 9)); width: min(100%, calc((100dvh - 2rem) * 16 / 9)); margin-left: auto; margin-right: auto; }
+  html.vt-compatto #radarImg, html.vt-compatto #boraImg, html.vt-compatto #aladinImg, html.vt-compatto #pioggiaImg { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 2rem); margin: 0 auto; }
+  .bc58-pop { display: none; }
+}
+
+/* Schede delle centraline (home, dentro Mappa e centraline): numero a sinistra, direzione e
+   raffica a destra, invece di tre righe centrate. Da ~200 a ~90 px per scheda. */
+#centraline .pannello {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "hero dir" "hero raff";
+  align-items: center; column-gap: .9rem; row-gap: .25rem; text-align: left;
+}
+#centraline .pannello > .tws-hero { grid-area: hero; margin: 0; font-size: 3rem; line-height: 1; }
+#centraline .pannello > .tws-dir { grid-area: dir; justify-content: flex-start; align-self: end; margin: 0; }
+#centraline .pannello > .tws-raffica { grid-area: raff; align-self: start; margin: 0; text-align: left; }
+#centraline .section > h2 { margin-bottom: .55rem; }
+@media (max-width: 700px) {
+  #centraline .quick-grid { gap: .6rem; }
+  #centraline .section { margin-bottom: 0; }
+  #centraline .trend { margin-top: .6rem; }
+}
+
+/* Surfometro di Barcola: nota sotto la parola quando la parola viene dalla raffica (13 ott 2026) */
+html .console-card .surf2-verdetto small.surf-base {
+  max-width: 34rem; margin-top: .35rem; color: var(--label); opacity: .9;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .72rem; font-weight: 600; font-style: italic; letter-spacing: 0; line-height: 1.35; text-transform: none;
+}
+
+/* Spinta della Bora: una riga per blocco (28 ott 2026, prima erano separate da <br>) */
+.sb-trend > span { display: block; }
+
+/* ======================================================================
+   Icone SVG al posto delle emoji (28 ott 2026, footer-widgets.js): stesso tratto del dock
+   ====================================================================== */
+.vt-ico {
+  font-style: normal;
+  display: inline-flex; flex: none; width: 1.12em; height: 1.12em; margin-right: .38em;
+  vertical-align: -.2em; line-height: 1;
+}
+.vt-ico.vt-ico-solo { margin-right: 0; }
+.vt-ico svg,
+.vt-ico-box svg {
+  width: 100%; height: 100%; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.vt-ico[data-ico="avviso"] { color: #f0b429; }
+/* titoli delle sezioni: l'icona in un riquadro morbido, come le voci del menu */
+.gruppo-sum-main > strong { display: flex; align-items: center; }
+.vt-ico-box {
+  font-style: normal;
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 1.85rem; height: 1.85rem; margin-right: .6rem; border-radius: 9px;
+  background: rgba(240,244,60,.1); color: var(--signal);
+}
+.vt-ico-box svg { width: 1.15rem; height: 1.15rem; }
+:root[data-theme="light"] .vt-ico-box { background: rgba(23,111,128,.1); color: var(--sea-dark); }
+:root[data-theme="light"] .vt-ico[data-ico="avviso"] { color: #b7791f; }
+.theme-toggle-icon .vt-ico { width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+.cam-play .vt-ico { vertical-align: -.18em; }
+
+/* ======================================================================
+   Versione Lite (28 ott 2026): html.vt-lite, interruttore Lite · Pro nella barra in alto
+   (footer-widgets.js). Per chi comincia: vento, raffica, da dove arriva, c'è bora o no, webcam,
+   il tempo dei prossimi giorni (testo OSMER senza mappa), Aladin e Windguru. Il resto resta nella Pro.
+   ====================================================================== */
+.modo-switch {
+  position: relative; display: inline-flex; align-items: stretch; gap: 2px; min-height: 42px;
+  padding: 3px; border: 1px solid #47513c; border-radius: 10px; background: #151b20;
+}
+html .modo-switch button {
+  min-width: 0; min-height: 0; margin: 0; padding: 0 .62rem; border: 0; border-radius: 7px;
+  background: transparent; color: #aeb9bf; box-shadow: none; transform: none;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .76rem; font-weight: 800; letter-spacing: .02em; line-height: 1; cursor: pointer;
+}
+html .modo-switch button:hover { background: #202930; color: #fff; }
+html .modo-switch button[aria-pressed="true"],
+html .modo-switch button[aria-pressed="true"]:hover { background: var(--signal); color: #090b0d; }
+:root[data-theme="light"] .modo-switch { border-color: #c3ccd2; background: #fff; }
+:root[data-theme="light"] .modo-switch button { color: #52636d; }
+:root[data-theme="light"] .modo-switch button:hover { background: #eef2f4; color: var(--ink); }
+:root[data-theme="light"] .modo-switch button[aria-pressed="true"],
+:root[data-theme="light"] .modo-switch button[aria-pressed="true"]:hover { background: var(--signal); color: #17200a; }
+/* "Nuovo" che saltella sopra l'interruttore, fino al 15 nov 2026 o alla prima prova */
+.modo-nuovo {
+  position: absolute; top: -10px; left: -8px; z-index: 1; padding: 3px 6px 2px; border-radius: 999px;
+  background: #d13a39; color: #fff; box-shadow: 0 3px 10px rgba(209,58,57,.45);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .56rem; font-weight: 900; letter-spacing: .06em; line-height: 1; text-transform: uppercase;
+  pointer-events: none; animation: modo-salta 1.6s cubic-bezier(.36,.07,.19,.97) infinite;
+}
+@keyframes modo-salta {
+  0%, 55%, 100% { transform: translateY(0); }
+  15% { transform: translateY(-6px); }
+  30% { transform: translateY(0); }
+  42% { transform: translateY(-2.5px); }
+}
+@media (prefers-reduced-motion: reduce) { .modo-nuovo { animation: none; } }
+
+.solo-lite { display: none; }
+html.vt-lite .solo-lite { display: inline; }
+html.vt-lite .solo-pro { display: none; }
+
+/* sezioni che nella Lite non ci sono */
+html.vt-lite #mappaVento,
+html.vt-lite #radarLive,
+html.vt-lite #boe,
+html.vt-lite #registro,
+html.vt-lite #istria,
+html.vt-lite #bora,
+html.vt-lite #pioggia,
+html.vt-lite .osmer-mappa,
+html.vt-lite #barcola,
+html.vt-lite #barcolaCamLuogo,
+html.vt-lite .meteo-phase { display: none !important; }
+html.vt-lite #topnav a[href$="#mappaVento"],
+html.vt-lite #topnav a[href$="#centraline"],
+html.vt-lite #topnav a[href$="#radarLive"],
+html.vt-lite #topnav a[href$="#boe"],
+html.vt-lite #topnav a[href$="#registro"],
+html.vt-lite #topnav a[href$="#istria"],
+html.vt-lite #topnav a.mn-chip[href="/mappa/"],
+html.vt-lite #topnav a.mn-chip[href="/registro/"],
+html.vt-lite .ux-mobile-dock a[href="#radarLive"] { display: none !important; }
+html.vt-lite .ux-mobile-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* surfometro senza giudizio: niente parola, scala e badge; vento medio, raffica e da dove arriva */
+html.vt-lite #surfometroCard:not(.surf-offline) .surf2-verdetto,
+html.vt-lite #surfometroCard .meter-bar,
+html.vt-lite #surfometroCard .meter-ticks,
+html.vt-lite #surfometroCard .meter-labels,
+html.vt-lite #surfometroCard .meter-over,
+html.vt-lite #surfometroCard .meter-pointer .meter-dir { display: none !important; }
+html.vt-lite #surfometroCard .meter { padding-bottom: .8rem; }
+html.vt-lite #surfometroCard .meter-pointer {
+  margin-bottom: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+}
+.meter-pointer .meter-dir-app { display: none; }
+html.vt-lite .meter-pointer .meter-dir-app:not([hidden]) {
+  min-width: 0; min-height: 62px; padding: .52rem .65rem; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: .32rem; border-radius: 11px;
+  border: 1px solid #4a5560; background: #151b20; color: var(--ink);
+}
+.meter-dir-app .wind-arrow { width: 1.35rem; height: 1.35rem; color: var(--ink) !important; stroke-width: 2.8; }
+.meter-dir-app .meter-dir-card {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1.3rem; font-weight: 850; line-height: 1;
+}
+html.vt-lite[data-theme="light"] .meter-pointer .meter-dir-app:not([hidden]) { border-color: #c3ccd2; background: #f6f8f9; }
+@media (max-width: 700px) {
+  html.vt-lite #surfometroCard .meter-pointer { gap: .4rem; }
+  html.vt-lite #surfometroCard .meter-mean-readout,
+  html.vt-lite #surfometroCard .meter-gust-app,
+  html.vt-lite .meter-pointer .meter-dir-app:not([hidden]) { padding: .48rem .5rem; }
+  .meter-dir-app .meter-dir-card { font-size: 1.15rem; }
+}
+
+/* Spinta della Bora senza grafico: c'è bora o no, col numero */
+html.vt-lite #barcolaLive .sb-grafico,
+html.vt-lite #barcolaLive .sb-legenda,
+html.vt-lite #barcolaLive .sb-trend .sb-oss { display: none !important; }
+html.vt-lite #barcolaLive .sb-verdetto { font-size: 1.45rem; }
+/* telefono stretto: con Lite · Pro la barra non ci sta e il marchio va a capo; "Menu" resta solo
+   l'icona (sul telefono c'è anche "Altro" nel dock) */
+@media (max-width: 430px) {
+  html.vt-modi .menu-toggle { width: 44px; padding-inline: 0; gap: 0; font-size: 0; }
+  html.vt-modi .menu-toggle-icon { font-size: 1.05rem; }
+  html .modo-switch button { padding: 0 .5rem; }
+}
+
+/* ======================================================================
+   Audit UI/UX (5 nov 2026): contrasto, bersagli da dito, caratteri minimi.
+   Le aree toccabili si allargano con uno pseudo-elemento trasparente: aspetto e
+   altezza delle schede restano quelli di prima (la prima schermata del telefono
+   è misurata al pixel: Spinta entro 740 px su 375×812).
+   ====================================================================== */
+/* Tutto quello che segue vale fuori da /barcolana2026/ (body.bcn, grafica approvata dai partner):
+   html.vt-compatto la mette footer-widgets.js su tutte le altre pagine. :where() non aggiunge
+   specificità, così le regole più precise delle pagine (es. .side-card .stato) restano.
+   Testo delle tendine "Fonte dati" e delle note: #666 su nero era 3,2:1 */
+:where(html.vt-compatto) .stato { color: var(--label); }
+html.vt-compatto[data-theme="light"] .side-card .tws-hero .u,
+html.vt-compatto[data-theme="light"] .side-card .tws-raffica { color: var(--label); }
+/* etichette della barra in basso e dei partner: almeno 11 px */
+html.vt-compatto .ux-mobile-dock .ux-dock-label { font-size: .69rem; }
+html.vt-compatto .partner-card small { font-size: .69rem; }
+/* Lite · Pro, righe "agg. … min fa" che aprono la fonte, badge del barometro: ≥ 40 px al tocco */
+html .modo-switch button { position: relative; }   /* larghezza invariata: il marchio non deve andare a capo */
+html .modo-switch button::after { content: ""; position: absolute; inset: -4px 0; }
+.surf-note > summary, .fonte-note > summary { position: relative; }
+.surf-note > summary::after, .fonte-note > summary::after { content: ""; position: absolute; inset: -11px 0; }
+.pressione-badge { position: relative; }
+.pressione-badge::after { content: ""; position: absolute; inset: -6px -3px; }
+/* griglia degli spot nel footer: "Lago di Cavazzo" era tagliato a 375 px */
+:where(html.vt-compatto) .seo-spot-links .spot-btn { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; line-height: 1.2; }
+
+/* ======================================================================
+   Pagine spot come la home (audit 5 nov 2026, G2): stessa testata, cifre in Barlow
+   come la home (il DSEG resta solo nei due riquadri del surfometro), banner "Ora"
+   nascosto sul telefono e, nel riquadro della centralina dello spot, solo tendenza e
+   grafico: il numero è già nel surfometro qui sopra (l'avviso "centralina ferma" resta).
+   ====================================================================== */
+html.vt-compatto .topbar .brand span { text-transform: uppercase; letter-spacing: .08em; }
+html.vt-compatto .bora-delta .lcd,
+html.vt-compatto .side-card .tws-hero .lcd { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+html.vt-compatto .bora-delta .lcd-ghost,
+html.vt-compatto .sb-hero .lcd-ghost,
+html.vt-compatto .side-card .tws-hero .lcd-ghost { visibility: hidden; }
+@media (max-width: 700px) {
+  html.vt-compatto .hero-copy + .meteo-phase--nowcast { display: none; }
+  html.vt-compatto .hero-copy { padding-top: .15rem; padding-bottom: .1rem; }
+  html.vt-compatto .hero-copy .eyebrow { margin: 0; font-size: .66rem; }
+  html.vt-compatto .hero-copy .site-page-title { margin: .1rem 0 .35rem !important; font-size: 1.12rem !important; line-height: 1.2 !important; letter-spacing: -.01em !important; }
+  html.vt-compatto .hero > .side-card > [id$="Cards"] > :not(.dato-vecchio) { display: none; }
+  html.vt-compatto .hero > .side-card > [id$="Cards"]:not(:has(.dato-vecchio)) { display: none; }   /* niente spazio vuoto */
+}
+
+/* ======================================================================
+   Caricamento (audit 5 nov 2026, G3): niente overlay a tutto schermo al primo accesso.
+   Finché i dati non arrivano (#loader senza .nascondi) la parola del surfometro dice
+   "carico i dati…" in grigio; webcam, previsioni e menu si usano subito.
+   ====================================================================== */
+#loader { display: none !important; }
+/* Caricamento con il logo ufficiale (6 nov 2026, Alberto: "caricamento di buffering con logo ufficiale
+   di Vento Trieste, giallo e nero, e scala nuova del surfometro"). Sta dentro il surfometro (.surf2),
+   al posto di parola e scala, finché i dati non arrivano: le raffiche del logo si disegnano una dopo
+   l'altra come il vento che passa, la scala dei colori si riempie da bavisela a buriana. Il contenuto
+   sotto resta impaginato ma invisibile: all'arrivo dei dati non si sposta niente. */
+.vt-buffer { display: none; }
+#loader:not(.nascondi) ~ main .surf2 { position: relative; min-height: 64px; }
+#loader:not(.nascondi) ~ main .surf2 > :not(.vt-buffer) { visibility: hidden; }
+/* telefono: la parola con i badge è alta 109 px nelle pagine spot (parola, sottotitolo, badge) e 89 in
+   home; senza riservarla, all'arrivo dei dati la Spinta sotto scendeva di 46 px (CLS 0,048) */
+@media (max-width: 700px) {
+  #loader:not(.nascondi) ~ main #surfometroCard .surf2-verdetto { min-height: 109px; }
+  #loader:not(.nascondi) ~ main:has(#barcolaLive) #surfometroCard .surf2-verdetto { min-height: 89px; }
+}
+#loader:not(.nascondi) ~ main .vt-buffer {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .85rem;
+  text-align: center;
+}
+.vt-buffer-logo { flex: none; width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+/* Lite: il surfometro è una riga di riquadri, poco alto: logo e scritta affiancati */
+html.vt-lite #loader:not(.nascondi) ~ main .vt-buffer { flex-direction: row; gap: .8rem; text-align: left; }
+html.vt-lite .vt-buffer-logo { width: 48px; height: 48px; border-radius: 11px; }
+.vt-buffer-logo path {
+  fill: none; stroke: #f0f43c; stroke-width: 32.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 0;
+  animation: vt-raffica 1.9s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.vt-buffer-logo .vt-r2 { animation-delay: .2s; }
+.vt-buffer-logo .vt-r3 { animation-delay: .4s; }
+@keyframes vt-raffica {
+  0%       { stroke-dashoffset: 1; }
+  40%, 72% { stroke-dashoffset: 0; }
+  100%     { stroke-dashoffset: -1; }
+}
+.vt-buffer-dx { display: grid; gap: .55rem; width: min(250px, 78%); min-width: 0; }
+html.vt-lite .vt-buffer-dx { width: min(220px, 60%); }
+.vt-buffer-testo {
+  color: var(--ink); font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: .95rem; font-weight: 800; line-height: 1.2; letter-spacing: -.005em;
+}
+.vt-buffer-scala {
+  display: block; height: 10px; border-radius: 999px;
+  background: var(--vt-scala-vento); box-shadow: inset 0 0 0 1px rgba(9,11,13,.35);
+  clip-path: inset(0 100% 0 0 round 999px);
+  animation: vt-scala-riempi 1.9s cubic-bezier(.5,.15,.75,.55) infinite;
+}
+@keyframes vt-scala-riempi {
+  0%        { clip-path: inset(0 100% 0 0 round 999px); }
+  82%, 100% { clip-path: inset(0 0 0 0 round 999px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-buffer-logo path { animation: none !important; stroke-dashoffset: 0; }
+  .vt-buffer-scala { animation: none !important; clip-path: none; }
+}
+
+/* ======================================================================
+   Footer compatto (audit 5 nov 2026, G4). Le tendine "Pagine degli spot" e "Perché nasce
+   il progetto" le crea footer-widgets.js; qui: icona della birra in SVG e, sul telefono,
+   visitatori su una riga e invito alla birra senza simbolo grande né paragrafo.
+   ====================================================================== */
+.support-symbol svg { display: block; width: 3rem; height: 3rem; fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="light"] .support-symbol svg { stroke: var(--sea-dark); }
+.seo-footer-tendine { padding: 0 !important; }
+.seo-footer-tendine > .footer-tendina { border: 1px solid #2a343d; border-radius: 12px; margin: 0 0 .6rem; }
+.seo-footer-tendine > .footer-tendina > summary { padding: .8rem .9rem; }
+.seo-footer-tendine > .footer-tendina[open] > summary { padding-bottom: .4rem; }
+.seo-footer-tendine > .footer-tendina > :not(summary) { margin-left: .9rem; margin-right: .9rem; }
+.seo-footer-tendine > .footer-tendina > :last-child { margin-bottom: .9rem; }
+.seo-footer-tendine .seo-spot-pages { margin: 0 .9rem .9rem; }
+:root[data-theme="light"] .seo-footer-tendine > .footer-tendina { border-color: var(--line); }
+@media (max-width: 700px) {
+  html.vt-compatto .support-hero { padding: 1rem .9rem .9rem; }
+  html.vt-compatto .support-kicker,
+  html.vt-compatto .support-symbol,
+  html.vt-compatto .support-hero > p { display: none; }
+  html.vt-compatto .support-widget .support-hero h2 { margin: 0 auto .65rem; font-size: 1.02rem; }
+  html.vt-compatto .support-primary { min-height: 48px; }
+  html.vt-compatto .supporters { padding-top: .85rem; padding-bottom: .85rem; }
+  html.vt-compatto .supporters-heading { margin-bottom: .5rem; }
+}
+.seo-footer-tendine .story-kicker { display: none; }   /* il titolo è già nel summary */
+
+/* ======================================================================
+   Benvenuto per chi è nuovo (7 nov 2026, footer-widgets.js): una riga sopra il surfometro verso
+   /guida/inizia-da-qui/. Tutta la riga è il link (>= 56px), la ✕ è un bottone a parte da 44px.
+   ====================================================================== */
+.vt-benvenuto { position: relative; display: flex; align-items: stretch; margin: 0 0 .7rem; border: 1px solid var(--signal);
+  border-radius: 12px; background: linear-gradient(105deg, rgba(240,244,60,.14), rgba(240,244,60,.04) 75%); }
+.vt-benvenuto .vb-link { display: flex; flex: 1 1 auto; align-items: center; gap: .65rem; min-width: 0; min-height: 56px;
+  padding: .5rem .3rem .5rem .65rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.vt-benvenuto .vb-ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border-radius: 9px; background: var(--signal); color: #090b0d; }
+.vt-benvenuto .vb-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vt-benvenuto .vb-testo { display: flex; flex: 1 1 auto; flex-direction: column; gap: .12rem; min-width: 0; line-height: 1.2; }
+.vt-benvenuto .vb-testo b { font-size: .92rem; font-weight: 850; }
+.vt-benvenuto .vb-testo small { color: var(--label); font-size: .76rem; font-weight: 600; }
+.vt-benvenuto .vb-freccia { flex: none; color: var(--signal); font-size: 1.15rem; font-weight: 800; }
+.vt-benvenuto .vb-link:hover .vb-testo b { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.vt-benvenuto .vb-link:focus-visible, html .vt-benvenuto .vb-x:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+html .vt-benvenuto .vb-x { flex: none; align-self: center; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0 .2rem 0 0; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; box-shadow: none; transform: none;
+  color: var(--label); font-size: 1rem; line-height: 1; cursor: pointer; }
+html .vt-benvenuto .vb-x:hover { background: rgba(255,255,255,.08); color: var(--ink); }
+:root[data-theme="light"] .vt-benvenuto { border-color: var(--sea); background: linear-gradient(105deg, #fdfee9, #fff 75%); }
+:root[data-theme="light"] .vt-benvenuto .vb-ico { background: var(--sea); color: #fff; }
+:root[data-theme="light"] .vt-benvenuto .vb-freccia { color: var(--sea-dark); }
+:root[data-theme="light"] html .vt-benvenuto .vb-x:hover, :root[data-theme="light"] .vt-benvenuto .vb-x:hover { background: rgba(0,0,0,.06); }
+
+/* Stats (9 nov 2026): visitatori, versione Git e aggiornamenti in una tendina del footer */
+.footer-widgets > .footer-stats { border: 1px solid #2a343d; border-radius: 12px; margin: 0 0 .6rem; }
+.footer-widgets > .footer-stats > summary { padding: .8rem .9rem; }
+:root[data-theme="light"] .footer-widgets > .footer-stats { border-color: var(--line); }
+.fs-lista { display: grid; gap: .55rem; margin: .2rem 0 .9rem; padding: 0 .9rem; }
+.footer-widgets > .footer-stats .fs-lista { padding: 0 .9rem; }
+.seo-footer-tendine > .footer-stats .fs-lista { padding: 0; }
+.fs-lista > div { display: grid; grid-template-columns: minmax(7.5rem, 38%) 1fr; gap: .2rem .8rem; align-items: baseline; }
+.fs-lista dt { margin: 0; color: var(--label); font-size: .76rem; font-weight: 650; }
+.fs-lista dd { margin: 0; color: var(--ink); font-size: .84rem; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fs-lista dd small { display: block; margin-top: .15rem; color: var(--label); font-size: .74rem; font-weight: 550; }
+.fs-lista code { font-size: .8rem; }
+.fs-centraline { list-style: none; margin: -.3rem 0 .9rem; padding: 0 .9rem; }
+.seo-footer-tendine > .footer-stats .fs-centraline { padding: 0; }
+.fs-centraline li { display: flex; align-items: baseline; gap: .55rem; padding: .38rem 0; border-top: 1px solid #2a343d; font-size: .8rem; }
+:root[data-theme="light"] .fs-centraline li { border-top-color: var(--line); }
+.fs-nome { flex: 1 1 auto; min-width: 0; color: var(--ink); font-weight: 700; }
+.fs-det { flex: none; color: var(--label); font-size: .74rem; text-align: right; }
+.fs-pallino { width: 9px; height: 9px; border-radius: 50%; flex: none; transform: translateY(1px); }
+.fs-ok { background: #3ecf6e; } .fs-attenzione { background: #f2c230; } .fs-errore { background: #ef5350; }
+.modelli-info { margin: .4rem 0 .6rem; padding-left: 1.1rem; }
+.modelli-info li { margin: .3rem 0; line-height: 1.45; }
+
+/* testo solo per lettori di schermo e motori di ricerca */
+.vt-sr { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+.vt-sr + .vt-benvenuto, .vt-sr + .hero { margin-top: .6rem; }
+/* marchio con logo nella barra in alto (footer-widgets.js) */
+.topbar a.brand.brand-con-logo { display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .55rem; align-items: center !important; align-content: center; text-align: left !important; }
+.topbar a.brand.brand-con-logo .brand-logo { grid-row: 1 / span 2; width: 2.1rem; height: 2.1rem; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.topbar a.brand.brand-con-logo > strong, .topbar a.brand.brand-con-logo > span { grid-column: 2; min-width: 0; }
+.topbar a.brand.brand-con-logo > span { margin-top: 0; }
+@media (max-width: 430px) {
+  .topbar a.brand.brand-con-logo { grid-template-rows: auto; }
+  .topbar a.brand.brand-con-logo > span { display: none; }   /* telefono: logo e nome bastano */
+  .topbar a.brand.brand-con-logo > strong { white-space: nowrap; }
+  .topbar a.brand.brand-con-logo .brand-logo { grid-row: 1; }
+}

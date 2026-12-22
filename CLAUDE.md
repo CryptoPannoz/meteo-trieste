@@ -60,6 +60,15 @@ una pagina nuova che non ha né lo script né il commento.
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
 
+## Telefono (22/12/2026)
+- Le regole per il telefono stanno in fondo a `footer-widgets.css` (blocco «Telefono, giro del 22 dic 2026») e nel blocco
+  `@media (max-width: 639px)` di `quanta-bora/index.html`. Pesi: 400 il testo, 500 le note, 600 titoli e numeri.
+- Prima di pubblicare una modifica grafica si guarda a 320, 360 e 412 px e a 360 px col testo di Android al 130%
+  (`text-size-adjust: 130%`): molti telefoni sono così, e a dimensione normale i tagli non si vedono.
+- `/barcolana2026/` ha una copia ferma del CSS comune (`barcolana2026/footer-widgets.css`): la grafica è approvata dai
+  partner e non segue i cambi del sito. I JavaScript comuni invece li usa ancora.
+- Sul telefono il cambio di tema sta nel menu (`/quanta-bora/`: in fondo alla pagina), per lasciare intero il nome.
+
 ## Instagram e LinkedIn (22/12/2026)
 In evidenza in fondo a tutte le pagine: `SOCIAL` e `segui` in `vt-app.js` (la firma comune, si vede anche dall'app) e la
 sezione `.segui` di `/quanta-bora/`, che non ha la firma comune. Due voci anche nel menu (`footer-widgets.js`) e una riga
