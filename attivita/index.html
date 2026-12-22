@@ -179,7 +179,7 @@
   </div>
 
   <script src="/attivita/qrcode.js"></script>
-  <script src="/attivita/cartoncino.js?v=20261222"></script>
+  <script src="/attivita/cartoncino.js?v=20261222b"></script>
   <script>
   (function () {
     var API = "https://ventotrieste-previsioni.bebroggi.workers.dev/hotel/registra", C = window.VTCartoncino;
@@ -244,6 +244,11 @@
     $("codice").addEventListener("focus", function () { this.select(); });
     $("linkSchermo").addEventListener("click", function () { conta("attivita:schermo"); });
 
+    function registra(d) {
+      var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(t); return r.ok; }, function () { clearTimeout(t); return false; });
+    }
     $("modulo").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var esito = $("esito"), o = opzioni();
@@ -256,17 +261,15 @@
         $(manca).focus(); return;
       }
       $("crea").disabled = true; esito.className = "esito"; esito.textContent = "Preparo il cartoncino…";
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
-      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
-        .catch(function () {})
-        .then(function () {
-          clearTimeout(t);
-          conta("attivita:pdf-" + o.formato + "-" + o.tema + "-" + o.tipo);
-          $("crea").disabled = false;
-          esito.textContent = "Fatto. Nella finestra di stampa scegliete «Salva come PDF» per tenerlo, o stampatelo subito.";
-          stampa();
-        });
+      // il PDF esce comunque; se la registrazione non riesce si riprova una volta e poi lo si dice (prima si perdeva in silenzio)
+      registra(d).then(function (ok) { return ok || registra(d); }).then(function (ok) {
+        conta("attivita:pdf-" + o.formato + "-" + o.tema + "-" + o.tipo);
+        if (!ok) conta("attivita:non-registrato");
+        $("crea").disabled = false;
+        esito.textContent = "Fatto. Nella finestra di stampa scegliete «Salva come PDF» per tenerlo, o stampatelo subito." +
+          (ok ? "" : " I vostri dati però non ci sono arrivati: se volete che vi ricontattiamo, scrivete ad Alberto, l'indirizzo è in fondo alla pagina.");
+        stampa();
+      });
     });
     // ?tipo=hotel (dai vecchi link /hotel/qr/), locale, negozio, ente
     var chiesto = new URLSearchParams(location.search).get("tipo");

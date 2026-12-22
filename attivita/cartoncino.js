@@ -30,6 +30,16 @@
     if (!tipo || tipo === "hotel") s = s.replace(/\b(hotel|albergo|b&b|bnb|residence|the)\b/g, " ");
     return s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || (tipo && tipo !== "hotel" ? tipo : "hotel");
   }
+  // «Per i visitatori del Museo della Bora», non «di Museo»: solo per gli enti (bar e hotel vanno bene con «di»)
+  function perChi(da, o) {
+    var n = String(o.nome).trim(), p = n.split(/\s+/)[0].toLowerCase();
+    if (o.tipo === "ente") {
+      if (/^(museo|teatro|castello|comune|centro|parco|consorzio|circolo|civico|bagno|faro)$/.test(p)) return da.replace(/di $/, "del ") + n;
+      if (/^(biblioteca|galleria|fondazione|casa|chiesa|risiera|grotta|società|pro)$/.test(p)) return da.replace(/di $/, "della ") + n;
+      if (/^(associazione|infopoint|ente|ufficio|università|acquario|orto|istituto|ostello)$/.test(p)) return da.replace(/di $/, "dell'") + n;
+    }
+    return da + n;
+  }
   function indirizzo(o) { var t = TIPI[o.tipo] || TIPI.hotel; return t.q + (o.nome ? "?" + t.p + "=" + sigla(o.nome, o.tipo) : t.p === "a" ? "?a=stampa" : ""); }
   function qr(testo) {
     var q = radice.qrcode(0, "M"); q.addData(testo); q.make();
@@ -100,7 +110,7 @@
       '<div class="f-ets"><div class="f-et" style="left:0%"><b>Borin</b></div><div class="f-et" style="left:23.53%"><b>Bora</b><span>40 km/h</span></div><div class="f-et" style="left:41.18%"><b>Forte</b><span>70</span></div><div class="f-et" style="left:58.82%"><b>Fortissima</b><span>100</span></div><div class="f-et" style="left:76.47%"><b>Storica</b><span>130</span></div></div></div>' +
       '<div class="f-qr"><div class="f-riq">' + qr(indirizzo(o)) + '</div><div><p class="f-t1">Inquadra e guarda le raffiche di adesso</p><p class="f-t2">Scan for live gusts · Böen live · Sunki v živo</p>' +
       '<p class="f-url">' + t.corto + '</p><p class="f-nota">Dal molo di Trieste ogni 15 minuti, con le webcam della città. Gratis, senza app.</p>' +
-      (o.nome && o.mostraNome !== false ? '<p class="f-offerto">' + esc(t.da + o.nome) + "</p>" : "") + "</div></div></div>";
+      (o.nome && o.mostraNome !== false ? '<p class="f-offerto">' + esc(perChi(t.da, o)) + "</p>" : "") + "</div></div></div>";
   }
   // la pagina da stampare: solo il foglio, nel suo formato, su una pagina sola
   function documento(o) {
