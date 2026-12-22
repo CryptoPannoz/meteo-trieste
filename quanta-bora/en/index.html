@@ -74,7 +74,7 @@
     - «I prossimi giorni»: modello Météo-France da Open-Meteo, scelto con una prova sui dati del molo dal 15/9 al
       21/12/2026 (bora = raffica ≥ 40 km/h da 20° a 100°: il giorno prima 39 giorni presi su 43, 6 a vuoto; ICON 37,
       GFS 16). Se si cambia modello va rifatta la prova e cambiata la nota giorniNota;
-    - le sezioni «Cosa fare», «Dove vederla» e «Parole» le scrive lingue.mjs da quanta-bora/sezioni.mjs.
+    - le sezioni «Cosa fare», «Gli angoli della bora» e «Parole» le scrive lingue.mjs da quanta-bora/sezioni.mjs.
   -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/en/","url":"https://ventotrieste.info/quanta-bora/en/","name":"How much Bora is blowing in Trieste now?","description":"How much Bora is blowing in Trieste right now: gusts in km/h from the pier every 15 minutes, today's chart, the great Bora league table, live webcams and what to do in a strong Bora.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (wind)","sameAs":"https://en.wikipedia.org/wiki/Bora_(wind)"},"spatialCoverage":{"@type":"Place","name":"Trieste","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Bora now","item":"https://ventotrieste.info/quanta-bora/en/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Bora?","acceptedAnswer":{"@type":"Answer","text":"It's the cold wind that rushes down from the Karst plateau to the sea, from the north-east. In Trieste it comes in gusts, the refoli. It's called a light Bora (bora chiara) with sunshine and a dark Bora (bora scura) with clouds and rain. A gentle one, in Triestine dialect, is the borin."}},{"@type":"Question","name":"How strong can the Bora blow in Trieste?","acceptedAnswer":{"@type":"Answer","text":"The record in the official series at the Trieste pier is 168 km/h, on 11 February 2012. Other great Boras: 163 km/h on 2 March 2011, 157 km/h in February 2015, 152 km/h on 10 March 2010."}},{"@type":"Question","name":"When does the Bora blow?","acceptedAnswer":{"@type":"Answer","text":"It can blow in any month, but it is more frequent and stronger from autumn to spring, peaking in winter."}},{"@type":"Question","name":"How long does the Bora last?","acceptedAnswer":{"@type":"Answer","text":"Usually from half a day to two days. Strong episodes can last several days, with short breaks."}},{"@type":"Question","name":"How do you know how much Bora there is?","acceptedAnswer":{"@type":"Answer","text":"Every 15 minutes we read the Trieste weather station on the pier. If the wind comes from the north-east, between 20° and 100°, it's Bora; if it comes from elsewhere we tell you which wind it is. The verdict is based on gusts: below 40 km/h it's a borin, from 40 Bora, from 70 strong, from 100 very strong, from 130 historic."}},{"@type":"Question","name":"What to do in a strong Bora?","acceptedAnswer":{"@type":"Answer","text":"Hold on to the handrails, open car doors slowly, leave your umbrella at the hotel and keep away from the water's edge, trees and scaffolding."}}]}]}
@@ -87,6 +87,7 @@
       --bg: #07090c; --surface: #10151a; --surface-2: #171e25; --line: #26313a;
       --ink: #f4f7f8; --label: #a3aeb6; --accent: #f0f43c; --accent-ink: #090b0d; --link: #f0f43c; --focus: #f0f43c;
       --grigio-barra: #3a4650; --mare: #0e2430; --terra: #2a343b;
+      --carta-citta: url("/quanta-bora/img/luoghi/carta-citta-scura.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni-scura.webp");
       color-scheme: dark;
     }
     @media (prefers-color-scheme: light) {
@@ -94,12 +95,14 @@
         --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
         --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
         --grigio-barra: #b7c3c9; --mare: #cfe2ea; --terra: #f6f4ee; color-scheme: light;
+        --carta-citta: url("/quanta-bora/img/luoghi/carta-citta.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni.webp");
       }
     }
     :root[data-theme="light"] {
       --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
       --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
       --grigio-barra: #b7c3c9; --mare: #cfe2ea; --terra: #f6f4ee; color-scheme: light;
+        --carta-citta: url("/quanta-bora/img/luoghi/carta-citta.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni.webp");
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -260,27 +263,56 @@
     .liv dt { color: var(--label); font-weight: 600; }
     .liv dd { margin: 0; font-weight: 800; text-align: right; }
 
-    /* dove vederla: carta con cinque luoghi numerati (sezioni.mjs) */
-    .luoghi { display: grid; gap: 16px 28px; }
-    @media (min-width: 640px) { .luoghi { grid-template-columns: 320px 1fr; align-items: start; } }
-    .cartina { display: block; width: 100%; height: auto; max-width: 420px; border-radius: 8px; }
-    .cartina .mare, .rosa .mare { fill: var(--mare); }
-    .cartina .terra, .rosa .terra { fill: var(--terra); stroke: var(--grigio-barra); stroke-width: .7; stroke-linejoin: round; }
-    .cartina text { font: 700 12px Manrope, sans-serif; fill: var(--label); text-anchor: middle; }
-    .cartina a { cursor: pointer; }
-    .cartina .tocco { fill: transparent; }
-    .cartina .punto { fill: var(--ink); }
-    .cartina a text { fill: var(--bg); font-weight: 800; dominant-baseline: central; }
-    .cartina a:hover .punto, .cartina a:focus-visible .punto { stroke: var(--focus); stroke-width: 4; }
-    .cartina a:focus-visible { outline: none; }
-    ol.posti { list-style: none; margin: 0; padding: 0; }
-    ol.posti li { display: grid; grid-template-columns: 26px 1fr; gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
-    ol.posti li:first-child { border-top: 0; padding-top: 0; }
-    ol.posti li:target .n { background: var(--accent); color: var(--accent-ink); }
-    ol.posti .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: .8rem; font-weight: 800; display: grid; place-items: center; }
-    ol.posti b { font-size: 1.02rem; }
-    ol.posti p { margin: 2px 0 2px; color: var(--label); font-size: .94rem; line-height: 1.45; }
-    ol.posti a { display: inline-block; padding: 3px 0; margin-right: 12px; font-size: .9rem; }
+    /* gli angoli della bora: due carte col rilievo, l'elenco accanto e la scheda con la foto (sezioni.mjs).
+       Senza JavaScript le schede si leggono tutte sotto le carte; con .vivo si aprono nella finestra. */
+    .cartina { position: relative; aspect-ratio: 1; border-radius: 8px; background: var(--mare) center / 100% 100% no-repeat; overflow: hidden; }
+    .vicino .c-citta { background-image: var(--carta-citta); }
+    .vicino .c-dintorni { background-image: var(--carta-dintorni); }
+    .cartina .scritta, .cartina .da-dove { position: absolute; font-size: .8rem; font-weight: 700; color: var(--ink); text-shadow: 0 0 3px var(--terra), 0 0 3px var(--terra), 0 0 6px var(--terra); pointer-events: none; }
+    .cartina .scritta { transform: translate(-50%, -50%); }
+    .cartina .da-dove { right: 10px; top: 8px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+    .da-dove svg { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .punto, .posti .n, .luogo .n { border-radius: 50%; background: var(--ink); color: var(--bg); font: 800 .82rem/1 Manrope, sans-serif; display: grid; place-items: center; }
+    .punto { appearance: none; position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 2px solid var(--bg); cursor: pointer; }
+    .punto.riparo, .n.riparo { background: var(--bg); color: var(--ink); border: 2px solid var(--ink); }
+    .punto:hover, .punto.acceso { background: var(--accent); color: var(--accent-ink); z-index: 2; box-shadow: 0 0 0 3px var(--accent); }
+    .punto:focus-visible { border-radius: 50%; z-index: 3; }
+    .zone { display: flex; gap: 0; margin: 10px 0 12px; border-bottom: 1px solid var(--line); }
+    .zone[hidden] { display: none; }
+    .zone button { appearance: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: transparent; color: var(--label); font-size: .95rem; font-weight: 700; padding: 10px 14px 9px; min-height: 44px; cursor: pointer; }
+    .zone button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .zona + .zona { margin-top: 28px; }
+    .z-nome { font-size: 1.05rem; margin: 0 0 10px; }
+    ol.posti { list-style: none; margin: 14px 0 0; padding: 0; }
+    ol.posti .n, .luogo .n { width: 26px; height: 26px; flex: none; }
+    .apri { appearance: none; border: 0; background: transparent; color: inherit; font-size: .98rem; text-align: left; padding: 8px 0; min-height: 44px; width: 100%; display: flex; align-items: center; gap: 10px; line-height: 1.25; }
+    .dett img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .dett { padding-bottom: 20px; }
+    .luoghi p.vai a { display: inline-block; padding: 6px 0; margin-right: 16px; }
+    .luoghi .credito { font-size: .78rem; color: var(--label); line-height: 1.45; }
+    .vivo .z-nome, .vivo .posti .dett { display: none; }
+    .vivo .zona + .zona { margin-top: 0; }
+    .vivo .apri { cursor: pointer; }
+    .vivo .apri:hover b, .vivo li.acceso b { text-decoration: underline; text-underline-offset: 3px; }
+    .vivo ol.posti { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .vivo ol.posti li { border-bottom: 1px solid var(--line); }
+    @media (min-width: 640px) {
+      .vivo .zona:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+      .vivo ol.posti { grid-template-columns: 1fr; margin-top: 0; }
+    }
+    dialog.luogo { border: 0; padding: 0; color: var(--ink); background: var(--bg); width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; border-radius: 12px 12px 0 0; overflow: auto; overscroll-behavior: contain; }
+    dialog.luogo::backdrop { background: rgba(5, 10, 14, .72); }
+    html:has(dialog.luogo[open]) { overflow: hidden; }
+    .l-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-2); }
+    .l-testo { padding: 16px 16px calc(14px + env(safe-area-inset-bottom)); }
+    .l-testo h3 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; line-height: 1.2; margin: 0 0 8px; outline: none; }
+    .l-testo p { margin: 0 0 8px; }
+    .chiudi { appearance: none; position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+    .chiudi svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .l-giro { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 6px; }
+    .l-giro button { appearance: none; border: 0; background: transparent; color: var(--link); font-size: .98rem; font-weight: 700; min-height: 44px; padding: 0 4px; cursor: pointer; }
+    .l-conto { color: var(--label); font-size: .86rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    @media (min-width: 640px) { dialog.luogo { width: 580px; margin: auto; border-radius: 12px; } .l-testo { padding: 18px 22px 14px; } }
 
     /* le parole */
     dl.parole { margin: 0; display: grid; gap: 0 28px; }
@@ -522,7 +554,7 @@
         <a href="#giorni" data-i18n="sGiorni">Next few days</a>
         <a href="#webcam" data-i18n="sCam">Webcams</a>
         <a href="#fare" data-i18n="sFare">What to do</a>
-        <a href="#dove" data-i18n="sDove">Where to see it</a>
+        <a href="#dove" data-i18n="sDove">Where it blows</a>
         <a href="#podio-bore" data-i18n="sPodio">Podium</a>
         <a href="#capire" data-i18n="sCapire">Understanding the Bora</a>
       </nav>
@@ -630,19 +662,43 @@
           <!-- /livelli -->
       </section>
 
-      <!-- DOVE VEDERLA (testi e carta in quanta-bora/sezioni.mjs) -->
+      <!-- GLI ANGOLI DELLA BORA (testi, foto e punti in quanta-bora/sezioni.mjs; carte da genera-carte.py) -->
       <section class="sez" id="dove" aria-labelledby="t-dove">
-        <div class="sez-testa"><h2 id="t-dove" data-i18n="doveTitolo">Where to see the Bora</h2></div>
-        <div class="luoghi">
+        <div class="sez-testa"><h2 id="t-dove" data-i18n="doveTitolo">Where the Bora blows hardest</h2></div>
+        <div class="luoghi" id="luoghi">
           <!-- luoghi -->
-          <svg class="cartina" viewBox="0 0 320 326" role="group" aria-label="Map of Trieste with five places to see the Bora"><rect class="mare" width="320" height="326"/><path class="terra" d="M320 326L320 0L0 0L0 11.2L33.1 18.1L73.8 41.8L88.9 56.3L85.9 57.5L89.5 56.9L118.7 87.2L140.5 118.2L132.6 111.5L135.6 116.4L139.9 121.2L140.5 118.8L145.3 121.2L147.2 133.3L144.7 132.1L145.9 135.2L140.5 143L147.2 154L155 155.8L167.8 203.7L166 196.4L172 194L175.7 203.7L169.6 206.7L178.1 226.7L186 223.7L191.4 235.2L182.9 238.9L184.2 242.5L193.3 238.9L198.1 251.6L192 252.2L192 255.9L199.3 255.3L202.4 260.1L196.3 268L187.8 260.7L195.7 268.6L186.6 276.5L179.3 268.6L176.3 271.6L183.6 279.5L179.9 283.8L175.1 278.9L177.5 283.8L173.9 286.8L167.2 280.7L173.2 287.4L164.8 289.2L169 294.7L163.5 290.4L167.8 295.9L165.4 297.1L153.8 291.7L153.8 285.6L156.3 280.1L159.3 281.9L167.2 276.5L159.3 278.9L153.8 275.3L141.7 275.3L137.5 283.2L141.7 275.3L152.6 278.9L144.7 280.1L149.6 281.3L147.2 287.4L127.8 303.2L127.1 319.6L111.4 322L112 326Z"/><text class="lm" x="58" y="190">Gulf</text><text class="lt" x="262" y="112">Karst</text><a href="#luogo-molo" aria-label="1. Molo Audace and the seafront"><circle class="tocco" cx="190.6" cy="263.8" r="20"/><circle class="punto" cx="190.6" cy="263.8" r="11"/><text x="190.6" y="263.8">1</text></a><a href="#luogo-giusto" aria-label="2. San Giusto hill"><circle class="tocco" cx="219.4" cy="291.1" r="20"/><circle class="punto" cx="219.4" cy="291.1" r="11"/><text x="219.4" y="291.1">2</text></a><a href="#luogo-barcola" aria-label="3. Barcola"><circle class="tocco" cx="124.1" cy="94.5" r="20"/><circle class="punto" cx="124.1" cy="94.5" r="11"/><text x="124.1" y="94.5">3</text></a><a href="#luogo-napoleonica" aria-label="4. Strada Napoleonica"><circle class="tocco" cx="102.8" cy="31.3" r="20"/><circle class="punto" cx="102.8" cy="31.3" r="11"/><text x="102.8" y="31.3">4</text></a><a href="#luogo-museo" aria-label="5. Bora Museum"><circle class="tocco" cx="269.9" cy="86.9" r="20"/><circle class="punto" cx="269.9" cy="86.9" r="11"/><text x="269.9" y="86.9">5</text></a></svg>
-          <ol class="posti">
-            <li id="luogo-molo"><span class="n" aria-hidden="true">1</span><div><b>Molo Audace and the seafront</b><p>The pier runs almost 250 metres into the sea in front of Piazza Unità: this is where you feel it most. In a strong Bora, watch it from the shore. <a href="https://www.google.com/maps/search/?api=1&amp;query=Molo%20Audace%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-molo" aria-label="Open the map: Molo Audace and the seafront">Open the map</a></p></div></li>
-            <li id="luogo-giusto"><span class="n" aria-hidden="true">2</span><div><b>San Giusto hill</b><p>From the top of the old town you see the rooftops and the gulf together. <a href="https://www.google.com/maps/search/?api=1&amp;query=Castello%20di%20San%20Giusto%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-giusto" aria-label="Open the map: San Giusto hill">Open the map</a></p></div></li>
-            <li id="luogo-barcola"><span class="n" aria-hidden="true">3</span><div><b>Barcola</b><p>The promenade towards Miramare. With the Bora the sea is streaked with white: stay on the pavement, not at the water's edge. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pineta%20di%20Barcola%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-barcola" aria-label="Open the map: Barcola">Open the map</a></p></div></li>
-            <li id="luogo-napoleonica"><span class="n" aria-hidden="true">4</span><div><b>Strada Napoleonica</b><p>The path along the edge of the Karst, between Opicina and Prosecco: the widest view. There is no shelter up there, so go in a light Bora. <a href="https://www.google.com/maps/search/?api=1&amp;query=Strada%20Napoleonica%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-napoleonica" aria-label="Open the map: Strada Napoleonica">Open the map</a></p></div></li>
-            <li id="luogo-museo"><span class="n" aria-hidden="true">5</span><div><b>Bora Museum</b><p>The Borarium in Opicina: interactive displays, games and memories of people who live with the Bora. By appointment only. <a href="https://www.google.com/maps/search/?api=1&amp;query=Museo%20della%20Bora%2C%20Via%20Nazionale%2049%2C%20Opicina%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-museo" aria-label="Open the map: Bora Museum">Open the map</a> <a href="https://museobora.org/visite/" target="_blank" rel="noopener" data-conta="quanta-bora:museo-visite">Book a visit</a></p></div></li>
-          </ol>
+          <p class="sez-sub invito" hidden>Tap a number or a name: the photo opens, with what happens there when it blows.</p>
+          <div class="zone" role="group" aria-label="Which map" hidden><button type="button" data-zona="citta" aria-pressed="true">In the city</button><button type="button" data-zona="dintorni" aria-pressed="false">Outside the centre</button></div>
+          <div class="zona" data-zona="citta">
+            <h3 class="z-nome">In the city</h3>
+            <div class="cartina c-citta" role="group" aria-label="Map of central Trieste with ten places"><span class="scritta" style="left:9%;top:11%">Gulf</span><span class="da-dove"><b>Bora</b><svg viewBox="0 0 46 24" width="46" height="24" aria-hidden="true"><path d="M44 3L5 19M5 19l11 1.6M5 19l7.4-8.4"/></svg></span><button type="button" class="punto" data-luogo="molo" style="left:20.0%;top:23.0%" aria-haspopup="dialog" aria-label="1. Molo Audace">1</button><button type="button" class="punto" data-luogo="giusto" style="left:43.1%;top:52.5%" aria-haspopup="dialog" aria-label="2. San Giusto hill">2</button><button type="button" class="punto" data-luogo="unita" style="left:25.0%;top:32.3%" aria-haspopup="dialog" aria-label="3. Piazza Unità">3</button><button type="button" class="punto" data-luogo="canale" style="left:37.7%;top:20.2%" aria-haspopup="dialog" aria-label="4. Canal Grande and Ponterosso">4</button><button type="button" class="punto" data-luogo="veneto" style="left:47.3%;top:10.4%" aria-haspopup="dialog" aria-label="5. Piazza Vittorio Veneto">5</button><button type="button" class="punto" data-luogo="oberdan" style="left:56.9%;top:10.9%" aria-haspopup="dialog" aria-label="6. Piazza Oberdan">6</button><button type="button" class="punto" data-luogo="saba" style="left:60.0%;top:37.2%" aria-haspopup="dialog" aria-label="7. Corso Saba and Via Pellico">7</button><button type="button" class="punto" data-luogo="pestalozzi" style="left:88.9%;top:89.7%" aria-haspopup="dialog" aria-label="8. Largo Pestalozzi">8</button><button type="button" class="punto" data-luogo="viabora" style="left:31.5%;top:46.5%" aria-haspopup="dialog" aria-label="9. Via della Bora">9</button><button type="button" class="punto riparo" data-luogo="fodre" style="left:22.7%;top:41.6%" aria-haspopup="dialog" aria-label="10. The Fòdre, for shelter">10</button></div>
+            <ol class="posti" start="1">
+              <li id="luogo-molo" data-luogo="molo"><button type="button" class="apri" data-luogo="molo" aria-haspopup="dialog"><span class="n">1</span> <b>Molo Audace</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/molo.webp" width="1200" height="800" alt="2 March 2011, the day of the 163 km/h gust." loading="lazy" decoding="async" /><p>The pier runs almost 250 metres into the sea with no shelter at all. Reaching the wind-rose bollard at the far end is the classic challenge. In a strong Bora stay on shore: the waves wash right over it.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Molo%20Audace%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-molo">Open in Google Maps</a></p><p class="credito">2 March 2011, the day of the 163 km/h gust. Photo: <a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Angusprain</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped.</p></div></li>
+              <li id="luogo-giusto" data-luogo="giusto"><button type="button" class="apri" data-luogo="giusto" aria-haspopup="dialog"><span class="n">2</span> <b>San Giusto hill</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/giusto.webp" width="1200" height="800" alt="San Giusto hill" loading="lazy" decoding="async" /><p>The square in front of the cathedral, at the top of the hill, is one of the favourite subjects of old Bora postcards. From the castle you see the rooftops and the gulf together.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Castello%20di%20San%20Giusto%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-giusto">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_Trieste_2026-01-23_02.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+              <li id="luogo-unita" data-luogo="unita"><button type="button" class="apri" data-luogo="unita" aria-haspopup="dialog"><span class="n">3</span> <b>Piazza Unità</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/unita.webp" width="1200" height="800" alt="Piazza Unità" loading="lazy" decoding="async" /><p>The corner of the regional government palace splits the Bora in two, and the wind runs round the square anticlockwise. From that corner you see the sea rise in crests and whirls of spray.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20Unit%C3%A0%20d'Italia%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-unita">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Piazza_Unit%C3%A0_d'Italia_Trieste_2026-01-23_02.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+              <li id="luogo-canale" data-luogo="canale"><button type="button" class="apri" data-luogo="canale" aria-haspopup="dialog"><span class="n">4</span> <b>Canal Grande and Ponterosso</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/canale.webp" width="1200" height="800" alt="Canal Grande and Ponterosso" loading="lazy" decoding="async" /><p>The Bora hits the canal side-on: hold on to your hat on the Passaggio Joyce footbridge. It blows hard in Piazza Ponterosso next to it, too.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Passaggio%20Joyce%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-canale">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Canal_Grande_di_Trieste_2023-06-29.jpg" target="_blank" rel="noopener">Lrexie</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.</p></div></li>
+              <li id="luogo-veneto" data-luogo="veneto"><button type="button" class="apri" data-luogo="veneto" aria-haspopup="dialog"><span class="n">5</span> <b>Piazza Vittorio Veneto</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/veneto.webp" width="1200" height="800" alt="Piazza Vittorio Veneto" loading="lazy" decoding="async" /><p>In front of the main post office. This was one of the first places where ropes were put up to help people stay on their feet. The worst corner is the one with Via Milano.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20Vittorio%20Veneto%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-veneto">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Palazzo_delle_Ferrovie_dello_Stato_(IMG_20211010_103249).jpg" target="_blank" rel="noopener">Simon Legner</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.</p></div></li>
+              <li id="luogo-oberdan" data-luogo="oberdan"><button type="button" class="apri" data-luogo="oberdan" aria-haspopup="dialog"><span class="n">6</span> <b>Piazza Oberdan</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/oberdan.webp" width="1200" height="800" alt="Piazza Oberdan" loading="lazy" decoding="async" /><p>The Opicina tram starts here. The Bora makes the most of wide squares: here it usually comes down from the courthouse side, but not always.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20Oberdan%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-oberdan">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Arrived_in_Trieste_(54551834006).jpg" target="_blank" rel="noopener">Dennis Sylvester Hurd</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+              <li id="luogo-saba" data-luogo="saba"><button type="button" class="apri" data-luogo="saba" aria-haspopup="dialog"><span class="n">7</span> <b>Corso Saba and Via Pellico</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/saba.webp" width="1200" height="800" alt="Via Pellico from the Scala dei Giganti steps: the corner is at the far end." loading="lazy" decoding="async" /><p>On this corner the Bora comes from two sides: along the Corso and down from San Giusto hill. It is one of the crossings in the old photos, with people clinging to the ropes.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Corso%20Umberto%20Saba%20angolo%20Via%20Silvio%20Pellico%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-saba">Open in Google Maps</a></p><p class="credito">Via Pellico from the Scala dei Giganti steps: the corner is at the far end. Photo: <a href="https://commons.wikimedia.org/wiki/File:Trieste%2C_veduta_su_via_pellico_dalla_scala_dei_giganti%2C_02.jpg" target="_blank" rel="noopener">Sailko</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped.</p></div></li>
+              <li id="luogo-pestalozzi" data-luogo="pestalozzi"><button type="button" class="apri" data-luogo="pestalozzi" aria-haspopup="dialog"><span class="n">8</span> <b>Largo Pestalozzi</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/pestalozzi.webp" width="1200" height="800" alt="Largo Pestalozzi" loading="lazy" decoding="async" /><p>In the San Giacomo district, on the corner with Via del Molino a Vento. One of the toughest spots in the city: there is a protective barrier on the corner. The windmill that gave the street its name did not last, the Bora was too strong.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Largo%20del%20Pestalozzi%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-pestalozzi">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Street_in_Trieste_20.jpg" target="_blank" rel="noopener">SIG SG 510</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+              <li id="luogo-viabora" data-luogo="viabora"><button type="button" class="apri" data-luogo="viabora" aria-haspopup="dialog"><span class="n">9</span> <b>Via della Bora</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/viabora.webp" width="1200" height="800" alt="The handrail in Via della Bora, in 2008." loading="lazy" decoding="async" /><p>A narrow street in the old town, named after the wind. In 1884 Antonio Tribel wrote that the Bora stops people here more than in any other street.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20della%20Bora%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-viabora">Open in Google Maps</a></p><p class="credito">The handrail in Via della Bora, in 2008. Photo: <a href="https://commons.wikimedia.org/wiki/File:Trieste_049.jpg" target="_blank" rel="noopener">Tiesse</a>, public domain, cropped.</p></div></li>
+              <li id="luogo-fodre" data-luogo="fodre"><button type="button" class="apri" data-luogo="fodre" aria-haspopup="dialog"><span class="n riparo">10</span> <b>The Fòdre, for shelter</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/fodre.webp" width="1200" height="800" alt="Via dei Cavazzeni, close by." loading="lazy" decoding="async" /><p>The narrow lanes between Via San Sebastiano and Via della Pescheria, behind Piazza Unità. In dialect a “fòdra” is the lining of a coat: the gusts do not reach you here.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20San%20Sebastiano%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-fodre">Open in Google Maps</a></p><p class="credito">Via dei Cavazzeni, close by. Photo: <a href="https://commons.wikimedia.org/wiki/File:Trieste_(38644444946).jpg" target="_blank" rel="noopener">Fred Romero</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</p></div></li>
+            </ol>
+          </div>
+          <div class="zona" data-zona="dintorni">
+            <h3 class="z-nome">Outside the centre</h3>
+            <div class="cartina c-dintorni" role="group" aria-label="Map of Trieste, the Karst and the coast with six places"><span class="scritta" style="left:14%;top:52%">Gulf</span><span class="scritta" style="left:66%;top:27%">Karst</span><span class="scritta" style="left:43%;top:56%">Trieste</span><span class="scritta" style="left:25%;top:95%">Muggia</span><span class="da-dove"><b>Bora</b><svg viewBox="0 0 46 24" width="46" height="24" aria-hidden="true"><path d="M44 3L5 19M5 19l11 1.6M5 19l7.4-8.4"/></svg></span><button type="button" class="punto" data-luogo="ferdinandeo" style="left:55.6%;top:62.8%" aria-haspopup="dialog" aria-label="11. The Ferdinandeo">11</button><button type="button" class="punto" data-luogo="barcola" style="left:22.6%;top:33.3%" aria-haspopup="dialog" aria-label="12. Barcola">12</button><button type="button" class="punto" data-luogo="faro" style="left:27.4%;top:39.9%" aria-haspopup="dialog" aria-label="13. Faro della Vittoria">13</button><button type="button" class="punto" data-luogo="napoleonica" style="left:20.3%;top:24.5%" aria-haspopup="dialog" aria-label="14. Strada Napoleonica">14</button><button type="button" class="punto" data-luogo="museo" style="left:43.9%;top:31.2%" aria-haspopup="dialog" aria-label="15. Bora Museum">15</button><button type="button" class="punto" data-luogo="sella" style="left:86.3%;top:84.2%" aria-haspopup="dialog" aria-label="16. Sella della Bora">16</button></div>
+            <ol class="posti" start="11">
+              <li id="luogo-ferdinandeo" data-luogo="ferdinandeo"><button type="button" class="apri" data-luogo="ferdinandeo" aria-haspopup="dialog"><span class="n">11</span> <b>The Ferdinandeo</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/ferdinandeo.webp" width="1200" height="800" alt="The Ferdinandeo" loading="lazy" decoding="async" /><p>The first drop from the Karst to the city: the junction of Via Marchesetti and Via San Pasquale lies right in line with the wind as it comes down, and there is no shelter. Further north, at the Boschetto roundabout, the Bora is funnelled down Viale Sanzio.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Largo%20Caduti%20di%20Nassiriya%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-ferdinandeo">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ferdinandeo.jpg" target="_blank" rel="noopener">Tiesse</a>, public domain, cropped.</p></div></li>
+              <li id="luogo-barcola" data-luogo="barcola"><button type="button" class="apri" data-luogo="barcola" aria-haspopup="dialog"><span class="n">12</span> <b>Barcola</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/barcola.webp" width="1200" height="800" alt="The “Mula di Trieste” statue on the rocks at Barcola." loading="lazy" decoding="async" /><p>The promenade towards Miramare. Close to shore the sea barely moves, further out it turns white. At the Topolini terraces, with your back to the wall, you can sit sheltered in the sun: the wind is waiting at the top of the steps.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pineta%20di%20Barcola%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-barcola">Open in Google Maps</a></p><p class="credito">The “Mula di Trieste” statue on the rocks at Barcola. Photo: <a href="https://commons.wikimedia.org/wiki/File:IT-TS-Trieste104.jpg" target="_blank" rel="noopener">Szeder László</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.</p></div></li>
+              <li id="luogo-faro" data-luogo="faro"><button type="button" class="apri" data-luogo="faro" aria-haspopup="dialog"><span class="n">13</span> <b>Faro della Vittoria</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/faro.webp" width="1200" height="800" alt="Faro della Vittoria" loading="lazy" decoding="async" /><p>The Victory Lighthouse on Strada del Friuli, high above the sea. Like San Giusto, it is one of the places to watch the Bora from above, with the gulf below you.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Faro%20della%20Vittoria%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-faro">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Trieste_(I)_-_Faro_della_Vittoria.JPG" target="_blank" rel="noopener">Guido Radig</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped.</p></div></li>
+              <li id="luogo-napoleonica" data-luogo="napoleonica"><button type="button" class="apri" data-luogo="napoleonica" aria-haspopup="dialog"><span class="n">14</span> <b>Strada Napoleonica</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/napoleonica.webp" width="1200" height="800" alt="Strada Napoleonica" loading="lazy" decoding="async" /><p>The path along the edge of the Karst, between Opicina and Prosecco: the widest view. There is no shelter up there, so go in a light Bora.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Strada%20Napoleonica%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-napoleonica">Open in Google Maps</a></p><p class="credito">Photo: <a href="https://commons.wikimedia.org/wiki/File:Strada_Vicentina_-_Trieste_06.jpg" target="_blank" rel="noopener">Renek78</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.</p></div></li>
+              <li id="luogo-museo" data-luogo="museo"><button type="button" class="apri" data-luogo="museo" aria-haspopup="dialog"><span class="n">15</span> <b>Bora Museum</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/museo.webp" width="1200" height="800" alt="The tram at the Opicina terminus, a short walk from the museum." loading="lazy" decoding="async" /><p>The Borarium in Opicina: interactive displays, games and memories of people who live with the Bora. By appointment only.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Museo%20della%20Bora%2C%20Via%20Nazionale%2049%2C%20Opicina%2C%20Trieste" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-museo">Open in Google Maps</a> <a href="https://museobora.org/visite/" target="_blank" rel="noopener" data-conta="quanta-bora:museo-visite">Book a visit</a></p><p class="credito">The tram at the Opicina terminus, a short walk from the museum. Photo: <a href="https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Triest-Opicina_2025-08-24_Wagen_401_in_Endstation_Opicina.jpg" target="_blank" rel="noopener">Josef Moser</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+              <li id="luogo-sella" data-luogo="sella"><button type="button" class="apri" data-luogo="sella" aria-haspopup="dialog"><span class="n">16</span> <b>Sella della Bora</b></button><div class="dett"><img src="/quanta-bora/img/luoghi/sella.webp" width="1200" height="800" alt="The Val Rosandra valley." loading="lazy" decoding="async" /><p>A saddle in the Val Rosandra valley, below Monte Carso. According to the Bora Museum this is where the Bora blows fastest in the whole province. You walk up from the Premuda hut: go on a calm day, in a strong Bora you cannot stand up. Its position on the map is approximate, and the link leads to the hut.</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rifugio%20Mario%20Premuda%2C%20Bagnoli%20della%20Rosandra" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-sella">Open in Google Maps</a></p><p class="credito">The Val Rosandra valley. Photo: <a href="https://commons.wikimedia.org/wiki/File:Glinscica_(Val_Rosandra)_valley_11.jpg" target="_blank" rel="noopener">Ajznponar</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</p></div></li>
+            </ol>
+          </div>
+          <p class="piccolo">Places from the guide by the <a href="https://museobora.org/i-luoghi-della-bora-2/" target="_blank" rel="noopener">Bora Museum</a> and the stories of <a href="https://residenzale6a.it/maurizio-stagni-racconta-la-bora/" target="_blank" rel="noopener">Maurizio Stagni</a>. Relief: Copernicus EU-DEM, USGS, NOAA. Streets and coast © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+          <dialog class="luogo" id="luogo" aria-labelledby="luogoNome"><button type="button" class="chiudi" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="l-foto"></div><div class="l-testo"><h3 id="luogoNome" tabindex="-1"></h3><div class="l-corpo"></div><div class="l-giro"><button type="button" data-passo="-1">Previous</button><span class="l-conto"></span><button type="button" data-passo="1">Next</button></div></div></dialog>
           <!-- /luoghi -->
         </div>
       </section>
@@ -779,12 +835,12 @@
 
     var T = {
       it: {
-        saltiLabel: "In questa pagina", sGiorni: "Prossimi giorni", sCam: "Webcam", sFare: "Cosa fare", sDove: "Dove vederla", sPodio: "Podio", sCapire: "Capire la bora",
+        saltiLabel: "In questa pagina", sGiorni: "Prossimi giorni", sCam: "Webcam", sFare: "Cosa fare", sDove: "Dove soffia", sPodio: "Podio", sCapire: "Capire la bora",
         giorniTitolo: "I prossimi giorni", giorniAttesa: "Carico la previsione…", giorniErrore: "La previsione non è arrivata. Riprova tra poco.", domani: "Domani",
         giorniRaff: "raffiche fino a circa {v}, il massimo verso le {ora}", giorniAltro: "{vento}, raffiche fino a circa {v}", giorniPoco: "vento debole",
         giorniNota: "È una previsione (modello Météo-France, da Open-Meteo), non una misura. Tra il 15 settembre e il 21 dicembre 2026, il giorno prima, ha visto 39 giorni di bora su 43 e l'ha annunciata a vuoto 6 volte. La previsione ufficiale della regione è quella di <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
         fareTitolo: "Cosa fare quando soffia", fareIntro: "La scala va per raffiche, in km/h. Tocca un livello per vedere cosa cambia in città.", fareNo: "Adesso non c'è bora. Tocca un livello, in km/h di raffica, per vedere cosa cambia in città quando arriva.", fareOra: "Adesso siamo qui: <strong>{v}</strong>, raffiche {r}. Tocca gli altri livelli per vedere cosa cambia.",
-        doveTitolo: "Dove vedere la bora", paroleTitolo: "Le parole della bora", cam3: "Il mare di Barcola", cam4: "La città da San Giusto", panoNota: "Una foto ogni 10 minuti: scorrila di lato.", panoApri: "Aprila a 360°",
+        doveTitolo: "Gli angoli della bora", paroleTitolo: "Le parole della bora", cam3: "Il mare di Barcola", cam4: "La città da San Giusto", panoNota: "Una foto ogni 10 minuti: scorrila di lato.", panoApri: "Aprila a 360°",
         fotoMolo: "Il Molo Audace il 2 marzo 2011, il giorno dei 163 km/h.", fotoDi: "Foto di", fotoTagliata: "ritagliata", fonteCarte: "Carte:",
         q6: "Quando c'è la bora?", a6: "Può soffiare in ogni mese, ma è più frequente e più forte da autunno a primavera, con il massimo d'inverno.",
         q7: "Quanto dura la bora?", a7: "Di solito da mezza giornata a due giorni. Le bore forti possono durare diversi giorni, con qualche pausa.",
@@ -860,12 +916,12 @@
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
-        saltiLabel: "On this page", sGiorni: "Next few days", sCam: "Webcams", sFare: "What to do", sDove: "Where to see it", sPodio: "Podium", sCapire: "Understanding the Bora",
+        saltiLabel: "On this page", sGiorni: "Next few days", sCam: "Webcams", sFare: "What to do", sDove: "Where it blows", sPodio: "Podium", sCapire: "Understanding the Bora",
         giorniTitolo: "The next few days", giorniAttesa: "Loading the forecast…", giorniErrore: "The forecast didn't load. Try again shortly.", domani: "Tomorrow",
         giorniRaff: "gusts up to about {v}, strongest around {ora}", giorniAltro: "{vento}, gusts up to about {v}", giorniPoco: "light wind",
         giorniNota: "This is a forecast (Météo-France model, via Open-Meteo), not a measurement. Between 15 September and 21 December 2026 it saw 39 of 43 Bora days coming the day before, and gave 6 false alarms. The official regional forecast is by <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
         fareTitolo: "What to do when it blows", fareIntro: "The scale goes by gusts, in km/h. Tap a level to see what changes in the city.", fareNo: "There is no Bora right now. Tap a level, in km/h of gust, to see what changes in the city when it comes.", fareOra: "We are here now: <strong>{v}</strong>, gusts {r}. Tap the other levels to see what changes.",
-        doveTitolo: "Where to see the Bora", paroleTitolo: "Bora words", cam3: "The sea at Barcola", cam4: "The city from San Giusto", panoNota: "One photo every 10 minutes: scroll it sideways.", panoApri: "Open it in 360°",
+        doveTitolo: "Where the Bora blows hardest", paroleTitolo: "Bora words", cam3: "The sea at Barcola", cam4: "The city from San Giusto", panoNota: "One photo every 10 minutes: scroll it sideways.", panoApri: "Open it in 360°",
         fotoMolo: "The Molo Audace on 2 March 2011, the day of the 163 km/h gust.", fotoDi: "Photo by", fotoTagliata: "cropped", fonteCarte: "Maps:",
         q6: "When does the Bora blow?", a6: "It can blow in any month, but it is more frequent and stronger from autumn to spring, peaking in winter.",
         q7: "How long does the Bora last?", a7: "Usually from half a day to two days. Strong episodes can last several days, with short breaks.",
@@ -941,12 +997,12 @@
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
-        saltiLabel: "Auf dieser Seite", sGiorni: "Nächste Tage", sCam: "Webcams", sFare: "Was tun", sDove: "Wo man sie sieht", sPodio: "Podest", sCapire: "Die Bora verstehen",
+        saltiLabel: "Auf dieser Seite", sGiorni: "Nächste Tage", sCam: "Webcams", sFare: "Was tun", sDove: "Wo sie weht", sPodio: "Podest", sCapire: "Die Bora verstehen",
         giorniTitolo: "Die nächsten Tage", giorniAttesa: "Lade die Vorhersage…", giorniErrore: "Die Vorhersage ist nicht angekommen. Versuch es gleich noch einmal.", domani: "Morgen",
         giorniRaff: "Böen bis etwa {v}, am stärksten gegen {ora}", giorniAltro: "{vento}, Böen bis etwa {v}", giorniPoco: "schwacher Wind",
         giorniNota: "Das ist eine Vorhersage (Modell von Météo-France, über Open-Meteo), keine Messung. Zwischen dem 15. September und dem 21. Dezember 2026 hat sie am Vortag 39 von 43 Bora-Tagen erkannt und sechsmal falschen Alarm gegeben. Die amtliche Vorhersage der Region kommt von <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
         fareTitolo: "Was tun, wenn sie weht", fareIntro: "Die Skala richtet sich nach den Böen, in km/h. Tippe auf eine Stufe, um zu sehen, was sich in der Stadt ändert.", fareNo: "Gerade weht keine Bora. Tippe auf eine Stufe (Böen in km/h), um zu sehen, was sich in der Stadt ändert, wenn sie kommt.", fareOra: "Hier stehen wir gerade: <strong>{v}</strong>, Böen {r}. Tippe auf die anderen Stufen, um zu sehen, was sich ändert.",
-        doveTitolo: "Wo man die Bora sieht", paroleTitolo: "Die Wörter der Bora", cam3: "Das Meer bei Barcola", cam4: "Die Stadt von San Giusto aus", panoNota: "Alle 10 Minuten ein Foto: seitlich scrollen.", panoApri: "In 360° öffnen",
+        doveTitolo: "Wo die Bora am stärksten weht", paroleTitolo: "Die Wörter der Bora", cam3: "Das Meer bei Barcola", cam4: "Die Stadt von San Giusto aus", panoNota: "Alle 10 Minuten ein Foto: seitlich scrollen.", panoApri: "In 360° öffnen",
         fotoMolo: "Der Molo Audace am 2. März 2011, dem Tag mit 163 km/h.", fotoDi: "Foto:", fotoTagliata: "beschnitten", fonteCarte: "Karten:",
         q6: "Wann weht die Bora?", a6: "Sie kann in jedem Monat wehen, häufiger und stärker ist sie aber von Herbst bis Frühling, am meisten im Winter.",
         q7: "Wie lange dauert die Bora?", a7: "Meist einen halben bis zwei Tage. Eine starke Bora kann mehrere Tage anhalten, mit kurzen Pausen.",
@@ -1023,12 +1079,12 @@
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
       sl: {
-        saltiLabel: "Na tej strani", sGiorni: "Naslednji dnevi", sCam: "Kamere", sFare: "Kaj početi", sDove: "Kje jo vidiš", sPodio: "Stopničke", sCapire: "Kaj je burja",
+        saltiLabel: "Na tej strani", sGiorni: "Naslednji dnevi", sCam: "Kamere", sFare: "Kaj početi", sDove: "Kje piha", sPodio: "Stopničke", sCapire: "Kaj je burja",
         giorniTitolo: "Naslednji dnevi", giorniAttesa: "Nalagam napoved…", giorniErrore: "Napoved ni prispela. Poskusi znova čez nekaj trenutkov.", domani: "Jutri",
         giorniRaff: "sunki do približno {v}, najmočnejši okoli {ora}", giorniAltro: "{vento}, sunki do približno {v}", giorniPoco: "šibek veter",
         giorniNota: "To je napoved (model Météo-France, prek Open-Meteo), ne meritev. Med 15. septembrom in 21. decembrom 2026 je dan prej napovedala 39 od 43 dni z burjo in se šestkrat zmotila v prazno. Uradna deželna napoved je na strani <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
         fareTitolo: "Kaj početi, ko piha", fareIntro: "Lestvica gre po sunkih, v km/h. Tapni stopnjo in poglej, kaj se v mestu spremeni.", fareNo: "Zdaj ni burje. Tapni stopnjo (sunki v km/h) in poglej, kaj se v mestu spremeni, ko pride.", fareOra: "Zdaj smo tukaj: <strong>{v}</strong>, sunki {r}. Tapni druge stopnje in poglej, kaj se spremeni.",
-        doveTitolo: "Kje vidiš burjo", paroleTitolo: "Besede o burji", cam3: "Morje v Barkovljah", cam4: "Mesto s Svetega Justa", panoNota: "Fotografija vsakih 10 minut: premikaj jo vstran.", panoApri: "Odpri v 360°",
+        doveTitolo: "Kje burja piha najmočneje", paroleTitolo: "Besede o burji", cam3: "Morje v Barkovljah", cam4: "Mesto s Svetega Justa", panoNota: "Fotografija vsakih 10 minut: premikaj jo vstran.", panoApri: "Odpri v 360°",
         fotoMolo: "Molo Audace 2. marca 2011, na dan sunka 163 km/h.", fotoDi: "Foto:", fotoTagliata: "obrezano", fonteCarte: "Zemljevidi:",
         q6: "Kdaj piha burja?", a6: "Lahko piha v vsakem mesecu, a je pogostejša in močnejša od jeseni do pomladi, najbolj pozimi.",
         q7: "Koliko časa traja burja?", a7: "Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni.",
@@ -1670,6 +1726,48 @@
     document.querySelectorAll("#scalini button").forEach(function (b) {
       b.addEventListener("click", function () { scelto = b.getAttribute("data-livello"); apriLivello(scelto); conta("quanta-bora:livello-" + scelto); });
     });
+    // gli angoli della bora: una carta alla volta, e la foto si apre in una finestra sopra la pagina
+    (function () {
+      var L = $("luoghi"), F = $("luogo"), aperto = null;
+      function tutti(sel) { return [].slice.call(L.querySelectorAll(sel)); }
+      // il rilievo si scarica solo quando la sezione sta per arrivare
+      if ("IntersectionObserver" in window) {
+        var o = new IntersectionObserver(function (v) { if (v.some(function (x) { return x.isIntersecting; })) { L.classList.add("vicino"); o.disconnect(); } }, { rootMargin: "700px 0px" });
+        o.observe(L);
+      } else L.classList.add("vicino");
+      if (!F || !F.showModal) return;   // browser vecchi: restano le schede scritte sotto le carte
+      L.classList.add("vivo");
+      L.querySelector(".zone").hidden = false; L.querySelector(".invito").hidden = false;
+      function zona(z) {
+        tutti(".zona").forEach(function (d) { d.hidden = d.getAttribute("data-zona") !== z; });
+        tutti(".zone button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-zona") === z)); });
+      }
+      function accendi(id) { tutti(".punto, .posti li").forEach(function (x) { x.classList.toggle("acceso", x.getAttribute("data-luogo") === id); }); }
+      function apri(id) {
+        var li = document.getElementById("luogo-" + id), d = li.querySelector(".dett").cloneNode(true), img = d.querySelector("img");
+        img.removeAttribute("loading");
+        F.querySelector(".l-foto").replaceChildren(img);
+        $("luogoNome").replaceChildren(li.querySelector(".n").cloneNode(true), " " + li.querySelector("b").textContent);
+        F.querySelector(".l-corpo").replaceChildren.apply(F.querySelector(".l-corpo"), [].slice.call(d.children));
+        var giro = [].slice.call(li.parentNode.children);
+        F.querySelector(".l-conto").textContent = (giro.indexOf(li) + 1) + " / " + giro.length;
+        aperto = id; accendi(id); conta("quanta-bora:luogo-" + id);
+        if (!F.open) F.showModal();
+        F.scrollTop = 0;
+      }
+      function passo(n) {
+        var li = document.getElementById("luogo-" + aperto), giro = [].slice.call(li.parentNode.children);
+        apri(giro[(giro.indexOf(li) + n + giro.length) % giro.length].getAttribute("data-luogo"));
+      }
+      zona("citta");
+      tutti(".zone button").forEach(function (b) { b.addEventListener("click", function () { zona(b.getAttribute("data-zona")); conta("quanta-bora:carta-" + b.getAttribute("data-zona")); }); });
+      tutti(".punto, .apri").forEach(function (b) { b.addEventListener("click", function () { apri(b.getAttribute("data-luogo")); }); });
+      F.querySelector(".chiudi").addEventListener("click", function () { F.close(); });
+      F.addEventListener("click", function (e) { if (e.target === F) F.close(); });
+      F.addEventListener("close", function () { accendi(null); });
+      F.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") passo(1); else if (e.key === "ArrowLeft") passo(-1); });
+      [].forEach.call(F.querySelectorAll("[data-passo]"), function (b) { b.addEventListener("click", function () { passo(+b.getAttribute("data-passo")); }); });
+    })();
     document.querySelectorAll("#salti a").forEach(function (a) { a.addEventListener("click", function () { conta("quanta-bora:salto-" + a.getAttribute("href").slice(1)); }); });
     // clic sugli articoli (copertine e «Leggi») e sulle date della classifica
     document.addEventListener("click", function (e) {

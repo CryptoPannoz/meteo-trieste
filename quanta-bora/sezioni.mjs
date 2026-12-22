@@ -1,7 +1,7 @@
 /* quanta-bora/sezioni.mjs (22 dic 2026)
 
    Le sezioni scritte della pagina live, nelle quattro lingue: «Cosa succede quando soffia» (la scala
-   livello per livello con le attività), «Dove vederla» (carta con cinque luoghi) e «Parole della bora».
+   livello per livello con le attività), «Gli angoli della bora» (due carte e sedici schede) e «Parole della bora».
    Alberto: «un giro di UX e di rimpolpamento in maniera massiccia … una pagina per turisti, informativa,
    semplice, pulita, leggibile». Le scrive lingue.mjs tra i commenti <!-- livelli -->, <!-- luoghi -->,
    <!-- parole --> e <!-- carta -->: qui si cambiano i testi, poi `node quanta-bora/lingue.mjs`.
@@ -148,60 +148,156 @@ export function livelli(l) {
     '\n          <p class="piccolo">' + T.nota + "</p>\n          <!-- /livelli -->";
 }
 
-/* ---------- dove vederla ---------- */
+/* ---------- gli angoli della bora: due carte col rilievo e sedici schede con la foto ---------- */
+/* 22 dic 2026, Alberto: «cliccando uno si apra il Molo Audace con la foto… vai a fare una ricerca di tutti gli
+   angoli della città dove c'è più vento, quelli veri». Fonti: la guida «I luoghi della bora» (Museo della Bora e
+   Discover Trieste), museobora.org/i-luoghi-della-bora-2, TriestePrima (9/12/2024), Il Nord Est, i racconti di
+   Maurizio Stagni su residenzale6a.it. Via Tigor (corrimano) è rimasta fuori: ne parla solo Il Nord Est.
+   Foto: Wikimedia Commons con licenza libera, ritagliate 3:2. Niente immagini di Google Maps: non si possono
+   ripubblicare. Le carte le fa genera-carte.py, che scrive anche i riquadri in carte.json. */
+const CARTE = JSON.parse(readFileSync(join(QUI, "carte.json"), "utf8"));
+const BY = (v) => ["CC " + v.toUpperCase(), "https://creativecommons.org/licenses/" + v.replace(" ", "/") + "/"];
+const CC0 = ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], PD = ["public domain", ""];
 const LUOGHI = [
-  { id: "molo", lat: 45.6523, lon: 13.7661, q: "Molo Audace, Trieste" },
-  { id: "giusto", lat: 45.6469, lon: 13.7742, q: "Castello di San Giusto, Trieste" },
-  { id: "barcola", lat: 45.6858, lon: 13.7474, q: "Pineta di Barcola, Trieste" },
-  { id: "napoleonica", lat: 45.6983, lon: 13.7414, q: "Strada Napoleonica, Trieste" },
-  { id: "museo", lat: 45.6873, lon: 13.7884, q: "Museo della Bora, Via Nazionale 49, Opicina, Trieste" }
+  { id: "molo", zona: "citta", lat: 45.6521, lon: 13.7664, q: "Molo Audace, Trieste", foto: ["Bora on Molo Audace.jpg", "Angusprain", BY("by-sa 3.0")] },
+  { id: "giusto", zona: "citta", lat: 45.6467, lon: 13.7724, q: "Castello di San Giusto, Trieste", foto: ["Cattedrale di San Giusto Trieste 2026-01-23 02.jpg", "Leonhard Lenz", CC0] },
+  { id: "unita", zona: "citta", lat: 45.6504, lon: 13.7677, q: "Piazza Unità d'Italia, Trieste", foto: ["Piazza Unità d'Italia Trieste 2026-01-23 02.jpg", "Leonhard Lenz", CC0] },
+  { id: "canale", zona: "citta", lat: 45.6526, lon: 13.7710, q: "Passaggio Joyce, Trieste", foto: ["Canal Grande di Trieste 2023-06-29.jpg", "Lrexie", BY("by-sa 4.0")] },
+  { id: "veneto", zona: "citta", lat: 45.6544, lon: 13.7735, q: "Piazza Vittorio Veneto, Trieste", foto: ["Palazzo delle Ferrovie dello Stato (IMG 20211010 103249).jpg", "Simon Legner", BY("by-sa 4.0")] },
+  { id: "oberdan", zona: "citta", lat: 45.6543, lon: 13.7760, q: "Piazza Oberdan, Trieste", foto: ["Arrived in Trieste (54551834006).jpg", "Dennis Sylvester Hurd", CC0] },
+  { id: "saba", zona: "citta", lat: 45.6495, lon: 13.7768, q: "Corso Umberto Saba angolo Via Silvio Pellico, Trieste", foto: ["Trieste, veduta su via pellico dalla scala dei giganti, 02.jpg", "Sailko", BY("by 3.0")] },
+  { id: "pestalozzi", zona: "citta", lat: 45.6399, lon: 13.7843, q: "Largo del Pestalozzi, Trieste", foto: ["Street in Trieste 20.jpg", "SIG SG 510", CC0] },
+  { id: "viabora", zona: "citta", lat: 45.6478, lon: 13.7694, q: "Via della Bora, Trieste", foto: ["Trieste 049.jpg", "Tiesse", PD] },
+  { id: "fodre", zona: "citta", riparo: true, lat: 45.6487, lon: 13.7671, q: "Via San Sebastiano, Trieste", foto: ["Trieste (38644444946).jpg", "Fred Romero", BY("by 2.0")] },
+  { id: "ferdinandeo", zona: "dintorni", lat: 45.6451, lon: 13.8107, q: "Largo Caduti di Nassiriya, Trieste", foto: ["Ferdinandeo.jpg", "Tiesse", PD] },
+  { id: "barcola", zona: "dintorni", lat: 45.6845, lon: 13.7480, q: "Pineta di Barcola, Trieste", foto: ["IT-TS-Trieste104.jpg", "Szeder László", BY("by-sa 4.0")] },
+  { id: "faro", zona: "dintorni", lat: 45.6756, lon: 13.7570, q: "Faro della Vittoria, Trieste", foto: ["Trieste (I) - Faro della Vittoria.JPG", "Guido Radig", BY("by 3.0")] },
+  { id: "napoleonica", zona: "dintorni", lat: 45.6963, lon: 13.7435, q: "Strada Napoleonica, Trieste", foto: ["Strada Vicentina - Trieste 06.jpg", "Renek78", BY("by-sa 4.0")] },
+  { id: "museo", zona: "dintorni", lat: 45.6873, lon: 13.7884, q: "Museo della Bora, Via Nazionale 49, Opicina, Trieste", foto: ["Straßenbahn Triest-Opicina 2025-08-24 Wagen 401 in Endstation Opicina.jpg", "Josef Moser", CC0] },
+  { id: "sella", zona: "dintorni", lat: 45.6165, lon: 13.8690, q: "Rifugio Mario Premuda, Bagnoli della Rosandra", foto: ["Glinscica (Val Rosandra) valley 11.jpg", "Ajznponar", CC0] }
 ];
+// ogni luogo: nome, testo e, se serve, che cosa si vede nella foto
 const TP = {
   it: {
-    mappa: "Apri la mappa", carta: "Carta di Trieste con cinque posti dove vedere la bora", golfo: "Golfo", carso: "Carso", visite: "Prenota la visita",
-    molo: ["Molo Audace e Rive", "Il molo entra nel mare per quasi 250 metri davanti a piazza Unità: è il posto dove la senti di più. Con la bora forte guardalo da terra."],
-    giusto: ["San Giusto", "Dal colle, in cima alla città vecchia, si vedono insieme i tetti e il golfo."],
-    barcola: ["Barcola", "Il lungomare verso Miramare. Con la bora il mare davanti è striato di bianco: stai sul marciapiede, non sul bordo."],
+    invito: "Tocca un numero o un nome: si apre la foto, con quello che succede lì quando soffia.",
+    zone: { citta: "In città", dintorni: "Fuori dal centro" }, quale: "Quale carta",
+    carta: { citta: "Carta del centro di Trieste con dieci punti", dintorni: "Carta di Trieste, del Carso e della costa con sei punti" },
+    mappa: "Apri in Google Maps", visite: "Prenota la visita", golfo: "Golfo", carso: "Carso", trieste: "Trieste", muggia: "Muggia", bora: "Bora",
+    chiudi: "Chiudi", prec: "Precedente", succ: "Successivo", foto: "Foto", ritagliata: "ritagliata", pd: "pubblico dominio",
+    fonti: ["Luoghi dalla guida del", "Museo della Bora", "e dai racconti di", "Rilievo: Copernicus EU-DEM, USGS, NOAA. Strade e costa ©"],
+    molo: ["Molo Audace", "Entra nel mare per quasi 250 metri, senza un riparo. Arrivare alla bitta dei venti, in fondo, è la sfida classica. Con la bora forte resta a terra: le onde scavalcano il molo.", "Il 2 marzo 2011, il giorno dei 163 km/h."],
+    unita: ["Piazza Unità", "Lo spigolo del palazzo della Regione taglia la bora in due, e il vento gira per la piazza in senso antiorario. Da quell'angolo si vede il mare alzarsi in creste e vortici di spruzzi."],
+    canale: ["Canal Grande e Ponterosso", "La bora prende il canale di traverso: tieni il cappello quando passi il Passaggio Joyce, il ponte pedonale. Anche in piazza Ponterosso, lì accanto, soffia forte."],
+    veneto: ["Piazza Vittorio Veneto", "Davanti al palazzo delle Poste. Era uno dei primi posti dove si montavano le corde per tenersi in piedi. L'angolo peggiore è quello con via Milano."],
+    oberdan: ["Piazza Oberdan", "Da qui parte il tram di Opicina. Nelle piazze larghe la bora prende spazio: qui di solito scende dal lato del Tribunale, ma non sempre."],
+    saba: ["Corso Saba e via Pellico", "Su quest'angolo la bora arriva da due parti: lungo il corso e giù dal colle di San Giusto. È uno degli incroci delle vecchie foto, con la gente aggrappata alle corde.", "Via Pellico dalla Scala dei Giganti: l'angolo è in fondo."],
+    pestalozzi: ["Largo Pestalozzi", "A San Giacomo, all'angolo con via del Molino a Vento. È uno dei punti più duri della città: sull'angolo c'è una barriera di protezione. Il mulino che dà il nome alla via durò poco, la bora era troppo forte."],
+    giusto: ["San Giusto", "Il piazzale della cattedrale, in cima al colle, è tra i posti più ritratti nelle vecchie cartoline della bora. Dal castello si vedono insieme i tetti e il golfo."],
+    viabora: ["Via della Bora", "Una via stretta della città vecchia che porta il nome del vento. Nel 1884 Antonio Tribel scriveva che qui la bora ferma i passanti più che in ogni altra strada.", "Il corrimano in via della Bora, nel 2008."],
+    fodre: ["Le Fòdre, per ripararsi", "Le vie strette tra via San Sebastiano e via della Pescheria, dietro piazza Unità. In dialetto la «fòdra» è la fodera del cappotto: qui i refoli non arrivano.", "Via dei Cavazzeni, lì accanto."],
+    ferdinandeo: ["Il Ferdinandeo", "Il primo salto dal Carso alla città: l'incrocio tra via Marchesetti e via San Pasquale è in linea con la discesa del vento, e non c'è riparo. Più a nord, alla rotonda del Boschetto, la bora scende incanalata da viale Sanzio."],
+    barcola: ["Barcola", "Il lungomare verso Miramare. Sotto costa il mare si muove appena, al largo diventa bianco. Ai Topolini, con la schiena contro il muro, si sta al sole riparati: il vento ricomincia appena risali.", "La Mula di Trieste, sugli scogli di Barcola."],
+    faro: ["Faro della Vittoria", "Sulla strada del Friuli, alto sopra il mare. Con San Giusto è uno dei punti da cui guardare la bora dall'alto, con il golfo sotto."],
     napoleonica: ["Strada Napoleonica", "Il sentiero sul ciglione del Carso, tra Opicina e Prosecco: la vista più ampia. Lassù non c'è riparo, vacci con la bora leggera."],
-    museo: ["Museo della Bora", "Il Borarium di Opicina: postazioni interattive, giochi e ricordi di chi vive con la bora. Solo su prenotazione."]
+    museo: ["Museo della Bora", "Il Borarium di Opicina: postazioni interattive, giochi e ricordi di chi vive con la bora. Solo su prenotazione.", "Il tram al capolinea di Opicina, a due passi dal museo."],
+    sella: ["Sella della Bora", "In Val Rosandra, sotto il Monte Carso. Per il Museo della Bora è il punto della provincia dove la bora va più veloce. Ci si sale a piedi dal rifugio Premuda: vacci nei giorni calmi, con la bora forte non si sta in piedi. Sulla carta il punto è indicativo, il link porta al rifugio.", "La Val Rosandra."]
   },
   en: {
-    mappa: "Open the map", carta: "Map of Trieste with five places to see the Bora", golfo: "Gulf", carso: "Karst", visite: "Book a visit",
-    molo: ["Molo Audace and the seafront", "The pier runs almost 250 metres into the sea in front of Piazza Unità: this is where you feel it most. In a strong Bora, watch it from the shore."],
-    giusto: ["San Giusto hill", "From the top of the old town you see the rooftops and the gulf together."],
-    barcola: ["Barcola", "The promenade towards Miramare. With the Bora the sea is streaked with white: stay on the pavement, not at the water's edge."],
+    invito: "Tap a number or a name: the photo opens, with what happens there when it blows.",
+    zone: { citta: "In the city", dintorni: "Outside the centre" }, quale: "Which map",
+    carta: { citta: "Map of central Trieste with ten places", dintorni: "Map of Trieste, the Karst and the coast with six places" },
+    mappa: "Open in Google Maps", visite: "Book a visit", golfo: "Gulf", carso: "Karst", trieste: "Trieste", muggia: "Muggia", bora: "Bora",
+    chiudi: "Close", prec: "Previous", succ: "Next", foto: "Photo", ritagliata: "cropped", pd: "public domain",
+    fonti: ["Places from the guide by the", "Bora Museum", "and the stories of", "Relief: Copernicus EU-DEM, USGS, NOAA. Streets and coast ©"],
+    molo: ["Molo Audace", "The pier runs almost 250 metres into the sea with no shelter at all. Reaching the wind-rose bollard at the far end is the classic challenge. In a strong Bora stay on shore: the waves wash right over it.", "2 March 2011, the day of the 163 km/h gust."],
+    unita: ["Piazza Unità", "The corner of the regional government palace splits the Bora in two, and the wind runs round the square anticlockwise. From that corner you see the sea rise in crests and whirls of spray."],
+    canale: ["Canal Grande and Ponterosso", "The Bora hits the canal side-on: hold on to your hat on the Passaggio Joyce footbridge. It blows hard in Piazza Ponterosso next to it, too."],
+    veneto: ["Piazza Vittorio Veneto", "In front of the main post office. This was one of the first places where ropes were put up to help people stay on their feet. The worst corner is the one with Via Milano."],
+    oberdan: ["Piazza Oberdan", "The Opicina tram starts here. The Bora makes the most of wide squares: here it usually comes down from the courthouse side, but not always."],
+    saba: ["Corso Saba and Via Pellico", "On this corner the Bora comes from two sides: along the Corso and down from San Giusto hill. It is one of the crossings in the old photos, with people clinging to the ropes.", "Via Pellico from the Scala dei Giganti steps: the corner is at the far end."],
+    pestalozzi: ["Largo Pestalozzi", "In the San Giacomo district, on the corner with Via del Molino a Vento. One of the toughest spots in the city: there is a protective barrier on the corner. The windmill that gave the street its name did not last, the Bora was too strong."],
+    giusto: ["San Giusto hill", "The square in front of the cathedral, at the top of the hill, is one of the favourite subjects of old Bora postcards. From the castle you see the rooftops and the gulf together."],
+    viabora: ["Via della Bora", "A narrow street in the old town, named after the wind. In 1884 Antonio Tribel wrote that the Bora stops people here more than in any other street.", "The handrail in Via della Bora, in 2008."],
+    fodre: ["The Fòdre, for shelter", "The narrow lanes between Via San Sebastiano and Via della Pescheria, behind Piazza Unità. In dialect a “fòdra” is the lining of a coat: the gusts do not reach you here.", "Via dei Cavazzeni, close by."],
+    ferdinandeo: ["The Ferdinandeo", "The first drop from the Karst to the city: the junction of Via Marchesetti and Via San Pasquale lies right in line with the wind as it comes down, and there is no shelter. Further north, at the Boschetto roundabout, the Bora is funnelled down Viale Sanzio."],
+    barcola: ["Barcola", "The promenade towards Miramare. Close to shore the sea barely moves, further out it turns white. At the Topolini terraces, with your back to the wall, you can sit sheltered in the sun: the wind is waiting at the top of the steps.", "The “Mula di Trieste” statue on the rocks at Barcola."],
+    faro: ["Faro della Vittoria", "The Victory Lighthouse on Strada del Friuli, high above the sea. Like San Giusto, it is one of the places to watch the Bora from above, with the gulf below you."],
     napoleonica: ["Strada Napoleonica", "The path along the edge of the Karst, between Opicina and Prosecco: the widest view. There is no shelter up there, so go in a light Bora."],
-    museo: ["Bora Museum", "The Borarium in Opicina: interactive displays, games and memories of people who live with the Bora. By appointment only."]
+    museo: ["Bora Museum", "The Borarium in Opicina: interactive displays, games and memories of people who live with the Bora. By appointment only.", "The tram at the Opicina terminus, a short walk from the museum."],
+    sella: ["Sella della Bora", "A saddle in the Val Rosandra valley, below Monte Carso. According to the Bora Museum this is where the Bora blows fastest in the whole province. You walk up from the Premuda hut: go on a calm day, in a strong Bora you cannot stand up. Its position on the map is approximate, and the link leads to the hut.", "The Val Rosandra valley."]
   },
   de: {
-    mappa: "Karte öffnen", carta: "Karte von Triest mit fünf Orten, um die Bora zu sehen", golfo: "Golf", carso: "Karst", visite: "Besuch anmelden",
-    molo: ["Molo Audace und Uferpromenade", "Die Mole ragt vor der Piazza Unità fast 250 Meter ins Meer: hier spürst du sie am stärksten. Bei starker Bora schau vom Ufer aus zu."],
-    giusto: ["San Giusto", "Vom Hügel über der Altstadt sieht man die Dächer und den Golf zusammen."],
-    barcola: ["Barcola", "Die Promenade Richtung Miramare. Bei Bora ist das Meer weiß gestreift: bleib auf dem Gehsteig, nicht an der Wasserkante."],
+    invito: "Tippe auf eine Zahl oder einen Namen: Das Foto öffnet sich, und du liest, was dort bei Bora passiert.",
+    zone: { citta: "In der Stadt", dintorni: "Außerhalb" }, quale: "Welche Karte",
+    carta: { citta: "Karte der Innenstadt von Triest mit zehn Orten", dintorni: "Karte von Triest, Karst und Küste mit sechs Orten" },
+    mappa: "In Google Maps öffnen", visite: "Besuch anmelden", golfo: "Golf", carso: "Karst", trieste: "Triest", muggia: "Muggia", bora: "Bora",
+    chiudi: "Schließen", prec: "Zurück", succ: "Weiter", foto: "Foto", ritagliata: "zugeschnitten", pd: "gemeinfrei",
+    fonti: ["Orte aus dem Führer des", "Bora-Museums", "und den Erzählungen von", "Relief: Copernicus EU-DEM, USGS, NOAA. Straßen und Küste ©"],
+    molo: ["Molo Audace", "Die Mole ragt fast 250 Meter ins Meer, ohne jeden Schutz. Bis zum Poller mit der Windrose am Ende zu kommen, ist die klassische Mutprobe. Bei starker Bora bleib an Land: Die Wellen schlagen über die Mole.", "Der 2. März 2011, der Tag mit 163 km/h."],
+    unita: ["Piazza Unità", "Die Ecke des Palasts der Region teilt die Bora, und der Wind läuft gegen den Uhrzeigersinn um den Platz. Von dieser Ecke aus sieht man, wie sich das Meer zu Kämmen und Gischtwirbeln aufbäumt."],
+    canale: ["Canal Grande und Ponterosso", "Die Bora trifft den Kanal von der Seite: Halt den Hut fest, wenn du über die Fußgängerbrücke Passaggio Joyce gehst. Auch auf der Piazza Ponterosso daneben bläst sie kräftig."],
+    veneto: ["Piazza Vittorio Veneto", "Vor dem Postpalast. Hier wurden mit als Erstes die Seile gespannt, an denen man sich festhalten konnte. Die schlimmste Ecke ist die zur Via Milano."],
+    oberdan: ["Piazza Oberdan", "Hier fährt die Tram nach Opicina ab. Auf weiten Plätzen hat die Bora freie Bahn: Hier kommt sie meist von der Seite des Gerichts, aber nicht immer."],
+    saba: ["Corso Saba und Via Pellico", "An dieser Ecke kommt die Bora von zwei Seiten: den Corso entlang und vom Hügel San Giusto herab. Es ist eine der Kreuzungen auf den alten Fotos, mit Menschen, die sich an die Seile klammern.", "Die Via Pellico von der Scala dei Giganti aus: Die Ecke liegt am Ende der Straße."],
+    pestalozzi: ["Largo Pestalozzi", "Im Viertel San Giacomo, an der Ecke zur Via del Molino a Vento. Eine der härtesten Stellen der Stadt: An der Ecke steht eine Schutzbarriere. Die Windmühle, nach der die Straße heißt, hielt nicht lange, die Bora war zu stark."],
+    giusto: ["San Giusto", "Der Platz vor der Kathedrale, oben auf dem Hügel, ist eines der beliebtesten Motive alter Bora-Postkarten. Vom Kastell sieht man die Dächer und den Golf zusammen."],
+    viabora: ["Via della Bora", "Eine enge Gasse der Altstadt, die nach dem Wind heißt. 1884 schrieb Antonio Tribel, dass die Bora die Leute hier mehr aufhält als in jeder anderen Straße.", "Der Handlauf in der Via della Bora, 2008."],
+    fodre: ["Die Fòdre, zum Unterstellen", "Die engen Gassen zwischen Via San Sebastiano und Via della Pescheria, hinter der Piazza Unità. Im Dialekt ist die „fòdra“ das Futter des Mantels: Hierher kommen die Böen nicht.", "Die Via dei Cavazzeni, gleich daneben."],
+    ferdinandeo: ["Das Ferdinandeo", "Der erste Sprung vom Karst hinunter zur Stadt: Die Kreuzung von Via Marchesetti und Via San Pasquale liegt genau in der Fallrichtung des Windes, ohne jeden Schutz. Weiter nördlich, am Kreisverkehr am Boschetto, kommt die Bora wie durch einen Kanal den Viale Sanzio herab."],
+    barcola: ["Barcola", "Die Promenade Richtung Miramare. Am Ufer bewegt sich das Meer kaum, weiter draußen wird es weiß. An den Topolini sitzt man mit dem Rücken zur Mauer geschützt in der Sonne: Der Wind beginnt wieder, sobald du die Stufen hochgehst.", "Die Statue „Mula di Trieste“ auf den Felsen von Barcola."],
+    faro: ["Faro della Vittoria", "Der Siegesleuchtturm an der Strada del Friuli, hoch über dem Meer. Wie San Giusto ist er einer der Orte, von denen man die Bora von oben sieht, mit dem Golf zu Füßen."],
     napoleonica: ["Strada Napoleonica", "Der Weg an der Karstkante zwischen Opicina und Prosecco: die weiteste Aussicht. Dort oben gibt es keinen Schutz, geh nur bei leichter Bora."],
-    museo: ["Bora-Museum", "Das Borarium in Opicina: interaktive Stationen, Spiele und Erinnerungen von Menschen, die mit der Bora leben. Nur mit Anmeldung."]
+    museo: ["Bora-Museum", "Das Borarium in Opicina: interaktive Stationen, Spiele und Erinnerungen von Menschen, die mit der Bora leben. Nur mit Anmeldung.", "Die Tram an der Endstation Opicina, ganz in der Nähe des Museums."],
+    sella: ["Sella della Bora", "Ein Sattel im Val Rosandra, unterhalb des Monte Carso. Laut Bora-Museum weht die Bora hier am schnellsten in der ganzen Provinz. Man steigt von der Premuda-Hütte zu Fuß auf: Geh an einem ruhigen Tag, bei starker Bora kann man sich nicht auf den Beinen halten. Der Punkt auf der Karte ist ungefähr, der Link führt zur Hütte.", "Das Val Rosandra."]
   },
   sl: {
-    mappa: "Odpri zemljevid", carta: "Zemljevid Trsta s petimi kraji za ogled burje", golfo: "Zaliv", carso: "Kras", visite: "Rezerviraj obisk",
-    molo: ["Molo Audace in nabrežje", "Pomol sega skoraj 250 metrov v morje pred trgom Piazza Unità: tu jo najbolj začutiš. Ob močni burji ga glej z obale."],
-    giusto: ["Sveti Just", "Z griča nad starim mestom se vidijo strehe in zaliv skupaj."],
-    barcola: ["Barkovlje", "Obalna pot proti Miramaru. Ob burji je morje belo progasto: ostani na pločniku, ne ob robu vode."],
-    napoleonica: ["Napoleonska cesta", "Pot po kraškem robu med Opčinami in Prosekom: najširši razgled. Tam gori ni zavetja, pojdi le ob šibki burji."],
-    museo: ["Muzej burje", "Borarium na Opčinah: interaktivne postaje, igre in spomini ljudi, ki živijo z burjo. Samo z rezervacijo."]
+    invito: "Tapni številko ali ime: odpre se fotografija in kaj se tam dogaja, ko piha.",
+    zone: { citta: "V mestu", dintorni: "Zunaj središča" }, quale: "Kateri zemljevid",
+    carta: { citta: "Zemljevid središča Trsta z desetimi kraji", dintorni: "Zemljevid Trsta, Krasa in obale s šestimi kraji" },
+    mappa: "Odpri v Google Zemljevidih", visite: "Rezerviraj obisk", golfo: "Zaliv", carso: "Kras", trieste: "Trst", muggia: "Milje", bora: "Burja",
+    chiudi: "Zapri", prec: "Prejšnji", succ: "Naslednji", foto: "Fotografija", ritagliata: "obrezana", pd: "javna last",
+    fonti: ["Kraji iz vodnika", "Muzeja burje", "in iz pripovedi", "Relief: Copernicus EU-DEM, USGS, NOAA. Ulice in obala ©"],
+    molo: ["Molo Audace", "Pomol sega skoraj 250 metrov v morje, brez vsakega zavetja. Priti do priveza z vetrovnico na koncu je klasičen izziv. Ob močni burji ostani na obali: valovi segajo čez pomol.", "2. marec 2011, dan s sunkom 163 km/h."],
+    unita: ["Piazza Unità", "Vogal palače deželne uprave burjo razdeli, veter pa kroži po trgu v nasprotni smeri urinega kazalca. S tega vogala se vidi, kako se morje dviga v grebene in vrtince pršca."],
+    canale: ["Canal Grande in Ponterosso", "Burja udari v kanal od strani: na mostu za pešce Passaggio Joyce drži klobuk. Močno piha tudi na trgu Ponterosso tik ob njem."],
+    veneto: ["Piazza Vittorio Veneto", "Pred poštno palačo. Tu so med prvimi napeljali vrvi, da so se ljudje obdržali na nogah. Najhujši je vogal z ulico Via Milano."],
+    oberdan: ["Piazza Oberdan", "Od tod vozi openski tramvaj. Na širokih trgih ima burja prosto pot: tu navadno piha s strani sodišča, a ne vedno."],
+    saba: ["Corso Saba in Via Pellico", "Na ta vogal pride burja z dveh strani: po korzu in z griča svetega Justa. To je eno od križišč s starih fotografij, na katerih se ljudje oprijemajo vrvi.", "Via Pellico s stopnišča Scala dei Giganti: vogal je na koncu ulice."],
+    pestalozzi: ["Largo Pestalozzi", "V četrti Sveti Jakob, na vogalu z ulico Via del Molino a Vento. Eno najtežjih mest v Trstu: na vogalu stoji zaščitna pregrada. Mlin na veter, po katerem se ulica imenuje, ni dolgo zdržal, burja je bila premočna."],
+    giusto: ["Sveti Just", "Trg pred stolnico na vrhu griča je med najpogostejšimi motivi starih razglednic burje. Z gradu se vidijo strehe in zaliv skupaj."],
+    viabora: ["Via della Bora", "Ozka ulica starega mesta, ki nosi ime po vetru. Antonio Tribel je leta 1884 zapisal, da burja tu ustavlja ljudi bolj kot v kateri koli drugi ulici.", "Držalo v ulici Via della Bora leta 2008."],
+    fodre: ["Fòdre, za zavetje", "Ozke uličice med Via San Sebastiano in Via della Pescheria, za trgom Piazza Unità. V narečju je »fòdra« podloga plašča: sem sunki ne sežejo.", "Via dei Cavazzeni, tik ob njih."],
+    ferdinandeo: ["Ferdinandeo", "Prvi skok s Krasa proti mestu: križišče ulic Via Marchesetti in Via San Pasquale je natanko v smeri, v kateri se veter spušča, zavetja pa ni. Severneje, na krožišču pri Boschettu, se burja kot po kanalu spusti po ulici Viale Sanzio."],
+    barcola: ["Barkovlje", "Obalna pot proti Miramaru. Ob obali se morje komaj premika, dlje od nje postane belo. Na terasah Topolini lahko s hrbtom ob zidu sediš na soncu v zavetju: veter te spet dobi, ko se povzpneš po stopnicah.", "Kip »Mula di Trieste« na skalah v Barkovljah."],
+    faro: ["Faro della Vittoria", "Svetilnik zmage ob cesti Strada del Friuli, visoko nad morjem. Tako kot s Svetega Justa se tudi od tu burja gleda z višine, z zalivom pod sabo."],
+    napoleonica: ["Napoleonova cesta", "Pot po kraškem robu med Opčinami in Prosekom: najširši razgled. Tam gori ni zavetja, pojdi le ob šibki burji."],
+    museo: ["Muzej burje", "Borarium na Opčinah: interaktivne postaje, igre in spomini ljudi, ki živijo z burjo. Samo z rezervacijo.", "Tramvaj na končni postaji na Opčinah, blizu muzeja."],
+    sella: ["Sella della Bora", "Sedlo v dolini Glinščice, pod Malim Krasom. Po podatkih Muzeja burje tu burja piha najhitreje v vsej pokrajini. Do njega se gre peš od koče Premuda: pojdi ob mirnem dnevu, ob močni burji se ne da stati. Točka na zemljevidu je približna, povezava vodi do koče.", "Dolina Glinščice."]
   }
 };
 export function luoghi(l) {
-  const T = TP[l], W = 320, H = 326, LON = 13.7125, LAT = 45.7045, k = W / (px(13.8025) - px(LON));
-  const fx = (x) => (x - px(LON)) * k, fy = (y) => (y - py(LAT)) * k;
-  const terra = costa(px(LON), py(LAT), px(LON) + W / k, py(LAT) + H / k, fx, fy, 1.6);
-  const punti = LUOGHI.map((p, i) => { const x = fx(px(p.lon)).toFixed(1), y = fy(py(p.lat)).toFixed(1);
-    return '<a href="#luogo-' + p.id + '" aria-label="' + esc(i + 1 + ". " + T[p.id][0]) + '"><circle class="tocco" cx="' + x + '" cy="' + y + '" r="20"/><circle class="punto" cx="' + x + '" cy="' + y + '" r="11"/><text x="' + x + '" y="' + y + '">' + (i + 1) + "</text></a>"; }).join("");
-  const voci = LUOGHI.map((p, i) => '\n            <li id="luogo-' + p.id + '"><span class="n" aria-hidden="true">' + (i + 1) + "</span><div><b>" + esc(T[p.id][0]) + "</b><p>" + esc(T[p.id][1]) + " " +
-    '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(p.q) + '" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-' + p.id + '" aria-label="' + esc(T.mappa + ": " + T[p.id][0]) + '">' + esc(T.mappa) + "</a>" +
-    (p.id === "museo" ? ' <a href="https://museobora.org/visite/" target="_blank" rel="noopener" data-conta="quanta-bora:museo-visite">' + esc(T.visite) + "</a>" : "") + "</p></div></li>").join("");
-  return "<!-- luoghi -->\n" + '          <svg class="cartina" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="' + esc(T.carta) + '"><rect class="mare" width="' + W + '" height="' + H + '"/><path class="terra" d="' + terra + '"/>' +
-    '<text class="lm" x="58" y="190">' + esc(T.golfo) + '</text><text class="lt" x="262" y="112">' + esc(T.carso) + "</text>" + punti + "</svg>\n" +
-    '          <ol class="posti">' + voci + "\n          </ol>\n          <!-- /luoghi -->";
+  const T = TP[l], R = " target=\"_blank\" rel=\"noopener\"";
+  const pos = (z, lat, lon) => { const c = CARTE[z]; return "left:" + ((lon - c.lon0) * 586.2 / c.lato * 100).toFixed(1) + "%;top:" + ((c.lat1 - lat) * 833.33 / c.lato * 100).toFixed(1) + "%"; };
+  const scritta = (testo, x, y) => '<span class="scritta" style="left:' + x + "%;top:" + y + '%">' + esc(testo) + "</span>";
+  // la bora entra da est-nord-est: la freccia è la stessa sulle due carte
+  const freccia = '<span class="da-dove"><b>' + esc(T.bora) + '</b><svg viewBox="0 0 46 24" width="46" height="24" aria-hidden="true"><path d="M44 3L5 19M5 19l11 1.6M5 19l7.4-8.4"/></svg></span>';
+  const SCRITTE = { citta: scritta(T.golfo, 9, 11), dintorni: scritta(T.golfo, 14, 52) + scritta(T.carso, 66, 27) + scritta(T.trieste, 43, 56) + scritta(T.muggia, 25, 95) };
+  const zona = (z) => {
+    const qui = LUOGHI.filter((p) => p.zona === z), n = (p) => LUOGHI.indexOf(p) + 1;
+    return '\n          <div class="zona" data-zona="' + z + '">\n            <h3 class="z-nome">' + esc(T.zone[z]) + '</h3>\n            <div class="cartina c-' + z + '" role="group" aria-label="' + esc(T.carta[z]) + '">' + SCRITTE[z] + freccia +
+      qui.map((p) => '<button type="button" class="punto' + (p.riparo ? " riparo" : "") + '" data-luogo="' + p.id + '" style="' + pos(z, p.lat, p.lon) + '" aria-haspopup="dialog" aria-label="' + esc(n(p) + ". " + T[p.id][0]) + '">' + n(p) + "</button>").join("") +
+      '</div>\n            <ol class="posti" start="' + n(qui[0]) + '">' + qui.map((p) => {
+        const [nome, testo, vista] = T[p.id], [file, autore, [licenza, urlLic]] = p.foto;
+        const lic = urlLic ? '<a href="' + urlLic + '"' + R + ">" + licenza + "</a>" : esc(T.pd);
+        return '\n              <li id="luogo-' + p.id + '" data-luogo="' + p.id + '"><button type="button" class="apri" data-luogo="' + p.id + '" aria-haspopup="dialog"><span class="n' + (p.riparo ? " riparo" : "") + '">' + n(p) + "</span> <b>" + esc(nome) + "</b></button>" +
+          '<div class="dett"><img src="/quanta-bora/img/luoghi/' + p.id + '.webp" width="1200" height="800" alt="' + esc(vista || nome) + '" loading="lazy" decoding="async" /><p>' + esc(testo) + '</p><p class="vai"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(p.q) + '"' + R + ' data-conta="quanta-bora:mappa-' + p.id + '">' + esc(T.mappa) + "</a>" +
+          (p.id === "museo" ? ' <a href="https://museobora.org/visite/"' + R + ' data-conta="quanta-bora:museo-visite">' + esc(T.visite) + "</a>" : "") + '</p><p class="credito">' + (vista ? esc(vista) + " " : "") + esc(T.foto) + ': <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, "_")) + '"' + R + ">" + esc(autore) + "</a>, " + lic + ", " + esc(T.ritagliata) + ".</p></div></li>";
+      }).join("") + "\n            </ol>\n          </div>";
+  };
+  return "<!-- luoghi -->\n" + '          <p class="sez-sub invito" hidden>' + esc(T.invito) + '</p>\n          <div class="zone" role="group" aria-label="' + esc(T.quale) + '" hidden>' +
+    ["citta", "dintorni"].map((z, i) => '<button type="button" data-zona="' + z + '" aria-pressed="' + (i === 0) + '">' + esc(T.zone[z]) + "</button>").join("") + "</div>" + zona("citta") + zona("dintorni") +
+    '\n          <p class="piccolo">' + esc(T.fonti[0]) + ' <a href="https://museobora.org/i-luoghi-della-bora-2/"' + R + ">" + esc(T.fonti[1]) + "</a> " + esc(T.fonti[2]) + ' <a href="https://residenzale6a.it/maurizio-stagni-racconta-la-bora/"' + R + ">Maurizio Stagni</a>. " + esc(T.fonti[3]) + ' <a href="https://www.openstreetmap.org/copyright"' + R + ">OpenStreetMap</a> contributors.</p>\n" +
+    '          <dialog class="luogo" id="luogo" aria-labelledby="luogoNome"><button type="button" class="chiudi" aria-label="' + esc(T.chiudi) + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="l-foto"></div><div class="l-testo"><h3 id="luogoNome" tabindex="-1"></h3><div class="l-corpo"></div><div class="l-giro"><button type="button" data-passo="-1">' + esc(T.prec) + '</button><span class="l-conto"></span><button type="button" data-passo="1">' + esc(T.succ) + "</button></div></div></dialog>\n          <!-- /luoghi -->";
 }
 
 /* ---------- le parole ---------- */

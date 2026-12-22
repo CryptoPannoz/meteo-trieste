@@ -37,8 +37,15 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
-- Le sezioni «Cosa fare», «Dove vederla», «Le parole» e le due carte (22/12/2026) le scrive `quanta-bora/sezioni.mjs`,
-  sempre tramite `lingue.mjs`: i testi si cambiano lì. La costa viene da `mappa-golfo.js` (© OpenStreetMap).
+- Le sezioni «Cosa fare», «Gli angoli della bora», «Le parole» e la carta del vento (22/12/2026) le scrive
+  `quanta-bora/sezioni.mjs`, sempre tramite `lingue.mjs`: i testi si cambiano lì. La costa della carta del vento viene
+  da `mappa-golfo.js` (© OpenStreetMap).
+- «Gli angoli della bora» (`#dove`): sedici luoghi in `LUOGHI`/`TP` di `sezioni.mjs`, due carte col rilievo (centro e
+  fuori dal centro) e la foto che si apre in un `<dialog>`; senza JavaScript le schede si leggono sotto le carte.
+  Gli sfondi li fa `quanta-bora/genera-carte.py` (chiaro e scuro, più i riquadri in `carte.json`). Foto in
+  `quanta-bora/img/luoghi/<id>.webp`, 1200×800, solo con licenza libera e con autore e licenza nella scheda: niente
+  immagini di Google Maps o Street View, non si possono ripubblicare. Ogni luogo ha una fonte (elenco nel commento
+  di `sezioni.mjs`). La posizione della Sella della Bora è indicativa.
 - «I prossimi giorni» usa il modello Météo-France di Open-Meteo, scelto confrontando sei modelli coi dati del molo dal
   15/9 al 21/12/2026. La nota sotto la previsione dice quante volte ci ha preso: se si cambia modello, si rifà il conto.
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in

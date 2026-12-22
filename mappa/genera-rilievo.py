@@ -55,7 +55,7 @@ def tile(z, x, y):
     if not os.path.exists(f):
         os.makedirs(os.path.dirname(f), exist_ok=True)
         req = urllib.request.Request(URL.format(z=z, x=x, y=y),
-                                     headers={"User-Agent": "ventotrieste-mappa/1.0 (bebroggi@gmail.com)"})
+                                     headers={"User-Agent": "ventotrieste-mappa/1.0"})
         for tentativo in range(4):
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:

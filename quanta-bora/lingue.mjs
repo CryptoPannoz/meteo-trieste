@@ -9,7 +9,7 @@
    Uso, dalla cartella del sito, dopo ogni modifica alla pagina italiana:
      node quanta-bora/lingue.mjs
 
-   «Cosa fare», «Dove vederla», «Le parole» e la carta del vento vengono da quanta-bora/sezioni.mjs.
+   «Cosa fare», «Gli angoli della bora», «Le parole» e la carta del vento vengono da quanta-bora/sezioni.mjs.
    L'elenco «Capire la bora» viene dagli articoli (quanta-bora/articoli/*.json, vedi articoli.mjs).
    I testi vengono dal dizionario T della pagina: qui ci sono solo titolo, descrizione e poco
    altro per lingua. Se una sostituzione non trova il suo punto, lo script si ferma e non scrive. */
