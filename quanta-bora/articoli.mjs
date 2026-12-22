@@ -39,9 +39,9 @@ const UI = {
     faq: "Häufige Fragen", fonti: "Quellen", illustrazione: "Illustration, kein Foto.", firma: "Ein Projekt von",
     tema: "Helles oder dunkles Design", percorso: "Sie sind hier", fonteVento: "Wind jetzt: Zivilschutz der Region Friaul-Julisch Venetien, Station Triest auf der Mole",
     data: "de-DE", inLanguage: "de", og: "de_DE", nomeBora: "Bora (Wind)", wiki: "https://de.wikipedia.org/wiki/Bora_(Wind)" },
-  sl: { marchio: "burja v živo", live: "Burja zdaj", liveTitolo: "Koliko burje piha v Trstu zdaj",
+  sl: { marchio: "burja v živo", live: "Burja zdaj", liveTitolo: "Kako močno piha burja v Trstu zdaj",
     liveSommario: "Sunki v živo s pomola vsakih 15 minut, današnji graf, lestvica velikih burij in mestne spletne kamere.",
-    adesso: "Koliko burje piha v Trstu zdaj? Sunki v živo s pomola", altri: "Več o burji",
+    adesso: "Kako močno piha burja v Trstu zdaj? Sunki v živo s pomola", altri: "Več o burji",
     faq: "Pogosta vprašanja", fonti: "Viri", illustrazione: "Ilustracija, ne fotografija.", firma: "Avtor projekta:",
     tema: "Svetla ali temna tema", percorso: "Tukaj ste", fonteVento: "Veter zdaj: Civilna zaščita Furlanije - Julijske krajine, tržaška postaja na pomolu",
     data: "sl-SI", inLanguage: "sl", og: "sl_SI", nomeBora: "Burja", wiki: "https://sl.wikipedia.org/wiki/Burja" }

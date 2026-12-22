@@ -529,7 +529,7 @@
   ];
   // Quanta bora c'è (21 dic 2026): la pagina della bora in città, nella lingua del menu
   var GUIDA = sl ? [
-    ["/quanta-bora/sl/", "Koliko burje je zdaj"], ["/mappa/", "Zemljevid čez cel zaslon"], ["/registro/", "Dnevnik vetra"]
+    ["/quanta-bora/sl/", "Kako močno piha burja zdaj"], ["/mappa/", "Zemljevid čez cel zaslon"], ["/registro/", "Dnevnik vetra"]
   ] : [
     ["/quanta-bora/", "Quanta bora c'è"], ["/mappa/", "Mappa a schermo intero"], ["/registro/", "Registro completo"]
   ];

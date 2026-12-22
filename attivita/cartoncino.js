@@ -105,7 +105,7 @@
       '<path d="M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6" stroke="#f3a63f"/><path d="M101 400H252.2" stroke="#eb4449"/></svg>' +
       '<div class="f-testa"><b>Vento Trieste</b>' + (o.logo ? '<span class="f-logo"><img src="' + esc(o.logo) + '" alt="' + esc("Logo " + (o.nome || "")) + '"></span>' : '<span class="motto">la bora in diretta</span>') + "</div>" +
       '<p class="f-h1">Quanta<br>bora<em>c\'è?</em></p>' +
-      '<p class="f-lingue"><span>EN</span>How much Bora right now?<br><span>DE</span>Wie viel Bora weht gerade?<br><span>SL</span>Koliko burje piha zdaj?</p>' +
+      '<p class="f-lingue"><span>EN</span>How much Bora right now?<br><span>DE</span>Wie viel Bora weht gerade?<br><span>SL</span>Kako močno piha burja zdaj?</p>' +
       '<div class="f-scala"><p class="f-record">record <b>168 km/h</b> · 11 feb 2012</p><div class="f-barra"><i style="width:23.53%;background:#9ff2ee"></i><i style="width:17.65%;background:#b9f24d"></i><i style="width:17.65%;background:#f3a63f"></i><i style="width:17.65%;background:#eb4449"></i><i style="width:23.52%;background:#7a3cf0"></i></div>' +
       '<div class="f-ets"><div class="f-et" style="left:0%"><b>Borin</b></div><div class="f-et" style="left:23.53%"><b>Bora</b><span>40 km/h</span></div><div class="f-et" style="left:41.18%"><b>Forte</b><span>70</span></div><div class="f-et" style="left:58.82%"><b>Fortissima</b><span>100</span></div><div class="f-et" style="left:76.47%"><b>Storica</b><span>130</span></div></div></div>' +
       '<div class="f-qr"><div class="f-riq">' + qr(indirizzo(o)) + '</div><div><p class="f-t1">Inquadra e guarda le raffiche di adesso</p><p class="f-t2">Scan for live gusts · Böen live · Sunki v živo</p>' +

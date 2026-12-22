@@ -157,7 +157,7 @@ window.VT_TESTI = {
   "invito": "Auf dem Handy, mit Webcams"
  },
  "sl": {
-  "titolo": "Koliko burje piha v Trstu zdaj?",
+  "titolo": "Kako močno piha burja v Trstu zdaj?",
   "raffiche": "sunki",
   "media": "povprečni veter",
   "vivo": "V živo",

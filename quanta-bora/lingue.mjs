@@ -48,10 +48,10 @@ const TESTA = {
   },
   sl: {
     title: "Burja v Trstu zdaj: sunki v živo v km/h, graf in spletne kamere | Vento Trieste",
-    description: "Koliko burje piha v Trstu zdaj: sunki v km/h s pomola vsakih 15 minut, današnji graf, lestvica velikih burij, spletne kamere v živo in nasveti ob močni burji.",
-    ogTitle: "Koliko burje piha v Trstu zdaj?",
+    description: "Kako močno piha burja v Trstu zdaj: sunki v km/h s pomola vsakih 15 minut, današnji graf, lestvica velikih burij, spletne kamere v živo in nasveti ob močni burji.",
+    ogTitle: "Kako močno piha burja v Trstu zdaj?",
     ogDescription: "Sunki v živo v km/h, današnji graf, lestvica velikih burij in mestne spletne kamere. Za domačine in obiskovalce.",
-    ogImageAlt: "Koliko burje je v Trstu? Burja v živo na ventotrieste.info",
+    ogImageAlt: "Kako močno piha burja v Trstu? Burja v živo na ventotrieste.info",
     ogLocale: "sl_SI", inLanguage: "sl", briciola: "Burja zdaj", luogo: "Trst",
     nomeBora: "Burja", wiki: "https://sl.wikipedia.org/wiki/Burja"
   }
