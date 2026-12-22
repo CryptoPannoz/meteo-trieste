@@ -170,13 +170,13 @@
      anche nella web app"): riga in fondo alla firma, su tutte le pagine, anche aperto dall'icona. Le pagine
      senza firma hanno la loro: /quanta-bora/ nelle quattro lingue. */
   TESTI.it.segui = "Segui Vento Trieste";
-  TESTI.it.seguiTesto = "Su Instagram il bollettino di Barcola ogni mattina e un post quando il vento è forte. Su LinkedIn le novità del progetto.";
+  TESTI.it.seguiTesto = "Su Instagram la raffica del momento quando il vento è forte e, nelle settimane tranquille, una statistica. Su LinkedIn le novità del progetto.";
   TESTI.sl.segui = "Sledi Vento Trieste";
-  TESTI.sl.seguiTesto = "Na Instagramu vsako jutro napoved za Barkovlje in objava, ko je veter močan. Na LinkedInu novosti o projektu. V italijanščini.";
+  TESTI.sl.seguiTesto = "Na Instagramu trenutni sunek, ko je veter močan, v mirnih tednih pa statistika. Na LinkedInu novosti o projektu. V italijanščini.";
   TESTI.en.segui = "Follow Vento Trieste";
-  TESTI.en.seguiTesto = "On Instagram, the Barcola forecast every morning and a post when the wind is strong. On LinkedIn, news about the project. In Italian.";
+  TESTI.en.seguiTesto = "On Instagram, the gust of the moment when the wind is strong and, in quiet weeks, a chart. On LinkedIn, news about the project. In Italian.";
   TESTI.de.segui = "Vento Trieste folgen";
-  TESTI.de.seguiTesto = "Auf Instagram jeden Morgen die Vorhersage für Barcola und ein Beitrag, wenn der Wind stark ist. Auf LinkedIn Neues zum Projekt. Auf Italienisch.";
+  TESTI.de.seguiTesto = "Auf Instagram die aktuelle Böe, wenn der Wind stark ist, und in ruhigen Wochen eine Statistik. Auf LinkedIn Neues zum Projekt. Auf Italienisch.";
   var SOCIAL = [
     ["Instagram", "https://www.instagram.com/ventotrieste.info/",
       '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.3" fill="currentColor"/>'],
