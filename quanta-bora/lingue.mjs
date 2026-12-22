@@ -174,7 +174,7 @@ for (const l of ["en", "de", "sl"]) {
     if (tt(l, k) == null) throw new Error("Manca il testo " + k);
     return apre + tt(l, k) + chiude;
   });
-  ["saltiLabel", "barraLabel", "unitaLabel", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
+  ["saltiLabel", "barraLabel", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
     html = una(html, 'aria-label="' + T.it[k] + '"', 'aria-label="' + esc(tt(l, k)) + '"', "aria-label " + k);
   });
   // IT EN DE SL: la lingua di questa pagina è quella segnata

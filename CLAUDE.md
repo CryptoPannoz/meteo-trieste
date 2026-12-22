@@ -40,7 +40,7 @@ una pagina nuova che non ha né lo script né il commento.
 - Le sezioni «Cosa fare», «Gli angoli della bora» e «Le parole» (22/12/2026) le scrive `quanta-bora/sezioni.mjs`,
   sempre tramite `lingue.mjs`: i testi si cambiano lì.
 - «Da dove arriva il vento»: lo sfondo è `img/luoghi/carta-vento.webp` (e `-scura`), fatto da
-  `genera-carte.py vento` con la costa di `mappa-golfo.js`; paesi, anello, scie e freccia gialla li disegna `rosa()`
+  `genera-carte.py vento` con la costa di `mappa-golfo.js`; paesi, anello, scie e freccia li disegna `rosa()`
   in `index.html` (360×300, molo al centro, 20 km = 112). Se cambia il riquadro si cambiano insieme.
 - «Gli angoli della bora» (`#dove`): sedici luoghi in `LUOGHI`/`TP` di `sezioni.mjs`, due carte col rilievo (centro e
   fuori dal centro) e la foto che si apre in un `<dialog>`; senza JavaScript le schede si leggono sotto le carte.
@@ -49,14 +49,19 @@ una pagina nuova che non ha né lo script né il commento.
   immagini di Google Maps o Street View, non si possono ripubblicare. Ogni luogo ha una fonte (elenco nel commento
   di `sezioni.mjs`). La posizione della Sella della Bora è indicativa.
 - «I prossimi giorni» sono le previsioni di **ARPA FVG – OSMER** per la costa (22/12/2026, prima era Météo-France):
-  tre card e il testo del bollettino, nella lingua della pagina. Le legge `/osmer?l=…` del Worker `ventotrieste-dati`
+  una riga per giorno, che si apre col testo del bollettino nella lingua della pagina. Le legge `/osmer?l=…` del Worker `ventotrieste-dati`
   (`cloudflare-worker/dati/osmer.js`: pagina «costa» di meteo.fvg.it più la zona A9 Trieste dell'XML), perché
-  meteo.fvg.it non ha CORS. Licenza CC BY 4.0: sotto le card restano fonte, licenza, data di emissione e di
+  meteo.fvg.it non ha CORS. Licenza CC BY 4.0: sotto le righe restano fonte, licenza, data di emissione e di
   acquisizione, e niente loghi. Solo previsioni: i dati delle stazioni ARPA in tempo reale non si ripubblicano.
   «Niente bora» = il bollettino non la annuncia. Se OSMER cambia impaginazione il Worker serve l'ultima copia buona.
 - Sul telefono (fino a 700 px) c'è la barra in basso `#barra` (classe `dock`; `.barra` è già delle strisce della
   classifica): quattro sezioni più «Menu», cinque voci al massimo. In fondo alla pagina restano sempre l'invito ai
   locali verso `/attivita/` e «Un progetto di Alberto Broggi, bebroggi.it».
+- **Sempre km/h** (Alberto, 22/12/2026): niente interruttore; i nodi stanno solo fra parentesi sotto raffiche, vento
+  medio e massima (`nodi()`).
+- **Impaginazione da documento** (22/12/2026, «usciamo dalle AI slop»): righe, elenchi, tipografia e foto vere. Non
+  rimettere card uguali in fila, riquadri «Lo sapevi?», barre pastello, icone decorative, riquadri con pulsante. Il podio
+  è approvato da Alberto: non si tocca.
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
 
@@ -110,14 +115,15 @@ in `/webcam-trieste/`. La pagina Barcolana non li ha: la grafica è approvata da
 ## Articoli sulla bora per chi visita Trieste (21/12/2026)
 - Dieci articoli brevi, ognuno in IT/EN/DE/SL, con indirizzo nella cartella della sua lingua: `/quanta-bora/<slug>/`,
   `/quanta-bora/en/<slug>/`… La pagina live della stessa lingua fa da indice (sezione «Capire la bora», `#capire`).
-- I testi stanno in `quanta-bora/articoli/<id>.json` (quattro lingue per file), le illustrazioni in
-  `quanta-bora/articoli/img/` (Higgsfield, dichiarate «Illustrazione, non è una fotografia»). Le pagine non si
+- I testi stanno in `quanta-bora/articoli/<id>.json` (quattro lingue per file), le foto in
+  `quanta-bora/articoli/img/`, con autore, licenza, fonte e didascalia in `quanta-bora/articoli/foto.mjs`. Solo foto
+  vere con licenza libera, **mai immagini generate** (Alberto, 22/12/2026: «fanno veramente schifo»); la didascalia dice
+  che cosa si vede, e parla di bora solo se la fonte lo dice. Le pagine non si
   toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
   pagine, il blocco in `sitemap.xml` e le righe in `admin/pagine-nuove.json`, poi lancia `lingue.mjs`.
 - Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
-- Nella pagina live «Capire la bora» è un riquadro «Lo sapevi?» (una curiosità a caso, il tasto passa alla
-  prossima) più le copertine da scorrere. Ogni lingua del JSON ha `curiosita` (una o due frasi, solo fatti già
-  scritti nell'articolo) e, se il titolo è lungo, `breve` (il titolo sulla copertina).
+- Nella pagina live «Capire la bora» ha un articolo con la foto grande (`PRIMO` in `dati.mjs`) e gli altri in righe con
+  la foto piccola, gli ultimi dentro `<details>`. Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
 
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
 La chiave è il file `5fab54550a1727d2a23a8e1e43fcf137.txt` nella radice: è pubblica per costruzione (serve a

@@ -8,6 +8,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { FOTO } from "./foto.mjs";
 
 export const CARTELLA = dirname(fileURLToPath(import.meta.url));
 export const SITO = "https://ventotrieste.info";
@@ -32,27 +33,28 @@ export function breve(a, l) {
 }
 
 const UI = {
-  it: { sapevi: "Lo sapevi?", altra: "Un'altra curiosità", leggi: "Leggi", striscia: "Gli articoli sulla bora" },
-  en: { sapevi: "Did you know?", altra: "Another one", leggi: "Read", striscia: "Articles about the Bora" },
-  de: { sapevi: "Schon gewusst?", altra: "Noch etwas", leggi: "Lesen", striscia: "Artikel über die Bora" },
-  sl: { sapevi: "Ste vedeli?", altra: "Še ena zanimivost", leggi: "Preberi", striscia: "Članki o burji" }
+  it: { altri: "Altri {n} articoli sulla bora", elenco: "Gli articoli sulla bora" },
+  en: { altri: "{n} more articles about the Bora", elenco: "Articles about the Bora" },
+  de: { altri: "{n} weitere Artikel über die Bora", elenco: "Artikel über die Bora" },
+  sl: { altri: "Drugi članki o burji ({n})", elenco: "Članki o burji" }
 };
+const PRIMO = "trieste-con-la-bora";   // quello più utile a chi è in città, con la foto grande
+const IN_VISTA = 4;   // le righe sempre aperte sotto il primo articolo; le altre stanno in <details>
 
-/* l'elenco nella pagina live (seconda veste, 21 dic 2026, Alberto: «le sezioni compattale … che ci sia
-   curiosità»): in cima «Lo sapevi?», una curiosità presa da un articolo (le altre si vedono col tasto;
-   senza JavaScript resta la prima), poi le copertine degli articoli da scorrere col dito */
+/* l'elenco nella pagina live (terza veste, 22 dic 2026, Alberto: «usciamo dalle AI slop»): il primo articolo con la
+   foto grande e il suo sommario, poi una riga per articolo con la foto piccola. Le foto sono vere (foto.mjs). */
 export function elenco(l) {
-  const U = UI[l] || UI.it;
-  const fatti = ARTICOLI.filter(function (a) { return a[l].curiosita; }).map(function (a, i) {
-    return '\n            <li data-art="' + a.id + '"' + (i ? " hidden" : "") + "><p>" + esc(a[l].curiosita) + '</p><a href="' + percorso(a, l) + '">' +
-      esc(U.leggi) + ": " + esc(breve(a, l)) + " \u2192</a></li>";
-  }).join("");
-  const copertine = ARTICOLI.map(function (a) {
-    return '\n          <li><a href="' + percorso(a, l) + '" data-art="' + a.id + '"><img src="/quanta-bora/articoli/img/' + a.id +
-      '-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>' + esc(breve(a, l)) + "</b></a></li>";
-  }).join("");
+  const U = UI[l] || UI.it, primo = ARTICOLI.find(function (a) { return a.id === PRIMO; }), altri = ARTICOLI.filter(function (a) { return a !== primo; });
+  const src = function (a) { return "/quanta-bora/articoli/img/" + FOTO[a.id].file; };
+  const riga = function (a) {
+    return '\n          <li><a href="' + percorso(a, l) + '" data-art="' + a.id + '"><img src="' + src(a) +
+      '-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" /><b>' + esc(breve(a, l)) + "</b></a></li>";
+  };
+  const resto = altri.slice(IN_VISTA);
   return "<!-- articoli -->\n        " +
-    '<div class="sapevi" id="sapevi">\n          <p class="sapevi-t">' + esc(U.sapevi) + '</p>\n          <ul class="fatti" id="fatti">' + fatti +
-    '\n          </ul>\n          <button type="button" class="altra" id="altraCuriosita" hidden>' + esc(U.altra) + "</button>\n        </div>\n        " +
-    '<ul class="striscia" id="articoli" aria-label="' + esc(U.striscia) + '">' + copertine + "\n        </ul>\n        <!-- /articoli -->";
+    '<a class="art-primo" href="' + percorso(primo, l) + '" data-art="' + primo.id + '"><img src="' + src(primo) + '-720.webp" srcset="' + src(primo) + "-720.webp 720w, " + src(primo) +
+    ".webp " + FOTO[primo.id].w + 'w" sizes="(min-width: 760px) 405px, 100vw" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>' + esc(breve(primo, l)) + "</b><span>" + esc(primo[l].sommario) + "</span></a>\n        " +
+    '<ul class="art-righe" id="articoli" aria-label="' + esc(U.elenco) + '">' + altri.slice(0, IN_VISTA).map(riga).join("") + "\n        </ul>" +
+    (resto.length ? '\n        <details><summary>' + esc(U.altri.replace("{n}", resto.length)) + '</summary><ul class="art-righe">' + resto.map(riga).join("") + "\n        </ul></details>" : "") +
+    "\n        <!-- /articoli -->";
 }

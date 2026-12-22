@@ -38,7 +38,8 @@ button { font-family: inherit; }
 .lingue a { display: inline-grid; place-items: center; text-decoration: none; }
 .lingue a + a { border-left: 1px solid var(--line); }
 .lingue a[aria-current="page"] { background: var(--ink); color: var(--bg); }
-@media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } .marchio small { white-space: nowrap; } }
+@media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } }
+@media (max-width: 639px) { .marchio small { display: none; } }   /* col testo ingrandito finiva sotto le lingue */
 
 /* ---------- percorso ---------- */
 .briciole { font-size: .84rem; color: var(--label); padding: 2px 0 6px; }
@@ -58,9 +59,11 @@ a.adesso b { font-weight: 600; }
 a.adesso::after { content: "\2192"; flex: none; color: var(--link); font-weight: 600; }
 a.adesso:hover { border-color: var(--label); }
 
-figure.illustrazione { margin: 0 0 22px; }
-figure.illustrazione img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--surface-2); }
-figure.illustrazione figcaption { margin-top: 6px; color: var(--label); font-size: .78rem; }
+figure.foto { margin: 0 0 22px; }
+figure.foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--surface-2); }
+figure.foto figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.45; }
+figure.foto figcaption span { color: var(--label); font-size: .82rem; }
+figure.foto figcaption a { color: inherit; font-weight: 400; }
 
 .corpo { font-size: 1.06rem; line-height: 1.65; }
 .corpo p { margin: 0 0 14px; }

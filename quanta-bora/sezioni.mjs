@@ -92,9 +92,9 @@ const TL = {
 };
 /* cinque tasti che salgono come una scala e un riquadro per livello; senza JavaScript si leggono tutti */
 export function livelli(l) {
-  const T = TL[l], altezze = [18, 28, 38, 48, 58];
-  const tasti = ORDINE.map((k, i) => '\n            <button type="button" data-livello="' + k + '" aria-pressed="false" aria-label="' + esc(T.nomi[k] + ", " + T.fascia[k]) +
-    '"><i style="height:' + altezze[i] + "px;background:" + COLORI[k] + '"></i><span>' + SOGLIE[k].replace("<", "&lt;") + "</span></button>").join("");
+  const T = TL[l];
+  const tasti = ORDINE.map((k) => '\n            <button type="button" data-livello="' + k + '" aria-pressed="false" aria-label="' + esc(T.nomi[k] + ", " + T.fascia[k]) +
+    '" style="--c:' + COLORI[k] + '"><i></i><span>' + SOGLIE[k].replace("<", "&lt;") + "</span></button>").join("");
   const riquadri = ORDINE.map((k) => '\n          <div class="liv" data-livello="' + k + '" style="--c:' + COLORI[k] + '">\n            <h3>' + esc(T.nomi[k]) + " <small>" + esc(T.fascia[k]) + "</small></h3>\n            <p>" +
     esc(T.testo[k]) + "</p>\n            <dl>" + Object.keys(ATTIVITA).map((a) => { const e = ATTIVITA[a][k]; return "<div><dt>" + esc(T.att[a]) + '</dt><dd class="e-' + e + '">' + esc(T.esito[e]) + "</dd></div>"; }).join("") +
     "</dl>\n          </div>").join("");

@@ -6,7 +6,7 @@
    La pagina live della stessa lingua fa da indice (elenco «Capire la bora»).
 
    I testi stanno in quanta-bora/articoli/<id>.json (un file per articolo, quattro lingue dentro);
-   le illustrazioni in quanta-bora/articoli/img/ (fatte con Higgsfield, segnate come illustrazioni).
+   le foto in quanta-bora/articoli/img/, con autore, licenza e didascalia in quanta-bora/articoli/foto.mjs.
    Le pagine scritte qui non si toccano a mano: si cambia il JSON e si rilancia, dalla cartella del sito:
      node quanta-bora/articoli.mjs
    Lo script controlla i testi, scrive le 40 pagine, aggiorna sitemap.xml e admin/pagine-nuove.json, poi
@@ -14,92 +14,39 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CARTELLA as DATI, SITO, LINGUE, LIVE, PUBBLICATO, ORDINE, ARTICOLI, percorso, esc } from "./articoli/dati.mjs";
+import { FOTO, credito } from "./articoli/foto.mjs";
 import { menu, pulsante, VERSIONE_MENU } from "./menu.mjs";
 
 const QB = join(DATI, "..");            // quanta-bora/
 const RADICE = join(QB, "..");          // il sito
 const SEGNO = "generata da quanta-bora/articoli.mjs";
-const VERSIONE = "20261222a";
+const VERSIONE = "20261223a";
 
 const UI = {
   it: { marchio: "la bora in diretta", live: "Quanta bora c'è", liveTitolo: "Quanta bora c'è adesso a Trieste",
     liveSommario: "Le raffiche in diretta dal molo ogni 15 minuti, il grafico di oggi, la classifica delle grandi bore e le webcam.",
     adesso: "Quanta bora c'è adesso a Trieste? Le raffiche in diretta dal molo", altri: "Altri articoli sulla bora",
-    faq: "Domande frequenti", fonti: "Fonti", illustrazione: "Illustrazione, non è una fotografia.", firma: "Un progetto di",
+    faq: "Domande frequenti", fonti: "Fonti", firma: "Un progetto di",
     percorso: "Sei qui", fonteVento: "Il vento di adesso: Protezione Civile della Regione Friuli Venezia Giulia, stazione di Trieste sul molo",
     data: "it-IT", inLanguage: "it-IT", og: "it_IT", nomeBora: "Bora (vento)", wiki: "https://it.wikipedia.org/wiki/Bora" },
   en: { marchio: "the Bora live", live: "Bora now", liveTitolo: "How much Bora is blowing in Trieste now",
     liveSommario: "Live gusts from the pier every 15 minutes, today's chart, the great Bora league table and the city webcams.",
     adesso: "How much Bora is blowing in Trieste now? Live gusts from the pier", altri: "More about the Bora",
-    faq: "Questions people ask", fonti: "Sources", illustrazione: "Illustration, not a photograph.", firma: "A project by",
+    faq: "Questions people ask", fonti: "Sources", firma: "A project by",
     percorso: "You are here", fonteVento: "Wind right now: Civil Protection of the Friuli Venezia Giulia Region, Trieste station on the pier",
     data: "en-GB", inLanguage: "en", og: "en_GB", nomeBora: "Bora (wind)", wiki: "https://en.wikipedia.org/wiki/Bora_(wind)" },
   de: { marchio: "die Bora live", live: "Bora jetzt", liveTitolo: "Wie viel Bora weht jetzt in Triest",
     liveSommario: "Böen live von der Mole alle 15 Minuten, der Verlauf von heute, die Rangliste der großen Boras und die Webcams der Stadt.",
     adesso: "Wie viel Bora weht jetzt in Triest? Böen live von der Mole", altri: "Mehr zur Bora",
-    faq: "Häufige Fragen", fonti: "Quellen", illustrazione: "Illustration, kein Foto.", firma: "Ein Projekt von",
+    faq: "Häufige Fragen", fonti: "Quellen", firma: "Ein Projekt von",
     percorso: "Sie sind hier", fonteVento: "Wind jetzt: Zivilschutz der Region Friaul-Julisch Venetien, Station Triest auf der Mole",
     data: "de-DE", inLanguage: "de", og: "de_DE", nomeBora: "Bora (Wind)", wiki: "https://de.wikipedia.org/wiki/Bora_(Wind)" },
   sl: { marchio: "burja v živo", live: "Burja zdaj", liveTitolo: "Kako močno piha burja v Trstu zdaj",
     liveSommario: "Sunki v živo s pomola vsakih 15 minut, današnji graf, lestvica velikih burij in mestne spletne kamere.",
     adesso: "Kako močno piha burja v Trstu zdaj? Sunki v živo s pomola", altri: "Več o burji",
-    faq: "Pogosta vprašanja", fonti: "Viri", illustrazione: "Ilustracija, ne fotografija.", firma: "Avtor projekta:",
+    faq: "Pogosta vprašanja", fonti: "Viri", firma: "Avtor projekta:",
     percorso: "Tukaj ste", fonteVento: "Veter zdaj: Civilna zaščita Furlanije - Julijske krajine, tržaška postaja na pomolu",
     data: "sl-SI", inLanguage: "sl", og: "sl_SI", nomeBora: "Burja", wiki: "https://sl.wikipedia.org/wiki/Burja" }
-};
-
-/* il testo alternativo delle illustrazioni, per lingua */
-const ALT = {
-  "come-funziona": {
-    it: "Illustrazione: l'aria fredda scende dall'altopiano sulla città e sul mare, con le onde che si rompono contro il molo.",
-    en: "Illustration: cold air pours down from the plateau onto the city and the sea, with waves breaking against the pier.",
-    de: "Illustration: Kalte Luft stürzt vom Hochplateau auf die Stadt und das Meer, Wellen brechen an der Mole.",
-    sl: "Ilustracija: hladen zrak se s planote spušča na mesto in morje, valovi se lomijo ob pomolu." },
-  "dove-nasce": {
-    it: "Illustrazione: l'aria fredda passa da un valico tra le montagne e scende verso la costa, sotto una nube ferma sulla cresta.",
-    en: "Illustration: cold air spills through a mountain pass down to the coast, under a cloud resting on the ridge.",
-    de: "Illustration: Kalte Luft strömt durch einen Pass hinunter zur Küste, über dem Kamm liegt eine Wolke.",
-    sl: "Ilustracija: hladen zrak se skozi prelaz spušča proti obali, nad grebenom miruje oblak." },
-  "chiara-scura": {
-    it: "Illustrazione in due metà: lo stesso lungomare con la bora chiara, col sole, e con la bora scura, sotto la pioggia.",
-    en: "Illustration in two halves: the same seafront with a clear Bora in the sun and a dark Bora in the rain.",
-    de: "Illustration in zwei Hälften: dieselbe Uferpromenade bei heller Bora in der Sonne und bei dunkler Bora im Regen.",
-    sl: "Ilustracija v dveh delih: isto nabrežje ob jasni burji v soncu in ob temni burji v dežju." },
-  "trieste-con-la-bora": {
-    it: "Illustrazione: persone in cappotto camminano piegate dal vento su un molo di pietra, con le onde che saltano oltre il bordo.",
-    en: "Illustration: people in winter coats lean into the wind on a stone pier as waves spray over the edge.",
-    de: "Illustration: Menschen in Wintermänteln stemmen sich auf einer Steinmole gegen den Wind, Gischt spritzt über den Rand.",
-    sl: "Ilustracija: ljudje v plaščih se na kamnitem pomolu upirajo vetru, valovi pljuskajo čez rob." },
-  "bura-burja": {
-    it: "Illustrazione: montagne di roccia nuda che cadono in mare, una nube lunga sulla cresta e un piccolo porto ai piedi.",
-    en: "Illustration: bare limestone mountains dropping into the sea, a long cloud on the ridge and a small harbour below.",
-    de: "Illustration: kahle Kalkberge, die ins Meer abfallen, eine lange Wolke auf dem Kamm und ein kleiner Hafen darunter.",
-    sl: "Ilustracija: gole apnenčaste gore se spuščajo v morje, na grebenu dolg oblak, spodaj majhno pristanišče." },
-  "bora-maestrale": {
-    it: "Illustrazione: cipressi piegati dal mistral accanto a una casa di pietra in Provenza, sotto un cielo limpido.",
-    en: "Illustration: cypress trees bent by the mistral beside a stone farmhouse in Provence, under a clear sky.",
-    de: "Illustration: Zypressen, vom Mistral gebogen, neben einem Steinhaus in der Provence, unter klarem Himmel.",
-    sl: "Ilustracija: cipre, ki jih upogiba mistral, ob kamniti hiši v Provansi pod jasnim nebom." },
-  "bora-grecale": {
-    it: "Illustrazione: un porticciolo di un'isola greca con le case bianche e le barche agitate dal vento di nord-est.",
-    en: "Illustration: a Greek island harbour with white houses and boats tugging at their moorings in a north-east wind.",
-    de: "Illustration: ein griechischer Inselhafen mit weißen Häusern und Booten, die im Nordostwind an den Leinen zerren.",
-    sl: "Ilustracija: pristan na grškem otoku z belimi hišami in čolni, ki jih premetava severovzhodni veter." },
-  "nome-bora": {
-    it: "Illustrazione: una rosa dei venti antica con le teste dei venti che soffiano dai bordi e un veliero in basso.",
-    en: "Illustration: an old wind rose with the heads of the winds blowing from its edges and a sailing ship below.",
-    de: "Illustration: eine alte Windrose mit blasenden Windköpfen am Rand und einem Segelschiff darunter.",
-    sl: "Ilustracija: stara vetrovnica z glavami vetrov, ki pihajo z robov, spodaj jadrnica." },
-  "borea": {
-    it: "Illustrazione: Borea, il dio alato del vento del nord, soffia sul mare in tempesta, disegnato come un rilievo antico.",
-    en: "Illustration: Boreas, the winged god of the north wind, blowing over a stormy sea, drawn like an ancient relief.",
-    de: "Illustration: Boreas, der geflügelte Gott des Nordwinds, bläst über das stürmische Meer, gezeichnet wie ein antikes Relief.",
-    sl: "Ilustracija: Borej, krilati bog severnega vetra, piha nad razburkanim morjem, narisan kot antični relief." },
-  "tergeste": {
-    it: "Illustrazione: una città romana sul colle sopra una baia, con il teatro nel pendio, il tempio in cima e i cipressi piegati dal vento.",
-    en: "Illustration: a Roman town on a hill above a bay, with a theatre in the slope, a temple on top and cypresses bent by the wind.",
-    de: "Illustration: eine römische Stadt am Hang über einer Bucht, mit Theater, Tempel auf dem Hügel und Zypressen im Wind.",
-    sl: "Ilustracija: rimsko mesto na griču nad zalivom, z gledališčem v pobočju, templjem na vrhu in cipresami v vetru." }
 };
 
 /* ---------- controlli: se un testo non va, lo script si ferma prima di scrivere ---------- */
@@ -113,8 +60,13 @@ const VIETATE = {   // tono da pubblicità (regola di Alberto «niente AI slop»
 const errori = [], avvisi = [];
 function controlla(a) {
   const id = a.id;
-  if (!ALT[id]) errori.push(id + ": manca il testo alternativo dell'illustrazione (ALT)");
-  if (!existsSync(join(DATI, "img", id + ".webp"))) errori.push(id + ": manca l'illustrazione img/" + id + ".webp");
+  const f = FOTO[id];
+  if (!f) errori.push(id + ": manca la foto in foto.mjs");
+  else {
+    [".jpg", ".webp", "-720.webp", "-240.webp"].forEach(function (x) { if (!existsSync(join(DATI, "img", f.file + x))) errori.push(id + ": manca img/" + f.file + x); });
+    if (!f.autore || !f.licenza || !f.pagina) errori.push(id + ": la foto non ha autore, licenza o fonte");
+    LINGUE.forEach(function (l) { if (!f.testo[l]) errori.push(id + "/" + l + ": manca la didascalia della foto"); });
+  }
   if (!Array.isArray(a.fonti) || !a.fonti.length) errori.push(id + ": nessuna fonte");
   LINGUE.forEach(function (l) {
     const x = a[l];
@@ -175,7 +127,7 @@ function corpo(a, l) {
     .replace(/<h2>/g, "\n        <h2>").replace(/<p>/g, "\n        <p>").replace(/<(ul|ol|div class="tabella")>/g, "\n        <$1>");
 }
 function testa(a, l) {
-  const x = a[l], url = SITO + percorso(a, l), img = SITO + "/quanta-bora/articoli/img/" + a.id + ".jpg";
+  const x = a[l], url = SITO + percorso(a, l), F = FOTO[a.id], img = SITO + "/quanta-bora/articoli/img/" + F.file + ".jpg";
   const alternati = LINGUE.map(function (k) {
     return '  <link rel="alternate" hreflang="' + k + '" href="' + SITO + percorso(a, k) + '" />';
   }).join("\n") + '\n  <link rel="alternate" hreflang="x-default" href="' + SITO + percorso(a, "en") + '" />';
@@ -183,7 +135,7 @@ function testa(a, l) {
     .map(function (k) { return '  <meta property="og:locale:alternate" content="' + UI[k].og + '" />'; }).join("\n");
   const grafo = [
     { "@type": "Article", "@id": url + "#articolo", headline: x.titolo, description: x.descrizione, inLanguage: UI[l].inLanguage,
-      mainEntityOfPage: url, image: { "@type": "ImageObject", url: img, width: 1200, height: 675, caption: ALT[a.id][l] },
+      mainEntityOfPage: url, image: { "@type": "ImageObject", url: img, contentUrl: img, width: F.w, height: F.h, caption: F.testo[l], creditText: F.autore, license: F.licenza[1], acquireLicensePage: F.pagina },
       datePublished: PUBBLICATO, dateModified: PUBBLICATO,
       author: { "@type": "Person", name: "Alberto Broggi", url: "https://bebroggi.it/" },
       publisher: { "@type": "Organization", name: "Vento Trieste", url: SITO + "/", logo: { "@type": "ImageObject", url: SITO + "/icon-512.png" } },
@@ -217,9 +169,9 @@ ${locali}
   <meta property="og:description" content="${esc(x.descrizione)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${img}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
-  <meta property="og:image:alt" content="${esc(ALT[a.id][l])}" />
+  <meta property="og:image:width" content="${F.w}" />
+  <meta property="og:image:height" content="${F.h}" />
+  <meta property="og:image:alt" content="${esc(F.testo[l])}" />
   <meta property="article:published_time" content="${PUBBLICATO}" />
   <meta property="article:author" content="Alberto Broggi" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -243,7 +195,7 @@ ${locali}
 const MARCHIO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function pagina(a, l) {
-  const x = a[l], U = UI[l], img = "/quanta-bora/articoli/img/" + a.id;
+  const x = a[l], U = UI[l], F = FOTO[a.id], img = "/quanta-bora/articoli/img/" + F.file;
   const lingue = LINGUE.map(function (k) {
     return '<a href="' + percorso(a, k) + '" hreflang="' + k + '" lang="' + k + '" data-lingua="' + k + '"' + (k === l ? ' aria-current="page"' : "") + ">" + k.toUpperCase() + "</a>";
   }).join("\n          ");
@@ -279,12 +231,12 @@ function pagina(a, l) {
         <h1>${esc(x.titolo)}</h1>
         <p class="meta">Alberto Broggi · <time datetime="${PUBBLICATO}">${dataLunga(l)}</time></p>
         <a class="adesso" id="adesso" href="${LIVE[l]}" data-articolo="${a.id}"><i aria-hidden="true"></i><span>${esc(U.adesso)}</span></a>
-        <figure class="illustrazione">
+        <figure class="foto">
           <picture>
-            <source type="image/webp" srcset="${img}-720.webp 720w, ${img}.webp 1200w" sizes="(min-width: 720px) 688px, 100vw" />
-            <img src="${img}.jpg" width="1200" height="675" alt="${esc(ALT[a.id][l])}" fetchpriority="high" />
+            <source type="image/webp" srcset="${img}-720.webp 720w, ${img}.webp ${F.w}w" sizes="(min-width: 720px) 688px, 100vw" />
+            <img src="${img}.jpg" width="${F.w}" height="${F.h}" alt="${esc(F.testo[l])}" fetchpriority="high" />
           </picture>
-          <figcaption>${esc(U.illustrazione)}</figcaption>
+          <figcaption>${esc(F.testo[l])} <span>${credito(a.id, l)}</span></figcaption>
         </figure>
         <div class="corpo">${corpo(a, l)}
         </div>
@@ -359,7 +311,7 @@ const urlMappa = ARTICOLI.flatMap(function (a) {
     '<xhtml:link rel="alternate" hreflang="x-default" href="' + SITO + percorso(a, "en") + '"/>';
   return LINGUE.map(function (l) {
     return "\n  <url><loc>" + SITO + percorso(a, l) + "</loc><lastmod>" + PUBBLICATO + "</lastmod>" + alt +
-      "<image:image><image:loc>" + SITO + "/quanta-bora/articoli/img/" + a.id + ".jpg</image:loc></image:image></url>";
+      "<image:image><image:loc>" + SITO + "/quanta-bora/articoli/img/" + FOTO[a.id].file + ".jpg</image:loc></image:image></url>";
   });
 }).join("");
 mappa = blocco(mappa, "<!-- articoli sulla bora: scritti da quanta-bora/articoli.mjs -->", "\n  <!-- /articoli sulla bora -->", urlMappa, "sitemap.xml");
