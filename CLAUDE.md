@@ -31,6 +31,13 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
+- Le sezioni «Cosa fare», «Dove vederla», «Le parole» e le due carte (22/12/2026) le scrive `quanta-bora/sezioni.mjs`,
+  sempre tramite `lingue.mjs`: i testi si cambiano lì. La costa viene da `mappa-golfo.js` (© OpenStreetMap).
+- «I prossimi giorni» usa il modello Météo-France di Open-Meteo, scelto confrontando sei modelli coi dati del molo dal
+  15/9 al 21/12/2026. La nota sotto la previsione dice quante volte ci ha preso: se si cambia modello, si rifà il conto.
+- Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
+  `lingue.mjs`. Si cambiano insieme.
+
 ## Articoli sulla bora per chi visita Trieste (21/12/2026)
 - Dieci articoli brevi, ognuno in IT/EN/DE/SL, con indirizzo nella cartella della sua lingua: `/quanta-bora/<slug>/`,
   `/quanta-bora/en/<slug>/`… La pagina live della stessa lingua fa da indice (sezione «Capire la bora», `#capire`).

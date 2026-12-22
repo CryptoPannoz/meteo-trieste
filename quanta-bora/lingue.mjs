@@ -9,6 +9,7 @@
    Uso, dalla cartella del sito, dopo ogni modifica alla pagina italiana:
      node quanta-bora/lingue.mjs
 
+   «Cosa fare», «Dove vederla», «Le parole» e la carta del vento vengono da quanta-bora/sezioni.mjs.
    L'elenco «Capire la bora» viene dagli articoli (quanta-bora/articoli/*.json, vedi articoli.mjs).
    I testi vengono dal dizionario T della pagina: qui ci sono solo titolo, descrizione e poco
    altro per lingua. Se una sostituzione non trova il suo punto, lo script si ferma e non scrive. */
@@ -16,6 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { elenco } from "./articoli/dati.mjs";
+import { carta, livelli, luoghi, parole } from "./sezioni.mjs";
 
 const CARTELLA = dirname(fileURLToPath(import.meta.url));
 const MODELLO = join(CARTELLA, "index.html");
@@ -87,8 +89,17 @@ function data(iso, dal, l) {
   return dal ? dal + "–" + s : s;
 }
 function colore(kmh) { return kmh >= 130 ? "#7a3cf0" : kmh >= 100 ? "#eb4449" : kmh >= 70 ? "#f3a63f" : kmh >= 40 ? "#b9f24d" : "#9ff2ee"; }
+// il podio (le prime tre) e sotto le altre: stessa resa di classifica() nella pagina
+function podio(l) {
+  return '<ol class="podio" id="podio">' + STORICHE.slice(0, 3).map(function (s, i) {
+    const q = s.a ? '<a class="q" href="/guida/quanta-bora/' + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + s.a +
+      '" data-conta="quanta-bora:classifica-' + s.a + '">' + esc(data(s.g, s.dal, l)) + "</a>" : '<span class="q">' + esc(data(s.g, s.dal, l)) + "</span>";
+    return '\n          <li><b class="v">' + s.kmh + " km/h</b>" + q + (s.n ? "<em>" + esc(tt(l, "n_" + s.n)) + "</em>" : "") + '<span class="gradino">' + (i + 1) + "</span></li>";
+  }).join("") + "\n        </ol>";
+}
 function classifica(l) {
   return '<ol class="barre" id="classifica">' + STORICHE.map(function (s, i) {
+    if (i < 3) return "";
     const nota = s.n ? "<em> · " + esc(tt(l, "n_" + s.n)) + "</em>" : "";
     // la data con foto e storia nell'archivio (s.a) è un link, come la scrive la pagina (archivio())
     const q = s.a ? '<a class="q" href="/guida/quanta-bora/' + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + s.a +
@@ -100,7 +111,7 @@ function classifica(l) {
 }
 function jsonld(l, descrizione) {
   const H = TESTA[l], url = SITO + PAGINE[l];
-  const faq = ["1", "2", "3", "4"].map(function (n) {
+  const faq = ["1", "2", "6", "7", "3", "4"].map(function (n) {
     return { "@type": "Question", name: tt(l, "q" + n), acceptedAnswer: { "@type": "Answer", text: testo(tt(l, "a" + n)) } };
   });
   const grafo = [
@@ -120,6 +131,11 @@ function jsonld(l, descrizione) {
 function comuni(html, l, descrizione) {
   html = una(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, function () { return jsonld(l, descrizione); }, "dati strutturati");
   html = una(html, /<ol class="barre" id="classifica">[\s\S]*?<\/ol>/, function () { return classifica(l); }, "classifica");
+  html = una(html, /<ol class="podio" id="podio">[\s\S]*?<\/ol>/, function () { return podio(l); }, "podio");
+  html = una(html, /<!-- carta -->[\s\S]*?<!-- \/carta -->/, function () { return carta(); }, "carta");
+  html = una(html, /<!-- livelli -->[\s\S]*?<!-- \/livelli -->/, function () { return livelli(l); }, "livelli");
+  html = una(html, /<!-- luoghi -->[\s\S]*?<!-- \/luoghi -->/, function () { return luoghi(l); }, "luoghi");
+  html = una(html, /<!-- parole -->[\s\S]*?<!-- \/parole -->/, function () { return parole(l); }, "parole");
   // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)
   html = una(html, /<!-- articoli -->[\s\S]*?<!-- \/articoli -->/, function () { return elenco(l); }, "articoli");
   return html;
@@ -154,7 +170,7 @@ for (const l of ["en", "de", "sl"]) {
     if (tt(l, k) == null) throw new Error("Manca il testo " + k);
     return apre + tt(l, k) + chiude;
   });
-  ["unitaLabel", "temaLabel", "condividi", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
+  ["saltiLabel", "unitaLabel", "temaLabel", "condividi", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
     html = una(html, 'aria-label="' + T.it[k] + '"', 'aria-label="' + esc(tt(l, k)) + '"', "aria-label " + k);
   });
   // IT EN DE SL: la lingua di questa pagina è quella segnata
