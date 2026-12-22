@@ -166,6 +166,23 @@
     primoIntro: "Leg es auf den Home-Bildschirm: ein Tipp und du hast den Wind von jetzt, im Vollbild. Kostenlos, ohne App Store.",
     nonOra: "Nicht jetzt", guida: ""
   };
+  /* "Segui Vento Trieste" (22 dic 2026, Alberto: "mettilo in evidenza sia Instagram che LinkedIn in fondo,
+     anche nella web app"): riga in fondo alla firma, su tutte le pagine, anche aperto dall'icona. Le pagine
+     senza firma hanno la loro: /quanta-bora/ nelle quattro lingue. */
+  TESTI.it.segui = "Segui Vento Trieste";
+  TESTI.it.seguiTesto = "Su Instagram il bollettino di Barcola ogni mattina e un post quando il vento è forte. Su LinkedIn le novità del progetto.";
+  TESTI.sl.segui = "Sledi Vento Trieste";
+  TESTI.sl.seguiTesto = "Na Instagramu vsako jutro napoved za Barkovlje in objava, ko je veter močan. Na LinkedInu novosti o projektu. V italijanščini.";
+  TESTI.en.segui = "Follow Vento Trieste";
+  TESTI.en.seguiTesto = "On Instagram, the Barcola forecast every morning and a post when the wind is strong. On LinkedIn, news about the project. In Italian.";
+  TESTI.de.segui = "Vento Trieste folgen";
+  TESTI.de.seguiTesto = "Auf Instagram jeden Morgen die Vorhersage für Barcola und ein Beitrag, wenn der Wind stark ist. Auf LinkedIn Neues zum Projekt. Auf Italienisch.";
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/vento.trieste.info/",
+      '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.3" fill="currentColor"/>'],
+    ["LinkedIn", "https://www.linkedin.com/company/ventotrieste/",
+      '<path fill="currentColor" d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3-1.8 0-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5zM5.3 7.4a2.06 2.06 0 1 1 0-4.1 2.06 2.06 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5z"/>']
+  ];
   function lingua() { var l = (document.documentElement.lang || "it").slice(0, 2).toLowerCase(); return TESTI[l] ? l : "it"; }
   var T = TESTI[lingua()];
 
@@ -213,6 +230,13 @@
     "html .vt-autore .vt-autore-azioni a:hover,html .vt-autore .vt-autore-azioni button:hover{border-color:#f0f43c;color:#fff;background:#1c242b}" +
     "html .vt-autore .vt-autore-azioni .vt-app-btn{background:#f0f43c;border-color:#f0f43c;color:#07090c}" +
     "html .vt-autore .vt-autore-azioni .vt-app-btn:hover{background:#fff;border-color:#fff;color:#07090c}" +
+    ".vt-autore-social{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;padding-top:.9rem;border-top:1px solid #26313a;text-align:left}" +
+    ".vt-autore-social>div:first-child{flex:1 1 320px;min-width:0}" +
+    "html .vt-autore .vt-autore-social b{display:block;font-size:1.05rem;line-height:1.25;font-weight:800;color:#fff}" +
+    "html .vt-autore .vt-autore-social p{margin:.15rem 0 0;font-size:.88rem;line-height:1.45;color:#b1bcc4}" +
+    "html .vt-autore .vt-autore-social .vt-autore-azioni a{min-height:46px;padding:.5rem 1.1rem;font-size:.95rem}" +
+    ".vt-autore-social svg{width:22px;height:22px;flex:none;color:#f0f43c}" +
+    "@media (max-width:560px){html .vt-autore .vt-autore-social .vt-autore-azioni a{flex:1 1 0;padding:.5rem .6rem}}" +
     ".vt-autore [hidden],.vt-app-dlg [hidden]{display:none!important}" +
     "@media (max-width:560px){.vt-autore{margin:1rem .75rem}.vt-autore-azioni{width:100%}.vt-autore-azioni>*{flex:1 1 auto;justify-content:center}}" +
     // la finestra (6 dic 2026): "html .vt-app-dlg …" batte ":root[data-theme=light] h3/button" del sito,
@@ -292,7 +316,11 @@
       '<button type="button" class="vt-app-btn" data-vt-app' + (standalone ? " hidden" : "") + '><span aria-hidden="true">📲</span><span>' + T.installa + "</span></button>" +
       '<button type="button" data-vt-copia><span aria-hidden="true">🔗</span><span>' + T.copia + "</span></button>" +
       '<a href="mailto:bebroggi@gmail.com?subject=' + encodeURIComponent("[ventotrieste.info] " + T.suggerimenti) + '"><span aria-hidden="true">✉️</span><span>' + T.suggerimenti + "</span></a>" +
-      '<a href="https://bebroggi.it" target="_blank" rel="noopener">bebroggi.it ↗</a></div>';
+      '<a href="https://bebroggi.it" target="_blank" rel="noopener">bebroggi.it ↗</a></div>' +
+    '<div class="vt-autore-social"><div><b>' + T.segui + "</b><p>" + T.seguiTesto + '</p></div><div class="vt-autore-azioni">' +
+      SOCIAL.map(function (s) {
+        return '<a href="' + s[1] + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + s[2] + "</svg><span>" + s[0] + "</span></a>";
+      }).join("") + "</div></div>";
   var piede = document.querySelector("footer.site-footer, footer.page-footer, body > footer");
   if (piede && piede.parentNode) piede.parentNode.insertBefore(card, piede);
   else (document.querySelector("main") || document.body).appendChild(card);

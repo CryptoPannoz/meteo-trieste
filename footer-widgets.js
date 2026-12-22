@@ -440,13 +440,13 @@
   var T = sl ? {
     sezioni: "Razdelki", spot: "Spoti", guida: "Vodnik in orodja",
     guidaChip: "Vodnik", guidaTitolo: "Vodnik Vento Trieste (v italijanščini)",
-    app: "Namesti aplikacijo", birra: "Plačaj mi pivo",
+    app: "Namesti aplikacijo", birra: "Plačaj mi pivo", segui: "Sledi Vento Trieste",
     mappaCentraline: "Zemljevid in postaje", radar: "Radar padavin", boe: "Boje in valovi",
     inizia: "Prvič tukaj? Začni tukaj", iniziaSotto: "Vento Trieste v 2 minutah (v italijanščini)"
   } : {
     sezioni: "Sezioni", spot: "Spot", guida: "Guida e strumenti",
     guidaChip: "Guida", guidaTitolo: "Guida di Vento Trieste: un articolo per strumento",
-    app: "Installa l'app", birra: "Offrimi una birra",
+    app: "Installa l'app", birra: "Offrimi una birra", segui: "Segui Vento Trieste",
     mappaCentraline: "Mappa e centraline", radar: "Radar pioggia", boe: "Boe e onde",
     inizia: "Nuovo qui? Inizia da qui", iniziaSotto: "Cos'è Vento Trieste e come si usa, in 2 minuti"
   };
@@ -558,6 +558,13 @@
     (qui === "/guida/" ? ' aria-current="page"' : "") + '><span aria-hidden="true">📖</span> ' + T.guidaChip + "</a>" +
     GUIDA.map(function (v) { return chip(v); }).join("") + "</div>";
 
+  // Instagram e LinkedIn anche nel menu (22 dic 2026); in evidenza sono in fondo, nella firma comune
+  var gruppoSegui = document.createElement("div");
+  gruppoSegui.className = "mn-gruppo";
+  gruppoSegui.innerHTML = '<p class="mn-titolo">' + T.segui + '</p><div class="mn-chips">' +
+    '<a class="mn-chip" href="https://www.instagram.com/vento.trieste.info/" target="_blank" rel="noopener">Instagram</a>' +
+    '<a class="mn-chip" href="https://www.linkedin.com/company/ventotrieste/" target="_blank" rel="noopener">LinkedIn</a></div>';
+
   var azioni = document.createElement("div");
   azioni.className = "mn-azioni";
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
@@ -584,6 +591,7 @@
   nav.appendChild(gruppoSez);
   nav.appendChild(gruppoSpot);
   nav.appendChild(gruppoGuida);
+  nav.appendChild(gruppoSegui);
   if (azioni.children.length) nav.appendChild(azioni);
 
   // velo scuro sotto il pannello aperto: un tocco fuori lo chiude (lo fa già il gestore dei clic)

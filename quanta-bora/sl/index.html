@@ -514,6 +514,16 @@
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+    /* Instagram e LinkedIn, in evidenza prima delle fonti (22 dic 2026, Alberto) */
+    .segui { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+    .segui h2 { margin: 0 0 4px; font-size: 1.12rem; line-height: 1.25; letter-spacing: -.01em; }
+    .segui p { margin: 0 0 12px; color: var(--label); font-size: .92rem; line-height: 1.5; }
+    .segui div { display: flex; flex-wrap: wrap; gap: 10px; }
+    .segui a { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 800; text-decoration: none; }
+    .segui a:hover { border-color: var(--link); }
+    .segui svg { width: 22px; height: 22px; flex: none; color: var(--link); }
+    @media (max-width: 480px) { .segui a { flex: 1 1 0; padding: 0 12px; } }
     footer { padding: 14px 0 28px; border-top: 1px solid var(--line); color: var(--label); font-size: .78rem; line-height: 1.5; }
     footer p { margin: 6px 0; }
     footer a { color: inherit; }
@@ -837,6 +847,15 @@
       </section>
     </main>
 
+    <section class="segui" aria-labelledby="t-segui">
+      <h2 id="t-segui" data-i18n="segui">Sledi Vento Trieste</h2>
+      <p data-i18n="seguiTesto">Ko je burja močna, objava na Instagramu pokaže trenutni sunek. Na LinkedInu novosti o projektu. V italijanščini.</p>
+      <div>
+        <a href="https://www.instagram.com/vento.trieste.info/" target="_blank" rel="noopener" data-conta="quanta-bora:instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.3" fill="currentColor"/></svg>Instagram</a>
+        <a href="https://www.linkedin.com/company/ventotrieste/" target="_blank" rel="noopener" data-conta="quanta-bora:linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3-1.8 0-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5zM5.3 7.4a2.06 2.06 0 1 1 0-4.1 2.06 2.06 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5z"/></svg>LinkedIn</a>
+      </div>
+    </section>
+
     <footer>
       <p class="progetto"><span data-i18n="firma">Avtor projekta:</span> <a href="https://bebroggi.it/" rel="author" data-conta="quanta-bora:bebroggi">Alberto Broggi, bebroggi.it</a></p>
       <p><a href="/bora-trieste/" data-i18n="guidaBora">Vodnik o burji (IT)</a> · <a href="/guida/quanta-bora/" data-i18n="comeFunziona">Kako deluje (IT)</a></p>
@@ -933,6 +952,7 @@
         museoKick: "Da visitare", museoTitolo: "Il Museo della Bora", museoTesto: "La bora non si vede, ma a Trieste ha un museo tutto suo, nato da un'idea di Rino Lombardi: storie, oggetti e scatole di vento.", museoLink: "Scopri il museo →",
         appKick: "Sul telefono", appTitolo: "Vento Trieste nella Home", appTesto: "Un'icona che si apre come un'app, con la bora del momento. Gratis, senza store.", appVai: "Come si fa →",
         fonteVento: "Vento, aria, mare e pioggia:", elaborati: "dati elaborati, stazione di Trieste sul molo, ogni 15 minuti", fonteCielo: "Cielo:", modello: "modello", rilievo: "rilievo",
+        segui: "Segui Vento Trieste", seguiTesto: "Quando la bora è forte esce un post su Instagram con la raffica del momento. Su LinkedIn le novità del progetto.",
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         unitaLabel: "Unità di misura", temaLabel: "Tema chiaro o scuro", condividi: "Condividi", aggiorna: "Aggiorna",
         meteoLabel: "Meteo adesso a Trieste", graficoLabel: "Raffiche di oggi a Trieste",
@@ -1010,6 +1030,7 @@
         museoKick: "Worth a visit", museoTitolo: "The Bora Museum", museoTesto: "You can't see the Bora, but Trieste has a museum all of its own for it, born from an idea by Rino Lombardi: stories, objects and boxes of wind.", museoLink: "Discover the museum →",
         appKick: "On your phone", appTitolo: "Vento Trieste on your Home Screen", appTesto: "An icon that opens like an app, with the Bora right now. Free, no app store.", appVai: "How to do it →",
         fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model", rilievo: "relief",
+        segui: "Follow Vento Trieste", seguiTesto: "When the bora is strong, a post on Instagram shows the gust of the moment. On LinkedIn, news about the project. In Italian.",
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         unitaLabel: "Unit", temaLabel: "Light or dark theme", condividi: "Share", aggiorna: "Refresh",
         meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
@@ -1087,6 +1108,7 @@
         museoKick: "Sehenswert", museoTitolo: "Das Bora-Museum", museoTesto: "Die Bora sieht man nicht, aber Triest hat ein eigenes Museum für sie, entstanden aus einer Idee von Rino Lombardi: Geschichten, Gegenstände und Schachteln voller Wind.", museoLink: "Das Museum entdecken →",
         appKick: "Auf dem Handy", appTitolo: "Vento Trieste auf dem Home-Bildschirm", appTesto: "Ein Symbol, das sich wie eine App öffnet, mit der Bora von jetzt. Kostenlos, ohne App Store.", appVai: "So geht's →",
         fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell", rilievo: "Relief",
+        segui: "Vento Trieste folgen", seguiTesto: "Bei starker Bora zeigt ein Beitrag auf Instagram die aktuelle Böe. Auf LinkedIn Neues zum Projekt. Auf Italienisch.",
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         unitaLabel: "Einheit", temaLabel: "Helles oder dunkles Design", condividi: "Teilen", aggiorna: "Neu laden",
         meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
@@ -1165,6 +1187,7 @@
         museoKick: "Vredno obiska", museoTitolo: "Muzej burje", museoTesto: "Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.", museoLink: "Odkrij muzej →",
         appKick: "Na telefonu", appTitolo: "Vento Trieste na začetnem zaslonu", appTesto: "Ikona, ki se odpre kot aplikacija, z burjo v tem trenutku. Brezplačno, brez trgovine z aplikacijami.", appVai: "Kako to narediš →",
         fonteVento: "Veter, zrak, morje in dež:", elaborati: "obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut", fonteCielo: "Nebo:", modello: "model", rilievo: "relief",
+        segui: "Sledi Vento Trieste", seguiTesto: "Ko je burja močna, objava na Instagramu pokaže trenutni sunek. Na LinkedInu novosti o projektu. V italijanščini.",
         firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
         unitaLabel: "Enota", temaLabel: "Svetla ali temna tema", condividi: "Deli", aggiorna: "Osveži",
         meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
@@ -1886,6 +1909,6 @@
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261220" defer></script>
+  <script src="/vt-app.js?v=20261222" defer></script>
 </body>
 </html>

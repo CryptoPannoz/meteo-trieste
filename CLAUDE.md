@@ -60,6 +60,12 @@ una pagina nuova che non ha né lo script né il commento.
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
 
+## Instagram e LinkedIn (22/12/2026)
+In evidenza in fondo a tutte le pagine: `SOCIAL` e `segui` in `vt-app.js` (la firma comune, si vede anche dall'app) e la
+sezione `.segui` di `/quanta-bora/`, che non ha la firma comune. Due voci anche nel menu (`footer-widgets.js`) e una riga
+in `/webcam-trieste/`. La pagina Barcolana non li ha: la grafica è approvata dai partner. Clic su GoatCounter:
+`esce: instagram.com`, `esce: linkedin.com`, `quanta-bora:instagram`, `quanta-bora:linkedin`.
+
 ## Per hotel, bar e attività (22/12/2026)
 - `/attivita/` fa il cartoncino col QR (A6, A5, A4, A3; nero o bianco; col nome, senza logo: tolto
   il 22/12/2026) e presenta lo schermo e il codice iframe per i siti.
