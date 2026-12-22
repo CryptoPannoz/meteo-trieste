@@ -14,36 +14,37 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CARTELLA as DATI, SITO, LINGUE, LIVE, PUBBLICATO, ORDINE, ARTICOLI, percorso, esc } from "./articoli/dati.mjs";
+import { menu, pulsante, VERSIONE_MENU } from "./menu.mjs";
 
 const QB = join(DATI, "..");            // quanta-bora/
 const RADICE = join(QB, "..");          // il sito
 const SEGNO = "generata da quanta-bora/articoli.mjs";
-const VERSIONE = "20261221";
+const VERSIONE = "20261222a";
 
 const UI = {
   it: { marchio: "la bora in diretta", live: "Quanta bora c'è", liveTitolo: "Quanta bora c'è adesso a Trieste",
     liveSommario: "Le raffiche in diretta dal molo ogni 15 minuti, il grafico di oggi, la classifica delle grandi bore e le webcam.",
     adesso: "Quanta bora c'è adesso a Trieste? Le raffiche in diretta dal molo", altri: "Altri articoli sulla bora",
     faq: "Domande frequenti", fonti: "Fonti", illustrazione: "Illustrazione, non è una fotografia.", firma: "Un progetto di",
-    tema: "Tema chiaro o scuro", percorso: "Sei qui", fonteVento: "Il vento di adesso: Protezione Civile della Regione Friuli Venezia Giulia, stazione di Trieste sul molo",
+    percorso: "Sei qui", fonteVento: "Il vento di adesso: Protezione Civile della Regione Friuli Venezia Giulia, stazione di Trieste sul molo",
     data: "it-IT", inLanguage: "it-IT", og: "it_IT", nomeBora: "Bora (vento)", wiki: "https://it.wikipedia.org/wiki/Bora" },
   en: { marchio: "the Bora live", live: "Bora now", liveTitolo: "How much Bora is blowing in Trieste now",
     liveSommario: "Live gusts from the pier every 15 minutes, today's chart, the great Bora league table and the city webcams.",
     adesso: "How much Bora is blowing in Trieste now? Live gusts from the pier", altri: "More about the Bora",
     faq: "Questions people ask", fonti: "Sources", illustrazione: "Illustration, not a photograph.", firma: "A project by",
-    tema: "Light or dark theme", percorso: "You are here", fonteVento: "Wind right now: Civil Protection of the Friuli Venezia Giulia Region, Trieste station on the pier",
+    percorso: "You are here", fonteVento: "Wind right now: Civil Protection of the Friuli Venezia Giulia Region, Trieste station on the pier",
     data: "en-GB", inLanguage: "en", og: "en_GB", nomeBora: "Bora (wind)", wiki: "https://en.wikipedia.org/wiki/Bora_(wind)" },
   de: { marchio: "die Bora live", live: "Bora jetzt", liveTitolo: "Wie viel Bora weht jetzt in Triest",
     liveSommario: "Böen live von der Mole alle 15 Minuten, der Verlauf von heute, die Rangliste der großen Boras und die Webcams der Stadt.",
     adesso: "Wie viel Bora weht jetzt in Triest? Böen live von der Mole", altri: "Mehr zur Bora",
     faq: "Häufige Fragen", fonti: "Quellen", illustrazione: "Illustration, kein Foto.", firma: "Ein Projekt von",
-    tema: "Helles oder dunkles Design", percorso: "Sie sind hier", fonteVento: "Wind jetzt: Zivilschutz der Region Friaul-Julisch Venetien, Station Triest auf der Mole",
+    percorso: "Sie sind hier", fonteVento: "Wind jetzt: Zivilschutz der Region Friaul-Julisch Venetien, Station Triest auf der Mole",
     data: "de-DE", inLanguage: "de", og: "de_DE", nomeBora: "Bora (Wind)", wiki: "https://de.wikipedia.org/wiki/Bora_(Wind)" },
   sl: { marchio: "burja v živo", live: "Burja zdaj", liveTitolo: "Kako močno piha burja v Trstu zdaj",
     liveSommario: "Sunki v živo s pomola vsakih 15 minut, današnji graf, lestvica velikih burij in mestne spletne kamere.",
     adesso: "Kako močno piha burja v Trstu zdaj? Sunki v živo s pomola", altri: "Več o burji",
     faq: "Pogosta vprašanja", fonti: "Viri", illustrazione: "Ilustracija, ne fotografija.", firma: "Avtor projekta:",
-    tema: "Svetla ali temna tema", percorso: "Tukaj ste", fonteVento: "Veter zdaj: Civilna zaščita Furlanije - Julijske krajine, tržaška postaja na pomolu",
+    percorso: "Tukaj ste", fonteVento: "Veter zdaj: Civilna zaščita Furlanije - Julijske krajine, tržaška postaja na pomolu",
     data: "sl-SI", inLanguage: "sl", og: "sl_SI", nomeBora: "Burja", wiki: "https://sl.wikipedia.org/wiki/Burja" }
 };
 
@@ -233,13 +234,13 @@ ${locali}
   <meta name="theme-color" content="#07090c" />
   <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="/quanta-bora/articoli/articoli.css?v=${VERSIONE}" />
+  <link rel="stylesheet" href="/quanta-bora/menu.css?v=${VERSIONE_MENU}" />
   <script type="application/ld+json">
   ${JSON.stringify({ "@context": "https://schema.org", "@graph": grafo }).replace(/</g, "\\u003c")}
   </script>
 </head>`;
 }
 const MARCHIO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const SOLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>';
 
 function pagina(a, l) {
   const x = a[l], U = UI[l], img = "/quanta-bora/articoli/img/" + a.id;
@@ -268,9 +269,7 @@ function pagina(a, l) {
         <nav class="lingue" aria-label="Lingua · Language · Sprache · Jezik">
           ${lingue}
         </nav>
-        <button class="tema" id="tema" type="button" aria-label="${esc(U.tema)}">
-          ${SOLE}
-        </button>
+        ${pulsante(l)}
       </div>
     </header>
     <nav class="briciole" aria-label="${esc(U.percorso)}"><a href="/">Vento Trieste</a><span aria-hidden="true">/</span><a href="${LIVE[l]}">${esc(U.live)}</a></nav>
@@ -312,7 +311,10 @@ function pagina(a, l) {
     </footer>
   </div>
 
+  ${menu(l, a.id)}
+
   <script src="/quanta-bora/articoli/pagina.js?v=${VERSIONE}" defer></script>
+  <script src="/quanta-bora/menu.js?v=${VERSIONE_MENU}" defer></script>
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>

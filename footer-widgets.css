@@ -1339,6 +1339,11 @@ html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--la
   border: solid var(--label); border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
 
+/* Installa l'app, Condividi */
+#topnav.mn .mn-azioni { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+#topnav.mn .mn-azioni > * { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 50px; padding: .35rem .6rem; border-radius: 10px; background: var(--surface-soft); font-size: .94rem; line-height: 1.2; }
+#topnav.mn .mn-azioni svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* elenchi */
 #topnav.mn .mn-gruppo { margin-top: 1.15rem; }
 #topnav.mn .mn-titolo { margin: 0; padding-bottom: .4rem; border-bottom: 1px solid var(--filo); color: var(--label); font-size: .8rem; font-weight: 400; line-height: 1.3; }
@@ -1353,7 +1358,7 @@ html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--la
 #topnav.mn .mn-griglia a.is-qui, #topnav.mn .mn-griglia a.is-active, #topnav.mn a.mn-inizia.is-qui b { color: var(--acceso); }
 #topnav.mn .mn-griglia a.is-active svg { stroke: var(--acceso); }
 
-/* tema, versione, app, social */
+/* tema, versione, social */
 #topnav.mn .mn-righe { margin-top: .9rem; }
 #topnav.mn .mn-riga { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 60px; padding: .5rem 0; border-bottom: 1px solid var(--filo); }
 #topnav.mn .mn-riga:last-child { border-bottom: 0; }
@@ -1362,8 +1367,6 @@ html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--la
 #topnav.mn .mn-scelta { display: grid; flex: none; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--surface-soft); }
 #topnav.mn .mn-scelta button { min-width: 4.6rem; min-height: 40px; padding: .3rem .7rem; border-radius: 8px; color: var(--label); font-size: .88rem; line-height: 1.1; text-align: center; }
 #topnav.mn .mn-scelta button[aria-pressed="true"] { background: #333f49; color: #fff; }
-#topnav.mn a.mn-app { display: flex; flex: none; align-items: center; justify-content: center; min-height: 44px; padding: .3rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; }
-#topnav.mn .mn-riga:has(> .mn-app[hidden]) { display: none; }
 #topnav.mn .mn-social { display: flex; flex: none; gap: .5rem; }
 #topnav.mn .mn-social a { display: grid; place-content: center; width: 46px; height: 46px; border-radius: 10px; background: var(--surface-soft); }
 #topnav.mn .mn-social svg { width: 24px; height: 24px; }
@@ -1371,7 +1374,7 @@ html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--la
   #topnav.mn .mn-griglia a:hover, #topnav.mn a.mn-inizia:hover b, #topnav.mn .mn-social a:hover { color: var(--acceso); }
   #topnav.mn .mn-griglia a:hover svg { stroke: var(--acceso); }
   #topnav.mn .mn-scelta button[aria-pressed="false"]:hover { color: var(--ink); }
-  #topnav.mn a.mn-app:hover { border-color: var(--acceso); }
+  #topnav.mn .mn-azioni > :hover { background: var(--line); }
 }
 #topnav.mn a:focus-visible, #topnav.mn button:focus-visible { outline: 2px solid var(--acceso); outline-offset: 2px; }
 
@@ -1405,10 +1408,12 @@ html.vt-compatto.vt-compatto .topbar .menu-toggle:hover { border-color: var(--la
 
 :root[data-theme="light"] .topbar > #topnav.mn { --filo: #dde4e7; --acceso: var(--sea-dark); background: #fff; box-shadow: 0 18px 45px rgba(22,35,44,.18); }
 :root[data-theme="light"] #topnav.mn .mn-insegna { background: #fff; }
-:root[data-theme="light"] #topnav.mn a.mn-inizia, :root[data-theme="light"] #topnav.mn .mn-social a { background: #f0f4f5; }
+#topnav.mn .mn-azioni > [hidden] { display: none; }
+:root[data-theme="light"] #topnav.mn a.mn-inizia, :root[data-theme="light"] #topnav.mn .mn-azioni > *, :root[data-theme="light"] #topnav.mn .mn-social a { background: #f0f4f5; }
 :root[data-theme="light"] #topnav.mn .mn-scelta button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(22,35,44,.25); }
 .mn-velo { position: fixed; inset: 0; z-index: 140; background: rgba(0,0,0,.52); }
 .mn-velo[hidden] { display: none; }
+html.mn-aperto .vt-app-primo { display: none !important; }   /* l'invito a installare aspetta che il menu sia chiuso */
 :root[data-theme="light"] .mn-velo { background: rgba(18,31,39,.35); }
 
 @media (max-width: 700px) {

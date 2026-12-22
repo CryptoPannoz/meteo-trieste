@@ -55,7 +55,7 @@ una pagina nuova che non ha né lo script né il commento.
   acquisizione, e niente loghi. Solo previsioni: i dati delle stazioni ARPA in tempo reale non si ripubblicano.
   «Niente bora» = il bollettino non la annuncia. Se OSMER cambia impaginazione il Worker serve l'ultima copia buona.
 - Sul telefono (fino a 700 px) c'è la barra in basso `#barra` (classe `dock`; `.barra` è già delle strisce della
-  classifica): quattro voci al massimo, come quella della home. In fondo alla pagina restano sempre l'invito ai
+  classifica): quattro sezioni più «Menu», cinque voci al massimo. In fondo alla pagina restano sempre l'invito ai
   locali verso `/attivita/` e «Un progetto di Alberto Broggi, bebroggi.it».
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
@@ -67,16 +67,22 @@ una pagina nuova che non ha né lo script né il commento.
   (`text-size-adjust: 130%`): molti telefoni sono così, e a dimensione normale i tagli non si vedono.
 - `/barcolana2026/` ha una copia ferma del CSS comune (`barcolana2026/footer-widgets.css`): la grafica è approvata dai
   partner e non segue i cambi del sito. I JavaScript comuni invece li usa ancora.
-- Il cambio di tema sta nel menu, anche sul computer (`/quanta-bora/`: in fondo alla pagina).
+- Il cambio di tema sta nel menu, anche sul computer e in `/quanta-bora/`.
 
 ## Menu (22/12/2026)
 - Nella barra in alto ci sono solo il nome, l'ora dell'ultimo dato (computer) e «Menu». Lite · Pro e tema stanno nel
   menu, su richiesta di Alberto: non rimetterli in alto.
-- Lo costruisce `footer-widgets.js` (blocco «Menu») dai link di `<nav id="topnav">`: Prima volta qui?, Sezioni, Luoghi,
-  Altre pagine, righe (tema, versione, app, Instagram e LinkedIn), birra. Elenco su due colonne con fili sottili: niente
+- Lo costruisce `footer-widgets.js` (blocco «Menu») dai link di `<nav id="topnav">`: Prima volta qui?, Installa l'app
+  e Condividi, Sezioni, Luoghi, Altre pagine, righe (tema, versione, Instagram e LinkedIn), birra. Elenco su due colonne con fili sottili: niente
   pastiglie, riquadri per voce o emoji. Una pagina nuova va in `SPOT` o `ALTRE`.
 - La birra è un'insegna al neon che lampeggia, voluta da Alberto: due cali di luce ogni 5 secondi, mai più di tre al
   secondo, ferma con «riduci movimento». È l'unica cosa accesa del menu.
+- «Installa l'app» resta sempre in vista (Alberto, 22/12/2026): in cima al menu e nella firma in fondo, anche dentro
+  l'app già installata, dove porta a `/guida/app/`. L'invito che si apre da solo aspetta che il menu sia chiuso.
+- `/quanta-bora/` e i suoi articoli hanno lo stesso menu nelle quattro lingue: HTML in `quanta-bora/menu.mjs`, più
+  `menu.css` e `menu.js` (pannello, tema, condivisione). Dopo una modifica: `node quanta-bora/articoli.mjs` e, se cambia
+  il CSS o il JS, `VERSIONE_MENU` in `menu.mjs` e i due indirizzi in `quanta-bora/index.html`. `/#birra` apre in home
+  la finestra della birra.
 - La Barcolana (`data-menu-semplice`) tiene il vecchio elenco.
 
 ## Instagram e LinkedIn (22/12/2026)

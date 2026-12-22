@@ -40,7 +40,8 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#07090c" />
   <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/quanta-bora/articoli/articoli.css?v=20261221" />
+  <link rel="stylesheet" href="/quanta-bora/articoli/articoli.css?v=20261222a" />
+  <link rel="stylesheet" href="/quanta-bora/menu.css?v=20261222a" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ventotrieste.info/quanta-bora/tergeste-nome-trieste-romana-bora/#articolo","headline":"Tergeste: da dove viene il nome di Trieste e come la città ha imparato a vivere con la bora","description":"Tergeste, il nome antico di Trieste: cosa vuol dire, cosa resta della città romana e come i triestini hanno imparato a vivere con la bora.","inLanguage":"it-IT","mainEntityOfPage":"https://ventotrieste.info/quanta-bora/tergeste-nome-trieste-romana-bora/","image":{"@type":"ImageObject","url":"https://ventotrieste.info/quanta-bora/articoli/img/tergeste.jpg","width":1200,"height":675,"caption":"Illustrazione: una città romana sul colle sopra una baia, con il teatro nel pendio, il tempio in cima e i cipressi piegati dal vento."},"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"publisher":{"@type":"Organization","name":"Vento Trieste","url":"https://ventotrieste.info/","logo":{"@type":"ImageObject","url":"https://ventotrieste.info/icon-512.png"}},"isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Bora (vento)","sameAs":"https://it.wikipedia.org/wiki/Bora"},"citation":["https://it.wikipedia.org/wiki/Tergeste_(citt%C3%A0_antica)","https://en.wikipedia.org/wiki/Trieste","https://it.wikipedia.org/wiki/Teatro_romano_di_Trieste","https://it.wikipedia.org/wiki/Arco_di_Riccardo","https://www.linkiesta.it/blog/2012/02/trieste-non-e-la-bora/","https://museobora.org/2020/10/27/bora-su-trieste-finalmente-per-tutti/","https://zvkds.si/wp-content/uploads/2024/03/prirocnik_kraska_hisa.pdf","https://www.meteoweb.eu/2012/02/non-solo-gelo-e-grandi-nevicate-ma-anche-una-bora-quasi-da-record-per-durata-e-intensita/118864/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Quanta bora c'è","item":"https://ventotrieste.info/quanta-bora/"},{"@type":"ListItem","position":3,"name":"Tergeste: da dove viene il nome di Trieste e come la città ha imparato a vivere con la bora","item":"https://ventotrieste.info/quanta-bora/tergeste-nome-trieste-romana-bora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cosa vuol dire Tergeste?","acceptedAnswer":{"@type":"Answer","text":"È il nome antico di Trieste. Secondo l'ipotesi più seguita viene da una radice antica, terg-, che voleva dire «mercato», con il suffisso -este dei nomi di luogo dei Veneti antichi."}},{"@type":"Question","name":"Cosa vedere della Trieste romana?","acceptedAnswer":{"@type":"Answer","text":"Il teatro romano ai piedi del colle di San Giusto, che si vede anche dalla strada, l'Arco di Riccardo in Città Vecchia e i resti del foro e della basilica civile accanto alla cattedrale di San Giusto."}},{"@type":"Question","name":"Perché a Trieste ci sono corrimano lungo i muri?","acceptedAnswer":{"@type":"Answer","text":"Servono nei giorni di bora forte, quando le raffiche possono far cadere chi cammina. Fino a metà Novecento nelle strade si tendevano anche delle corde."}},{"@type":"Question","name":"Qual è la bora più forte mai misurata a Trieste?","acceptedAnswer":{"@type":"Answer","text":"Nella serie ufficiale della stazione ARPA FVG-OSMER sul molo il record è di 168 km/h, l'11 febbraio 2012. Nel 1954 un altro anemometro segnò 171 km/h prima di rompersi, ma quel valore è incerto."}}]}]}
   </script>
@@ -59,9 +60,7 @@
           <a href="/quanta-bora/de/tergeste-roemisches-triest-name-bora/" hreflang="de" lang="de" data-lingua="de">DE</a>
           <a href="/quanta-bora/sl/tergeste-rimski-trst-ime-burja/" hreflang="sl" lang="sl" data-lingua="sl">SL</a>
         </nav>
-        <button class="tema" id="tema" type="button" aria-label="Tema chiaro o scuro">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-        </button>
+        <button class="qm-apri" type="button" data-menu aria-haspopup="dialog" aria-controls="menuQb" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
       </div>
     </header>
     <nav class="briciole" aria-label="Sei qui"><a href="/">Vento Trieste</a><span aria-hidden="true">/</span><a href="/quanta-bora/">Quanta bora c'è</a></nav>
@@ -142,7 +141,50 @@
     </footer>
   </div>
 
-  <script src="/quanta-bora/articoli/pagina.js?v=20261221" defer></script>
+  <!-- menu -->
+  <dialog class="qm" id="menuQb" tabindex="-1" aria-label="Menu" data-copiato="Link copiato">
+    <div class="qm-testa"><b>Vento Trieste</b><button type="button" class="qm-chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Chiudi</span></button></div>
+    <div class="qm-corpo">
+        <div class="qm-azioni"><button type="button" data-condividi="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>Condividi</span></button><a href="/guida/app/" data-vt-app data-installa><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M8 11l4 4 4-4M5 20.500h14"/></svg><span>Installa l'app</span></a></div>
+        <p class="qm-titolo">Quanta bora c'è</p>
+        <nav class="qm-griglia" aria-label="Quanta bora c'è">
+          <a href="/quanta-bora/#banda">La bora adesso</a>
+          <a href="/quanta-bora/#giorni">Prossimi giorni</a>
+          <a href="/quanta-bora/#webcam">Webcam</a>
+          <a href="/quanta-bora/#fare">Cosa fare</a>
+          <a href="/quanta-bora/#dove">Dove soffia</a>
+          <a href="/quanta-bora/#podio-bore">Le bore più forti</a>
+        </nav>
+        <p class="qm-titolo">Guide sulla bora</p>
+        <nav class="qm-griglia" aria-label="Guide sulla bora">
+          <a href="/quanta-bora/come-funziona-la-bora/">Come funziona la bora</a>
+          <a href="/quanta-bora/dove-nasce-la-bora/">Dove nasce la bora</a>
+          <a href="/quanta-bora/bora-chiara-e-bora-scura/">Bora chiara e bora scura</a>
+          <a href="/quanta-bora/trieste-con-la-bora-cosa-fare/">Trieste con la bora</a>
+          <a href="/quanta-bora/bora-in-slovenia-e-croazia/">La bora oltre Trieste</a>
+          <a href="/quanta-bora/bora-maestrale-mistral-differenze/">Bora e maestrale</a>
+          <a href="/quanta-bora/bora-grecale-meltemi-differenze/">Bora e grecale</a>
+          <a href="/quanta-bora/origine-del-nome-bora/">Da dove viene il nome «bora»?</a>
+          <a href="/quanta-bora/borea-dio-del-vento-del-nord/">Borea, il dio del vento del nord</a>
+          <a href="/quanta-bora/tergeste-nome-trieste-romana-bora/" aria-current="page">Tergeste</a>
+          <a href="/guida/quanta-bora/">Le grandi bore in foto</a>
+          <a href="/guida/">Tutte le guide</a>
+        </nav>
+        <p class="qm-titolo">Vento Trieste</p>
+        <nav class="qm-griglia" aria-label="Vento Trieste">
+          <a href="/">Vento in diretta</a>
+          <a href="/mappa/">Mappa del vento</a>
+          <a href="/#previsioni">Previsioni</a>
+          <a href="/attivita/">QR per bar e hotel</a>
+        </nav>
+        <div class="qm-riga"><b>Tema</b><div class="qm-scelta" role="group" aria-label="Tema"><button type="button" data-tema="dark">Scuro</button><button type="button" data-tema="light">Chiaro</button></div></div>
+        <div class="qm-riga"><b>Seguici</b><div class="qm-social"><a href="https://www.instagram.com/ventotrieste.info/" target="_blank" rel="noopener" data-conta="quanta-bora:instagram" aria-label="Vento Trieste su Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/ventotrieste/" target="_blank" rel="noopener" data-conta="quanta-bora:linkedin" aria-label="Vento Trieste su LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.5v-5.600c0-1.300 0-3-1.900-3-1.800 0-2.100 1.400-2.100 2.900v5.700H9.400V9h3.400v1.600c.5-.9 1.600-1.900 3.400-1.900 3.600 0 4.200 2.400 4.200 5.500zM5.300 7.400a2.060 2.060 0 1 1 0-4.100 2.060 2.060 0 0 1 0 4.100zM7.100 20.500H3.600V9h3.500z"/></svg></a></div></div>
+        <div class="qm-insegna"><a class="qm-birra" href="/#birra" data-conta="quanta-bora:birra"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 13v13.500A2.500 2.500 0 0 0 9.500 29h9a2.500 2.500 0 0 0 2.500-2.500V13"/><path d="M21 16h3a3 3 0 0 1 3 3v3.500a3 3 0 0 1-3 3h-3M11.500 18v6.500M16.500 18v6.500"/><path class="qm-schiuma" d="M8 13a3.800 3.800 0 0 1-.500-7.500A4.500 4.500 0 0 1 15 4a4.200 4.200 0 0 1 6.500 3A3.100 3.100 0 0 1 21 13z"/></svg><span>Offrimi una birra</span></a></div>
+    </div>
+  </dialog><!-- /menu -->
+
+  <script src="/quanta-bora/articoli/pagina.js?v=20261222a" defer></script>
+  <script src="/quanta-bora/menu.js?v=20261222a" defer></script>
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>

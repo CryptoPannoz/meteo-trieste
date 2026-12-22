@@ -10,6 +10,7 @@
      node quanta-bora/lingue.mjs
 
    «Cosa fare», «Gli angoli della bora», «Le parole» vengono da quanta-bora/sezioni.mjs.
+   Il menu viene da quanta-bora/menu.mjs, lo stesso degli articoli.
    L'elenco «Capire la bora» viene dagli articoli (quanta-bora/articoli/*.json, vedi articoli.mjs).
    I testi vengono dal dizionario T della pagina: qui ci sono solo titolo, descrizione e poco
    altro per lingua. Se una sostituzione non trova il suo punto, lo script si ferma e non scrive. */
@@ -18,6 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { elenco } from "./articoli/dati.mjs";
 import { livelli, luoghi, parole } from "./sezioni.mjs";
+import { menu, pulsante } from "./menu.mjs";
 
 const CARTELLA = dirname(fileURLToPath(import.meta.url));
 const MODELLO = join(CARTELLA, "index.html");
@@ -137,6 +139,9 @@ function comuni(html, l, descrizione) {
   html = una(html, /<!-- parole -->[\s\S]*?<!-- \/parole -->/, function () { return parole(l); }, "parole");
   // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)
   html = una(html, /<!-- articoli -->[\s\S]*?<!-- \/articoli -->/, function () { return elenco(l); }, "articoli");
+  // il menu e il suo pulsante (menu.mjs, 22 dic 2026)
+  html = una(html, /<!-- pulsante menu -->[\s\S]*?<!-- \/pulsante menu -->/, function () { return "<!-- pulsante menu -->" + pulsante(l) + "<!-- /pulsante menu -->"; }, "pulsante menu");
+  html = una(html, /<!-- menu -->[\s\S]*?<!-- \/menu -->/, function () { return menu(l, null); }, "menu");
   return html;
 }
 
@@ -169,7 +174,7 @@ for (const l of ["en", "de", "sl"]) {
     if (tt(l, k) == null) throw new Error("Manca il testo " + k);
     return apre + tt(l, k) + chiude;
   });
-  ["saltiLabel", "barraLabel", "unitaLabel", "temaLabel", "condividi", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
+  ["saltiLabel", "barraLabel", "unitaLabel", "aggiorna", "meteoLabel", "graficoLabel"].forEach(function (k) {
     html = una(html, 'aria-label="' + T.it[k] + '"', 'aria-label="' + esc(tt(l, k)) + '"', "aria-label " + k);
   });
   // IT EN DE SL: la lingua di questa pagina è quella segnata

@@ -33,14 +33,12 @@ button { font-family: inherit; }
 .marchio small { display: block; color: var(--label); font-size: .78rem; font-weight: 600; margin-top: 1px; }
 .comandi { display: flex; gap: 6px; align-items: center; }
 .lingue { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.lingue a, .tema { appearance: none; border: 0; background: transparent; color: var(--label); font: 600 .76rem Manrope, sans-serif;
+.lingue a { appearance: none; border: 0; background: transparent; color: var(--label); font: 600 .76rem Manrope, sans-serif;
   min-width: 34px; min-height: 40px; padding: 0 6px; cursor: pointer; }
 .lingue a { display: inline-grid; place-items: center; text-decoration: none; }
 .lingue a + a { border-left: 1px solid var(--line); }
 .lingue a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 @media (max-width: 400px) { .lingue a { min-width: 30px; padding: 0 4px; } .marchio small { white-space: nowrap; } }
-.tema { border: 1px solid var(--line); border-radius: 6px; display: inline-grid; place-items: center; min-width: 40px; }
-.tema svg { width: 18px; height: 18px; }
 
 /* ---------- percorso ---------- */
 .briciole { font-size: .84rem; color: var(--label); padding: 2px 0 6px; }

@@ -2,7 +2,7 @@
    1. La riga «adesso» in cima: la raffica dell'ultimo quarto d'ora al molo di Trieste (Protezione
       Civile FVG, stazione 212, come /quanta-bora/) con il livello della bora e il suo colore.
       Senza JavaScript, o se la centralina non risponde, resta il link scritto nell'HTML.
-   2. Il tema chiaro o scuro e la lingua scelta (la ricorda /bora, l'indirizzo corto da stampare). */
+   2. La lingua scelta (la ricorda /bora, l'indirizzo corto da stampare). */
 (function () {
   "use strict";
   var STAZIONE = "https://monitor.protezionecivile.fvg.it/api/stations/212/measures";
@@ -64,14 +64,7 @@
     riga.addEventListener("click", function () { conta("articolo-bora:" + (riga.getAttribute("data-articolo") || "") + ":live"); });
   }
 
-  /* ---------- 2. tema e lingua ---------- */
-  var tema = document.getElementById("tema");
-  if (tema) tema.addEventListener("click", function () {
-    var r = document.documentElement, att = r.getAttribute("data-theme") ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    var nuovo = att === "light" ? "dark" : "light";
-    r.setAttribute("data-theme", nuovo); salva("vento-trieste-theme", nuovo); conta("tema:" + (nuovo === "light" ? "chiaro" : "scuro"));
-  });
+  /* ---------- 2. la lingua scelta (tema, menu e condivisione: /quanta-bora/menu.js) ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-lingua]"), function (a) {
     a.addEventListener("click", function () { salva("vt-qb-lingua", a.getAttribute("data-lingua")); });
   });

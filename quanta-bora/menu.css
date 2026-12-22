@@ -1,0 +1,60 @@
+/* Menu di /quanta-bora/ e dei suoi articoli (22 dic 2026): vedi quanta-bora/menu.mjs. Colori della pagina.
+   Sul telefono prende tutto lo schermo, sul computer è un pannello a destra. */
+.qm-apri { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font: 600 .9rem Manrope, sans-serif; cursor: pointer; }
+.qm-apri:hover { border-color: var(--label); }
+.qm-apri svg, .qm-chiudi svg, .qm-azioni svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 639px) {
+  .qm-apri { padding: 0; } .qm-apri span { display: none; }
+  /* nome su due righe: con le quattro lingue e il menu ci sta anche a 320 px */
+  .marchio { min-width: 0; gap: 8px; } .marchio b { white-space: normal; width: min-content; }
+}
+
+.qm { --acceso: var(--link); position: fixed; inset: 0 0 0 auto; width: 460px; max-width: 100%; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  border-left: 1px solid var(--line); background: var(--surface); color: var(--ink); overflow: hidden; }
+.qm:focus { outline: 0; }   /* il fuoco va al pannello: su iPhone il primo pulsante si apriva col bordo */
+@media (max-width: 480px) { .qm { width: 100%; border-left: 0; } }
+.qm[open] { display: flex; flex-direction: column; }
+.qm::backdrop { background: rgba(0, 0, 0, .52); }
+html:has(.qm[open]) { overflow: hidden; }
+.qm-testa { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); }
+.qm-testa b { font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; }
+.qm button { appearance: none; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.qm .qm-chiudi { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; font-weight: 500; }
+.qm-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px 0; display: flex; flex-direction: column; }
+.qm-corpo > * { flex: none; }
+.qm a { color: inherit; font-weight: 500; text-decoration: none; }
+
+.qm-azioni { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qm-azioni > * { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0; min-height: 52px; padding: 6px 10px; border-radius: 10px; font-size: .95rem; line-height: 1.2; text-align: left; }
+.qm-azioni > button, .qm-azioni > a { background: var(--surface-2); font-weight: 500; }
+
+.qm-titolo { margin: 20px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--label); font-size: .82rem; line-height: 1.3; }
+.qm-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.qm-griglia a { display: flex; align-items: center; min-height: 46px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .94rem; line-height: 1.25; overflow-wrap: break-word; }
+.qm-griglia a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.qm-griglia a[aria-current] { color: var(--acceso); }
+
+.qm-riga { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+.qm-riga b { font-weight: 500; }
+.qm-griglia + .qm-riga { margin-top: 14px; }
+.qm-scelta { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.qm-scelta button { min-width: 74px; min-height: 40px; padding: 4px 11px; border-radius: 8px; color: var(--label); font-size: .88rem; font-weight: 500; }
+.qm-scelta button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.qm-social { display: flex; gap: 8px; }
+.qm-social a { display: grid; place-content: center; width: 46px; height: 46px; border-radius: 10px; background: var(--surface-2); }
+.qm-social svg { width: 24px; height: 24px; }
+@media (hover: hover) { .qm-griglia a:hover, .qm-social a:hover { color: var(--acceso); } .qm-azioni > *:hover { background: var(--line); } }
+.qm :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* la birra al neon, come nel menu del sito: due cali di luce ogni cinque secondi, mai più di tre al secondo */
+.qm-insegna { position: sticky; bottom: 0; z-index: 1; margin: auto -16px 0; padding: 11px 16px calc(13px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.qm-riga + .qm-insegna { border-top: 0; box-shadow: 0 -1px 0 var(--line); }
+.qm a.qm-birra { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 56px; padding: 6px 16px; border: 2px solid #f0f43c; border-radius: 12px;
+  background: #07090c; color: #f6f88a; font-size: 1.08rem; font-weight: 600; line-height: 1.2;
+  text-shadow: 0 0 6px rgba(240, 244, 60, .75), 0 0 18px rgba(240, 244, 60, .5); box-shadow: 0 0 12px rgba(240, 244, 60, .35), inset 0 0 14px rgba(240, 244, 60, .22); }
+.qm-birra svg { flex: none; width: 32px; height: 32px; fill: none; stroke: #f0f43c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(240, 244, 60, .8)); }
+.qm-birra .qm-schiuma { stroke: #fff; }
+@media (prefers-reduced-motion: no-preference) { .qm[open] a.qm-birra { animation: qm-accende 1.4s linear, qm-neon 5s linear 1.4s infinite; } }
+@keyframes qm-accende { 0%, 18% { opacity: .3; } 22%, 34% { opacity: 1; } 38%, 60% { opacity: .35; } 64%, 100% { opacity: 1; } }
+@keyframes qm-neon { 0%, 58% { opacity: 1; } 60%, 63% { opacity: .4; } 65%, 72% { opacity: 1; } 74%, 76% { opacity: .55; } 78%, 100% { opacity: 1; } }

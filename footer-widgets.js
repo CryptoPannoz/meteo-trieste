@@ -403,7 +403,9 @@
      Sezioni           — i link reali della pagina, con le stesse icone della barra in basso
      Luoghi            — le altre pagine locali e gli spot dell'Istria
      Altre pagine      — Quanta bora c'è, la guida, la mappa grande
-     righe             — tema, versione (Lite · Pro, solo in home), app, Instagram e LinkedIn
+     Installa · Condividi — due pulsanti subito sotto (22 dic 2026, Alberto: "ti sei dimenticato di installare
+                         l'app": la voce era in fondo, dietro la birra, e dentro l'app già installata spariva)
+     righe             — tema, versione (Lite · Pro, solo in home), Instagram e LinkedIn
      birra             — l'insegna al neon, sempre visibile in fondo al pannello
    Si costruisce dai link che ogni pagina ha già in <nav id="topnav">, quindi home, spot e pagina slovena
    restano allineati. data-menu-semplice sul nav lascia il vecchio elenco (Barcolana).
@@ -420,7 +422,7 @@
     inizia: "Prvič tukaj?", iniziaSotto: "Kako brati stran, v 2 minutah (v italijanščini)",
     tema: "Videz", scuro: "Temno", chiaro: "Svetlo",
     versione: "Različica", lite: "Samo osnovno", pro: "Vsa orodja",
-    app: "Aplikacija", appSotto: "Na začetnem zaslonu", installa: "Namesti",
+    installa: "Namesti aplikacijo", condividi: "Deli", copiato: "Povezava kopirana",
     segui: "Sledi nam", su: "Vento Trieste na ", birra: "Plačaj mi pivo"
   } : {
     sezioni: "Sezioni", luoghi: "Luoghi", altre: "Altre pagine",
@@ -428,7 +430,7 @@
     inizia: "Prima volta qui?", iniziaSotto: "Come si legge il sito, in 2 minuti",
     tema: "Tema", scuro: "Scuro", chiaro: "Chiaro",
     versione: "Versione", lite: "Solo l'essenziale", pro: "Tutti gli strumenti",
-    app: "App", appSotto: "Sulla schermata Home", installa: "Installa",
+    installa: "Installa l'app", condividi: "Condividi", copiato: "Link copiato",
     segui: "Seguici", su: "Vento Trieste su ", birra: "Offrimi una birra"
   };
   var ICONE = {
@@ -576,8 +578,33 @@
         rigaVersione.querySelector("small").textContent = T[modo];
       });
   }
+  /* Installa e Condividi. Fuori dall'app "Installa" apre i passi per il telefono in uso (vt-app.js, data-vt-app);
+     dentro l'app porta alla guida, da far vedere a chi non ce l'ha. */
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  if (!standalone) riga(T.app, T.appSotto, '<a href="#" class="mn-app vt-app-voce" data-vt-app>' + T.installa + "</a>");
+  var azioni = document.createElement("div");
+  azioni.className = "mn-azioni";
+  azioni.innerHTML = '<a href="/guida/app/" class="vt-app-voce"' + (standalone ? "" : " data-vt-app") + ">" +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M8 11l4 4 4-4M5 20.500h14"/></svg><span>' + T.installa + "</span></a>" +
+    '<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span aria-live="polite">' + T.condividi + "</span></button>";
+  if (standalone) {   // anche nella firma in fondo, dove dentro l'app il pulsante viene nascosto
+    window.addEventListener("load", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("button.vt-app-btn[hidden]"), function (b) {
+        var a = document.createElement("a");
+        a.className = b.className; a.href = "/guida/app/"; a.innerHTML = b.innerHTML;
+        b.replaceWith(a);
+      });
+    });
+  }
+  azioni.lastChild.addEventListener("click", function () {
+    var url = location.origin + qui, scritta = this.querySelector("span");
+    if (window.vtConta) window.vtConta("condividi: menu");
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+    if (!navigator.clipboard) { window.prompt("", url); return; }
+    navigator.clipboard.writeText(url).then(function () {
+      scritta.textContent = T.copiato;
+      setTimeout(function () { scritta.textContent = T.condividi; }, 2000);
+    }, function () { window.prompt("", url); });
+  });
   // Instagram e LinkedIn coi loro marchi; in evidenza sono anche in fondo, nella firma comune
   var SOCIAL = [
     ["Instagram", "https://www.instagram.com/ventotrieste.info/",
@@ -601,7 +628,7 @@
 
   nav.innerHTML = "";
   nav.classList.add("mn");
-  [inizia, gruppoSez, gruppoLuoghi, gruppoAltre, righe].forEach(function (el) { nav.appendChild(el); });
+  [inizia, azioni, gruppoSez, gruppoLuoghi, gruppoAltre, righe].forEach(function (el) { nav.appendChild(el); });
 
   /* La birra (22 dic 2026, Alberto: "magari un bel effetto che lampeggia"): un'insegna al neon da bar. Si
      accende tremolando quando si apre il menu, poi ogni tanto ha un calo di luce, mai più di tre al secondo;
@@ -617,6 +644,8 @@
     insegna.className = "mn-insegna";
     insegna.appendChild(birra);
     nav.appendChild(insegna);
+    // /#birra: la birra del menu di Quanta bora c'è, che non ha la finestra delle donazioni
+    if (location.hash === "#birra" && typeof window.apriBirra === "function") window.apriBirra();
   }
 
   // velo scuro sotto il pannello aperto: un tocco fuori lo chiude (lo fa già il gestore dei clic)
