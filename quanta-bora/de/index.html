@@ -342,6 +342,8 @@
     .rosa figcaption { margin: 8px 0 0; }
     /* sul telefono la rosa un po' più piccola; raffiche e vento medio sono già nella banda appena sopra (21 dic 2026) */
     @media (max-width: 639px) { .rosa svg { max-width: 272px; } .ora-vento .ov-num { display: none; } .vento-ora { margin-bottom: 12px; } }
+    .rosa .mare { fill: var(--mare); }
+    .rosa .terra { fill: var(--terra); stroke: var(--grigio-barra); stroke-width: .7; stroke-linejoin: round; }
     .rosa .guida { fill: none; stroke: var(--line); stroke-width: 1; }
     .rosa .anello { fill: none; stroke: var(--grigio-barra); stroke-width: 8; }
     .rosa .anello.qui { stroke: var(--ink); }
