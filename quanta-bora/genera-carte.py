@@ -4,18 +4,20 @@
 Alberto (22 dic 2026): «prendi i rilievi come abbiamo già su Vento Trieste, fai qualcosa di più carino».
 Stessi dati e stessa ombreggiatura di mappa/genera-rilievo.py, più strade, parchi e costa di OpenStreetMap.
 I punti numerati non sono nell'immagine: li mette sezioni.mjs, che legge i riquadri da carte.json.
+Più la carta del golfo sotto la freccia di «Da dove arriva il vento» (vento(), 22 dic 2026: «la mappa è buia,
+non si capisce niente, falla molto meglio»): anelli, nomi, scie e freccia li disegna rosa() in index.html.
 
-Output in quanta-bora/img/luoghi/: carta-citta.webp, carta-dintorni.webp e le due versioni -scura
-(tema scuro della pagina), 1200×1200 px; e quanta-bora/carte.json coi riquadri.
+Output in quanta-bora/img/luoghi/: carta-citta.webp, carta-dintorni.webp, carta-vento.webp e le versioni -scura
+(tema scuro della pagina), 1200×1200 px (1200×1000 quella del vento); e quanta-bora/carte.json coi riquadri.
 
 Dati (una volta sola, in ~/.cache/ventotrieste-rilievo, fuori dal repo):
   quote: AWS Terrain Tiles; strade e costa: OpenStreetMap via Overpass (© OpenStreetMap contributors, ODbL)
 Rigenerare:  python3 -m venv /tmp/venv-rilievo && /tmp/venv-rilievo/bin/pip install numpy pillow
-             /tmp/venv-rilievo/bin/python quanta-bora/genera-carte.py
+             /tmp/venv-rilievo/bin/python quanta-bora/genera-carte.py [vento]
 """
-import importlib.util, io, json, os, subprocess
+import importlib.util, io, json, os, subprocess, sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("rilievo", os.path.join(QUI, "..", "mappa", "genera-rilievo.py"))
@@ -115,7 +117,46 @@ def carta(nome, c):
         open(os.path.join(USCITA, f"carta-{nome}{tema}.webp"), "wb").write(b.getvalue())
         print(f"  carta-{nome}{tema}.webp: qualità {qualita}, {b.tell() / 1024:.0f} KB")
 
+# la carta del vento: 360×300 nel disegno di rosa(), col molo al centro e 20 km = 112 unità del disegno
+VENTO = {"lon": 13.7522, "lat": 45.65, "w": 360, "h": 300, "k": 112 / 150, "z": 11, "esag": 2.5}
+MARE_VENTO = {"": ((205, 228, 236), (178, 211, 224)), "-scura": ((22, 52, 68), (13, 35, 48))}   # vicino a riva, al largo
+
+def vento():
+    """La costa è quella di mappa-golfo.js (TERRA), come nella mappa del sito: qui serve anche Grado e l'Istria."""
+    c = VENTO
+    R.ESAGERAZIONE = c["esag"]
+    W, H = 1200, 1000
+    ppu = W / (c["w"] / c["k"])
+    ux0 = (c["lon"] - R.LON0) * R.KX - c["w"] / c["k"] / 2
+    uy0 = (R.LAT1 - c["lat"]) * R.KY - c["h"] / c["k"] / 2
+    lon, lat = R.griglia(ux0, uy0, W, H, ppu)
+    scarica_quote(lon, lat, c["z"])
+    q = R.quote(lon, lat, c["z"])
+    luce = np.clip(R.ombra(q, lat, ppu), 0.5, 1.12)[1:-1, 1:-1]
+    q = np.maximum(q[1:-1, 1:-1], 0)
+    m = Image.new("L", (W * 4, H * 4), 0); d = ImageDraw.Draw(m)
+    anelli = [[((x - ux0) * ppu, (y - uy0) * ppu) for x, y in p] for p in R.terra()]
+    for p in anelli: d.polygon([(x * 4, y * 4) for x, y in p], fill=255)
+    terra = m.resize((W, H), Image.LANCZOS)
+    # quanto è vicina la riva: la maschera sfocata schiarisce il mare lungo la costa
+    riva = np.clip(np.asarray(terra.filter(ImageFilter.GaussianBlur(38)), dtype=float) / 128, 0, 1)[..., None]
+    for tema, T in TEMI.items():
+        rgb = tinta(q, R.TINTA if not tema else SCURA) * (luce if not tema else luce ** 2.0 * 1.22)[..., None]
+        suolo = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+        chiaro, fondo = (np.array(x, dtype=float) for x in MARE_VENTO[tema])
+        mare = Image.fromarray((fondo * (1 - riva) + chiaro * riva).astype(np.uint8))
+        im = Image.composite(suolo, mare, terra)
+        d = ImageDraw.Draw(im)
+        for p in anelli: d.line(p + [p[0]], fill=T["costa"], width=3, joint="curve")
+        for qualita in (84, 78, 72, 66, 60, 54):
+            b = io.BytesIO(); im.save(b, "WEBP", quality=qualita, method=6)
+            if b.tell() <= 110 * 1024: break
+        open(os.path.join(USCITA, f"carta-vento{tema}.webp"), "wb").write(b.getvalue())
+        print(f"  carta-vento{tema}.webp: qualità {qualita}, {b.tell() / 1024:.0f} KB")
+
 if __name__ == "__main__":
     os.makedirs(USCITA, exist_ok=True)
+    vento()                                        # solo questa: genera-carte.py vento
+    if "vento" in sys.argv[1:]: sys.exit()
     for nome, c in CARTE.items(): carta(nome, c)
     json.dump({n: {k: c[k] for k in ("lon0", "lat1", "lato")} for n, c in CARTE.items()}, open(os.path.join(QUI, "carte.json"), "w"), indent=2)

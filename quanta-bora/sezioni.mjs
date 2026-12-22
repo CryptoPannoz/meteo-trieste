@@ -3,63 +3,17 @@
    Le sezioni scritte della pagina live, nelle quattro lingue: «Cosa succede quando soffia» (la scala
    livello per livello con le attività), «Gli angoli della bora» (due carte e sedici schede) e «Parole della bora».
    Alberto: «un giro di UX e di rimpolpamento in maniera massiccia … una pagina per turisti, informativa,
-   semplice, pulita, leggibile». Le scrive lingue.mjs tra i commenti <!-- livelli -->, <!-- luoghi -->,
-   <!-- parole --> e <!-- carta -->: qui si cambiano i testi, poi `node quanta-bora/lingue.mjs`.
+   semplice, pulita, leggibile». Le scrive lingue.mjs tra i commenti <!-- livelli -->, <!-- luoghi -->
+   e <!-- parole -->: qui si cambiano i testi, poi `node quanta-bora/lingue.mjs`.
 
    Fatti: dagli articoli di quanta-bora/articoli/ (fonti in fondo a ognuno). I sì e i no delle attività
-   sono consigli di buon senso, e la pagina lo dice: non sono avvisi ufficiali.
-   Costa: © OpenStreetMap contributors (ODbL), dal tracciato di /mappa-golfo.js. */
+   sono consigli di buon senso, e la pagina lo dice: non sono avvisi ufficiali. */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-
-/* ---------- la costa: ritaglio del tracciato di mappa-golfo.js ---------- */
-const TERRA = readFileSync(join(QUI, "..", "mappa-golfo.js"), "utf8").match(/var TERRA = "([^"]+)"/)[1];
-const px = (lon) => (lon - 13.15) * 586.2, py = (lat) => (45.90 - lat) * 833.33;
-const ANELLI = TERRA.split("M").filter(Boolean).map((a) => a.replace(/Z/g, "").split("L").map((p) => p.trim().split(/\s+/).map(Number)));
-// Sutherland-Hodgman: tiene la parte di poligono dentro il rettangolo
-function taglia(poli, x0, y0, x1, y1) {
-  const lati = [[(p) => p[0] >= x0, (a, b) => [x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0])]],
-    [(p) => p[0] <= x1, (a, b) => [x1, a[1] + (b[1] - a[1]) * (x1 - a[0]) / (b[0] - a[0])]],
-    [(p) => p[1] >= y0, (a, b) => [a[0] + (b[0] - a[0]) * (y0 - a[1]) / (b[1] - a[1]), y0]],
-    [(p) => p[1] <= y1, (a, b) => [a[0] + (b[0] - a[0]) * (y1 - a[1]) / (b[1] - a[1]), y1]]];
-  for (const [dentro, incrocio] of lati) {
-    const esce = [];
-    poli.forEach((p, i) => {
-      const q = poli[(i + poli.length - 1) % poli.length];
-      if (dentro(p)) { if (!dentro(q)) esce.push(incrocio(q, p)); esce.push(p); } else if (dentro(q)) esce.push(incrocio(q, p));
-    });
-    poli = esce;
-    if (!poli.length) break;
-  }
-  return poli;
-}
-// tracciato SVG della terra nel rettangolo, portato in coordinate del disegno; passo = distanza minima tra due punti
-function costa(x0, y0, x1, y1, fx, fy, passo) {
-  return ANELLI.map((a) => {
-    const p = taglia(a, x0, y0, x1, y1);
-    if (p.length < 3) return "";
-    const out = [];
-    for (const [x, y] of p) {
-      const q = [+fx(x).toFixed(1), +fy(y).toFixed(1)], u = out[out.length - 1];
-      if (!u || Math.hypot(q[0] - u[0], q[1] - u[1]) >= passo) out.push(q);
-    }
-    return out.length < 3 ? "" : "M" + out.map((q) => q.join(" ")).join("L") + "Z";
-  }).join("");
-}
-
-/* ---------- carta del vento: 20 km attorno al molo, dentro l'anello dei cinque venti ---------- */
-// CX, CY e RC sono gli stessi di rosa() in index.html
-const CX = 160, CY = 124, RC = 86, KM20 = 150;
-export function carta() {
-  const mx = px(13.7522), my = py(45.65), k = RC / KM20;
-  return "<!-- carta -->" + '<defs><clipPath id="tondo"><circle cx="' + CX + '" cy="' + CY + '" r="' + RC + '"/></clipPath></defs>' +
-    '<g clip-path="url(#tondo)"><circle class="mare" cx="' + CX + '" cy="' + CY + '" r="' + RC + '"/><path class="terra" d="' +
-    costa(mx - KM20, my - KM20, mx + KM20, my + KM20, (x) => CX + (x - mx) * k, (y) => CY + (y - my) * k, 1.1) + '"/></g>' + "<!-- /carta -->";
-}
 
 /* ---------- la scala, livello per livello ---------- */
 const COLORI = { borin: "#9ff2ee", bora: "#b9f24d", forte: "#f3a63f", fortissima: "#eb4449", storica: "#6f2fe0" };

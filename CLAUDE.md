@@ -37,17 +37,26 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
-- Le sezioni «Cosa fare», «Gli angoli della bora», «Le parole» e la carta del vento (22/12/2026) le scrive
-  `quanta-bora/sezioni.mjs`, sempre tramite `lingue.mjs`: i testi si cambiano lì. La costa della carta del vento viene
-  da `mappa-golfo.js` (© OpenStreetMap).
+- Le sezioni «Cosa fare», «Gli angoli della bora» e «Le parole» (22/12/2026) le scrive `quanta-bora/sezioni.mjs`,
+  sempre tramite `lingue.mjs`: i testi si cambiano lì.
+- «Da dove arriva il vento»: lo sfondo è `img/luoghi/carta-vento.webp` (e `-scura`), fatto da
+  `genera-carte.py vento` con la costa di `mappa-golfo.js`; paesi, anello, scie e freccia gialla li disegna `rosa()`
+  in `index.html` (360×300, molo al centro, 20 km = 112). Se cambia il riquadro si cambiano insieme.
 - «Gli angoli della bora» (`#dove`): sedici luoghi in `LUOGHI`/`TP` di `sezioni.mjs`, due carte col rilievo (centro e
   fuori dal centro) e la foto che si apre in un `<dialog>`; senza JavaScript le schede si leggono sotto le carte.
   Gli sfondi li fa `quanta-bora/genera-carte.py` (chiaro e scuro, più i riquadri in `carte.json`). Foto in
   `quanta-bora/img/luoghi/<id>.webp`, 1200×800, solo con licenza libera e con autore e licenza nella scheda: niente
   immagini di Google Maps o Street View, non si possono ripubblicare. Ogni luogo ha una fonte (elenco nel commento
   di `sezioni.mjs`). La posizione della Sella della Bora è indicativa.
-- «I prossimi giorni» usa il modello Météo-France di Open-Meteo, scelto confrontando sei modelli coi dati del molo dal
-  15/9 al 21/12/2026. La nota sotto la previsione dice quante volte ci ha preso: se si cambia modello, si rifà il conto.
+- «I prossimi giorni» sono le previsioni di **ARPA FVG – OSMER** per la costa (22/12/2026, prima era Météo-France):
+  tre card e il testo del bollettino, nella lingua della pagina. Le legge `/osmer?l=…` del Worker `ventotrieste-dati`
+  (`cloudflare-worker/dati/osmer.js`: pagina «costa» di meteo.fvg.it più la zona A9 Trieste dell'XML), perché
+  meteo.fvg.it non ha CORS. Licenza CC BY 4.0: sotto le card restano fonte, licenza, data di emissione e di
+  acquisizione, e niente loghi. Solo previsioni: i dati delle stazioni ARPA in tempo reale non si ripubblicano.
+  «Niente bora» = il bollettino non la annuncia. Se OSMER cambia impaginazione il Worker serve l'ultima copia buona.
+- Sul telefono (fino a 700 px) c'è la barra in basso `#barra` (classe `dock`; `.barra` è già delle strisce della
+  classifica): quattro voci al massimo, come quella della home. In fondo alla pagina restano sempre l'invito ai
+  locali verso `/attivita/` e «Un progetto di Alberto Broggi, bebroggi.it».
 - Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
   `lingue.mjs`. Si cambiano insieme.
 

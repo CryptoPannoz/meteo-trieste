@@ -36,6 +36,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#07090c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Vento Trieste" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <!--
     "Quanta bora c'è a Trieste?" (13 nov 2026). Alberto: una pagina secca per i turisti, col
@@ -71,9 +75,10 @@
     Terza veste (22 dic 2026, Alberto: "un giro di UX e di rimpolpamento in maniera massiccia … informativa,
     semplice, pulita, leggibile; la freccia di dove viene il vento oggi; altre due webcam; un podio"):
     - quadrante con la freccia nella banda, carta del golfo dentro l'anello dei venti (sempre visibile);
-    - «I prossimi giorni»: modello Météo-France da Open-Meteo, scelto con una prova sui dati del molo dal 15/9 al
-      21/12/2026 (bora = raffica ≥ 40 km/h da 20° a 100°: il giorno prima 39 giorni presi su 43, 6 a vuoto; ICON 37,
-      GFS 16). Se si cambia modello va rifatta la prova e cambiata la nota giorniNota;
+    - «I prossimi giorni»: dalla sera del 22 dic sono le previsioni di ARPA FVG – OSMER per la costa (Alberto: "recupera
+      le previsioni di Osmer e citalo sotto, tre card in fila"), lette da /osmer del Worker ventotrieste-dati
+      (cloudflare-worker/dati/osmer.js). Il testo è il loro; «Niente bora» = il bollettino non la annuncia;
+    - sul telefono la barra in basso (#barra) con quattro voci, come quella della home (footer-widgets);
     - le sezioni «Cosa fare», «Gli angoli della bora» e «Parole» le scrive lingue.mjs da quanta-bora/sezioni.mjs.
   -->
   <script type="application/ld+json">
@@ -86,23 +91,26 @@
     :root {
       --bg: #07090c; --surface: #10151a; --surface-2: #171e25; --line: #26313a;
       --ink: #f4f7f8; --label: #a3aeb6; --accent: #f0f43c; --accent-ink: #090b0d; --link: #f0f43c; --focus: #f0f43c;
-      --grigio-barra: #3a4650; --mare: #0e2430; --terra: #2a343b;
+      --grigio-barra: #3a4650; --mare: #0e2430;
       --carta-citta: url("/quanta-bora/img/luoghi/carta-citta-scura.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni-scura.webp");
+      --carta-vento: url("/quanta-bora/img/luoghi/carta-vento-scura.webp"); --alone: rgba(7, 12, 16, .82);
       color-scheme: dark;
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
         --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
         --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
-        --grigio-barra: #b7c3c9; --mare: #cfe2ea; --terra: #f6f4ee; color-scheme: light;
+        --grigio-barra: #b7c3c9; --mare: #cfe2ea; color-scheme: light;
         --carta-citta: url("/quanta-bora/img/luoghi/carta-citta.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni.webp");
+        --carta-vento: url("/quanta-bora/img/luoghi/carta-vento.webp"); --alone: rgba(255, 255, 255, .86);
       }
     }
     :root[data-theme="light"] {
       --bg: #eef2f3; --surface: #ffffff; --surface-2: #e3e9ec; --line: #d3dcdf;
       --ink: #16232c; --label: #50606a; --accent: #16232c; --accent-ink: #f0f43c; --link: #0c5868; --focus: #0c5868;
-      --grigio-barra: #b7c3c9; --mare: #cfe2ea; --terra: #f6f4ee; color-scheme: light;
+      --grigio-barra: #b7c3c9; --mare: #cfe2ea; color-scheme: light;
         --carta-citta: url("/quanta-bora/img/luoghi/carta-citta.webp"); --carta-dintorni: url("/quanta-bora/img/luoghi/carta-dintorni.webp");
+        --carta-vento: url("/quanta-bora/img/luoghi/carta-vento.webp"); --alone: rgba(255, 255, 255, .86);
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -232,15 +240,26 @@
     .salti a:hover { text-decoration-thickness: 2px; }
     .sez[id] { scroll-margin-top: 8px; }
 
-    /* i prossimi giorni */
-    ul.giorni { list-style: none; margin: 0; padding: 0; }
-    ul.giorni li { display: grid; grid-template-columns: 7.4rem 1fr; gap: 0 12px; padding: 11px 0; border-top: 1px solid var(--line); }
-    ul.giorni li:first-child { border-top: 0; padding-top: 4px; }
-    ul.giorni .g-quando { font-weight: 700; color: var(--label); }
-    ul.giorni .g-quando::first-letter { text-transform: uppercase; }
-    ul.giorni b { display: block; font-size: 1.1rem; font-weight: 800; letter-spacing: -.01em; }
-    ul.giorni b i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 8px; }
-    ul.giorni small { display: block; font-size: .9rem; color: var(--label); line-height: 1.4; }
+    /* i prossimi giorni: tre card in fila, anche sul telefono; sotto, il testo di OSMER del giorno scelto */
+    .giorni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 8px; }
+    .g-card { appearance: none; margin: 0; min-width: 0; padding: 11px 6px 12px; text-align: center;
+      display: grid; grid-row: span 8; grid-template: subgrid / minmax(0, 1fr); justify-items: center; align-items: center;   /* le righe delle tre card restano allineate */
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 700 .82rem/1.35 Manrope, sans-serif; cursor: pointer; }
+    .g-card:hover { border-color: var(--label); }
+    .g-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .g-quando { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+    .g-quando::first-letter { text-transform: uppercase; }
+    .g-data, .g-cielo, .g-dato { color: var(--label); }
+    .g-card .mi { width: 42px; height: 42px; margin: 7px 0 3px; }
+    .g-bora { font-size: .95rem; font-weight: 800; line-height: 1.25; margin: 5px 0 6px; }
+    .g-bora i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+    .g-dato b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+    .g-testo { margin: 12px 0 0; }
+    .g-testo p { margin: 0 0 8px; line-height: 1.5; }
+    .g-testo .g-largo { color: var(--label); font-size: .92rem; }
+    .giorni .g-attesa { grid-column: 1 / -1; margin: 0; padding: 18px 0; color: var(--label); font-weight: 700; }
+    @media (max-width: 350px) { .giorni { gap: 1px 6px; } .g-card { padding: 10px 3px; font-size: .76rem; } .g-quando { font-size: .88rem; } .g-bora { font-size: .84rem; } }
+    @media (min-width: 640px) { .giorni { gap: 1px 12px; } .g-card { padding: 14px 12px 16px; font-size: .9rem; } }
 
     /* cosa fare: la scala dei livelli e un riquadro per livello (sezioni.mjs) */
     .scalini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; margin: 6px 0 14px; border-bottom: 1px solid var(--line); }
@@ -334,51 +353,37 @@
     .legenda .l-altro { background: var(--grigio-barra); }
     .legenda .l-media { height: 2px; background: var(--ink); vertical-align: 3px; }
 
-    /* senza bora: il vento di adesso, la rosa dei venti di oggi e i venti di Trieste */
+    /* senza bora: il vento di adesso, la carta col vento */
     .vento-ora { display: grid; gap: 18px 28px; align-items: center; margin: 4px 0 20px; }
-    @media (min-width: 640px) { .vento-ora { grid-template-columns: 300px 1fr; } }
+    @media (min-width: 640px) { .vento-ora { grid-template-columns: 400px 1fr; } }
     .rosa { margin: 0; }
-    .rosa svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; overflow: visible; }
     .rosa figcaption { margin: 8px 0 0; }
-    /* sul telefono la rosa un po' più piccola; raffiche e vento medio sono già nella banda appena sopra (21 dic 2026) */
-    @media (max-width: 639px) { .rosa svg { max-width: 272px; } .ora-vento .ov-num { display: none; } .vento-ora { margin-bottom: 12px; } }
-    .rosa .mare { fill: var(--mare); }
-    .rosa .terra { fill: var(--terra); stroke: var(--grigio-barra); stroke-width: .7; stroke-linejoin: round; }
-    .rosa .guida { fill: none; stroke: var(--line); stroke-width: 1; }
-    .rosa .anello { fill: none; stroke: var(--grigio-barra); stroke-width: 8; }
-    .rosa .anello.qui { stroke: var(--ink); }
-    /* la carta sotto la freccia: 20 km attorno al molo; le scie vanno col vento, più veloci quanto più soffia */
-    .rosa .scia { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 14 32; opacity: .42; animation: scia linear infinite; }
+    /* la carta del golfo col rilievo (genera-carte.py, chiara e scura); sopra, l'SVG di rosa(): 360×300, molo al centro */
+    .carta-vento { border-radius: 10px; overflow: hidden; aspect-ratio: 6 / 5; background: var(--mare) var(--carta-vento) center / 100% 100% no-repeat; }
+    .carta-vento svg { display: block; width: 100%; height: 100%; }
+    @media (max-width: 639px) { .ora-vento .ov-num { display: none; } .vento-ora { margin-bottom: 12px; } }
+    .rosa text { font-family: Manrope, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--alone); stroke-width: 3.6px; stroke-linejoin: round; }
+    .rosa .anello { fill: none; stroke: var(--ink); stroke-width: 3; opacity: .38; }
+    .rosa .anello-bordo { fill: none; stroke: #10181e; stroke-width: 11; stroke-linecap: round; }
+    .rosa .anello.qui { stroke: #f0f43c; stroke-width: 6.5; stroke-linecap: round; opacity: 1; }
+    /* le scie vanno col vento, più veloci quanto più soffia */
+    .rosa .scia { stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 14 32; opacity: .36; animation: scia linear infinite; }
     @keyframes scia { from { stroke-dashoffset: 46; } to { stroke-dashoffset: 0; } }
-    .rosa .luogo { fill: var(--label); font: 700 9.5px Manrope, sans-serif; }
-    .rosa .luogo.trieste { fill: var(--ink); font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--mare); stroke-width: 3px; stroke-linejoin: round; }
-    .rosa .molo { fill: var(--ink); }
-    .rosa .nome { fill: var(--label); font: 700 12.5px Manrope, sans-serif; }
-    .rosa .nome.qui { fill: var(--ink); font-weight: 800; }
-    .rosa .card { fill: var(--ink); font: 800 10px Manrope, sans-serif; opacity: .8; }
-    .rosa .freccia { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
-    .rosa .freccia.debole { stroke-width: 3; stroke-dasharray: 3 7; }
-    .rosa .punta, .rosa .da { fill: var(--accent); }
+    .rosa .luogo { font-size: 11.5px; font-weight: 700; }
+    .rosa .luogo.trieste { font-size: 14.5px; font-weight: 800; }
+    .rosa .posto { fill: var(--ink); stroke: var(--alone); stroke-width: 1.5; }
+    .rosa .molo { fill: #10181e; stroke: #fff; stroke-width: 2; }
+    .rosa .nome { font-size: 13px; font-weight: 700; }
+    .rosa .nome.qui { font-size: 15px; font-weight: 800; }
+    /* gialla col bordo scuro: si legge sul mare, sulla terra e nei due temi */
+    .rosa .freccia { fill: #f0f43c; stroke: #10181e; stroke-width: 2.6; stroke-linejoin: round; }
+    .rosa .freccia.debole { opacity: .8; }
     .ora-vento p { margin: 0 0 8px; }
     .ora-vento .ov-quando { color: var(--label); font-size: .86rem; font-weight: 700; margin-bottom: 2px; }
     .ora-vento .ov-nome { font-size: 2rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
     .ora-vento .ov-dir { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
     .ora-vento .ov-num { font-size: .95rem; font-weight: 700; color: var(--label); font-variant-numeric: tabular-nums; }
     .ora-vento .ov-oggi { font-size: .95rem; color: var(--label); line-height: 1.45; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-    /* i cinque venti in un elenco che si apre */
-    details.tutti-venti { margin-top: 14px; border-top: 1px solid var(--line); }
-    details.tutti-venti > summary { cursor: pointer; font-weight: 800; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
-    details.tutti-venti > summary::-webkit-details-marker { display: none; }
-    details.tutti-venti > summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
-    details.tutti-venti[open] > summary::after { content: "–"; }
-    ul.venti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    ul.venti li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 2px 12px; padding: 10px 0 10px 12px; border-bottom: 1px solid var(--line);
-      font-size: .93rem; line-height: 1.45; color: var(--label); }
-    @media (max-width: 420px) { ul.venti li { grid-template-columns: 1fr; } }
-    ul.venti li b { color: var(--ink); font-size: 1rem; }
-    ul.venti li.qui { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface); color: var(--ink); }
-    ul.venti .ora-qui { display: block; font-style: normal; font-weight: 700; font-size: .8rem; color: var(--label); }
-    ul.venti .ora-qui[hidden] { display: none; }
 
     /* il podio: le prime tre, i gradini del colore della bora storica (22 dic 2026, Alberto: "farei proprio un podio") */
     .foto-bora { margin: 2px 0 18px; }
@@ -483,9 +488,37 @@
     ul.altro .logo-museo { grid-row: span 2; width: 120px; height: auto; padding: 6px 8px; border-radius: 4px; background: #fff; box-sizing: content-box; }
     :root[data-theme="light"] ul.altro .logo-museo { box-shadow: 0 0 0 1px var(--line); }
 
+    /* l'invito per bar e attività, sempre in fondo (22 dic 2026) */
+    .invito-locali { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px; margin: 8px 0 22px; }
+    .invito-locali h2 { margin: 0 0 6px; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
+    .invito-locali p { margin: 0 0 14px; line-height: 1.5; }
+    .tasto { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+      font-weight: 800; text-decoration: none; }
+    .tasto:hover { text-decoration: underline; }
+    @media (max-width: 480px) { .tasto { display: flex; } }
+
+    /* la barra in basso sul telefono: stesse misure e stesso giallo di quella della home (footer-widgets.css) */
+    .dock { display: none; }
+    @media (max-width: 700px) {
+      body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .dock { position: fixed; z-index: 900; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); min-height: 62px; padding: 5px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .16); }
+      .dock a { min-width: 0; min-height: 50px; padding: 5px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        border-radius: 11px; color: var(--label); text-decoration: none; font-size: .72rem; font-weight: 800; line-height: 1.1; -webkit-tap-highlight-color: transparent; }
+      .dock span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .dock a[aria-current] { background: #f0f43c; color: #10181e; }
+      /* quello che è nella barra non serve anche nei link in alto */
+      .salti a.in-barra { display: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
     footer { padding: 14px 0 28px; border-top: 1px solid var(--line); color: var(--label); font-size: .78rem; line-height: 1.5; }
     footer p { margin: 6px 0; }
     footer a { color: inherit; }
+    footer .progetto { font-size: .98rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    footer .progetto a { color: var(--link); display: inline-block; padding: 4px 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -553,23 +586,22 @@
       </dl>
 
       <nav class="salti" id="salti" aria-label="Auf dieser Seite">
-        <a href="#giorni" data-i18n="sGiorni">Nächste Tage</a>
-        <a href="#webcam" data-i18n="sCam">Webcams</a>
-        <a href="#fare" data-i18n="sFare">Was tun</a>
+        <a class="in-barra" href="#giorni" data-i18n="sGiorni">Nächste Tage</a>
+        <a class="in-barra" href="#webcam" data-i18n="sCam">Webcams</a>
+        <a class="in-barra" href="#fare" data-i18n="sFare">Was tun</a>
         <a href="#dove" data-i18n="sDove">Wo sie weht</a>
         <a href="#podio-bore" data-i18n="sPodio">Podest</a>
         <a href="#capire" data-i18n="sCapire">Die Bora verstehen</a>
       </nav>
 
-      <!-- DA DOVE ARRIVA IL VENTO: la carta del golfo dentro l'anello dei cinque venti, sempre visibile
-           (21 dic 2026: "metti il vento che c'è oggi, la direzione, spiega da dove arriva"; 22 dic 2026: "la freccia
-           di dove viene il vento oggi"). La carta la scrive lingue.mjs (sezioni.mjs), freccia e scie rosa() -->
+      <!-- DA DOVE ARRIVA IL VENTO: la carta del golfo col rilievo, i cinque venti attorno e la freccia gialla fino al molo.
+           Lo sfondo è in CSS (--carta-vento), il resto lo disegna rosa() -->
       <section class="sez" id="sezVenti" aria-labelledby="t-venti">
         <div class="sez-testa"><h2 id="t-venti" data-i18n="ventiTitolo">Woher der Wind kommt</h2></div>
         <div class="vento-ora">
           <figure class="rosa">
-            <svg id="rosa" viewBox="0 0 320 232" role="img" aria-labelledby="t-venti"><!-- carta --><defs><clipPath id="tondo"><circle cx="160" cy="124" r="86"/></clipPath></defs><g clip-path="url(#tondo)"><circle class="mare" cx="160" cy="124" r="86"/><path class="terra" d="M246 210L246 38L74 38L74 96.2L74.9 95.5L78 94L80.7 91.9L85.9 88.7L87.4 89.3L92.5 88.8L93.1 86.9L94.2 86.7L94.7 85.5L93.6 85.8L94.4 83.3L93.4 85.7L92.2 85.7L87.2 83.4L86.3 82.3L84 82.5L80.8 78.9L81.8 78.2L83.2 77.7L83.3 76.1L82.3 75.6L82.5 73.8L82.2 72.7L82.2 70.5L82.7 68.5L83.9 66.1L85.3 65.1L86.2 63.4L87.9 61.7L89.1 61.3L90.7 59.4L92.4 62.7L90.8 59.4L89.1 59L88.3 60L86.8 59.7L85.6 59.3L85.1 57.8L86.1 56.8L87.4 58.6L87.8 57L89 55.9L90.8 57.5L89.9 55.1L89.2 52.8L87.9 51.1L86.4 50.4L88.3 51.3L89.5 52.5L94.4 60.7L96 60.1L96.9 61L94.9 61.8L95.4 62.9L102 64.4L101.9 61.7L103.2 62.2L104.5 62.2L105.1 63.5L107 64.7L108.2 64.6L109 65.7L110.2 66.1L111.2 65.6L113.2 65.8L114.9 66.3L116.4 67.2L117.7 67.4L118.8 66.1L119.9 67.1L118.1 67.5L120.4 68.9L121.4 69.6L120.4 69.1L121.2 69.9L122 71.5L123.1 73L125.2 74.2L128.4 76.9L129 77.9L132.2 80.6L134.7 82.5L136.6 84.8L139.2 87.4L140.2 89L140.9 89.9L146.6 95.3L147 96.8L146.2 98L149.8 99.7L153.6 101.9L155.1 103.3L157.9 106.2L159.9 109.1L160.6 110.6L159.9 111.5L160.6 112.5L162.5 117.2L163.5 119.4L164.8 120.2L165.4 121.7L165.2 123.3L164.3 124.1L163.3 123.6L163.7 124.8L162.5 124.5L162.6 125.8L161.2 125.5L161.4 124.4L162.5 124.1L161.2 124L159.7 124.7L161.1 124.3L158.7 126.6L158.7 128.2L157.2 128.4L158.8 128.9L160.6 129.7L159 130.2L161.8 130.5L163.4 131.2L160.9 133L161.6 134.6L164.6 133.3L164.9 130.2L165.2 131.3L167.2 131L166.6 132.1L167.4 131.3L168.7 133L167.2 133.7L166.4 135.4L168.3 137.5L169 140L170.2 141.2L168.4 141.3L167.2 141.9L168.4 141.4L169.6 142L168.5 142.6L169.6 142L171.3 141.3L173 141.8L174.8 142.3L176.2 143.1L180.7 140.9L180.4 142L176.9 143.6L175.1 144.7L175 146L173.7 145.5L175.2 146.1L172.9 146.9L171.3 148.2L169.2 148.1L168.6 146.7L167.7 145.9L166.5 145.6L165.4 145.5L164.7 144.4L165.3 145.6L164 144.9L162.3 144.4L161.5 143.6L159.9 143.1L161.4 143.7L160.5 145L159.8 143.5L158.2 143.8L156.4 143.7L154.9 142.8L153.4 143.1L152.5 144.4L150.7 145L148.9 145.1L149 146.5L149.2 147.7L149.8 149.6L150.2 151.5L149 152.4L147.6 151.9L146.7 150.9L145.3 150.9L143.9 151.5L143.6 152.7L144.7 153.5L146.8 155.3L150.4 156.5L151.1 157.6L152.3 157.4L153.1 158.3L153.9 160.2L155.1 160L156.4 160.5L156.5 161.7L156.5 163.2L158.1 163.2L158.2 164.4L154.7 165.2L153.5 167.2L156.7 167.2L157.9 167.8L154.7 168.2L152.8 169.3L152.2 170.3L155.2 170L153.9 171.6L151.2 171.4L149.8 172.5L150.9 172.8L149.1 175.1L148 174.7L147.1 173.7L146 173.3L142.9 172.7L139.4 172.7L135.1 174.1L134 175.6L132.1 177.1L130.5 176.6L130 175.5L127.7 175.7L127.8 176.8L126.3 178L128 177.1L128.6 178.1L126.8 179.7L125.7 179.3L127 178.2L125.5 178.4L124.5 179.5L123.7 180.5L121.9 179.8L120.8 180.1L118.8 179.7L116.2 178.3L114.6 176.7L113.4 176.6L112.6 177.7L110.9 177.5L109.5 178L109 180.2L110.1 182.3L109.4 183.3L107.6 183L106.3 183L103.5 183.1L102.5 183.7L100.1 182L97.1 181L97.7 182.5L97.6 185.6L98.4 187.7L99.6 189L100.7 188.1L103.1 189.4L104.8 189.6L106.4 189.3L106.6 191.1L109.3 192.7L107.1 192.3L107.8 193.2L107.8 194.4L107.2 193.4L105.5 194.2L104.4 195.1L103.6 196.6L105.1 198.1L105.4 199.6L106.3 201L106.4 203.6L105.5 205.6L104 206L106.2 208.4L104.8 208.5L103.9 207.1L102.8 207L102.4 205.9L100 204.6L99 203.9L97.7 202.6L95.3 201.4L93.7 199.9L89.6 198.2L85 195.6L83.1 194.9L81.2 194.7L78.9 193.1L77.4 193.4L76.3 194.2L75.7 195.2L77.1 195.8L75.1 196.1L74.6 197.4L75 198.9L74 199.8L74 204.3L74.7 205.5L75.8 206.5L78.1 207.6L78.9 208.5L78.2 210Z"/></g><!-- /carta --><g id="rosaDati"></g></svg>
-            <figcaption class="piccolo" data-i18n="rosaLeg">Der Pfeil beginnt dort, woher der Wind kommt, und endet an der Mole. Die Streifen laufen schneller, wenn es stärker weht. Die Karte zeigt 20 km rund um Triest.</figcaption>
+            <div class="carta-vento"><svg id="rosa" viewBox="0 0 360 300" role="img" aria-labelledby="t-venti"><g id="rosaDati"></g></svg></div>
+            <figcaption class="piccolo" data-i18n="rosaLeg">Der gelbe Pfeil beginnt dort, woher der Wind kommt, und endet an der Mole. Die Streifen laufen schneller, wenn es stärker weht. Der Kreis liegt 20 km von der Mole entfernt.</figcaption>
           </figure>
           <div class="ora-vento" aria-live="polite">
             <p class="ov-quando" data-i18n="adessoMolo">Jetzt an der Mole</p>
@@ -579,18 +611,6 @@
             <p class="ov-oggi" id="ovOggi" hidden></p>
           </div>
         </div>
-        <!-- i cinque venti in un elenco che si apre (21 dic 2026, «le sezioni compattale»): quello di adesso è segnato -->
-        <details class="tutti-venti">
-        <summary data-i18n="ventiTutti">Die fünf Winde von Triest</summary>
-        <ul class="venti" id="venti">
-          <li data-vento="bora"><span><b data-i18n="vbN">Bora</b><em class="ora-qui" data-i18n="adesso" hidden>jetzt</em></span><span data-i18n="vbD">Aus Nordosten. Kalt und trocken, stürzt in Böen vom Karst herab: der Wind von Triest.</span></li>
-          <li data-vento="scirocco"><span><b data-i18n="vsN">Schirokko</b><em class="ora-qui" data-i18n="adesso" hidden>jetzt</em></span><span data-i18n="vsD">Aus Südosten. Feucht und mild, bringt Wolken und Regen. Der leichte heißt scirocchetto.</span></li>
-          <li data-vento="garbin"><span><b data-i18n="vgN">Libeccio (Garbin)</b><em class="ora-qui" data-i18n="adesso" hidden>jetzt</em></span><span data-i18n="vgD">Aus Südwesten, vom offenen Meer: selten, aber wenn stark, bringt er hohe Wellen.</span></li>
-          <li data-vento="maestral"><span><b data-i18n="vmN">Maestral</b><em class="ora-qui" data-i18n="adesso" hidden>jetzt</em></span><span data-i18n="vmD">Aus West und Nordwest. Die Brise der Sommernachmittage.</span></li>
-          <li data-vento="tramontana"><span><b data-i18n="vtN">Tramontana</b><em class="ora-qui" data-i18n="adesso" hidden>jetzt</em></span><span data-i18n="vtD">Aus Norden. Kalte Luft, meist schwächer und gleichmäßiger als die Bora.</span></li>
-        </ul>
-        <p class="piccolo" data-i18n="ventiNota">Der Name des Windes kommt von der an der Mole gemessenen Richtung, die Stärke von den Böen.</p>
-        </details>
       </section>
 
       <!-- OGGI ORA PER ORA -->
@@ -600,11 +620,12 @@
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">Bora-Böen</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">anderer Wind</span></span><span><i class="l-media"></i><span data-i18n="legMedia">Mittelwind</span></span></div>
       </section>
 
-      <!-- I PROSSIMI GIORNI: modello Météo-France da Open-Meteo (vedi il commento in testa) -->
+      <!-- I PROSSIMI GIORNI: previsioni di ARPA FVG – OSMER, dal Worker (vedi il commento in testa) -->
       <section class="sez" id="giorni" aria-labelledby="t-giorni">
-        <div class="sez-testa"><h2 id="t-giorni" data-i18n="giorniTitolo">Die nächsten Tage</h2></div>
-        <ul class="giorni" id="listaGiorni" aria-live="polite"><li><span class="g-quando" data-i18n="giorniAttesa">Lade die Vorhersage…</span></li></ul>
-        <p class="piccolo" data-i18n="giorniNota">Das ist eine Vorhersage (Modell von Météo-France, über Open-Meteo), keine Messung. Zwischen dem 15. September und dem 21. Dezember 2026 hat sie am Vortag 39 von 43 Bora-Tagen erkannt und sechsmal falschen Alarm gegeben. Die amtliche Vorhersage der Region kommt von <a href="https://www.meteo.fvg.it/" target="_blank" rel="noopener">ARPA FVG</a>.</p>
+        <div class="sez-testa"><h2 id="t-giorni" data-i18n="giorniTitolo">Die nächsten Tage</h2><span class="sez-sub" data-i18n="giorniSub">OSMER-Vorhersage für die Küste</span></div>
+        <div class="giorni" id="listaGiorni" role="group" aria-labelledby="t-giorni"><p class="g-attesa" data-i18n="giorniAttesa">Lade die Vorhersage…</p></div>
+        <div class="g-testo" id="giornoTesto" aria-live="polite"></div>
+        <p class="piccolo" id="giorniFonte">Fonte: <a href="https://www.meteo.fvg.it/" target="_blank" rel="noopener">ARPA FVG – OSMER e GRN, www.meteo.fvg.it</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       </section>
 
       <!-- WEBCAM: sempre aperte, partono da sole (21 dic 2026, Alberto: "le webcam live on open, sempre aperte") -->
@@ -807,13 +828,28 @@
           <li><a href="/guida/app/" data-vt-app><b data-i18n="appTitolo">Vento Trieste auf dem Home-Bildschirm</b><span data-i18n="appTesto">Ein Symbol, das sich wie eine App öffnet, mit der Bora von jetzt. Kostenlos, ohne App Store.</span></a></li>
         </ul>
       </section>
+
+      <!-- PER I LOCALI, sempre in fondo (22 dic 2026, Alberto: "hai un bar, hai un'attività, scaricati il QR code da fornire ai tuoi clienti") -->
+      <section class="invito-locali" aria-labelledby="t-locali">
+        <h2 id="t-locali" data-i18n="ctaTitolo">Hast du eine Bar, ein Hotel, ein Geschäft?</h2>
+        <p data-i18n="ctaTesto">Lade den QR-Code für deine Gäste herunter: Sie scannen ihn und sehen, wie viel Bora gerade weht. Kostenlos und druckfertig (Seite auf Italienisch).</p>
+        <a class="tasto" href="/attivita/" data-conta="quanta-bora:cta-attivita" data-i18n="ctaTasto">QR-Code herunterladen</a>
+      </section>
     </main>
 
     <footer>
-      <p><span data-i18n="fonteVento">Wind, Luft, Meer und Regen:</span> Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href="https://monitor.protezionecivile.fvg.it/licenza" target="_blank" rel="noopener">CC BY 4.0</a> · <span data-i18n="elaborati">verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten</span>. <span data-i18n="fonteCielo">Himmel:</span> <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (<span data-i18n="modello">Modell</span>). <span data-i18n="fonteCarte">Karten:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
-      <p><span data-i18n="firma">Ein Projekt von</span> <a href="https://bebroggi.it/" rel="author">Alberto Broggi</a> · <a href="/attivita/" data-i18n="perAttivita">Für Hotels, Bars und Geschäfte (IT)</a> · <a href="/bora-trieste/" data-i18n="guidaBora">Bora-Leitfaden (IT)</a> · <a href="/guida/quanta-bora/" data-i18n="comeFunziona">So funktioniert es (IT)</a></p>
+      <p class="progetto"><span data-i18n="firma">Ein Projekt von</span> <a href="https://bebroggi.it/" rel="author" data-conta="quanta-bora:bebroggi">Alberto Broggi, bebroggi.it</a></p>
+      <p><a href="/bora-trieste/" data-i18n="guidaBora">Bora-Leitfaden (IT)</a> · <a href="/guida/quanta-bora/" data-i18n="comeFunziona">So funktioniert es (IT)</a></p>
+      <p><span data-i18n="fonteVento">Wind, Luft, Meer und Regen:</span> Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href="https://monitor.protezionecivile.fvg.it/licenza" target="_blank" rel="noopener">CC BY 4.0</a> · <span data-i18n="elaborati">verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten</span>. <span data-i18n="fonteCielo">Himmel:</span> <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (<span data-i18n="modello">Modell</span>). <span data-i18n="fonteCarte">Karten:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <span data-i18n="rilievo">Relief</span> <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (EU-DEM, SRTM, GMTED2010, ETOPO1).</p>
     </footer>
   </div>
+
+  <nav class="dock" id="barra" aria-label="Abschnitte der Seite">
+    <a href="#banda" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 18h7"/></svg><span data-i18n="bOra">Jetzt</span></a>
+    <a href="#giorni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="bPrev">Vorhersage</span></a>
+    <a href="#webcam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="sCam">Webcams</span></a>
+    <a href="#fare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="sFare">Was tun</span></a>
+  </nav>
 
   <script src="/scala-vento.js?v=20261105"></script>
   <script>
@@ -838,15 +874,18 @@
     var T = {
       it: {
         saltiLabel: "In questa pagina", sGiorni: "Prossimi giorni", sCam: "Webcam", sFare: "Cosa fare", sDove: "Dove soffia", sPodio: "Podio", sCapire: "Capire la bora",
-        giorniTitolo: "I prossimi giorni", giorniAttesa: "Carico la previsione…", giorniErrore: "La previsione non è arrivata. Riprova tra poco.", domani: "Domani",
-        giorniRaff: "raffiche fino a circa {v}, il massimo verso le {ora}", giorniAltro: "{vento}, raffiche fino a circa {v}", giorniPoco: "vento debole",
-        giorniNota: "È una previsione (modello Météo-France, da Open-Meteo), non una misura. Tra il 15 settembre e il 21 dicembre 2026, il giorno prima, ha visto 39 giorni di bora su 43 e l'ha annunciata a vuoto 6 volte. La previsione ufficiale della regione è quella di <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
+        giorniTitolo: "I prossimi giorni", giorniAttesa: "Carico la previsione…", giorniErrore: "La previsione non è arrivata. La trovi su <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Domani",
+        giorniSub: "previsioni OSMER per la costa", giorniBora: ["Niente bora", "Bora moderata", "Bora forte", "Bora molto forte"], giorniPossibile: "Bora possibile",
+        gMin: "min", gMax: "max", gPioggia: "pioggia", gLargo: "Vento al largo", gVar: "variabile", gParti: ["mattina", "pomeriggio"],
+        giorniFonte: "Fonte: <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG – OSMER e GRN, www.meteo.fvg.it</a>, licenza <a href=\"https://creativecommons.org/licenses/by/4.0/deed.it\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Previsione emessa il {em}, dati acquisiti il {acq}. Testo di OSMER, temperature della costa, vento convertito da nodi. «Niente bora» vuol dire che il bollettino non la annuncia.",
+        barraLabel: "Sezioni della pagina", bOra: "Ora", bPrev: "Previsioni",
+        ctaTitolo: "Hai un bar, un hotel, un'attività?", ctaTesto: "Scarica il QR code da dare ai tuoi clienti: lo inquadrano e vedono quanta bora c'è adesso. È gratis e pronto da stampare.", ctaTasto: "Scarica il QR code",
         fareTitolo: "Cosa fare quando soffia", fareIntro: "La scala va per raffiche, in km/h. Tocca un livello per vedere cosa cambia in città.", fareNo: "Adesso non c'è bora. Tocca un livello, in km/h di raffica, per vedere cosa cambia in città quando arriva.", fareOra: "Adesso siamo qui: <strong>{v}</strong>, raffiche {r}. Tocca gli altri livelli per vedere cosa cambia.",
         doveTitolo: "Gli angoli della bora", paroleTitolo: "Le parole della bora", cam3: "Il mare di Barcola", cam4: "La città da San Giusto", panoNota: "Una foto ogni 10 minuti: scorrila di lato.", panoApri: "Aprila a 360°",
         fotoMolo: "Il Molo Audace il 2 marzo 2011, il giorno dei 163 km/h.", fotoDi: "Foto di", fotoTagliata: "ritagliata", fonteCarte: "Carte:",
         q6: "Quando c'è la bora?", a6: "Può soffiare in ogni mese, ma è più frequente e più forte da autunno a primavera, con il massimo d'inverno.",
         q7: "Quanto dura la bora?", a7: "Di solito da mezza giornata a due giorni. Le bore forti possono durare diversi giorni, con qualche pausa.",
-        mappaNomi: { carso: "Carso", istria: "Istria", golfo: "Golfo" },
+        mappaNomi: { carso: "Carso", istria: "Istria", golfo: "Golfo", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Capodistria" },
         titolo: "Quanta bora c'è a Trieste ora?", marchio: "la bora in diretta",
         attesa: "Sto guardando il molo…", raffiche: "raffiche", media: "vento medio", caricamento: "Carico i dati…",
         v_calma: "Calma piatta", s_calma: "Niente bora: oggi l'aria è ferma.", c_calma: "Giornata perfetta per una passeggiata sul Molo Audace.",
@@ -867,12 +906,6 @@
         c_vento: { scirocco: "Aria umida e cielo spesso coperto. Con lo scirocco forte e l'alta marea le Rive a volte vanno sott'acqua.", garbin: "A Trieste è raro: quando rinforza porta mareggiate sulla costa.", maestral: "È la brezza che porta in acqua i velisti, soprattutto nei pomeriggi d'estate.", tramontana: "Fredda come la bora, ma di solito più debole e più regolare." },
         c_forteAltro: "Raffiche oltre i 50 km/h: attenzione sulle Rive e sul molo, gli spruzzi arrivano fino alla strada.",
         ventiTitolo: "Da dove arriva il vento", adesso: "adesso",
-        vbN: "Bora", vbD: "Da nord-est. Fredda e secca, scende dal Carso a raffiche: è il vento di Trieste.",
-        vsN: "Scirocco", vsD: "Da sud-est. Umido e mite, porta nuvole e pioggia. Quello leggero è lo scirocchetto.",
-        vgN: "Garbin", vgD: "Da sud-ovest, il libeccio. Arriva dal mare aperto: raro, ma quando è forte porta mareggiate.",
-        vmN: "Maestrale", vmD: "Da ovest e nord-ovest. La brezza dei pomeriggi d'estate.",
-        vtN: "Tramontana", vtD: "Da nord. Aria fredda, di solito più debole e regolare della bora.",
-        ventiNota: "Il nome del vento dipende dalla direzione misurata al molo; la forza dalle raffiche.",
         fuoriNo: "Oggi la bora non soffia: la giornata resta <strong>fuori classifica</strong>.",
         mCielo: "Cielo", mAria: "Aria", mPerc: "Percepita", mMare: "Mare", pioggiaOggi: "{mm} mm oggi", notte: "notte",
         cieli: { sereno: "Sereno", poco: "Poco nuvoloso", variabile: "Variabile", nuvoloso: "Nuvoloso", pioggia: "Pioggia", rovesci: "Rovesci", pioviggine: "Pioviggine", temporale: "Temporali", neve: "Neve" },
@@ -899,8 +932,7 @@
         arKick: "Archivio", arTitolo: "Le grandi bore in foto", arTesto: "Dal 1929 a oggi: le giornate di bora che hanno fatto la storia di Trieste, con foto e storie vere.", arVai: "Apri l'archivio →",
         museoKick: "Da visitare", museoTitolo: "Il Museo della Bora", museoTesto: "La bora non si vede, ma a Trieste ha un museo tutto suo, nato da un'idea di Rino Lombardi: storie, oggetti e scatole di vento.", museoLink: "Scopri il museo →",
         appKick: "Sul telefono", appTitolo: "Vento Trieste nella Home", appTesto: "Un'icona che si apre come un'app, con la bora del momento. Gratis, senza store.", appVai: "Come si fa →",
-        fonteVento: "Vento, aria, mare e pioggia:", elaborati: "dati elaborati, stazione di Trieste sul molo, ogni 15 minuti", fonteCielo: "Cielo:", modello: "modello",
-        perAttivita: "Per hotel, bar e attività",
+        fonteVento: "Vento, aria, mare e pioggia:", elaborati: "dati elaborati, stazione di Trieste sul molo, ogni 15 minuti", fonteCielo: "Cielo:", modello: "modello", rilievo: "rilievo",
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         unitaLabel: "Unità di misura", temaLabel: "Tema chiaro o scuro", condividi: "Condividi", aggiorna: "Aggiorna",
         meteoLabel: "Meteo adesso a Trieste", graficoLabel: "Raffiche di oggi a Trieste",
@@ -913,21 +945,24 @@
         generici: { bora: "la bora", scirocco: "lo scirocco", garbin: "il garbin", maestral: "il maestrale", tramontana: "la tramontana" },
         rosaNomi: { bora: "Bora", scirocco: "Scirocco", garbin: "Garbin", maestral: "Maestrale", tramontana: "Tramontana" },
         rosaTitolo: "Carta del vento di adesso a Trieste",
-        rosaLeg: "La freccia parte da dove arriva il vento e finisce al molo. Le scie corrono più veloci quando soffia di più. La carta mostra 20 km attorno a Trieste.",
-        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora", capireTitolo: "Capire la bora", ventiTutti: "I cinque venti di Trieste", classFoto: "Le date sottolineate portano alle foto e alla storia di quella bora.",
+        rosaLeg: "La freccia gialla parte da dove arriva il vento e finisce al molo. Le scie corrono più veloci quando soffia di più. Il cerchio è a 20 km dal molo.",
+        fuoriRiga: "fuori classifica", altroTitolo: "Ancora sulla bora", capireTitolo: "Capire la bora", classFoto: "Le date sottolineate portano alle foto e alla storia di quella bora.",
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
         saltiLabel: "On this page", sGiorni: "Next few days", sCam: "Webcams", sFare: "What to do", sDove: "Where it blows", sPodio: "Podium", sCapire: "Understanding the Bora",
-        giorniTitolo: "The next few days", giorniAttesa: "Loading the forecast…", giorniErrore: "The forecast didn't load. Try again shortly.", domani: "Tomorrow",
-        giorniRaff: "gusts up to about {v}, strongest around {ora}", giorniAltro: "{vento}, gusts up to about {v}", giorniPoco: "light wind",
-        giorniNota: "This is a forecast (Météo-France model, via Open-Meteo), not a measurement. Between 15 September and 21 December 2026 it saw 39 of 43 Bora days coming the day before, and gave 6 false alarms. The official regional forecast is by <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
+        giorniTitolo: "The next few days", giorniAttesa: "Loading the forecast…", giorniErrore: "The forecast didn't load. You'll find it at <a href=\"https://www.meteo.fvg.it/home.php?ln=-en\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Tomorrow",
+        giorniSub: "OSMER forecast for the coast", giorniBora: ["No Bora", "Moderate Bora", "Strong Bora", "Very strong Bora"], giorniPossibile: "Bora possible",
+        gMin: "low", gMax: "high", gPioggia: "rain", gLargo: "Wind offshore", gVar: "variable", gParti: ["morning", "afternoon"],
+        giorniFonte: "Source: <a href=\"https://www.meteo.fvg.it/home.php?ln=-en\" target=\"_blank\" rel=\"noopener\">ARPA FVG – OSMER e GRN, www.meteo.fvg.it</a>, licence <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Forecast issued on {em}, data retrieved on {acq}. Text by OSMER, coastal temperatures, wind converted from knots. “No Bora” means the bulletin doesn't announce it.",
+        barraLabel: "Page sections", bOra: "Now", bPrev: "Forecast",
+        ctaTitolo: "Do you run a bar, a hotel or a shop?", ctaTesto: "Download the QR code for your customers: they scan it and see how much Bora is blowing right now. It's free and ready to print (page in Italian).", ctaTasto: "Download the QR code",
         fareTitolo: "What to do when it blows", fareIntro: "The scale goes by gusts, in km/h. Tap a level to see what changes in the city.", fareNo: "There is no Bora right now. Tap a level, in km/h of gust, to see what changes in the city when it comes.", fareOra: "We are here now: <strong>{v}</strong>, gusts {r}. Tap the other levels to see what changes.",
         doveTitolo: "Where the Bora blows hardest", paroleTitolo: "Bora words", cam3: "The sea at Barcola", cam4: "The city from San Giusto", panoNota: "One photo every 10 minutes: scroll it sideways.", panoApri: "Open it in 360°",
         fotoMolo: "The Molo Audace on 2 March 2011, the day of the 163 km/h gust.", fotoDi: "Photo by", fotoTagliata: "cropped", fonteCarte: "Maps:",
         q6: "When does the Bora blow?", a6: "It can blow in any month, but it is more frequent and stronger from autumn to spring, peaking in winter.",
         q7: "How long does the Bora last?", a7: "Usually from half a day to two days. Strong episodes can last several days, with short breaks.",
-        mappaNomi: { carso: "Karst", istria: "Istria", golfo: "Gulf" },
+        mappaNomi: { carso: "Karst", istria: "Istria", golfo: "Gulf", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Koper" },
         titolo: "How much Bora is blowing in Trieste now?", marchio: "the Bora live",
         attesa: "Checking the pier…", raffiche: "gusts", media: "average wind", caricamento: "Loading…",
         v_calma: "Dead calm", s_calma: "No Bora: the air is still today.", c_calma: "A perfect day for a stroll on the Molo Audace.",
@@ -948,12 +983,6 @@
         c_vento: { scirocco: "Humid air and often an overcast sky. A strong sirocco with a high tide sometimes floods the seafront.", garbin: "Rare in Trieste: when it picks up it brings rough seas to the coast.", maestral: "The breeze that takes sailors out, above all on summer afternoons.", tramontana: "Cold like the Bora, but usually weaker and steadier." },
         c_forteAltro: "Gusts above 50 km/h: take care on the seafront and the pier, spray reaches the road.",
         ventiTitolo: "Where the wind is coming from", adesso: "now",
-        vbN: "Bora", vbD: "From the north-east. Cold and dry, it rushes down from the Karst in gusts: the wind of Trieste.",
-        vsN: "Sirocco", vsD: "From the south-east. Humid and mild, it brings clouds and rain. A light one is the scirocchetto.",
-        vgN: "Libeccio (garbin)", vgD: "From the south-west, off the open sea: rare, but when strong it brings rough seas.",
-        vmN: "Maestral", vmD: "From the west and north-west. The breeze of summer afternoons.",
-        vtN: "Tramontana", vtD: "From the north. Cold air, usually weaker and steadier than the Bora.",
-        ventiNota: "The wind's name comes from the direction measured at the pier; its strength from the gusts.",
         fuoriNo: "No Bora today: the day stays <strong>off the table</strong>.",
         mCielo: "Sky", mAria: "Air", mPerc: "Feels like", mMare: "Sea", pioggiaOggi: "{mm} mm today", notte: "night",
         cieli: { sereno: "Clear", poco: "Partly cloudy", variabile: "Variable", nuvoloso: "Cloudy", pioggia: "Rain", rovesci: "Showers", pioviggine: "Drizzle", temporale: "Thunderstorms", neve: "Snow" },
@@ -980,8 +1009,7 @@
         arKick: "Archive", arTitolo: "The great Bora days in photos", arTesto: "From 1929 to today: the Bora days that made Trieste's history, with photos and true stories.", arVai: "Open the archive →",
         museoKick: "Worth a visit", museoTitolo: "The Bora Museum", museoTesto: "You can't see the Bora, but Trieste has a museum all of its own for it, born from an idea by Rino Lombardi: stories, objects and boxes of wind.", museoLink: "Discover the museum →",
         appKick: "On your phone", appTitolo: "Vento Trieste on your Home Screen", appTesto: "An icon that opens like an app, with the Bora right now. Free, no app store.", appVai: "How to do it →",
-        fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model",
-        perAttivita: "For hotels, bars and shops (IT)",
+        fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model", rilievo: "relief",
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         unitaLabel: "Unit", temaLabel: "Light or dark theme", condividi: "Share", aggiorna: "Refresh",
         meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
@@ -994,21 +1022,24 @@
         generici: { bora: "the Bora", scirocco: "the sirocco", garbin: "the libeccio", maestral: "the maestral", tramontana: "the tramontana" },
         rosaNomi: { bora: "Bora", scirocco: "Sirocco", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Map of the wind in Trieste right now",
-        rosaLeg: "The arrow starts where the wind comes from and ends at the pier. The streaks run faster when it blows harder. The map shows 20 km around Trieste.",
-        fuoriRiga: "off the table", altroTitolo: "More about the Bora", capireTitolo: "Understanding the Bora", ventiTutti: "The five winds of Trieste", classFoto: "Underlined dates lead to photos and the story of that Bora.",
+        rosaLeg: "The yellow arrow starts where the wind comes from and ends at the pier. The streaks run faster when it blows harder. The circle is 20 km from the pier.",
+        fuoriRiga: "off the table", altroTitolo: "More about the Bora", capireTitolo: "Understanding the Bora", classFoto: "Underlined dates lead to photos and the story of that Bora.",
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
         saltiLabel: "Auf dieser Seite", sGiorni: "Nächste Tage", sCam: "Webcams", sFare: "Was tun", sDove: "Wo sie weht", sPodio: "Podest", sCapire: "Die Bora verstehen",
-        giorniTitolo: "Die nächsten Tage", giorniAttesa: "Lade die Vorhersage…", giorniErrore: "Die Vorhersage ist nicht angekommen. Versuch es gleich noch einmal.", domani: "Morgen",
-        giorniRaff: "Böen bis etwa {v}, am stärksten gegen {ora}", giorniAltro: "{vento}, Böen bis etwa {v}", giorniPoco: "schwacher Wind",
-        giorniNota: "Das ist eine Vorhersage (Modell von Météo-France, über Open-Meteo), keine Messung. Zwischen dem 15. September und dem 21. Dezember 2026 hat sie am Vortag 39 von 43 Bora-Tagen erkannt und sechsmal falschen Alarm gegeben. Die amtliche Vorhersage der Region kommt von <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
+        giorniTitolo: "Die nächsten Tage", giorniAttesa: "Lade die Vorhersage…", giorniErrore: "Die Vorhersage ist nicht angekommen. Du findest sie auf <a href=\"https://www.meteo.fvg.it/home.php?ln=-de\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Morgen",
+        giorniSub: "OSMER-Vorhersage für die Küste", giorniBora: ["Keine Bora", "Mäßige Bora", "Starke Bora", "Sehr starke Bora"], giorniPossibile: "Bora möglich",
+        gMin: "min.", gMax: "max.", gPioggia: "Regen", gLargo: "Wind auf See", gVar: "wechselnd", gParti: ["morgens", "nachmittags"],
+        giorniFonte: "Quelle: <a href=\"https://www.meteo.fvg.it/home.php?ln=-de\" target=\"_blank\" rel=\"noopener\">ARPA FVG – OSMER e GRN, www.meteo.fvg.it</a>, Lizenz <a href=\"https://creativecommons.org/licenses/by/4.0/deed.de\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Vorhersage vom {em}, Daten abgerufen am {acq}. Text von OSMER, Temperaturen an der Küste, Wind aus Knoten umgerechnet. „Keine Bora“ heißt, dass der Bericht keine ankündigt.",
+        barraLabel: "Abschnitte der Seite", bOra: "Jetzt", bPrev: "Vorhersage",
+        ctaTitolo: "Hast du eine Bar, ein Hotel, ein Geschäft?", ctaTesto: "Lade den QR-Code für deine Gäste herunter: Sie scannen ihn und sehen, wie viel Bora gerade weht. Kostenlos und druckfertig (Seite auf Italienisch).", ctaTasto: "QR-Code herunterladen",
         fareTitolo: "Was tun, wenn sie weht", fareIntro: "Die Skala richtet sich nach den Böen, in km/h. Tippe auf eine Stufe, um zu sehen, was sich in der Stadt ändert.", fareNo: "Gerade weht keine Bora. Tippe auf eine Stufe (Böen in km/h), um zu sehen, was sich in der Stadt ändert, wenn sie kommt.", fareOra: "Hier stehen wir gerade: <strong>{v}</strong>, Böen {r}. Tippe auf die anderen Stufen, um zu sehen, was sich ändert.",
         doveTitolo: "Wo die Bora am stärksten weht", paroleTitolo: "Die Wörter der Bora", cam3: "Das Meer bei Barcola", cam4: "Die Stadt von San Giusto aus", panoNota: "Alle 10 Minuten ein Foto: seitlich scrollen.", panoApri: "In 360° öffnen",
         fotoMolo: "Der Molo Audace am 2. März 2011, dem Tag mit 163 km/h.", fotoDi: "Foto:", fotoTagliata: "beschnitten", fonteCarte: "Karten:",
         q6: "Wann weht die Bora?", a6: "Sie kann in jedem Monat wehen, häufiger und stärker ist sie aber von Herbst bis Frühling, am meisten im Winter.",
         q7: "Wie lange dauert die Bora?", a7: "Meist einen halben bis zwei Tage. Eine starke Bora kann mehrere Tage anhalten, mit kurzen Pausen.",
-        mappaNomi: { carso: "Karst", istria: "Istrien", golfo: "Golf" },
+        mappaNomi: { carso: "Karst", istria: "Istrien", golfo: "Golf", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Koper" },
         titolo: "Wie viel Bora weht jetzt in Triest?", marchio: "die Bora live",
         attesa: "Ich schaue auf die Mole…", raffiche: "Böen", media: "Mittelwind", caricamento: "Lade Daten…",
         v_calma: "Windstille", s_calma: "Keine Bora: heute steht die Luft.", c_calma: "Ein perfekter Tag für einen Spaziergang auf dem Molo Audace.",
@@ -1029,12 +1060,6 @@
         c_vento: { scirocco: "Feuchte Luft, oft bedeckt. Starker Schirokko mit Hochwasser setzt manchmal die Uferpromenade unter Wasser.", garbin: "In Triest selten: wenn er auffrischt, bringt er Wellen an die Küste.", maestral: "Die Brise, mit der die Segler hinausfahren, vor allem an Sommernachmittagen.", tramontana: "Kalt wie die Bora, aber meist schwächer und gleichmäßiger." },
         c_forteAltro: "Böen über 50 km/h: Vorsicht an der Uferpromenade und auf der Mole, die Gischt reicht bis zur Straße.",
         ventiTitolo: "Woher der Wind kommt", adesso: "jetzt",
-        vbN: "Bora", vbD: "Aus Nordosten. Kalt und trocken, stürzt in Böen vom Karst herab: der Wind von Triest.",
-        vsN: "Schirokko", vsD: "Aus Südosten. Feucht und mild, bringt Wolken und Regen. Der leichte heißt scirocchetto.",
-        vgN: "Libeccio (Garbin)", vgD: "Aus Südwesten, vom offenen Meer: selten, aber wenn stark, bringt er hohe Wellen.",
-        vmN: "Maestral", vmD: "Aus West und Nordwest. Die Brise der Sommernachmittage.",
-        vtN: "Tramontana", vtD: "Aus Norden. Kalte Luft, meist schwächer und gleichmäßiger als die Bora.",
-        ventiNota: "Der Name des Windes kommt von der an der Mole gemessenen Richtung, die Stärke von den Böen.",
         fuoriNo: "Heute weht keine Bora: der Tag bleibt <strong>außerhalb der Rangliste</strong>.",
         mCielo: "Himmel", mAria: "Luft", mPerc: "Gefühlt", mMare: "Meer", pioggiaOggi: "{mm} mm heute", notte: "Nacht",
         cieli: { sereno: "Klar", poco: "Leicht bewölkt", variabile: "Wechselhaft", nuvoloso: "Bewölkt", pioggia: "Regen", rovesci: "Schauer", pioviggine: "Niesel", temporale: "Gewitter", neve: "Schnee" },
@@ -1061,8 +1086,7 @@
         arKick: "Archiv", arTitolo: "Die großen Bora-Tage in Bildern", arTesto: "Von 1929 bis heute: die Bora-Tage, die Triests Geschichte geschrieben haben, mit Fotos und wahren Geschichten.", arVai: "Archiv öffnen →",
         museoKick: "Sehenswert", museoTitolo: "Das Bora-Museum", museoTesto: "Die Bora sieht man nicht, aber Triest hat ein eigenes Museum für sie, entstanden aus einer Idee von Rino Lombardi: Geschichten, Gegenstände und Schachteln voller Wind.", museoLink: "Das Museum entdecken →",
         appKick: "Auf dem Handy", appTitolo: "Vento Trieste auf dem Home-Bildschirm", appTesto: "Ein Symbol, das sich wie eine App öffnet, mit der Bora von jetzt. Kostenlos, ohne App Store.", appVai: "So geht's →",
-        fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell",
-        perAttivita: "Für Hotels, Bars und Geschäfte (IT)",
+        fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell", rilievo: "Relief",
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         unitaLabel: "Einheit", temaLabel: "Helles oder dunkles Design", condividi: "Teilen", aggiorna: "Neu laden",
         meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
@@ -1075,22 +1099,25 @@
         generici: { bora: "die Bora", scirocco: "der Schirokko", garbin: "der Libeccio", maestral: "der Maestral", tramontana: "die Tramontana" },
         rosaNomi: { bora: "Bora", scirocco: "Schirokko", garbin: "Libeccio", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Karte des Windes in Triest gerade jetzt",
-        rosaLeg: "Der Pfeil beginnt dort, woher der Wind kommt, und endet an der Mole. Die Streifen laufen schneller, wenn es stärker weht. Die Karte zeigt 20 km rund um Triest.",
-        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora", capireTitolo: "Die Bora verstehen", ventiTutti: "Die fünf Winde von Triest", classFoto: "Unterstrichene Daten führen zu Fotos und zur Geschichte dieser Bora.",
+        rosaLeg: "Der gelbe Pfeil beginnt dort, woher der Wind kommt, und endet an der Mole. Die Streifen laufen schneller, wenn es stärker weht. Der Kreis liegt 20 km von der Mole entfernt.",
+        fuoriRiga: "nicht in der Rangliste", altroTitolo: "Mehr zur Bora", capireTitolo: "Die Bora verstehen", classFoto: "Unterstrichene Daten führen zu Fotos und zur Geschichte dieser Bora.",
         share: "Wie viel Bora in Triest? Gerade: {v}, Böen {r}"
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
       sl: {
         saltiLabel: "Na tej strani", sGiorni: "Naslednji dnevi", sCam: "Kamere", sFare: "Kaj početi", sDove: "Kje piha", sPodio: "Stopničke", sCapire: "Kaj je burja",
-        giorniTitolo: "Naslednji dnevi", giorniAttesa: "Nalagam napoved…", giorniErrore: "Napoved ni prispela. Poskusi znova čez nekaj trenutkov.", domani: "Jutri",
-        giorniRaff: "sunki do približno {v}, najmočnejši okoli {ora}", giorniAltro: "{vento}, sunki do približno {v}", giorniPoco: "šibek veter",
-        giorniNota: "To je napoved (model Météo-France, prek Open-Meteo), ne meritev. Med 15. septembrom in 21. decembrom 2026 je dan prej napovedala 39 od 43 dni z burjo in se šestkrat zmotila v prazno. Uradna deželna napoved je na strani <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">ARPA FVG</a>.",
+        giorniTitolo: "Naslednji dnevi", giorniAttesa: "Nalagam napoved…", giorniErrore: "Napoved ni prispela. Najdeš jo na <a href=\"https://www.meteo.fvg.it/home.php?ln=-sl\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Jutri",
+        giorniSub: "napoved OSMER za obalo", giorniBora: ["Ni burje", "Zmerna burja", "Močna burja", "Zelo močna burja"], giorniPossibile: "Možna burja",
+        gMin: "min.", gMax: "maks.", gPioggia: "dež", gLargo: "Veter na odprtem morju", gVar: "spremenljiv", gParti: ["dopoldne", "popoldne"],
+        giorniFonte: "Vir: <a href=\"https://www.meteo.fvg.it/home.php?ln=-sl\" target=\"_blank\" rel=\"noopener\">ARPA FVG – OSMER e GRN, www.meteo.fvg.it</a>, licenca <a href=\"https://creativecommons.org/licenses/by/4.0/deed.sl\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Napoved izdana {em}, podatki pridobljeni {acq}. Besedilo OSMER, temperature na obali, veter preračunan iz vozlov. »Ni burje« pomeni, da je bilten ne napoveduje.",
+        barraLabel: "Razdelki strani", bOra: "Zdaj", bPrev: "Napoved",
+        ctaTitolo: "Imaš bar, hotel ali trgovino?", ctaTesto: "Prenesi kodo QR za svoje goste: poskenirajo jo in vidijo, koliko burje piha zdaj. Brezplačno in pripravljeno za tisk (stran v italijanščini).", ctaTasto: "Prenesi kodo QR",
         fareTitolo: "Kaj početi, ko piha", fareIntro: "Lestvica gre po sunkih, v km/h. Tapni stopnjo in poglej, kaj se v mestu spremeni.", fareNo: "Zdaj ni burje. Tapni stopnjo (sunki v km/h) in poglej, kaj se v mestu spremeni, ko pride.", fareOra: "Zdaj smo tukaj: <strong>{v}</strong>, sunki {r}. Tapni druge stopnje in poglej, kaj se spremeni.",
         doveTitolo: "Kje burja piha najmočneje", paroleTitolo: "Besede o burji", cam3: "Morje v Barkovljah", cam4: "Mesto s Svetega Justa", panoNota: "Fotografija vsakih 10 minut: premikaj jo vstran.", panoApri: "Odpri v 360°",
         fotoMolo: "Molo Audace 2. marca 2011, na dan sunka 163 km/h.", fotoDi: "Foto:", fotoTagliata: "obrezano", fonteCarte: "Zemljevidi:",
         q6: "Kdaj piha burja?", a6: "Lahko piha v vsakem mesecu, a je pogostejša in močnejša od jeseni do pomladi, najbolj pozimi.",
         q7: "Koliko časa traja burja?", a7: "Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni.",
-        mappaNomi: { carso: "Kras", istria: "Istra", golfo: "Zaliv" },
+        mappaNomi: { carso: "Kras", istria: "Istra", golfo: "Zaliv", monfalcone: "Tržič", grado: "Gradež", muggia: "Milje", capodistria: "Koper" },
         titolo: "Koliko burje piha v Trstu zdaj?", marchio: "burja v živo",
         attesa: "Preverjam pomol…", raffiche: "sunki", media: "povprečni veter", caricamento: "Nalagam podatke…",
         v_calma: "Brezvetrje", s_calma: "Ni burje: danes zrak miruje.", c_calma: "Popoln dan za sprehod po pomolu Audace.",
@@ -1111,12 +1138,6 @@
         c_vento: { scirocco: "Vlažen zrak in pogosto oblačno. Močan jugo ob plimi včasih poplavi nabrežje.", garbin: "V Trstu je redek: ko se okrepi, prinese valove na obalo.", maestral: "Vetrič, s katerim jadralci odplujejo, predvsem poleti popoldne.", tramontana: "Hladna kot burja, a običajno šibkejša in enakomernejša." },
         c_forteAltro: "Sunki nad 50 km/h: previdno na nabrežju in pomolu, pršec seže do ceste.",
         ventiTitolo: "Od kod piha veter", adesso: "zdaj",
-        vbN: "Burja", vbD: "S severovzhoda. Hladna in suha, v sunkih se spušča s Krasa: veter Trsta.",
-        vsN: "Jugo", vsD: "Z jugovzhoda. Vlažen in mil, prinaša oblake in dež.",
-        vgN: "Lebič", vgD: "Z jugozahoda, z odprtega morja: redek, a ko je močan, prinese visoke valove.",
-        vmN: "Maestral", vmD: "Z zahoda in severozahoda. Vetrič poletnih popoldnevov.",
-        vtN: "Tramontana", vtD: "S severa. Hladen zrak, običajno šibkejši in enakomernejši od burje.",
-        ventiNota: "Ime vetra je odvisno od smeri, izmerjene na pomolu, moč pa od sunkov.",
         fuoriNo: "Danes ni burje: dan ostaja <strong>zunaj lestvice</strong>.",
         mCielo: "Nebo", mAria: "Zrak", mPerc: "Občutek", mMare: "Morje", pioggiaOggi: "{mm} mm danes", notte: "noč",
         cieli: { sereno: "Jasno", poco: "Delno oblačno", variabile: "Spremenljivo", nuvoloso: "Oblačno", pioggia: "Dež", rovesci: "Plohe", pioviggine: "Rosenje", temporale: "Nevihte", neve: "Sneg" },
@@ -1143,8 +1164,7 @@
         arKick: "Arhiv", arTitolo: "Velike burje na fotografijah", arTesto: "Od leta 1929 do danes: dnevi burje, ki so pisali zgodovino Trsta, s fotografijami in resničnimi zgodbami.", arVai: "Odpri arhiv →",
         museoKick: "Vredno obiska", museoTitolo: "Muzej burje", museoTesto: "Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.", museoLink: "Odkrij muzej →",
         appKick: "Na telefonu", appTitolo: "Vento Trieste na začetnem zaslonu", appTesto: "Ikona, ki se odpre kot aplikacija, z burjo v tem trenutku. Brezplačno, brez trgovine z aplikacijami.", appVai: "Kako to narediš →",
-        fonteVento: "Veter, zrak, morje in dež:", elaborati: "obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut", fonteCielo: "Nebo:", modello: "model",
-        perAttivita: "Za hotele, bare in trgovine (IT)",
+        fonteVento: "Veter, zrak, morje in dež:", elaborati: "obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut", fonteCielo: "Nebo:", modello: "model", rilievo: "relief",
         firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
         unitaLabel: "Enota", temaLabel: "Svetla ali temna tema", condividi: "Deli", aggiorna: "Osveži",
         meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
@@ -1157,8 +1177,8 @@
         generici: { bora: "burja", scirocco: "jugo", garbin: "lebič", maestral: "maestral", tramontana: "tramontana" },
         rosaNomi: { bora: "Burja", scirocco: "Jugo", garbin: "Lebič", maestral: "Maestral", tramontana: "Tramontana" },
         rosaTitolo: "Zemljevid vetra v Trstu v tem trenutku",
-        rosaLeg: "Puščica se začne tam, od koder piha veter, in konča na pomolu. Črtice tečejo hitreje, ko piha močneje. Zemljevid kaže 20 km okoli Trsta.",
-        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji", capireTitolo: "Kaj je burja", ventiTutti: "Pet tržaških vetrov", classFoto: "Podčrtani datumi vodijo do fotografij in zgodbe te burje.",
+        rosaLeg: "Rumena puščica se začne tam, od koder piha veter, in konča na pomolu. Črtice tečejo hitreje, ko piha močneje. Krog je 20 km od pomola.",
+        fuoriRiga: "zunaj lestvice", altroTitolo: "Več o burji", capireTitolo: "Kaj je burja", classFoto: "Podčrtani datumi vodijo do fotografij in zgodbe te burje.",
         share: "Koliko burje piha v Trstu? Zdaj: {v}, sunki {r}"
       }
     };
@@ -1246,6 +1266,7 @@
       $("condividi").setAttribute("aria-label", t("condividi"));
       $("aggiorna").setAttribute("aria-label", t("aggiorna"));
       $("salti").setAttribute("aria-label", t("saltiLabel"));
+      $("barra").setAttribute("aria-label", t("barraLabel"));
       // il titolo della scheda resta quello scritto nell'HTML di ogni lingua (lingue.mjs)
     }
 
@@ -1416,45 +1437,57 @@
       if (!scelto) apriLivello(bora ? k : "bora");
     }
 
-    /* ---------------- i prossimi giorni (Météo-France, da Open-Meteo) ---------------- */
-    var previsione = null, prevErrore = false;
-    function caricaGiorni() {
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=45.6495&longitude=13.7768&hourly=wind_gusts_10m,wind_direction_10m&models=meteofrance_seamless&forecast_days=4&timezone=Europe%2FRome")
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
-          var g = {}, H = j.hourly;
-          H.time.forEach(function (tm, i) {
-            var v = H.wind_gusts_10m[i], d = H.wind_direction_10m[i], k = tm.slice(0, 10);
-            if (v == null || d == null) return;
-            var x = g[k] || (g[k] = { giorno: k, n: 0, bora: null, max: null });
-            x.n++;
-            if (!x.max || v > x.max.v) x.max = { v: v, d: d, ora: tm.slice(11, 16) };
-            if (eBora(d) && (!x.bora || v > x.bora.v)) x.bora = { v: v, ora: tm.slice(11, 16) };
-          });
-          // da domani in poi, solo giornate con quasi tutte le ore
-          previsione = Object.keys(g).sort().slice(1).map(function (k) { return g[k]; }).filter(function (x) { return x.n >= 20; });
-          prevErrore = !previsione.length;
-          giorni();
-        }).catch(function () { prevErrore = !previsione; giorni(); });
+    /* ---------------- i prossimi giorni (ARPA FVG – OSMER, dal Worker ventotrieste-dati) ---------------- */
+    var OSMER = "https://ventotrieste-dati.bebroggi.workers.dev/osmer?l=";
+    var previsione = null, prevErrore = false, giornoScelto = 0;
+    function caricaGiorni(riprova) {
+      fetch(OSMER + lingua).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
+        if (!j.giorni || !j.giorni.length) throw new Error();
+        previsione = j; prevErrore = false; giorni();
+      }).catch(function () {
+        if (riprova !== false) { setTimeout(function () { caricaGiorni(false); }, 4000); return; }
+        prevErrore = !previsione; giorni();
+      });
+    }
+    function sicuro(x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function giornoTxt(iso, o) { o.timeZone = "UTC"; return new Intl.DateTimeFormat(loc(), o).format(new Date(iso + "T12:00:00Z")); }
+    // il titolo della card: la bora se il bollettino la annuncia, se no un altro vento forte, se no «Niente bora»
+    function ventoDi(g) {
+      if (g.bora === null) return { nome: t("giorniPossibile"), col: "#b9f24d" };
+      if (g.bora) return { nome: t("giorniBora")[g.bora], col: [0, "#b9f24d", "#f3a63f", "#eb4449"][g.bora] };
+      if (g.vento) return { nome: t("nomi")[nomeVento({ N: 0, SE: 135, S: 180, SW: 225, W: 270, NW: 315 }[g.vento.dir])][g.vento.forza > 1 ? 2 : 1] };
+      return { nome: t("giorniBora")[0] };
     }
     function giorni() {
-      var ul = $("listaGiorni");
-      if (!previsione || !previsione.length) { if (prevErrore) ul.innerHTML = '<li><span class="g-quando" style="grid-column:1/-1">' + t("giorniErrore") + "</span></li>"; return; }
-      // arrotondato per difetto a 5: così il numero resta dentro il livello scritto accanto
-      var circa = function (v) { return conU(Math.floor(v / 5) * 5); };
-      ul.innerHTML = previsione.map(function (x, i) {
-        var b = x.bora && x.bora.v >= 25 ? x.bora.v : 0, k = null, nome, sotto;
-        if (b) {
-          LIVELLI.forEach(function (l) { if (b >= l[1]) k = l[0]; });
-          nome = t("v_" + k); sotto = fmt(t("giorniRaff"), { v: circa(b), ora: x.bora.ora });
-        } else {
-          nome = t("v_niente");
-          sotto = x.max.v < 25 || eBora(x.max.d) ? t("giorniPoco") : fmt(t("giorniAltro"), { vento: t("nomi")[nomeVento(x.max.d)][x.max.v < 50 ? 1 : 2], v: circa(x.max.v) });
-        }
-        var col = { borin: "#9ff2ee", bora: "#b9f24d", forte: "#f3a63f", fortissima: "#eb4449", storica: "#7a3cf0" }[k];
-        var quando = i === 0 ? t("domani") : new Intl.DateTimeFormat(loc(), { weekday: "long", timeZone: "UTC" }).format(new Date(x.giorno + "T12:00:00Z"));
-        return '<li><span class="g-quando">' + quando + "</span><div><b>" + (col ? '<i style="background:' + col + '"></i>' : "") + nome + "</b><small>" + sotto + "</small></div></li>";
+      var box = $("listaGiorni");
+      if (!previsione) { if (prevErrore) box.innerHTML = '<p class="g-attesa">' + t("giorniErrore") + "</p>"; return; }
+      var G = previsione.giorni, fuoco = box.contains(document.activeElement), domani = new Date(Date.now() + 86400000);
+      domani = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(domani);
+      var tra = function (c) { return (c[0] === c[1] ? c[0] : c[0] + (c[0] < 0 || c[1] < 0 ? " / " : "–") + c[1]).replace(/-/g, "−") + "°"; };
+      // otto righe per card, anche se vuote: così restano allineate
+      var dato = function (k, v) { return '<span class="g-dato">' + (v ? t(k) + " <b>" + v + "</b>" : "") + "</span>"; };
+      if (giornoScelto >= G.length) giornoScelto = 0;
+      box.innerHTML = G.map(function (g, i) {
+        var v = ventoDi(g), c = g.cielo && t("cieli")[g.cielo] ? g.cielo : null;
+        return '<button type="button" class="g-card" data-giorno="' + i + '" aria-pressed="' + (i === giornoScelto) + '" aria-controls="giornoTesto">' +
+          '<span class="g-quando">' + (g.data === domani ? t("domani") : giornoTxt(g.data, { weekday: "long" })) + '</span><span class="g-data">' + giornoTxt(g.data, { day: "numeric", month: "short" }) + "</span>" +
+          '<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + (c ? ICONE[{ sereno: "sole", variabile: "poco", rovesci: "pioggia" }[c] || c] : "") + '</svg><span class="g-cielo">' + (c ? t("cieli")[c] : "") + "</span>" +
+          '<span class="g-bora">' + (v.col ? '<i style="background:' + v.col + '"></i>' : "") + v.nome + "</span>" +
+          dato("gMin", g.min && tra(g.min)) + dato("gMax", g.max && tra(g.max)) + dato("gPioggia", g.pioggia && (g.pioggia.meno ? "&lt;" : "") + g.pioggia.p + "%") + "</button>";
       }).join("");
+      if (fuoco) box.children[giornoScelto].focus();
+      var g = G[giornoScelto], kt = function (n) { return Math.round(unita === "kt" ? n : n * 1.852); };
+      var largo = g.largo ? '<p class="g-largo">' + t("gLargo") + ": " + g.largo.map(function (w, i) {
+        return t("gParti")[i] + " " + (w.dir ? CARD[lingua][CARD.en.indexOf(w.dir)] : t("gVar")) + " " + kt(w.da) + "–" + kt(w.a) + " " + u(); }).join(", ") + ".</p>" : "";
+      $("giornoTesto").innerHTML = "<p>" + sicuro(g.testo) + "</p>" + largo;
+      var em = previsione.emissione, giorno = { day: "numeric", month: "long", year: "numeric" };
+      $("giorniFonte").innerHTML = fmt(t("giorniFonte"), { em: em ? giornoTxt(em.slice(0, 10), { day: "numeric", month: "long" }) + ", " + em.slice(11, 16) : "–",
+        acq: giornoTxt(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date(previsione.acquisito)), giorno) });
     }
+    $("listaGiorni").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-giorno]");
+      if (b) { giornoScelto = +b.getAttribute("data-giorno"); giorni(); conta("quanta-bora:giorno-" + (giornoScelto + 1)); }
+    });
 
     /* ---------------- meteo ora (senza barometro) ---------------- */
     function casella(id, html) { var el = $(id); el.hidden = !html; if (html) el.querySelector("dd").innerHTML = html; }
@@ -1480,13 +1513,8 @@
     // (21 dic 2026, Alberto: "togli il grafico della bora se non c'è bora, racconta qualcosa sugli altri venti")
     function sezioni() {
       $("sezGrafico").hidden = !dati || !boraOggi();
-      if (!dati) { $("ovNome").textContent = errore ? t("v_errore") : "…"; return; }
+      if (!dati) { $("ovNome").textContent = errore ? t("v_errore") : "…"; rosa(null, null); return; }
       var k = livello(dati).k, nv = dati.deg != null && k !== "calma" && k !== "vecchio" ? nomeDa(dati.deg) : null;
-      document.querySelectorAll("#venti li").forEach(function (li) {
-        var qui = li.getAttribute("data-vento") === nv;
-        li.classList.toggle("qui", qui);
-        var b = li.querySelector(".ora-qui"); if (b) b.hidden = !qui;
-      });
       ventoOra(k, nv);
       rosa(k, nv);
     }
@@ -1520,47 +1548,53 @@
     }
 
     /* ---------------- rosa dei venti di oggi ---------------- */
-    // la carta del golfo la scrive lingue.mjs (sezioni.mjs, con gli stessi CX, CY e raggio 86). Qui, sopra la carta:
-    // l'anello dei cinque venti coi loro spicchi (gli stessi di nomeVento e della regola della bora), le scie che
-    // vanno col vento e la freccia da dove arriva il vento fino al molo
+    // Lo sfondo (.carta-vento) è l'immagine di genera-carte.py: 360×300, molo al centro, 20 km = 112. Qui, sopra:
+    // le scie che vanno col vento, i paesi, l'anello dei cinque venti coi loro spicchi (gli stessi di nomeVento e della
+    // regola della bora) e la freccia gialla da dove arriva il vento fino al molo. Senza dati restano carta, paesi e anello.
     var SETTORI = [["tramontana", -20, 20], ["bora", 20, 100], ["scirocco", 100, 200], ["garbin", 200, 250], ["maestral", 250, 340]];
-    var CX = 160, CY = 124, RA = 92, RC = 86, SCALA_CARTA = RC / 150;   // 150 unità di mappa-golfo.js = 20 km
-    function pt(gradi, r) { var a = gradi * Math.PI / 180; return [+(CX + r * Math.sin(a)).toFixed(1), +(CY - r * Math.cos(a)).toFixed(1)]; }
+    var CX = 180, CY = 150, RC = 112, SCALA_CARTA = RC / 150;   // 150 unità di mappa-golfo.js = 20 km
+    // [nome, lon, lat, spostamento del testo, ancora, col punto]
+    var POSTI = [["monfalcone", 13.533, 45.806, 0, -7, "middle", 1], ["grado", 13.394, 45.678, 0, -7, "middle", 1], ["muggia", 13.768, 45.603, 7, 6, "start", 1],
+      ["capodistria", 13.73, 45.548, 0, 15, "middle", 1], ["carso", 13.80, 45.79, 0, 0, "middle", 0], ["istria", 13.80, 45.452, 0, 0, "middle", 0], ["golfo", 13.60, 45.60, 0, 0, "middle", 0]];
+    function pt(gradi, r, lato) { var a = gradi * Math.PI / 180, l = lato || 0; return [+(CX + r * Math.sin(a) + l * Math.cos(a)).toFixed(1), +(CY - r * Math.cos(a) + l * Math.sin(a)).toFixed(1)]; }
     function arco(r, a1, a2) { var p = pt(a1, r), q = pt(a2, r); return "M" + p[0] + " " + p[1] + "A" + r + " " + r + " 0 " + (a2 - a1 > 180 ? 1 : 0) + " 1 " + q[0] + " " + q[1]; }
     function rosa(k, nv) {
-      var svg = $("rosa"), s = "", N = t("mappaNomi"), g = dati.deg, vivo = g != null && k !== "vecchio";
-      var posto = function (lon, lat) { return 'x="' + (CX + (lon - 13.7522) * 586.2 * SCALA_CARTA).toFixed(1) + '" y="' + (CY - (lat - 45.65) * 833.33 * SCALA_CARTA).toFixed(1) + '"'; };
+      var svg = $("rosa"), s = "", N = t("mappaNomi"), g = dati ? dati.deg : null, vivo = g != null && k !== "vecchio";
       if (vivo && k !== "calma") {
         // scie: verticali da nord a sud, poi girate con la direzione; durata di un passo dalla velocità media
         var kmh = Math.max(4, dati.media * KMH), dur = Math.max(.22, Math.min(5, 46 / (kmh * 1.5)));
-        s += '<g clip-path="url(#tondo)"><g transform="rotate(' + Math.round(g) + " " + CX + " " + CY + ')">';
-        for (var i = -4; i <= 4; i++) {
+        s += '<g transform="rotate(' + Math.round(g) + " " + CX + " " + CY + ')">';
+        for (var i = -10; i <= 10; i++) {
           if (!i) continue;
-          s += '<line class="scia" x1="' + (CX + i * 18) + '" x2="' + (CX + i * 18) + '" y1="' + (CY - RC) + '" y2="' + (CY + RC) + '" style="animation-duration:' + dur.toFixed(2) + "s;animation-delay:-" + (dur * ((i * 37 + 200) % 100) / 100).toFixed(2) + 's"/>';
+          s += '<line class="scia" x1="' + (CX + i * 23) + '" x2="' + (CX + i * 23) + '" y1="' + (CY - 238) + '" y2="' + (CY + 238) + '" style="animation-duration:' + dur.toFixed(2) + "s;animation-delay:-" + (dur * ((i * 37 + 400) % 100) / 100).toFixed(2) + 's"/>';
         }
-        s += "</g></g>";
+        s += "</g>";
       }
-      s += '<text class="luogo" text-anchor="middle" ' + posto(13.838, 45.757) + ">" + N.carso + '</text><text class="luogo" text-anchor="middle" ' + posto(13.60, 45.69) + ">" + N.golfo + '</text><text class="luogo" text-anchor="middle" ' + posto(13.72, 45.505) + ">" + N.istria + "</text>";
       SETTORI.forEach(function (z) {
-        var qui = z[0] === nv ? " qui" : "", m = (z[1] + z[2]) / 2, l = pt(m, RA + 14), sx = Math.sin(m * Math.PI / 180);
-        s += '<path class="anello' + qui + '" d="' + arco(RA, z[1] + 1.5, z[2] - 1.5) + '"/>';
-        s += '<text class="nome' + qui + '" x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + (sx > 0.3 ? "start" : sx < -0.3 ? "end" : "middle") +
-          '" dominant-baseline="middle">' + t("rosaNomi")[z[0]] + "</text>";
+        var qui = z[0] === nv, d = arco(RC, z[1] + 2, z[2] - 2);
+        s += (qui ? '<path class="anello-bordo" d="' + d + '"/>' : "") + '<path class="anello' + (qui ? " qui" : "") + '" d="' + d + '"/>';
       });
-      [0, 90, 180, 270].forEach(function (g, j) {
-        var p = pt(g, RC - 9);
-        s += '<text class="card" x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">' + CARD[lingua][j * 4] + "</text>";
+      POSTI.forEach(function (p) {
+        var x = CX + (p[1] - 13.7522) * 586.2 * SCALA_CARTA, y = CY - (p[2] - 45.65) * 833.33 * SCALA_CARTA;
+        // un paese che finirebbe sotto la freccia non si scrive
+        var ang = Math.abs(((Math.atan2(x - CX, CY - y) * 180 / Math.PI - g) % 360 + 540) % 360 - 180);
+        if (vivo && ang < 26 && Math.hypot(x - CX, y - CY) < RC) return;
+        s += (p[6] ? '<circle class="posto" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6"/>' : "") +
+          '<text class="luogo" x="' + (x + p[3]).toFixed(1) + '" y="' + (y + p[4]).toFixed(1) + '" text-anchor="' + p[5] + '">' + N[p[0]] + "</text>";
       });
       if (vivo) {
-        var rad = g * Math.PI / 180, vx = Math.cos(rad) * 9, vy = Math.sin(rad) * 9;
-        var a = pt(g, RA - 14), base = pt(g, 26), tip = pt(g, 7), da = pt(g, RA);
-        s += '<line class="freccia' + (k === "calma" ? " debole" : "") + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + base[0] + '" y2="' + base[1] + '"/>';
-        s += '<path class="punta" d="M' + tip[0] + " " + tip[1] + "L" + (base[0] + vx).toFixed(1) + " " + (base[1] + vy).toFixed(1) + "L" + (base[0] - vx).toFixed(1) + " " + (base[1] - vy).toFixed(1) + 'Z"/>';
-        s += '<circle class="da" cx="' + da[0] + '" cy="' + da[1] + '" r="6.5"/>';
+        // freccia: coda a coda di rondine sull'anello, punta a un passo dal molo
+        var r = k === "calma" ? 66 : RC - 5, F = [pt(g, r, -7), pt(g, r - 9), pt(g, r, 7), pt(g, 40, 5.5), pt(g, 42, 16), pt(g, 9), pt(g, 42, -16), pt(g, 40, -5.5)];
+        s += '<path class="freccia' + (k === "calma" ? " debole" : "") + '" d="M' + F.map(function (q) { return q.join(" "); }).join("L") + 'Z"/>';
       }
+      SETTORI.forEach(function (z) {
+        var m = (z[1] + z[2]) / 2, l = pt(m, RC + 13), sx = Math.sin(m * Math.PI / 180);
+        s += '<text class="nome' + (z[0] === nv ? " qui" : "") + '" x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + (sx > 0.3 ? "start" : sx < -0.3 ? "end" : "middle") +
+          '" dominant-baseline="middle">' + t("rosaNomi")[z[0]] + "</text>";
+      });
       // il molo e il nome della città, dalla parte opposta alla freccia
       var alto = vivo && Math.cos(g * Math.PI / 180) < 0;
-      s += '<circle class="molo" cx="' + CX + '" cy="' + CY + '" r="3"/><text class="luogo trieste" text-anchor="middle" x="' + CX + '" y="' + (CY + (alto ? -9 : 17)) + '">' + (lingua === "de" ? "Triest" : lingua === "sl" ? "Trst" : "Trieste") + "</text>";
+      s += '<circle class="molo" cx="' + CX + '" cy="' + CY + '" r="4.6"/><text class="luogo trieste" text-anchor="middle" x="' + CX + '" y="' + (CY + (alto ? -13 : 22)) + '">' + (lingua === "de" ? "Triest" : lingua === "sl" ? "Trst" : "Trieste") + "</text>";
       $("rosaDati").innerHTML = s;
       svg.setAttribute("aria-label", t("rosaTitolo") + ". " + [$("ovNome").textContent + ".", $("ovDir").textContent, $("ovOggi").hidden ? "" : $("ovOggi").textContent].join(" ").trim());
     }
@@ -1771,6 +1805,27 @@
       [].forEach.call(F.querySelectorAll("[data-passo]"), function (b) { b.addEventListener("click", function () { passo(+b.getAttribute("data-passo")); }); });
     })();
     document.querySelectorAll("#salti a").forEach(function (a) { a.addEventListener("click", function () { conta("quanta-bora:salto-" + a.getAttribute("href").slice(1)); }); });
+    // la barra in basso: segna dove si è (la sezione che arriva a un terzo dello schermo) e «Ora» torna in cima
+    (function () {
+      var voci = [].slice.call(document.querySelectorAll("#barra a")), aspetta = false;
+      function id(a) { return a.getAttribute("href").slice(1); }
+      function segna(scelta) {
+        aspetta = false;
+        var qui = scelta && scelta.href ? scelta : voci[0];
+        if (qui !== scelta) voci.forEach(function (a) { if (document.getElementById(id(a)).getBoundingClientRect().top <= window.innerHeight / 3) qui = a; });
+        voci.forEach(function (a) { if (a === qui) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      }
+      voci.forEach(function (a, i) {
+        a.addEventListener("click", function (e) {
+          conta("quanta-bora:barra-" + id(a));
+          if (!i) { e.preventDefault(); window.scrollTo(0, 0); }
+          segna(a);
+        });
+      });
+      window.addEventListener("scroll", function () { if (!aspetta) { aspetta = true; requestAnimationFrame(function () { segna(); }); } }, { passive: true });
+      window.addEventListener("resize", function () { segna(); });
+      segna();
+    })();
     // clic sugli articoli (copertine e «Leggi») e sulle date della classifica
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("#capire a[data-art], #fatti a, [data-conta]");
