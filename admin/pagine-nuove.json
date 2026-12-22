@@ -15,5 +15,7 @@
   {"percorso":"/quanta-bora/borea-dio-del-vento-del-nord/","percorsi":["/quanta-bora/borea-dio-del-vento-del-nord/","/quanta-bora/en/boreas-greek-god-north-wind/","/quanta-bora/de/boreas-gott-des-nordwinds/","/quanta-bora/sl/borej-bog-severnega-vetra/"],"nome":"Bora spiegata · Borea, il dio greco del vento del nord: chi era e cosa c'entra con la bora","dal":"2026-12-21","eventi":"articolo-bora:borea:"},
   {"percorso":"/quanta-bora/tergeste-nome-trieste-romana-bora/","percorsi":["/quanta-bora/tergeste-nome-trieste-romana-bora/","/quanta-bora/en/tergeste-roman-trieste-name-bora/","/quanta-bora/de/tergeste-roemisches-triest-name-bora/","/quanta-bora/sl/tergeste-rimski-trst-ime-burja/"],"nome":"Bora spiegata · Tergeste: da dove viene il nome di Trieste e come la città ha imparato a vivere con la bora","dal":"2026-12-21","eventi":"articolo-bora:tergeste:"},
   {"percorso":"/webcam-trieste/","nome":"Webcam di Trieste","dal":"2026-12-21","eventi":"webcam-trieste"},
-  {"percorso":"/hotel/qr/","nome":"Cartoncino per gli hotel (portale)","dal":"2026-12-21","eventi":"hotel-qr"}
+  {"percorso":"/hotel/qr/","nome":"Cartoncino per gli hotel (portale, fino al 22/12: ora è /attivita/)","dal":"2026-12-21","eventi":"hotel-qr"},
+  {"percorso":"/attivita/","nome":"Per hotel, bar e attività (cartoncino e schermo)","dal":"2026-12-22","eventi":"attivita:"},
+  {"percorso":"/schermo/","nome":"Schermo per i locali","dal":"2026-12-22","eventi":"schermo:"}
 ]
