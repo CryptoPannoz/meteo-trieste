@@ -708,21 +708,28 @@
   }
 
   /* Lato del nome: prima quello da cui arriva il vento (opposto alla freccia), poi sotto,
-     sopra, destra, sinistra; si scarta un lato troppo vicino alla freccia o che esce dalla
-     mappa. Misure in pixel, poi convertite in unità simbolo (cerchio = 12,5). */
+     sopra, destra, sinistra e infine in diagonale; si scarta un lato troppo vicino alla freccia
+     o che esce dalla mappa. Vince il primo con 3 px d'aria attorno, se no quello che ne ha di più. Misure in pixel, poi convertite in unità simbolo (cerchio = 12,5). */
   function piazzaNome(o, R, m, lista, occupati) {
     var t = o.g.querySelector(".mg-nome");
     if (!t) return;
     var su = 12.5 / R;                                       // pixel -> unità simbolo
-    var largo = o.st.nome.length * 6.2 * R / 12.5 + 4;      // larghezza stimata del nome, px
+    // larghezza vera del nome (la stima dava 12 px in più a "Trieste molo" e il lato libero veniva scartato);
+    // si tiene da parte solo a carattere caricato, perché layout() gira a ogni fotogramma di zoom
+    var unita = o.largo;
+    if (!unita) {
+      try { unita = t.getComputedTextLength(); } catch (e) {}
+      if (unita && document.fonts && document.fonts.status === "loaded") o.largo = unita;
+    }
+    var largo = (unita || o.st.nome.length * 6.2) * R / 12.5 + 4;
     var freccia = o.v && o.v.deg != null && o.v.kt >= 1 ? (o.v.deg + 180) % 360 : null;
-    var lati = [freccia == null ? 180 : (freccia + 180) % 360, 180, 0, 90, 270];
-    var scelta = null, dentroMappa = null, primo = null;
+    var lati = [freccia == null ? 180 : (freccia + 180) % 360, 180, 0, 90, 270, 45, 135, 225, 315];
+    var scelta = null, migliore = null, primo = null;
     for (var i = 0; i < lati.length && !scelta; i++) {
       var a = lati[i];
       if (freccia != null) {
         var diff = Math.abs(((a - freccia) % 360 + 540) % 360 - 180);
-        if (diff < 70) continue;                             // troppo vicino alla freccia
+        if (diff < 55) continue;                             // troppo vicino alla freccia
       }
       var nx = Math.sin(a * Math.PI / 180), ny = -Math.cos(a * Math.PI / 180);
       var cx = o.qx + nx * (R + 4), cy = o.qy + ny * (R + 4);
@@ -732,35 +739,41 @@
       var cand = { x: cx, y: base, anc: anc, box: { x0: x0, x1: x0 + largo, y0: base - 10, y1: base + 2 } };
       if (!primo) primo = cand;
       if (x0 < 2 || x0 + largo > m.w - 2 || base - 10 < 2 || base + 2 > m.h - 2) continue;
-      if (libero(cand.box, o, R, lista, occupati)) scelta = cand;
-      else if (!dentroMappa) dentroMappa = cand;
+      cand.aria = aria(cand.box, o, R, lista, occupati);
+      if (cand.aria >= 3) scelta = cand;
+      else if (!migliore || cand.aria > migliore.aria + 0.5) migliore = cand;
     }
     // nessun lato libero: meglio un nome che tocca un vicino di uno tagliato dal bordo
-    scelta = scelta || dentroMappa || primo || { x: o.qx, y: o.qy + R + 14, anc: "middle" };
+    scelta = scelta || migliore || primo || { x: o.qx, y: o.qy + R + 14, anc: "middle" };
     if (scelta.box) occupati.push(scelta.box);
     t.setAttribute("x", ((scelta.x - o.qx) * su).toFixed(1));
     t.setAttribute("y", ((scelta.y - o.qy) * su).toFixed(1));
     t.setAttribute("text-anchor", scelta.anc);
   }
 
-  // il riquadro di un nome non tocca altri simboli né nomi già messi
-  function libero(b, o, R, lista, occupati) {
-    for (var i = 0; i < lista.length; i++) {
-      var a = lista[i];
-      if (a === o || !a.dentro) continue;
-      var nx = Math.max(b.x0, Math.min(a.qx, b.x1)), ny = Math.max(b.y0, Math.min(a.qy, b.y1));
-      if ((nx - a.qx) * (nx - a.qx) + (ny - a.qy) * (ny - a.qy) < (R + 2) * (R + 2)) return false;
-      // nemmeno la punta della freccia di un vicino (22 dic 2026: "Trieste molo" sopra quella di Barcola)
-      if (a.px != null) {
-        var tx = a.qx + a.px * R, ty = a.qy + a.py * R;
-        if (tx > b.x0 - 2 && tx < b.x1 + 2 && ty > b.y0 - 2 && ty < b.y1 + 2) return false;
+  /* spazio in pixel tra il riquadro di un nome e la cosa più vicina: cerchi e frecce delle altre centraline,
+     nomi già messi. Negativo se si toccano. La freccia si misura tutta, non solo la punta (22 dic 2026:
+     "Trieste molo" finiva sopra quella di Barcola). */
+  function aria(b, o, R, lista, occupati) {
+    var min = 99;
+    function dista(x, y, r) {
+      var dx = Math.max(b.x0 - x, 0, x - b.x1), dy = Math.max(b.y0 - y, 0, y - b.y1);
+      min = Math.min(min, Math.sqrt(dx * dx + dy * dy) - r);
+    }
+    lista.forEach(function (a) {
+      if (a === o || !a.dentro) return;
+      dista(a.qx, a.qy, R + 1);
+      if (a.px == null) return;
+      for (var k = 0; k <= 4; k++) {                         // dalla base (0,8 raggi) alla punta
+        var f = 0.8 * 12.5 / PUNTA + (1 - 0.8 * 12.5 / PUNTA) * k / 4;
+        dista(a.qx + a.px * R * f, a.qy + a.py * R * f, R * 0.6 * (1 - k / 4) + 1);
       }
-    }
-    for (var j = 0; j < occupati.length; j++) {
-      var c = occupati[j];
-      if (b.x0 < c.x1 && b.x1 > c.x0 && b.y0 < c.y1 && b.y1 > c.y0) return false;
-    }
-    return true;
+    });
+    occupati.forEach(function (c) {
+      var dx = Math.max(c.x0 - b.x1, b.x0 - c.x1), dy = Math.max(c.y0 - b.y1, b.y0 - c.y1);
+      min = Math.min(min, Math.max(dx, dy) + 2);             // i riquadri dei nomi hanno già un po' di margine
+    });
+    return min;
   }
 
   /* Simboli che si toccano: si allontanano a coppie lungo la loro congiungente, con una
