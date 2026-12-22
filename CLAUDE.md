@@ -45,7 +45,8 @@ una pagina nuova che non ha né lo script né il commento.
   `lingue.mjs`. Si cambiano insieme.
 
 ## Per hotel, bar e attività (22/12/2026)
-- `/attivita/` fa il cartoncino col QR (A6, A5, A4, A3; nero o bianco; nome e logo) e presenta lo schermo.
+- `/attivita/` fa il cartoncino col QR (A6, A5, A4, A3; nero o bianco; col nome, senza logo: tolto
+  il 22/12/2026) e presenta lo schermo e il codice iframe per i siti.
   `/hotel/qr/` (l'indirizzo nella mail agli hotel) rimanda lì con `?tipo=hotel`.
 - Il foglio lo disegna solo `attivita/cartoncino.js`: lo usa anche `vento-trieste-materiali/espansione/hotel-qr/genera.mjs`
   per i PDF pronti. Dopo una modifica si rifanno anche quelli. Oltre l'A3 niente: il PDF è vettoriale, si ingrandisce.

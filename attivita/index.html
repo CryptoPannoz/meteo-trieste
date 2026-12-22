@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>«Quanta bora c'è?» per hotel, bar e attività di Trieste | Vento Trieste</title>
-  <meta name="description" content="Per hotel, bar, ristoranti, negozi e uffici di Trieste: il cartoncino con il QR della bora in diretta, da A6 ad A3, con il vostro nome e il vostro logo, e uno schermo per il televisore del locale. Gratis." />
+  <meta name="description" content="Per hotel, bar, ristoranti, negozi e uffici di Trieste: il cartoncino con il QR della bora in diretta, da A6 ad A3, con il vostro nome, e uno schermo per il televisore del locale. Gratis." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ventotrieste.info/attivita/" />
   <meta property="og:type" content="website" />
@@ -30,8 +30,9 @@
     - QR: gli hotel restano su /hotel/?h=<sigla> (campagna «hotel»), gli altri su /bora/?a=<sigla> (campagna «attivita»).
     - Lo schermo è /schermo/?a=<sigla>: anche da mettere in un sito con un iframe.
     - I dati (nome, responsabile, email, telefono, tipo) vanno al Worker ventotrieste-previsioni, POST /hotel/registra
-      (src/hotel.js): KV, avviso Telegram ad Alberto, elenco in /admin. Il logo non esce dal browser. Se il
-      salvataggio non riesce il PDF si fa lo stesso.
+      (src/hotel.js): KV, avviso Telegram ad Alberto, elenco in /admin. Se il salvataggio
+      non riesce il PDF si fa lo stesso.
+    - Niente logo di chi lo stampa: Alberto l'ha tolto il 22/12/2026. In cartoncino.js resta, per i PDF fatti a mano.
     - Il PDF lo fa il browser (stampa → Salva come PDF).
   -->
   <style>
@@ -59,7 +60,6 @@
     input[type=text], input[type=email], input[type=tel], textarea { display: block; width: 100%; margin-top: 5px; min-height: 46px; padding: 10px 12px; font: inherit;
       border: 1.5px solid #87959d; border-radius: 6px; background: #fff; color: var(--ink); }
     textarea { font: 500 .86rem/1.5 ui-monospace, Menlo, monospace; min-height: 92px; resize: vertical; }
-    input[type=file] { display: block; margin-top: 6px; font: inherit; font-size: .9rem; max-width: 100%; }
     .due { display: grid; gap: 0 16px; } @media (min-width: 560px) { .due { grid-template-columns: 1fr 1fr; } }
     .righe label { display: grid; grid-template-columns: 22px 1fr; gap: 0 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); cursor: pointer; font-weight: 700; }
     .righe label:first-of-type { border-top: 0; }
@@ -135,8 +135,6 @@
               <label><input type="radio" name="tema" value="chiaro" /> <span>Bianco <span>Adatto alla stampante dell'ufficio.</span></span></label>
               <label><input type="radio" name="tema" value="scuro" checked /> <span>Nero <span>Meglio in copisteria, su cartoncino opaco da 250 g.</span></span></label>
             </fieldset>
-            <label class="campo">Logo <span>(facoltativo: PNG, JPG o SVG, resta sul vostro computer)</span>
-              <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml" /></label>
             <label class="spunta"><input type="checkbox" id="offerto" checked /> <span>Scrivete il nome dell'attività sul cartoncino</span></label>
             <label class="spunta"><input type="checkbox" id="consenso" required /> <span>Acconsento a che Vento Trieste conservi questi dati per ricontattarci su questo servizio. <a href="#privacy">Come li usiamo</a></span></label>
             <button type="submit" class="crea" id="crea">Crea il PDF</button>
@@ -174,7 +172,7 @@
 
     <details class="privacy" id="privacy">
       <summary>Come usiamo i dati</summary>
-      <p>Titolare: Alberto Broggi, Vento Trieste (contatto: <a href="mailto:bebroggi@gmail.com?subject=Cartoncino">bebroggi@gmail.com</a>). Conserviamo nome e tipo dell'attività, nome di chi se ne occupa, email e telefono se lo date, per sapere chi usa il cartoncino e poterlo ricontattare su questo servizio (per esempio se cambia l'indirizzo del QR). Non li diamo a nessuno e non li usiamo per pubblicità. Il logo non viene inviato: resta nel vostro browser. Per vedere, correggere o cancellare i dati basta una mail. Le visite dal QR sono contate in forma anonima, senza cookie.</p>
+      <p>Titolare: Alberto Broggi, Vento Trieste (contatto: <a href="mailto:bebroggi@gmail.com?subject=Cartoncino">bebroggi@gmail.com</a>). Conserviamo nome e tipo dell'attività, nome di chi se ne occupa, email e telefono se lo date, per sapere chi usa il cartoncino e poterlo ricontattare su questo servizio (per esempio se cambia l'indirizzo del QR). Non li diamo a nessuno e non li usiamo per pubblicità. Per vedere, correggere o cancellare i dati basta una mail. Le visite dal QR sono contate in forma anonima, senza cookie.</p>
     </details>
   </div>
 
@@ -189,11 +187,10 @@
     function conta(n) { try { if (window.vtConta) window.vtConta(n); } catch (e) {} }
     function valore(nome) { var x = document.querySelector('input[name="' + nome + '"]:checked'); return x ? x.value : ""; }
     function segna(nome, v) { var x = document.querySelector('input[name="' + nome + '"][value="' + v + '"]'); if (x) x.checked = true; return !!x; }
-    var logoDati = null;
     $("stileFoglio").textContent = C.CSS;
 
     function opzioni() {
-      return { tipo: valore("tipo"), nome: $("hotel").value.trim(), mostraNome: $("offerto").checked, tema: valore("tema"), formato: valore("formato"), logo: logoDati };
+      return { tipo: valore("tipo"), nome: $("hotel").value.trim(), mostraNome: $("offerto").checked, tema: valore("tema"), formato: valore("formato") };
     }
     function aggiorna() {
       var o = opzioni(), F = C.FORMATI[o.formato];
@@ -222,17 +219,6 @@
       document.body.appendChild(fr);
     }
 
-    $("logo").addEventListener("change", function () {
-      var file = this.files && this.files[0];
-      if (!file) { logoDati = null; aggiorna(); return; }
-      if (!/^image\/(png|jpeg|svg\+xml)$/.test(file.type) || file.size > 3 * 1024 * 1024) {
-        $("esito").className = "esito errore"; $("esito").textContent = "Il logo deve essere PNG, JPG o SVG, al massimo 3 MB.";
-        this.value = ""; return;
-      }
-      var r = new FileReader();
-      r.onload = function () { logoDati = r.result; aggiorna(); };
-      r.readAsDataURL(file);
-    });
     document.querySelectorAll("#modulo input").forEach(function (i) {
       i.addEventListener("input", function () {
         if (i.name === "formato") formatoScelto = true;
@@ -253,7 +239,7 @@
       ev.preventDefault();
       var esito = $("esito"), o = opzioni();
       var d = { tipo: o.tipo, formato: o.formato, hotel: o.nome, responsabile: $("responsabile").value.trim(), email: $("email").value.trim(),
-                telefono: $("telefono").value.trim(), sito: $("sito").value, tema: o.tema, logo: !!logoDati, consenso: $("consenso").checked };
+                telefono: $("telefono").value.trim(), sito: $("sito").value, tema: o.tema, consenso: $("consenso").checked };
       var manca = !d.hotel ? "hotel" : !d.responsabile ? "responsabile" : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email) ? "email" : !d.consenso ? "consenso" : "";
       if (manca) {
         esito.className = "esito errore";
