@@ -1012,10 +1012,9 @@
     #surfometroCard .surf-scelta a:first-child { border-radius: 6px 0 0 6px; }
     #surfometroCard .surf-scelta a:last-child { border-radius: 0 6px 6px 0; }
     #surfometroCard .surf-scelta a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1; }
-    /* la scheda con Grado o Muggia: il meteo resta di Trieste e lo dice, il link porta alla pagina del posto */
-    .mo-dove { margin: .8rem 0 -.4rem; color: var(--ink); font-size: .85rem; font-weight: 600; }
+    /* la scheda con Grado o Muggia: il link porta alla pagina del posto */
     .surf-pagina { display: inline-block; margin-top: .6rem; padding: .3rem 0; font-size: .88rem; font-weight: 600; }
-    .mo-dove[hidden], .surf-pagina[hidden] { display: none; }
+    .surf-pagina[hidden] { display: none; }
     .surf-testa { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; flex-wrap: wrap; }
     .surf-testa > h2 { min-width: 0; }
     .sun-times { font-size: .78rem; font-weight: 500; color: #6b7480; white-space: nowrap; }
@@ -1026,28 +1025,7 @@
     .qb-richiamo strong { color: var(--testo); white-space: nowrap; }
     .qb-richiamo .qb-freccia { margin-left: auto; }
     .qb-richiamo:hover span:not(.qb-freccia) { text-decoration: underline; }
-    /* Meteo ora in una riga sola (23 dic 2026, Alberto: "così è troppo larga … dovrebbe stare su un'unica
-       riga"): icona e valore, niente caselle; i nomi restano per il lettore di schermo e nella tendina.
-       Uguale su Vento Garda (vento-centrale/sito/stile.css, .mt-riga): se cambia si cambia in tutti e due. */
-    .mo-riga { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; margin: .8rem 0 0; padding: 0; border-block: 1px solid var(--bordo); container-type: inline-size; }
-    .mo-riga:not(:has(> div:not([hidden]))) { display: none; }
-    .mo-riga > div { position: relative; flex: none; }
-    .mo-riga > div[hidden] { display: none; }
-    .mo-riga dd { display: flex; align-items: center; gap: .25rem; margin: 0; color: var(--ink); font-size: .95rem; font-weight: 600; line-height: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .mo-riga dd small { color: var(--label); font-size: .75rem; font-weight: 500; }
-    .mo-riga dd a { position: relative; display: flex; align-items: center; gap: .25rem; color: inherit; text-decoration: none; }
-    /* il barometro porta all'articolo: l'area del dito è alta quanto la riga */
-    .mo-riga dd a::after { content: ""; position: absolute; inset: -10px 0; }
-    /* il cielo prende lo spazio che resta: se la parola non ci sta va a capo, fuori vista, e resta l'icona */
-    .mo-riga > #moCielo { flex: 0 1 auto; min-width: 1.35rem; }
-    .mo-riga > #moCielo dd { flex-wrap: wrap; height: 1.5rem; overflow: hidden; }
-    .mo-parola { font-size: .8rem; }
-    .mo-riga.senza-parola > #moCielo { flex: none; width: 1.35rem; }
-    .mo-riga .mo-ico { width: 1.35rem; height: 1.35rem; stroke: var(--label); stroke-width: 1.8; }
-    .mo-riga .mo-ico .mi-luna { stroke: var(--label); }
-    .mo-riga .mo-ico .mi-lancetta { stroke: var(--ink); stroke-width: 2.2; }
-    @container (max-width: 320px) { .mo-riga dd small { display: none; } }
-    @media (min-width: 701px) { .mo-riga { justify-content: flex-start; gap: 2.2rem; } }   /* su desktop vicine, non sparse */
+    /* icona del cielo nella previsione in home; la riga del meteo ha le sue in /meteo-riga.js */
     .mo-ico { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .mo-ico .mi-sole { stroke: #f2c230; } .mo-ico .mi-nuvola { stroke: currentColor; } .mo-ico .mi-acqua { stroke: #5fb4ff; }
     .console-card .surf2-verdetto {
@@ -1563,50 +1541,18 @@
       color: #090b0d;
       stroke-width: 2.8;
     }
-    /* Badge della pressione (22 ott 2026, /pressione-trieste.js): accanto a quello del vento,
-       contornato invece che pieno per non fargli concorrenza; porta all'articolo della guida. */
-    .pressione-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .38rem;
-      min-height: 30px;
-      margin: .8rem 0 0;
-      padding: .26rem .68rem;
-      border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: .76rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: .02em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .surf-wind-badge { margin-right: .45rem; }   /* spazio tra i due badge: a capo restano allineati a sinistra */
     .surf-parola { display: block; }
     /* Telefono: Surfometro e Spinta della Bora nella prima schermata, senza scorrere (22 ott 2026,
        Alberto: "compatta tutto"). Misurato su 390×844: la Spinta finiva a 988 px, la barra in basso
-       inizia a 772. Solo la home: le pagine spot restano com'erano. */
+       inizia a 772. Le misure della scheda del surfometro stanno in footer-widgets.css, comuni a tutte
+       le pagine (23 dic 2026). */
     @media (max-width: 700px) {
       html.vt-compatto .site-page-title + .meteo-phase--nowcast { display: none; }   /* "Ora" c'è già nella barra in basso */
-      html.vt-compatto #surfometroCard #surfTitolo { margin-bottom: .45rem; }
-      html.vt-compatto #surfometroCard .surf-scelta { margin: 0 0 .55rem; }
-      html.vt-compatto #surfometroCard .surf2-verdetto { margin-bottom: .65rem; }
-      html.vt-compatto #surfometroCard .surf-wind-badge,
-      html.vt-compatto #surfometroCard .pressione-badge { margin-top: .45rem; }
-      html.vt-compatto #surfometroCard .pressione-badge .pb-num { display: none; }   /* i due badge su una riga; il numero è nell'articolo */
-      html.vt-compatto #surfometroCard .meter { margin-top: 0; padding-top: .55rem; padding-bottom: .7rem; }
-      html.vt-compatto #surfometroCard #meterPointer { margin-bottom: .5rem; }
       html.vt-compatto #barcolaLive h2 { margin-bottom: .35rem; }
       html.vt-compatto #barcolaLive .sb { margin-top: 0; }
       html.vt-compatto #barcolaLive .sb-legenda { display: none; }
       html.vt-compatto #barcolaLive .sb-info { min-height: 0; padding-top: .3rem; padding-bottom: .3rem; }
     }
-    .pressione-badge:hover, .pressione-badge:focus-visible { border-color: var(--signal); color: var(--ink); }
-    .pressione-badge .pb-num { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--slate-2); }
-    .pressione-badge .pb-freccia { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
     .stato {
       font-size: .86rem;
       line-height: 1.55;
@@ -1861,7 +1807,6 @@
       .wind-arrow { width: 1.9rem; height: 1.9rem; stroke-width: 2.6; }
       .wind-name-badge { min-height: 30px; padding: .25rem .62rem; font-size: .76rem; }
       .surf-wind-badge { margin-top: .72rem; font-size: .76rem; }
-      .pressione-badge { margin-top: .72rem; }
     }
 
     /* Registro del vento in home (registro-vento.js, solo grafico). Colori del grafico per il
@@ -1915,7 +1860,7 @@
   }
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
-  <link rel="stylesheet" href="./footer-widgets.css?v=20261222q" />
+  <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
   <script src="./previsione-ai.js?v=20261206" defer></script>
 </head>
 <body>
@@ -2151,15 +2096,9 @@
             </div>
           </div>
         </div>
-        <!-- METEO ORA (9 nov 2026, una riga con le icone dal 23 dic): sotto il surfometro, riempita da
-             scriviMeteoOra(). Una voce senza dato fresco resta nascosta. -->
-        <p class="mo-dove" id="moDove" hidden>Meteo a Trieste</p>
-        <dl class="mo-riga" id="meteoOra" aria-label="Meteo adesso a Trieste">
-          <div id="moCielo" hidden><dt class="vt-sr">Cielo</dt><dd></dd></div>
-          <div id="moAria" hidden><dt class="vt-sr">Aria</dt><dd></dd></div>
-          <div id="moMare" hidden><dt class="vt-sr">Mare</dt><dd></dd></div>
-          <div id="moBaro" hidden><dt class="vt-sr">Barometro</dt><dd></dd></div>
-        </dl>
+        <!-- METEO ORA (9 nov 2026; una riga con le icone dal 23 dic): cielo, aria, mare e barometro del posto
+             scelto qui sopra. La riempie /meteo-riga.js, la stessa di tutte le pagine degli spot -->
+        <div id="meteoOra" data-posto="trieste"></div>
         <!-- QUANTA BORA (21 dic 2026, Alberto): con la bora a Barcola (da 20° a 100°, raffica da 40 km/h,
              le soglie di /quanta-bora/) compare il link alla pagina della bora in città. richiamoQuantaBora() -->
         <a class="qb-richiamo" id="qbRichiamo" href="/quanta-bora/" hidden><strong id="qbLivello">Bora</strong><span>quanta ce n'è in città, in km/h</span><span class="qb-freccia" aria-hidden="true">→</span></a>
@@ -2864,9 +2803,9 @@
 
   <!-- JS -->
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
-  <script src="./station-chart.js?v=20261222n"></script>
+  <script src="./station-chart.js?v=20261223a"></script>
   <script src="./spinta-bora.js?v=20261222n"></script>
-  <script src="/pressione-trieste.js?v=20261109c"></script>
+  <script src="/meteo-riga.js?v=20261223a"></script>
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
   <script>
@@ -3068,7 +3007,7 @@
         ptr.classList.add("no-gust");
       };
       if (kt == null || isNaN(kt)) {
-        verd.innerHTML = (offlineTxt || "—") + (window.VTPressione ? VTPressione.badge() : "");
+        verd.innerHTML = offlineTxt || "—";
         verd.style.color = "var(--label)";
         ptr.style.opacity = "0";
         val.textContent = "–";
@@ -3099,9 +3038,8 @@
           '<span style="text-transform:none;letter-spacing:.02em">' + ventoTesto(kt, gust, dir) + '</span></span>'
         : "";
       // solo la parola (22 ott 2026, Alberto: via il motto e la nota "dalla raffica", che resta
-      // spiegata nella tendina "Fonte dati"); sotto il vento e la tendenza della pressione a
-      // Trieste molo (/pressione-trieste.js)
-      verd.innerHTML = '<span class="surf-parola">' + ver.txt + "</span>" + ventoBadge;   // il barometro sta in "Meteo ora" (9 nov 2026)
+      // spiegata nella tendina "Fonte dati"); sotto il vento
+      verd.innerHTML = '<span class="surf-parola">' + ver.txt + "</span>" + ventoBadge;   // il barometro sta nella riga del meteo (/meteo-riga.js)
       // la parola ha il colore del vento su cui si sceglie, come la mappa (scala-vento.js, 5 nov 2026)
       if (window.VTScala) {
         verd.style.color = "";
@@ -3356,7 +3294,7 @@
       document.querySelectorAll("[data-centralina]").forEach(a => {
         if (a.dataset.centralina === centralina) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      el("moDove").hidden = !c;
+      if (window.VTMeteo) VTMeteo.posto(c ? centralina : "trieste");
       el("surfNotaBarcola").hidden = !!c;
       el("surfNotaAltra").hidden = !c;
       el("surfNotaAltra").innerHTML = c ? c.nota : "";
@@ -3653,8 +3591,7 @@
           document.getElementById("mamboStat").innerHTML = html;
           if (acqua) {
             window.__mappaExtra.mambo = "mare " + gradiUno(acqua.TEMP_1);
-            meteoOra.mareMambo = { t: acqua.TEMP_1, ts: new Date(acqua.time).getTime(), dove: "boa MAMBO1, Miramare" };
-            scriviMeteoOra();
+            if (window.VTMeteo) VTMeteo.mare({ t: acqua.TEMP_1, ts: new Date(acqua.time).getTime(), dove: "boa MAMBO1, Miramare" });
           }
           document.getElementById("statoMambo").textContent = "Rilevazione " + quandoLocale((meteo || acqua).time);
           mamboOk = true;
@@ -3752,9 +3689,6 @@
       document.getElementById("piranStat").innerHTML = html;
       window.__mappaSchede.piran = p.waveH != null ? "Mare e onde" : "Mare e aria";
       window.__mappaExtra.piran = [p.seaTemp != null ? "mare " + gradiUno(p.seaTemp) : "", p.waveH != null ? "onda " + num(p.waveH, 1).replace(".", ",") + " m" : ""].filter(Boolean).join(" · ");
-      const tsPiran = p.time ? new Date(p.time.replace(" ", "T")).getTime() : NaN;
-      meteoOra.marePiran = (p.seaTemp != null && !isNaN(tsPiran)) ? { t: p.seaTemp, ts: tsPiran, dove: "boa Vida, Pirano" } : null;
-      scriviMeteoOra();
       const t = p.time ? p.time.replace(/:\d{2}$/, "") : "";
       stato.textContent = (t ? "Rilevazione " + t + " (ora locale)" : "Fonte NIB – boa Vida");
     }
@@ -4001,7 +3935,7 @@
           '<span class="trend-badge"><span class="frec" style="color:' + t.colore + '">' + t.freccia + '</span> ' + t.stato + '</span>' +
           '<span class="trend-delta">' + t.deltaTxt + '</span>' +
           '<span class="spark-wrap">' +
-            stationChartHtml(win, t.colore, "it") +
+            stationChartHtml(win, t.colore, "it", trendEl.clientWidth || trendEl.parentElement.clientWidth) +
           '</span>';
         activateStationChart(trendEl);
       } else {
@@ -4101,9 +4035,7 @@
       vetercekGiu = ["monteGrisa", "grado"].every(function (k) { return data[k + "Error"]; });
       // Trieste: finestra 6h. Dato a 15 min dalla Protezione Civile FVG; orario (vetercek) solo se quella fonte è giù
       renderStazione(data.trieste, "trieste", 360, data.triesteFonte !== "pcfvg");
-      const t0 = Array.isArray(data.trieste) && data.trieste[0], etaT = t0 && etaOraHHMM(t0.ora);
-      meteoOra.aria = (t0 && etaT && etaT.min <= 30 && !isNaN(parseFloat(t0.temp))) ? { t: parseFloat(t0.temp), ora: t0.ora } : null;
-      scriviMeteoOra();
+      if (window.VTMeteo) VTMeteo.dati(data);
       renderStazione(data.monteGrisa, "grisa");
       renderStazione(data.muggia, "muggia");
       renderStazione(data.marinajulia, "marinajulia");
@@ -4361,7 +4293,6 @@
        (la pressione di superficie sarebbe ~30 hPa più bassa solo per via dell'altitudine). */
     function apriDeltaBora(){ document.getElementById("modalDeltaBora").style.display = "block"; }
     function caricaDeltaBora() {
-      if (window.VTPressione) window.VTPressione.aggiorna();        // badge della pressione nel surfometro
       if (window.SpintaBora) return window.SpintaBora.aggiorna();   // grafico e tendenza: /spinta-bora.js
       const stato = document.getElementById("deltaBoraStato");
       const infoBtn = ' · <button type="button" class="bd-info" onclick="apriDeltaBora()">ℹ️ come si legge</button>';
@@ -4664,80 +4595,7 @@
       });
     };
 
-    /* ---------- Meteo ora (9 nov 2026) ----------
-       Una riga in cima al surfometro: cielo, aria, mare e pressione. Cielo da Open-Meteo (modello,
-       ogni 15 min); aria e pressione misurate a Trieste molo (Protezione Civile FVG, dicitura nella
-       tendina del surfometro); mare dalla boa MAMBO1, altrimenti dalla boa Vida di Pirano. Un dato
-       non fresco non si mostra (aria 30 min, pressione 45 come il badge, mare 6 ore: cambia piano). */
-    const meteoOra = { cielo: null, aria: null, mareMambo: null, marePiran: null };
     function gradiUno(v) { return Number(v).toFixed(1).replace(".", ",") + "°"; }
-    /* le icone della riga: aria, mare e barometro, con lo stesso tratto di quelle del cielo. Nel quadrante
-       la lancetta è la freccia della tendenza (±1 hPa in 3 ore a Trieste molo) */
-    const icoOra = corpo => '<svg class="mo-ico" viewBox="0 0 24 24" aria-hidden="true">' + corpo + "</svg>";
-    const LUNA = '<path class="mi-luna" d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"/>';
-    const LUNA_NUVOLA = '<path class="mi-luna" d="M10.6 3.2a5.6 5.6 0 1 0 4 8.6 4.8 4.8 0 0 1-4-8.6z"/><path class="mi-nuvola" d="M10.5 20h8a3.2 3.2 0 0 0 .3-6.4 4.7 4.7 0 0 0-9.1-1A3.7 3.7 0 0 0 10.5 20z"/>';
-    const TERMOMETRO = '<path d="M14 13.8V5a2 2 0 0 0-4 0v8.8a4.2 4.2 0 1 0 4 0zM12 9.8v6.4"/>';
-    const ONDE = '<path d="M2.8 9.6c1.5-1.9 3.1-1.9 4.6 0s3.1 1.9 4.6 0 3.1-1.9 4.6 0 3.1 1.9 4.6 0M2.8 15.8c1.5-1.9 3.1-1.9 4.6 0s3.1 1.9 4.6 0 3.1-1.9 4.6 0 3.1 1.9 4.6 0"/>';
-    const quadrante = giro => '<path d="M6 19.2a9.4 9.4 0 1 1 12 0"/><path class="mi-lancetta" d="M12 16.6V8.2m-3.2 3.2L12 8.2l3.2 3.2" transform="rotate(' + giro + ' 12 12.2)"/>';
-    /* se la parola del cielo non ci sta (schermo stretto, testo ingrandito) resta l'icona e le altre voci si
-       ridistribuiscono */
-    function regolaMeteoOra() {
-      const riga = document.getElementById("meteoOra"), parola = riga && riga.querySelector(".mo-parola");
-      if (!parola) return;
-      riga.classList.remove("senza-parola");
-      riga.classList.toggle("senza-parola", parola.offsetTop > parola.offsetHeight / 2);
-    }
-    const guardaMeteoOra = typeof ResizeObserver === "function" ? new ResizeObserver(regolaMeteoOra) : null;
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(regolaMeteoOra);
-    function scriviMeteoOra() {
-      const casella = (id, html, titolo) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.hidden = !html;
-        if (!html) return;
-        el.querySelector("dd").innerHTML = html;
-        if (titolo) el.title = titolo; else el.removeAttribute("title");
-      };
-      const c = meteoOra.cielo;
-      casella("moCielo", c ? c.icona + '<span class="mo-parola">' + c.parola + "</span>" : "", c ? c.parola + ", modello Open-Meteo, Trieste" : "");
-      const a = meteoOra.aria;
-      casella("moAria", a ? icoOra(TERMOMETRO) + Math.round(a.t) + "°" : "", a ? "Aria, Trieste molo: " + gradiUno(a.t) + ", agg. " + a.ora : "");
-      const fresco = x => x && Date.now() - x.ts < 6 * 3600000;
-      const m = fresco(meteoOra.mareMambo) ? meteoOra.mareMambo : fresco(meteoOra.marePiran) ? meteoOra.marePiran : null;
-      casella("moMare", m ? icoOra(ONDE) + Math.round(m.t) + "°" : "", m ? "Mare, " + m.dove + ": " + gradiUno(m.t) : "");
-      /* barometro: freccia della tendenza e hPa (Alberto, 9 nov 2026); i dettagli nel titolo, il tocco
-         porta all'articolo */
-      const pr = window.VTPressione && VTPressione.ultimo && VTPressione.ultimo();
-      let baro = "", baroT = "";
-      if (pr && Date.now() - pr.t < 45 * 60000) {
-        const giro = { su: 0, stabile: 90, giu: 180 }[pr.classe];
-        const d = (pr.delta > 0 ? "+" : pr.delta < 0 ? "−" : "±") + Math.abs(pr.delta).toFixed(1).replace(".", ",");
-        baroT = "Trieste molo: " + pr.p.toFixed(1).replace(".", ",") + " hPa, " + d + " hPa in 3 ore";
-        baro = '<a href="/guida/pressione/" aria-label="Barometro, ' + baroT + '">' + icoOra(quadrante(giro)) + Math.round(pr.p) + " <small>hPa</small></a>";
-      }
-      casella("moBaro", baro, baroT);
-      regolaMeteoOra();
-      if (guardaMeteoOra) {
-        guardaMeteoOra.disconnect();
-        guardaMeteoOra.observe(document.getElementById("meteoOra"));
-        const parola = document.querySelector("#meteoOra .mo-parola");
-        if (parola) guardaMeteoOra.observe(parola);
-      }
-    }
-    function caricaCielo() {
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=45.6495&longitude=13.7768&current=weather_code,cloud_cover,precipitation,is_day&timezone=Europe%2FRome")
-        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(j => {
-          const cu = j.current || {};
-          if (cu.weather_code == null) return;
-          const m = { codice: cu.weather_code, nubi: cu.cloud_cover, mm: cu.precipitation > 0 ? 1 : 0 };
-          const [segno, parola] = tempoDa(m), notte = cu.is_day === 0;   // di notte la luna al posto del sole
-          meteoOra.cielo = { parola: parola, icona: notte && segno === "sereno" ? icoOra(LUNA) : notte && segno === "poco" ? icoOra(LUNA_NUVOLA) : iconaMeteo(m, "mo-ico") };
-          scriviMeteoOra();
-        })
-        .catch(() => {});
-    }
-    document.addEventListener("vt:pressione", scriviMeteoOra);
 
     /* ---------- Avvio ---------- */
     function nascondiLoader() {
@@ -4771,9 +4629,8 @@
     setTimeout(nascondiLoader, 8000);
     caricaMare();
     caricaDeltaBora();
-    caricaCielo();
     // auto-refresh dati ogni 5 minuti
-    function refreshPeriodico() { caricaDati(); caricaMare(); caricaDeltaBora(); caricaCielo(); }
+    function refreshPeriodico() { caricaDati(); caricaMare(); caricaDeltaBora(); }
     timerAuto = setInterval(() => { if (!document.hidden) refreshPeriodico(); }, 5 * 60 * 1000);
     /* Tab riaperta dopo un po' (telefono in tasca, browser rimasto in background):
        prima si ridisegna subito con i dati gia' in mano — le eta' si ricalcolano e cio'
@@ -4913,7 +4770,7 @@
         if (fatto) return;
         fatto = true;
         var s = document.createElement("script");
-        s.src = "./mappa-golfo.js?v=20261222n";
+        s.src = "./mappa-golfo.js?v=20261223a";
         document.head.appendChild(s);
       }
       if (!("ResizeObserver" in window)) return carica();

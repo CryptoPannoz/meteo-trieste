@@ -442,7 +442,8 @@
     tr.riga-recente td:first-child { background: #f6f8fa; }
     .ora-now { font-size: .66rem; background: var(--slate); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 5px; font-weight: 400; }
     .stato {
-      font-size: .72rem;
+      font-size: .8rem;
+      line-height: 1.5;
       color: #666;
       margin: .25rem 0 0;
     }
@@ -708,18 +709,6 @@
     .side-card .statbox .valore,
     .side-card .tws-dir,
     .side-card .tws-raffica b { color: var(--testo); }
-    .spot-switcher { display: grid; gap: .45rem; }
-    .spot-switcher .spot-pill {
-      text-align: center;
-      background: rgba(255,255,255,.8);
-      border-color: #c3d3d6;
-      color: var(--testo);
-    }
-    .spot-switcher .spot-pill.primary {
-      background: #d8ef64;
-      color: #1a250a;
-      border-color: #d8ef64;
-    }
     .quick-grid {
       max-width: 1160px;
       width: 100%;
@@ -920,7 +909,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261222q" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261223a" />
 </head>
 <body>
 
@@ -987,11 +976,10 @@
             <div class="meter-ticks">
               <span style="left:20%;">8</span><span style="left:32.5%;">13</span><span style="left:45%;">18</span><span style="left:62.5%;">25</span><span style="left:87.5%;">35</span>
             </div>
-            <div class="meter-labels">
-              <div style="flex:20;">piatto</div><div style="flex:12.5;">brezza</div><div style="flex:12.5;">si plana</div><div style="flex:17.5;">vento pieno</div><div style="flex:25;">sostenuto</div><div style="flex:12.5;">troppo</div>
-            </div>
           </div>
         </div>
+        <!-- METEO ORA (23 dic 2026): cielo, aria, mare e barometro in una riga, /meteo-riga.js -->
+        <div id="meteoOra" data-posto="cavazzo"></div>
         <p class="stato" id="surfFonte"></p>
       </div>
 
@@ -1004,11 +992,11 @@
         <p class="stato" id="statoCavazzo"></p>
         <button id="btnAggiorna">🔄 Aggiorna dati</button>
         <span class="stato" id="ultimoAggiornamento"></span>
-        <div class="spot-switcher" aria-label="Pagine spot">
-          <a class="spot-pill primary" href="/lago-di-cavazzo/">Cavazzo</a>
+        <div class="spot-switcher" role="navigation" aria-label="Altri spot">
+          <span>Altri spot</span>
           <a class="spot-pill" href="/lignano/">Lignano</a>
           <a class="spot-pill" href="/grado/">Grado</a>
-          <a class="spot-pill" href="/">Trieste / Barcola</a>
+          <a class="spot-pill" href="/">Trieste · Barcola</a>
         </div>
       </aside>
     </section>
@@ -1064,6 +1052,7 @@
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
+  <script src="/meteo-riga.js?v=20261223a"></script>
   <script>
     // Endpoint Apps Script del progetto (cartella apps-script/ nel repo): il campo
     // "cavazzo" arriva dalla stazione boranucleare.it (niente CORS -> serve il proxy).
@@ -1220,6 +1209,7 @@
     const MAX_ETA_MIN = 40;
 
     function renderCavazzo(data) {
+      if (window.VTMeteo) VTMeteo.dati(data);
       const c = data && data.cavazzo;
       const st = document.getElementById("cavazzoStat");
       const stato = document.getElementById("statoCavazzo");
@@ -1237,14 +1227,14 @@
       if (fonte) fonte.innerHTML = "Dati: stazione Windstation Cavazzo (Interneppo) · " + FONTE_LINK +
         (c.ora ? " · agg. " + c.ora : "");
 
-      const dirTxt = gradiInDirezione(c.dirGradi);
+      /* umidità e pressione arrivano spesso vuote o a zero: si mostra solo una misura vera */
+      const c1 = x => x != null && !isNaN(x), dirTxt = gradiInDirezione(c.dirGradi);
       st.innerHTML =
-        miniCard("Direzione", c.dirGradi != null ? gradi3(c.dirGradi) + " " + dirTxt : dirTxt, "", null, windArrowHtml(c.dirGradi, "")) +
         miniCard("Vento medio", num(c.kt, 1), "kt") +
         miniCard("Raffica", num(c.sunki, 1), "kt") +
-        miniCard("Temperatura", num(c.temp, 1), "°C") +
-        miniCard("Umidità", num(c.umidita, 0), "%") +
-        miniCard("Pressione", num(c.pressione, 1), "hPa");
+        miniCard("Direzione", dirTxt, "", c1(c.dirGradi) ? gradi3(c.dirGradi) : null, windArrowHtml(c.dirGradi, "")) +
+        (vecchio && c1(c.temp) ? miniCard("Aria", num(c.temp, 1), "°C") : "") +
+        (c1(c.umidita) ? miniCard("Umidità", num(c.umidita, 0), "%") : "");
       stato.innerHTML = vecchio
         ? "⚠️ Ultimo dato delle " + (c.ora || "?") + ": la stazione non trasmette da un po', il surfometro resta spento."
         : "Stazione sulla sponda di Interneppo, rilevamento delle " + (c.ora || "–") + ".";

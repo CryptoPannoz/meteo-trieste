@@ -392,7 +392,8 @@
     tr.riga-recente td:first-child { background: #f6f8fa; }
     .ora-now { font-size: .66rem; background: var(--slate); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 5px; font-weight: 400; }
     .stato {
-      font-size: .72rem;
+      font-size: .8rem;
+      line-height: 1.5;
       color: #666;
       margin: .25rem 0 0;
     }
@@ -455,6 +456,14 @@
     .anemo-fascia--alta  { aspect-ratio: 1200 / 25; border-radius: 6px 6px 0 0; }
     .anemo-fascia--bassa { aspect-ratio: 1200 / 44; border-radius: 0 0 6px 6px; }
     .anemo-fascia--bassa img { transform: translateY(-88.42%); }
+    /* sul telefono la fascia intera ha scritte alte 5 px: si ingrandisce il pezzo con ora, velocità e direzione */
+    @media (max-width: 700px) {
+      .anemo-fascia img { width: 400%; max-width: none; }
+      .anemo-fascia--alta { aspect-ratio: 300 / 25; }
+      .anemo-fascia--bassa { aspect-ratio: 300 / 44; }
+      .anemo-fascia--bassa img { transform: translate(-31.2%, -88.42%); }
+      #anemoMj .webcam-intestazione { margin-bottom: .6rem; }
+    }
 
     /* ---- Webcam ---- */
     .webcam-luogo {
@@ -693,18 +702,6 @@
     .side-card .statbox .valore,
     .side-card .tws-dir,
     .side-card .tws-raffica b { color: var(--testo); }
-    .spot-switcher { display: grid; gap: .45rem; }
-    .spot-switcher .spot-pill {
-      text-align: center;
-      background: rgba(255,255,255,.8);
-      border-color: #c3d3d6;
-      color: var(--testo);
-    }
-    .spot-switcher .spot-pill.primary {
-      background: #d8ef64;
-      color: #1a250a;
-      border-color: #d8ef64;
-    }
     .quick-grid {
       max-width: 1160px;
       width: 100%;
@@ -916,11 +913,11 @@
   }
   </script>
   <link rel="stylesheet" href="/station-chart.css?v=20260719-dark2" />
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261222q" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261223a" />
   <!-- Mappa del vento: qui la vista è centrata su Marina Julia, quindi i punti
        del lato Trieste (boa Mambo, Barcola, Muggia) e Žusterna non si disegnano. -->
   <script>window.__mappaEscludi = ["mambo", "barcola", "trieste", "muggia", "zusterna"];</script>
-  <script src="/mappa-golfo.js?v=20261222n" defer></script>
+  <script src="/mappa-golfo.js?v=20261223a" defer></script>
 </head>
 <body>
 
@@ -991,11 +988,10 @@
             <div class="meter-ticks">
               <span style="left:20%;">8</span><span style="left:32.5%;">13</span><span style="left:45%;">18</span><span style="left:62.5%;">25</span><span style="left:87.5%;">35</span>
             </div>
-            <div class="meter-labels">
-              <div style="flex:20;">bavisela</div><div style="flex:12.5;">arietta</div><div style="flex:12.5;">sufia</div><div style="flex:17.5;">sufia ben</div><div style="flex:25;">sufia sai ben</div><div style="flex:12.5;">buriana</div>
-            </div>
           </div>
         </div>
+        <!-- METEO ORA (23 dic 2026): cielo, aria, mare e barometro in una riga, /meteo-riga.js -->
+        <div id="meteoOra" data-posto="marinajulia"></div>
         <p class="stato" id="surfFonte"></p>
 
         <!-- Differenza di pressione Trieste–Maribor in tempo reale (MSLP), sotto
@@ -1036,11 +1032,11 @@
           </table>
         </details>
         <p class="stato" id="statoMarinajulia"></p>
-        <div class="spot-switcher" aria-label="Pagine spot">
-          <a class="spot-pill" href="/">Trieste / Barcola</a>
+        <div class="spot-switcher" role="navigation" aria-label="Altri spot">
+          <span>Altri spot</span>
+          <a class="spot-pill" href="/">Trieste · Barcola</a>
           <a class="spot-pill" href="/muggia/">Muggia</a>
           <a class="spot-pill" href="/zusterna/">Žusterna</a>
-          <a class="spot-pill primary" href="/marinajulia/">Marina Julia</a>
           <a class="spot-pill" href="/grado/">Grado</a>
         </div>
       </aside>
@@ -1066,6 +1062,14 @@
   </div>
 
   <!-- DATI CENTRALINE -->
+  <!-- 23 dic 2026: in una tendina, come a Lignano; aperte occupavano due schermate e mezza -->
+  <details class="gruppo-collapse page-collapse" id="centraline">
+  <summary class="gruppo-sum">
+    <span class="gruppo-sum-main">
+      <strong>📡 Centraline e boe vicine</strong>
+      <span>Muggia, Monte Grisa, boe di Trieste e Pirano</span>
+    </span>
+  </summary>
   <div class="quick-grid">
 
   <div class="section" id="muggia">
@@ -1119,6 +1123,7 @@
 
     <p class="stato">Fonti: <a href="https://nodc.ogs.it/geoportal/?msv=1" target="_blank" rel="noopener">OGS – NODC</a> (boa Trieste, via ERDDAP) · <a href="https://www.nib.si/mbp/en/oceanographic-data-and-measurements/buoy-2/live-data-2" target="_blank" rel="noopener">NIB – boa Vida</a> (Pirano)</p>
   </div>
+  </details>
 
   <div class="section" style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
     <button id="btnAggiorna">🔄 Aggiorna dati</button>
@@ -1538,10 +1543,11 @@
 
   <!-- JS -->
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
-  <script src="/station-chart.js?v=20261222n"></script>
+  <script src="/station-chart.js?v=20261223a"></script>
   <script src="/spinta-bora.js?v=20261222n"></script>
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
+  <script src="/meteo-riga.js?v=20261223a"></script>
   <script>
     // Endpoint Apps Script che legge le centraline da vetercek.com (cartella apps-script/ nel repo)
     const PROXY = "https://script.google.com/macros/s/AKfycbxev3jcFdaCa1MM8lAx56sMBWYCkoUprA7C3Q_uGyCxNEYEjgKF6P3BiDaadr4zvUTpPg/exec";
@@ -2060,7 +2066,7 @@
           '<span class="trend-badge"><span class="frec" style="color:' + t.colore + '">' + t.freccia + '</span> ' + t.stato + '</span>' +
           '<span class="trend-delta">' + t.deltaTxt + '</span>' +
           '<span class="spark-wrap">' +
-            stationChartHtml(win, t.colore, "it") +
+            stationChartHtml(win, t.colore, "it", trendEl.clientWidth || trendEl.parentElement.clientWidth) +
           '</span>';
         activateStationChart(trendEl);
       } else {
@@ -2148,6 +2154,7 @@
     }
 
     function renderDati(data) {
+      if (window.VTMeteo) VTMeteo.dati(data);
       ultimoPayload = data;
       renderOsmer(data.osmer);
       /* vetercek davvero giù = tacciono insieme Monte Grisa e Grado, che sono sempre in linea.

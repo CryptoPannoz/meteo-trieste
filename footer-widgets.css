@@ -1273,8 +1273,9 @@ html.ux-enhanced.ux-motion-ready .ux-reveal.is-visible {
 :root[data-theme="light"] .sb-cursore-p { stroke: #fff; }
 :root[data-theme="light"] .sb-tip { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 8px 22px rgba(22,35,44,.18); }
 :root[data-theme="light"] .sb-tip small { color: var(--label); }
-/* pagine spot: il box sta dentro la scheda del surfometro */
+/* pagine spot: il box sta dentro la scheda del surfometro; il filo sopra lo fa già la riga del meteo */
 .bora-delta.sb-box { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+#meteoOra:not(:empty) ~ .bora-delta.sb-box { padding-top: 0; border-top: 0; }
 /* Niente bora (spinta sotto zero): in home la mappa del Golfo e dell'Istria prende il posto
    della spinta, che resta in una riga (spinta-bora.js, 20 ott 2026) */
 #barcolaLive:not(.sb-senza-bora) .sb-mappa,
@@ -1665,11 +1666,9 @@ html.vt-compatto[data-theme="light"] .side-card .tws-raffica { color: var(--labe
 /* etichette della barra in basso e dei partner: almeno 11 px */
 html.vt-compatto .ux-mobile-dock .ux-dock-label { font-size: .69rem; }
 html.vt-compatto .partner-card small { font-size: .69rem; }
-/* Righe "agg. … min fa" che aprono la fonte, badge del barometro: ≥ 40 px al tocco */
+/* Righe "agg. … min fa" che aprono la fonte: ≥ 40 px al tocco */
 .surf-note > summary, .fonte-note > summary { position: relative; }
 .surf-note > summary::after, .fonte-note > summary::after { content: ""; position: absolute; inset: -11px 0; }
-.pressione-badge { position: relative; }
-.pressione-badge::after { content: ""; position: absolute; inset: -6px -3px; }
 /* griglia degli spot nel footer: "Lago di Cavazzo" era tagliato a 375 px */
 :where(html.vt-compatto) .seo-spot-links .spot-btn { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; line-height: 1.2; }
 
@@ -1922,3 +1921,40 @@ html .vt-benvenuto .vb-x:hover, :root[data-theme="light"] .vt-benvenuto .vb-x:ho
   .ux-mobile-dock a, .ux-mobile-dock button { flex: 1 1 auto; }
   html.vt-compatto .ux-mobile-dock .ux-dock-label { overflow: visible; letter-spacing: -.01em; }
 }
+
+/* ---------- Giro UX del 23 dic 2026 ----------
+   Alberto: "un bel giro di UX UI, vedere se puoi migliorare qualcosa". */
+/* la scheda del surfometro uguale in home e sulle pagine degli spot: stesso carattere e stesse misure */
+.console-card .surf2-verdetto { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 500; letter-spacing: -.025em; line-height: .98; }
+.console-card .surf2-verdetto small { font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0; line-height: 1.4; margin-top: .4rem; }
+#surfometroCard .meter-unit { font-size: .75rem; }
+@media (max-width: 700px) {
+  html.vt-compatto #surfometroCard #surfTitolo { margin-bottom: .45rem; }
+  html.vt-compatto #surfometroCard .surf-scelta { margin: 0 0 .55rem; }
+  html.vt-compatto #surfometroCard .surf2-verdetto { font-size: 2.75rem; margin-bottom: .65rem; }
+  html.vt-compatto #surfometroCard .surf-wind-badge { margin-top: .45rem; }
+  html.vt-compatto #surfometroCard .meter { margin-top: 0; padding-top: .55rem; padding-bottom: .7rem; }
+  html.vt-compatto #surfometroCard #meterPointer { margin-bottom: .5rem; }
+}
+/* la scheda dopo una tendina chiusa le stava attaccata */
+.gruppo-collapse + .section { margin-top: 1.1rem; }
+@media (max-width: 700px) { html.vt-compatto .gruppo-collapse + .section { margin-top: .75rem; } }
+/* gli altri spot: pulsanti piccoli in fila, prima erano cinque a tutta larghezza uno sull'altro */
+.spot-switcher { display: flex; flex-wrap: wrap; gap: .5rem; }
+.spot-switcher > span { flex: 1 0 100%; color: var(--label); font-size: .82rem; font-weight: 500; }
+.spot-switcher .spot-pill { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 .75rem; border-radius: 7px; font-size: .82rem; }
+.spot-switcher .spot-pill::after { content: ""; position: absolute; inset: -4px 0; }
+/* link in elenco (Lago di Cavazzo): uno per riga, alti per il dito */
+.quick-links { display: grid; }
+.quick-links a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
+/* «Grado ora» e le altre: gli spazi li dà già la scheda, i riquadri vuoti ne aggiungevano un altro */
+.side-card > :empty { display: none; }
+.side-card > .fonte-note { margin-top: 0; }
+/* scritte da leggere, mai sotto i 12 px (11 le etichette) */
+.support-methods, .supporter-name, .supporter-total, .sources-tendina-titolo small, .sb-legenda, .sb-tip small { font-size: .75rem; }
+.sb-legenda { font-weight: 500; }
+.sb-legenda { flex-wrap: wrap; gap: .1rem .6rem; }
+.sb-legenda span { white-space: nowrap; }
+@media (max-width: 340px) { #surfometroCard .meter-readout-label { letter-spacing: 0; } }   /* «povprečni veter» usciva dal riquadro */
+#meteogradoStat .statgrid { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 11rem)); }
+.sources h4, .sources a, .sources-heading p, .sources-tendina-titolo small, .supporter-total, .partner-card small, .support-methods, .sb-legenda { font-size: .75rem; }

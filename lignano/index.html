@@ -451,7 +451,8 @@
     tr.riga-recente td:first-child { background: #f6f8fa; }
     .ora-now { font-size: .66rem; background: var(--slate); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 5px; font-weight: 400; }
     .stato {
-      font-size: .72rem;
+      font-size: .8rem;
+      line-height: 1.5;
       color: #666;
       margin: .25rem 0 0;
     }
@@ -717,18 +718,6 @@
     .side-card .statbox .valore,
     .side-card .tws-dir,
     .side-card .tws-raffica b { color: var(--testo); }
-    .spot-switcher { display: grid; gap: .45rem; }
-    .spot-switcher .spot-pill {
-      text-align: center;
-      background: rgba(255,255,255,.8);
-      border-color: #c3d3d6;
-      color: var(--testo);
-    }
-    .spot-switcher .spot-pill.primary {
-      background: #d8ef64;
-      color: #1a250a;
-      border-color: #d8ef64;
-    }
     .quick-grid {
       max-width: 1160px;
       width: 100%;
@@ -940,7 +929,7 @@
   }
   </script>
   <link rel="stylesheet" href="/station-chart.css?v=20260719-dark2" />
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261222q" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261223a" />
 </head>
 <body>
 
@@ -1010,11 +999,10 @@
             <div class="meter-ticks">
               <span style="left:20%;">8</span><span style="left:32.5%;">13</span><span style="left:45%;">18</span><span style="left:62.5%;">25</span><span style="left:87.5%;">35</span>
             </div>
-            <div class="meter-labels">
-              <div style="flex:20;">piatto</div><div style="flex:12.5;">brezza</div><div style="flex:12.5;">si plana</div><div style="flex:17.5;">vento pieno</div><div style="flex:25;">sostenuto</div><div style="flex:12.5;">troppo</div>
-            </div>
           </div>
         </div>
+        <!-- METEO ORA (23 dic 2026): cielo, aria, mare e barometro in una riga, /meteo-riga.js -->
+        <div id="meteoOra" data-posto="lignano"></div>
         <p class="stato" id="surfFonte"></p>
       </div>
 
@@ -1033,11 +1021,11 @@
           </table>
         </details>
         <p class="stato" id="statoLignano"></p>
-        <div class="spot-switcher" aria-label="Pagine spot">
-          <a class="spot-pill primary" href="/lignano/">Lignano</a>
+        <div class="spot-switcher" role="navigation" aria-label="Altri spot">
+          <span>Altri spot</span>
           <a class="spot-pill" href="/grado/">Grado</a>
           <a class="spot-pill" href="/marinajulia/">Marina Julia</a>
-          <a class="spot-pill" href="/">Trieste / Barcola</a>
+          <a class="spot-pill" href="/">Trieste · Barcola</a>
         </div>
       </aside>
     </section>
@@ -1046,7 +1034,7 @@
        spiaggia (lignanosabbiadoro.com); la marea arriva dal mareografo di Grado
        (meteogrado.kitelifefvg.it), il più vicino con dato pubblico. -->
   <div class="section" id="meteogrado">
-    <h2>Meteo Lignano – temperatura, pressione e marea</h2>
+    <h2>Marea e umidità</h2>
     <div id="meteogradoStat">
       <div class="statbox"><span class="etichetta">Caricamento…</span><span class="valore">–</span></div>
     </div>
@@ -1321,10 +1309,11 @@
 
   <!-- JS -->
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
-  <script src="/station-chart.js?v=20261222n"></script>
+  <script src="/station-chart.js?v=20261223a"></script>
   <script src="/spinta-bora.js?v=20261222n"></script>
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
+  <script src="/meteo-riga.js?v=20261223a"></script>
   <script>
     // Endpoint Apps Script che legge le centraline da vetercek.com (cartella apps-script/ nel repo)
     const PROXY = "https://script.google.com/macros/s/AKfycbxev3jcFdaCa1MM8lAx56sMBWYCkoUprA7C3Q_uGyCxNEYEjgKF6P3BiDaadr4zvUTpPg/exec";
@@ -1726,12 +1715,12 @@
           if (!c || c.wave_height == null) throw new Error("nessun dato onda");
           const dir = c.wave_direction;
           const dirTxt = (typeof dir === "number" && !isNaN(dir))
-            ? gradi3(dir) + " " + gradiInDirezione(dir) : "–";
+            ? gradiInDirezione(dir) : "–", dirGradi = dirTxt === "–" ? "" : gradi3(dir);
           const arrow = (typeof dir === "number" && !isNaN(dir)) ? windArrowHtml(dir, "") : "";
           let html = "";
           html += miniCard("Onda", num(c.wave_height, 2), "m", statoMare(c.wave_height));
           html += miniCard("Periodo", num(c.wave_period, 1), "s");
-          html += miniCard("Direzione onda", dirTxt, "", "", arrow);
+          html += miniCard("Direzione onda", dirTxt, "", dirGradi, arrow);
           html += miniCard("Mare da vento", num(c.wind_wave_height, 2), "m");
           html += miniCard("Swell (mare lungo)", num(c.swell_wave_height, 2), "m",
             (c.swell_wave_period != null && !isNaN(c.swell_wave_period)) ? "periodo " + num(c.swell_wave_period, 1) + " s" : "");
@@ -1889,7 +1878,7 @@
           '<span class="trend-badge"><span class="frec" style="color:' + t.colore + '">' + t.freccia + '</span> ' + t.stato + '</span>' +
           '<span class="trend-delta">' + t.deltaTxt + '</span>' +
           '<span class="spark-wrap">' +
-            stationChartHtml(win, t.colore, "it") +
+            stationChartHtml(win, t.colore, "it", trendEl.clientWidth || trendEl.parentElement.clientWidth) +
           '</span>';
         activateStationChart(trendEl);
       } else {
@@ -1997,6 +1986,7 @@
     }
 
     function renderDati(data) {
+      if (window.VTMeteo) VTMeteo.dati(data);
       ultimoPayload = data;
       renderOsmer(data.osmer);
       vetercekGiu = ["grado"].some(function (k) { return data[k + "Error"]; });
@@ -2081,29 +2071,19 @@
       obs.observe(wrap);
     }
 
-    /* ---------- Meteo Lignano (temperatura aria/mare, pressione, umidità, marea) ----------
-       Aria/mare/pressione/umidità dalla stazione della spiaggia di Lignano
-       (payload lignanoLive); se manca, ripiego sui valori di Grado (meteogrado).
-       La marea viene sempre dal mareografo di Grado: Lignano non la pubblica. */
+    /* ---------- Marea e umidità ----------
+       Aria, mare e barometro stanno nella riga del meteo sotto il surfometro (/meteo-riga.js). L'umidità è
+       della stazione sulla spiaggia; la marea viene dal mareografo di Grado, Lignano non la pubblica. */
     function renderMeteoLignano(live, mg) {
       const box = document.getElementById("meteogradoStat");
       if (!box) return;
-      const pick = k => (live && live[k] != null) ? live[k] : (mg ? mg[k] : null);
-      const aria = pick("aria"), mare = pick("mare"),
-            pressione = pick("pressione"), umidita = pick("umidita"),
-            marea = mg ? mg.marea : null;
-      if (aria == null && pressione == null && marea == null) {
-        box.innerHTML = '<div class="statbox"><span class="etichetta">Dati stazione</span><span class="valore">–</span><span class="sub">momentaneamente non disponibili</span></div>';
-        return;
-      }
-      const v = (x, dec) => (x != null && !isNaN(x)) ? Number(x).toFixed(dec) : "–";
-      box.innerHTML = '<div class="statgrid">' +
-        miniCard("🌡️ Aria", v(aria, 0), "°C") +
-        miniCard("🌊 Mare", v(mare, 0), "°C") +
-        miniCard("🔽 Pressione", v(pressione, 0), "hPa") +
-        miniCard("💧 Umidità", v(umidita, 0), "%") +
-        miniCard("🌊 Marea", v(marea, 0), "cm", "Grado") +
-      '</div>';
+      const c = x => x != null && !isNaN(x), v = x => Number(x).toFixed(0).replace("-", "−");
+      const righe = (mg && c(mg.marea) ? miniCard("Marea", v(mg.marea), "cm", "a Grado") : "") +
+        (live && c(live.umidita) ? miniCard("Umidità", v(live.umidita), "%", "a Lignano") : "");
+      const sez = box.closest(".section"), mare = mg && c(mg.marea), umido = live && c(live.umidita);
+      sez.hidden = !righe;
+      sez.querySelector("h2").textContent = mare && !umido ? "Marea" : umido && !mare ? "Umidità" : "Marea e umidità";
+      box.innerHTML = '<div class="statgrid">' + righe + '</div>';
     }
 
     /* ---------- Webcam statiche (Grado) ---------- */

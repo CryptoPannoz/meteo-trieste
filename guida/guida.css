@@ -21,7 +21,7 @@ body { margin: 0; padding: 0 1rem 2rem; line-height: 1.55; -webkit-font-smoothin
 .g-testa { padding: 1.15rem 1.15rem 1.05rem; border: 1px solid var(--line); border-left: 5px solid var(--signal); border-radius: 14px;
   background: linear-gradient(105deg, #1b1e0e, #10151a 70%); }
 .g-kicker { display: inline-flex; padding: .26rem .55rem; border-radius: 999px; background: var(--signal); color: #090b0d;
-  font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .g-testa h1 { margin: .55rem 0 .4rem; font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.08; letter-spacing: -.03em; }
 .g-testa p { margin: 0; color: var(--label); font-size: .95rem; }
 .g-testa .g-meta { margin-top: .7rem; font-size: .76rem; font-weight: 600; letter-spacing: .01em; }
@@ -94,7 +94,7 @@ body { margin: 0; padding: 0 1rem 2rem; line-height: 1.55; -webkit-font-smoothin
 .g-carta:hover { border-color: var(--signal); }
 .g-carta:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
 .g-etichetta { align-self: flex-start; padding: .18rem .5rem; border: 1px solid rgba(240,244,60,.4); border-radius: 999px; color: var(--signal);
-  font-size: .6rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .g-carta h2 { margin: 0; font-size: 1.04rem; line-height: 1.22; letter-spacing: -.01em; }
 .g-carta p { margin: 0; color: var(--label); font-size: .85rem; line-height: 1.45; }
 .g-carta .g-leggi { margin-top: auto; padding-top: .3rem; color: var(--signal); font-size: .74rem; font-weight: 600; }
@@ -148,7 +148,7 @@ body { margin: 0; padding: 0 1rem 2rem; line-height: 1.55; -webkit-font-smoothin
 .g-ai p { margin: 0 !important; color: #eef5ff !important; font-size: .9rem !important; }
 .g-ai .g-ai-tit { font-weight: 500; }
 .g-ai .g-ai-tit span { margin-left: .35rem; padding: .05rem .4rem; border: 1px solid #66bfff; border-radius: 999px; color: #66bfff;
-  font-size: .6rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; vertical-align: .15em; }
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: .15em; }
 .g-ai-tab { display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: .3rem .65rem; align-items: center; overflow-x: auto; margin: .55rem 0;
   padding: .55rem .7rem; border-radius: 9px; background: rgba(255,255,255,.07); border: 1px solid rgba(130,185,245,.3);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .84rem; font-variant-numeric: tabular-nums; }

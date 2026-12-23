@@ -192,18 +192,18 @@
     var style = document.createElement("style");
     style.id = "mappaGolfoStili";
     style.textContent =
-      ".mappa-beta{display:inline-block;font-size:.58em;font-weight:700;letter-spacing:.06em;background:#eef51f!important;color:#1f2933!important;border:0!important;border-radius:999px;padding:.16em .55em;vertical-align:middle;margin-left:.35rem}" +
+      ".mappa-beta{display:inline-block;font-size:max(.58em,.7rem);font-weight:700;letter-spacing:.06em;background:#eef51f!important;color:#1f2933!important;border:0!important;border-radius:999px;padding:.16em .55em;vertical-align:middle;margin-left:.35rem}" +
       ".mappa-canvas{position:relative;overflow:hidden;border:1px solid #87b4bf;border-radius:14px;background:#c9eaf0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(31,82,94,.1)}" +
       ".mappa-canvas svg{display:block;width:100%;height:auto;border-radius:0!important;touch-action:manipulation}" +
       ".mappa-popover{--mappa-accent:#0f6f7e;position:absolute;z-index:2;width:min(320px,calc(100% - 24px));padding:.72rem .8rem .68rem;border:2px solid var(--mappa-accent);border-radius:13px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(26,62,69,.2);color:#1d3035;transform:translateY(-50%)}" +
       ".mappa-popover[hidden]{display:none}.mappa-popover-head{display:flex;align-items:center;gap:.45rem;padding-right:1.7rem}.mappa-popover-dot{width:10px;height:10px;border-radius:50%;background:var(--mappa-dot,var(--mappa-accent));box-shadow:0 0 0 1.5px #15313a;flex:0 0 auto}.mappa-popover strong{font-size:.9rem}.mappa-popover-valore{margin:.28rem 0 .12rem;color:var(--mappa-accent);font-size:.88rem;font-weight:700}.mappa-popover-meta{margin:0;color:#5d7075;font-size:.72rem;font-weight:650}.mappa-popover-close{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0!important;border:0!important;border-radius:50%!important;background:#edf4f5!important;color:#4f6267!important;font:600 1rem/1 inherit!important;cursor:pointer}" +
       ".mappa-popover-vai{display:inline-flex;align-items:center;min-height:36px;margin-top:.5rem;padding:.3rem .8rem!important;border:1.5px solid var(--mappa-accent)!important;border-radius:999px!important;background:#fff!important;color:#1d3035!important;font:700 .78rem/1.1 inherit!important;cursor:pointer}.mappa-popover-vai[hidden]{display:none}" +
       ".mappa-legenda{display:grid;grid-template-columns:auto 1fr;gap:.45rem;align-items:center;margin:.6rem 0 0}" +
-      ".mappa-legenda>b{font-size:.7rem;font-weight:700;color:var(--label,#5d7075)}" +
+      ".mappa-legenda>b{font-size:.75rem;font-weight:700;color:var(--label,#5d7075)}" +
       ".mg-leg{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:relative;height:22px;border:1px solid #15313a;border-radius:6px;background:#fff;overflow:hidden}" +
-      ".mg-leg span{position:absolute;top:50%;transform:translate(-50%,-50%);color:#15313a;font-size:.64rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}" +
+      ".mg-leg span{position:absolute;top:50%;transform:translate(-50%,-50%);color:#15313a;font-size:.75rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}" +
       "#mappaVentoContenuto>.stato{margin-top:.55rem}" +
-      "@media(max-width:540px){.mg-leg span{font-size:.6rem}.mg-halo{opacity:.06}}" +
+      "@media(max-width:540px){.mg-leg span{font-size:.7rem}.mg-halo{opacity:.06}}" +
       "@media(prefers-reduced-motion:no-preference){.mg-stazione{transition:opacity .15s ease}.mg-stazione:hover .mg-halo,.mg-stazione:focus .mg-halo{opacity:.9}.mappa-popover:not([hidden]){animation:mg-in .16s ease-out}@keyframes mg-in{from{opacity:0}to{opacity:1}}}";
     style.textContent +=
       /* la grandezza della mappa la decide il CSS, non il viewBox che cambia con la vista */

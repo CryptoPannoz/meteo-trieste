@@ -392,7 +392,8 @@
     tr.riga-recente td:first-child { background: #f6f8fa; }
     .ora-now { font-size: .66rem; background: var(--slate); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 5px; font-weight: 400; }
     .stato {
-      font-size: .72rem;
+      font-size: .8rem;
+      line-height: 1.5;
       color: #666;
       margin: .25rem 0 0;
     }
@@ -658,18 +659,6 @@
     .side-card .statbox .valore,
     .side-card .tws-dir,
     .side-card .tws-raffica b { color: var(--testo); }
-    .spot-switcher { display: grid; gap: .45rem; }
-    .spot-switcher .spot-pill {
-      text-align: center;
-      background: rgba(255,255,255,.8);
-      border-color: #c3d3d6;
-      color: var(--testo);
-    }
-    .spot-switcher .spot-pill.primary {
-      background: #d8ef64;
-      color: #1a250a;
-      border-color: #d8ef64;
-    }
     .quick-grid {
       max-width: 1160px;
       width: 100%;
@@ -879,7 +868,7 @@
   }
   </script>
   <link rel="stylesheet" href="/station-chart.css?v=20260719-dark2" />
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261222q" />
+  <link rel="stylesheet" href="/footer-widgets.css?v=20261223a" />
 </head>
 <body>
 
@@ -950,11 +939,10 @@
             <div class="meter-ticks">
               <span style="left:20%;">8</span><span style="left:45%;">18</span><span style="left:62.5%;">25</span><span style="left:87.5%;">35</span>
             </div>
-            <div class="meter-labels">
-              <div style="flex:20;">ostani doma</div><div style="flex:25;">piha</div><div style="flex:17.5;">lepo piha</div><div style="flex:25;">močno piha</div><div style="flex:12.5;">preveč</div>
-            </div>
           </div>
         </div>
+        <!-- METEO ORA (23 dic 2026): cielo, aria, mare e barometro in una riga, /meteo-riga.js -->
+        <div id="meteoOra" data-posto="zusterna"></div>
         <p class="stato" id="surfFonte"></p>
       </div>
 
@@ -979,10 +967,10 @@
           <a class="spot-btn" href="https://kjdbum.si/" target="_blank" rel="noopener">🏠 Klub KJD BUM</a>
           <button class="spot-btn" onclick="apriGuida('zusterna')">ℹ️ Vodnik po spotu</button>
         </div>
-        <div class="spot-switcher" aria-label="Strani po spotih">
-          <a class="spot-pill" href="/">Trst / Barkovlje</a>
+        <div class="spot-switcher" role="navigation" aria-label="Drugi spoti">
+          <span>Drugi spoti</span>
+          <a class="spot-pill" href="/">Trst · Barkovlje</a>
           <a class="spot-pill" href="/muggia/">Milje</a>
-          <a class="spot-pill primary" href="/zusterna/">Žusterna</a>
           <a class="spot-pill" href="/marinajulia/">Marina Julia</a>
           <a class="spot-pill" href="/grado/">Grado</a>
         </div>
@@ -990,6 +978,14 @@
     </section>
 
   <!-- DATI CENTRALINE -->
+  <!-- 23 dic 2026: in una tendina, come a Lignano; aperte occupavano due schermate e mezza -->
+  <details class="gruppo-collapse page-collapse page-collapse-sl" id="centraline">
+  <summary class="gruppo-sum">
+    <span class="gruppo-sum-main">
+      <strong>📡 Postaje in boje v bližini</strong>
+      <span>Milje, Marina Julia, Monte Grisa, boji pri Trstu in Piranu</span>
+    </span>
+  </summary>
   <div class="quick-grid">
   <div class="section" id="muggia">
     <h2>Milje – podatki v živo</h2>
@@ -1058,6 +1054,7 @@
 
     <p class="stato">Viri: <a href="https://nodc.ogs.it/geoportal/?msv=1" target="_blank" rel="noopener">OGS – NODC</a> (boja Trst, prek ERDDAP) · <a href="https://www.nib.si/mbp/en/oceanographic-data-and-measurements/buoy-2/live-data-2" target="_blank" rel="noopener">NIB – boja Vida</a> (Piran)</p>
   </div>
+  </details>
 
   <div class="section" style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
     <button id="btnAggiorna">🔄 Osveži podatke</button>
@@ -1420,10 +1417,11 @@
 
   <!-- JS -->
   <!-- librerie senza effetti al caricamento: qui e non nel <head>, così la pagina si disegna prima -->
-  <script src="/station-chart.js?v=20261222n"></script>
+  <script src="/station-chart.js?v=20261223a"></script>
   <script src="/spinta-bora.js?v=20261222n"></script>
   <script src="/scala-vento.js?v=20261105"></script>
   <script src="/dati-live.js?v=20260929b"></script>
+  <script src="/meteo-riga.js?v=20261223a"></script>
   <script>
     // Endpoint Apps Script che legge le centraline da vetercek.com (cartella apps-script/ nel repo)
     const PROXY = "https://script.google.com/macros/s/AKfycbxev3jcFdaCa1MM8lAx56sMBWYCkoUprA7C3Q_uGyCxNEYEjgKF6P3BiDaadr4zvUTpPg/exec";
@@ -1939,7 +1937,7 @@
           '<span class="trend-badge"><span class="frec" style="color:' + t.colore + '">' + t.freccia + '</span> ' + t.stato + '</span>' +
           '<span class="trend-delta">' + t.deltaTxt + '</span>' +
           '<span class="spark-wrap">' +
-            stationChartHtml(win, t.colore, "sl") +
+            stationChartHtml(win, t.colore, "sl", trendEl.clientWidth || trendEl.parentElement.clientWidth) +
           '</span>';
         activateStationChart(trendEl);
       } else {
@@ -2027,6 +2025,7 @@
     }
 
     function renderDati(data) {
+      if (window.VTMeteo) VTMeteo.dati(data);
       ultimoPayload = data;
       renderOsmer(data.osmer);
       /* vetercek je res nedosegljiv le, ko hkrati molčita Monte Grisa in Muggia. Ena sama
