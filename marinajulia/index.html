@@ -1434,7 +1434,7 @@
       </table>
     </details>
     <p class="stato" id="statoZusterna"></p>
-    <div id="camZusternaWrap" data-yt="A1R1o5tGhqY" style="margin-top:.6rem;">
+    <div id="camZusternaWrap" data-canale="UCdmrMySXycO_2dIiZnQ1k-g" style="margin-top:.6rem;">
       <button class="cam-play" onclick="caricaCamYoutube('camZusternaWrap')">▶ Avvia webcam live (KJD BUM · YouTube)</button>
     </div>
     <div class="spot-azioni">
@@ -2248,15 +2248,16 @@
       carica();
     })();
 
-    /* Webcam YouTube live (es. KJD BUM a Žusterna): iframe con autoplay muto, caricato solo quando serve */
+    /* Webcam YouTube live (es. KJD BUM a Žusterna): iframe con autoplay muto, caricato solo quando serve.
+       data-canale = la diretta in corso del canale, qualunque sia; data-yt = un video preciso. */
     function caricaCamYoutube(wrapId) {
       const wrap = document.getElementById(wrapId);
       if (!wrap || wrap.dataset.loaded) return;
       wrap.dataset.loaded = "1";
-      const id = wrap.dataset.yt;
+      const video = wrap.dataset.canale ? 'live_stream?channel=' + wrap.dataset.canale + '&' : wrap.dataset.yt + '?';
       wrap.innerHTML = '<iframe class="cam-video" title="Webcam live (YouTube)" loading="lazy" allowfullscreen ' +
         'allow="autoplay; encrypted-media; picture-in-picture" ' +
-        'src="https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0"></iframe>';
+        'src="https://www.youtube.com/embed/' + video + 'autoplay=1&mute=1&playsinline=1&rel=0"></iframe>';
     }
     /* Avvio automatico della webcam YouTube di Žusterna quando entra in vista */
     function autoCamZusterna() {
