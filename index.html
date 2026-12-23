@@ -998,6 +998,19 @@
     /* Meteo ora (9 nov 2026): cielo, aria, mare e pressione in una riga in cima alla card
        del surfometro, con alba/tramonto a destra (prima stava da solo, in alto a destra) */
     #surfometroCard { position: relative; }
+    /* Scelta della centralina in cima al surfometro (23 dic 2026, Alberto: "di default Barcola, a scelta
+       Grado o Muggia"). Uguale in home, /grado/ e /muggia/: se cambia si cambia in tutte e tre.
+       È un div con role="navigation" e non un <nav>, che prenderebbe lo stile del menu in alto. */
+    #surfometroCard .surf-scelta { display: flex; margin: .6rem 0 .75rem; border: 1px solid var(--line, var(--bordo)); border-radius: 8px; overflow: hidden; }
+    #surfometroCard .surf-scelta a { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem; color: var(--label); font-size: .92rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    #surfometroCard .surf-scelta a + a { border-left: 1px solid var(--line, var(--bordo)); }
+    #surfometroCard .surf-scelta a:hover { color: var(--ink); }
+    #surfometroCard .surf-scelta a[aria-current] { background: var(--signal); color: #10150a; }
+    #surfometroCard .surf-scelta a:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+    /* la scheda con Grado o Muggia: il meteo resta di Trieste e lo dice, il link porta alla pagina del posto */
+    .mo-dove { margin: .8rem 0 -.4rem; color: var(--ink); font-size: .85rem; font-weight: 600; }
+    .surf-pagina { display: inline-block; margin-top: .6rem; padding: .3rem 0; font-size: .88rem; font-weight: 600; }
+    .mo-dove[hidden], .surf-pagina[hidden] { display: none; }
     .surf-testa { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; flex-wrap: wrap; }
     .surf-testa > h2 { min-width: 0; }
     .sun-times { font-size: .78rem; font-weight: 500; color: #6b7480; white-space: nowrap; }
@@ -1569,6 +1582,7 @@
     @media (max-width: 700px) {
       html.vt-compatto .site-page-title + .meteo-phase--nowcast { display: none; }   /* "Ora" c'è già nella barra in basso */
       html.vt-compatto #surfometroCard #surfTitolo { margin-bottom: .45rem; }
+      html.vt-compatto #surfometroCard .surf-scelta { margin: 0 0 .5rem; }
       html.vt-compatto #surfometroCard .surf2-verdetto { margin-bottom: .65rem; }
       html.vt-compatto #surfometroCard .surf-wind-badge,
       html.vt-compatto #surfometroCard .pressione-badge { margin-top: .45rem; }
@@ -2085,8 +2099,15 @@
       <!-- SURFOMETRO (scheda a parte) -->
       <div class="console-card" id="surfometroCard">
         <div class="surf-testa">
-          <h2 id="surfTitolo">Surfometro – Barcola</h2>
+          <h2 id="surfTitolo">Surfometro</h2>
           <span id="solare" class="sun-times" aria-label="alba e tramonto"></span>
+        </div>
+        <!-- la centralina del surfometro: qui cambia solo questa scheda, senza ricaricare; gli indirizzi
+             sono quelli delle pagine /grado/ e /muggia/. All'apertura è sempre Barcola -->
+        <div class="surf-scelta" role="navigation" aria-label="Centralina del surfometro">
+          <a href="/" data-centralina="barcola" aria-current="true">Barcola</a>
+          <a href="/grado/" data-centralina="grado">Grado</a>
+          <a href="/muggia/" data-centralina="muggia">Muggia</a>
         </div>
         <div class="surf2">
           <!-- caricamento con il logo: visibile solo finché arrivano i dati (footer-widgets.css, .vt-buffer) -->
@@ -2122,6 +2143,7 @@
         </div>
         <!-- METEO ORA (9 nov 2026): quattro caselle sotto il surfometro, riempite da scriviMeteoOra().
              Una casella senza dato fresco resta nascosta. -->
+        <p class="mo-dove" id="moDove" hidden>Meteo a Trieste</p>
         <dl class="meteo-ora" id="meteoOra" aria-label="Meteo adesso a Trieste">
           <div id="moCielo" hidden><dt>Cielo</dt><dd></dd></div>
           <div id="moAria" hidden><dt>Aria</dt><dd></dd></div>
@@ -2131,12 +2153,14 @@
         <!-- QUANTA BORA (21 dic 2026, Alberto): con la bora a Barcola (da 20° a 100°, raffica da 40 km/h,
              le soglie di /quanta-bora/) compare il link alla pagina della bora in città. richiamoQuantaBora() -->
         <a class="qb-richiamo" id="qbRichiamo" href="/quanta-bora/" hidden><strong id="qbLivello">Bora</strong><span>quanta ce n'è in città, in km/h</span><span class="qb-freccia" aria-hidden="true">→</span></a>
+        <a class="surf-pagina" id="surfPagina" href="/grado/" hidden></a>
         <!-- In fondo una tendina (9 nov 2026, Alberto): nel titolo lo stato del dato ("⚠️ Surfometro su
              Monte Grisa – Barcola offline"), dentro cos'è il surfometro e le fonti con i link
              (dicitura della Protezione Civile FVG richiesta dalla licenza CC BY 4.0) -->
         <details class="surf-note">
           <summary id="surfNoteSum">Fonte dati</summary>
-          <p>Il surfometro dice quanto vento c'è adesso a Barcola: vento medio e raffica degli ultimi 10 minuti e una parola in triestino. Se Barcola è ferma usa Monte Grisa, poi la boa MAMBO1. <a href="/guida/surfometro/">Come si legge →</a></p>
+          <p id="surfNotaAltra" hidden></p>
+          <p id="surfNotaBarcola">Il surfometro dice quanto vento c'è adesso a Barcola: vento medio e raffica degli ultimi 10 minuti e una parola in triestino. Se Barcola è ferma usa Monte Grisa, poi la boa MAMBO1. <a href="/guida/surfometro/">Come si legge →</a></p>
           <p class="surf-fonti">Fonti: vento di Barcola da <a href="https://www.windguru.cz/station/5307" target="_blank" rel="noopener">Windguru</a> e di Monte Grisa da <a href="https://vetercek.com/" target="_blank" rel="noopener">vetercek.com</a> · aria, barometro e Trieste molo: Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, dati elaborati) · mare: <a href="https://nodc.ogs.it/geoportal/?msv=1" target="_blank" rel="noopener">OGS</a> e <a href="https://www.nib.si/mbp/en/oceanographic-data-and-measurements/buoy-2/live-data-2" target="_blank" rel="noopener">NIB</a> · cielo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
         </details>
       </div>
@@ -3266,14 +3290,76 @@
       return '<span class="surf-vecchio">' + nome + " " + ora + " (" + etaTesto((Date.now() - ts.getTime()) / 60000) + "): " +
         escHtml(vento) + " · vecchio, non usato</span>";
     }
+    /* ---- Centralina a scelta (23 dic 2026) ----
+       Barcola è quella di partenza, a ogni apertura. Con Grado o Muggia cambia solo la scheda del
+       surfometro: Spinta della Bora e "Quanta bora" restano sul vento di Trieste. Qui la parola segue il
+       vento medio, come in /grado/ e /muggia/: solo Barcola è riparata. Una centralina ferma non
+       passa a un'altra: chi ha scelto Grado non deve leggere il vento di un posto diverso. */
+    const CENTRALINE = {
+      grado:  { nome: "Grado", max: 20, pagina: "Pagina di Grado: webcam, marea e grafico",
+        nota: 'Vento medio e raffica della centralina di Grado, da <a href="' + LINK_VETERCEK.grado + '" target="_blank" rel="noopener">vetercek.com</a>, un dato ogni 5 minuti.' },
+      muggia: { nome: "Muggia", max: 35, pagina: "Pagina di Muggia: grafico e tabella",
+        nota: "Vento medio e raffica della centralina di Muggia, un dato ogni 15 minuti. " + FONTE_PCFVG + "." }
+    };
+    let centralina = "barcola";
+    function righeDi(data, chiave) {
+      return (data && Array.isArray(data[chiave]) && data[chiave].length) ? data[chiave] : cacheStazione[chiave];
+    }
+    function surfometroAltra(data) {
+      const c = CENTRALINE[centralina], righe = righeDi(data, centralina);
+      const r = Array.isArray(righe) && righe.length ? righe[0] : null;
+      const kt = r ? parseFloat(r.kt) : NaN, raffica = r ? parseFloat(r.sunki) : NaN;
+      const dir = r ? cardinaleInGradi(r.direzione) : null, eta = r ? etaOraHHMM(r.ora) : null;
+      const dirOk = dir != null && !isNaN(dir) ? dir : null, viva = !isNaN(kt) && eta && eta.min <= c.max;
+      const card = document.getElementById("surfometroCard"), sum = document.getElementById("surfNoteSum");
+      if (card) card.classList.toggle("surf-offline", !viva);
+      document.getElementById("surfTitolo").textContent = "Surfometro";
+      if (viva) {
+        if (sum) sum.textContent = c.nome + " · agg. " + oraBreve(eta.ts);
+        aggiornaSurfometro(kt, isNaN(raffica) ? null : raffica, dirOk);
+        return;
+      }
+      if (sum) sum.textContent = "⚠️ Centralina di " + c.nome + " non aggiornata";
+      aggiornaSurfometro(null, null, null, "Offline<small>centralina di " + c.nome + " non in linea</small>" +
+        (!isNaN(kt) && eta ? '<span class="surf-vecchio">' + c.nome + " " + escHtml(r.ora) + " (" + etaTesto(eta.min) + "): " +
+          escHtml(ventoTesto(kt, isNaN(raffica) ? null : raffica, dirOk)) + " · vecchio, non usato</span>" : ""));
+    }
+    function scegliCentralina(chiave) {
+      centralina = CENTRALINE[chiave] ? chiave : "barcola";
+      const c = CENTRALINE[centralina], el = id => document.getElementById(id);
+      document.querySelectorAll("[data-centralina]").forEach(a => {
+        if (a.dataset.centralina === centralina) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      el("moDove").hidden = !c;
+      el("surfNotaBarcola").hidden = !!c;
+      el("surfNotaAltra").hidden = !c;
+      el("surfNotaAltra").innerHTML = c ? c.nota : "";
+      el("surfPagina").hidden = !c;
+      if (c) { el("surfPagina").href = "/" + centralina + "/"; el("surfPagina").textContent = c.pagina; }
+      if (ultimoPayload) aggiornaSurfometroAuto(ultimoPayload);
+    }
+    document.querySelectorAll("[data-centralina]").forEach(a => a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // in un'altra scheda: la pagina del posto
+      e.preventDefault();
+      scegliCentralina(a.dataset.centralina);
+      if (window.vtConta) window.vtConta("surfometro:" + centralina);
+    }));
+
     function aggiornaSurfometroAuto(data) {
+      if (centralina !== "barcola") {
+        surfometroAltra(data);
+        // la Spinta della Bora resta sul vento di Trieste, con le stesse riserve di qui sotto
+        const t = [["Barcola", barcolaTws(data && data.barcola)], ["Monte Grisa", grisaTws(data)], ["Boa MAMBO1", mamboTws()]].find(x => x[1]);
+        if (t) ventoPerSpinta(t[0], t[1].avg, t[1].gust, t[1].dir); else ventoPerSpinta(null);
+        return;
+      }
       const titolo = document.getElementById("surfTitolo");
       const sum    = document.getElementById("surfNoteSum");
       const card   = document.getElementById("surfometroCard");
       const bTws = barcolaTws(data && data.barcola);
       if (bTws != null) {                       // Barcola attiva → tutto normale
         if (card)   card.classList.remove("surf-offline");
-        if (titolo) titolo.textContent = "Surfometro – Barcola";
+        if (titolo) titolo.textContent = "Surfometro";
         if (sum)    sum.textContent = "Barcola" + (bTws.ts ? " · agg. " + oraBreve(bTws.ts) : "");
         aggiornaSurfometro(bTws.avg, bTws.gust, bTws.dir, null, BARCOLA_PAROLA_SU_RAFFICA ? bTws.gust : null);
         ventoPerSpinta("Barcola", bTws.avg, bTws.gust, bTws.dir);

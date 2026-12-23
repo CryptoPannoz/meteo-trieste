@@ -23,6 +23,7 @@
      barcolana centralina: <nome> · barcolana classifiche: <anno> · condividi: whatsapp|copia link|copia url (firma, vt-app.js)
      registro: scarica csv | cambia giorno | mostra tutto | centralina <id>   (/registro/ e Barcolana; titolo = pagina)
      registro: giorno dal grafico | grafico mese|sett   grafico dei giorni ventosi (/registro/)
+     surfometro:barcola|grado|muggia   centralina scelta nel surfometro della home (23 dic 2026)
      versione: passa a lite|pro    interruttore Lite · Pro della home (footer-widgets.js)
      inizia:menu|banner|banner-chiudi|banner-visto|indice   guida "Inizia da qui" (7 nov 2026, footer-widgets.js)
      giorno:sessione-N · giorno:nuova-persona · giorno:lite|pro · giorno:scuro|chiaro   persone e sessioni (sotto)

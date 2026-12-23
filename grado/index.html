@@ -248,6 +248,15 @@
     }
     .stazione-stale .pannello { opacity: .5; filter: grayscale(.8); }
 
+    /* Scelta della centralina in cima al surfometro (23 dic 2026, Alberto: "di default Barcola, a scelta
+       Grado o Muggia"). Uguale in home, /grado/ e /muggia/: se cambia si cambia in tutte e tre.
+       È un div con role="navigation" e non un <nav>, che prenderebbe lo stile del menu in alto. */
+    #surfometroCard .surf-scelta { display: flex; margin: .6rem 0 .75rem; border: 1px solid var(--line, var(--bordo)); border-radius: 8px; overflow: hidden; }
+    #surfometroCard .surf-scelta a { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem; color: var(--label); font-size: .92rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    #surfometroCard .surf-scelta a + a { border-left: 1px solid var(--line, var(--bordo)); }
+    #surfometroCard .surf-scelta a:hover { color: var(--ink); }
+    #surfometroCard .surf-scelta a[aria-current] { background: var(--signal); color: #10150a; }
+    #surfometroCard .surf-scelta a:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
     /* ---- Surfometro orizzontale ---- */
     .surf2-verdetto { text-align: center; font-size: 2rem; font-weight: 600; line-height: 1.15; margin-bottom: 1.3rem; }
     .surf2-verdetto small { display: block; font-size: .85rem; font-weight: 400; color: var(--label); margin-top: .15rem; }
@@ -926,7 +935,12 @@
       <!-- SURFOMETRO (scheda a parte) -->
       <div class="console-card" id="surfometroCard">
         <span id="solare" class="sun-times" aria-label="alba e tramonto"></span>
-        <h2 id="surfTitolo">Surfometro – Grado</h2>
+        <h2 id="surfTitolo">Surfometro</h2>
+        <div class="surf-scelta" role="navigation" aria-label="Centralina del surfometro">
+          <a href="/">Barcola</a>
+          <a href="/grado/" aria-current="page">Grado</a>
+          <a href="/muggia/">Muggia</a>
+        </div>
         <div class="surf2">
           <!-- caricamento con il logo: visibile solo finché arrivano i dati (footer-widgets.css, .vt-buffer) -->
           <div class="vt-buffer" role="status"><svg class="vt-buffer-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="96" fill="#07090c"/><path class="vt-r1" pathLength="1" d="M101.0 184.0H288.2C338.6 184.0 338.6 112.0 288.2 112.0C259.4 112.0 255.8 140.8 273.8 151.6"/><path class="vt-r2" pathLength="1" d="M101.0 292.0H389.0C439.4 292.0 439.4 220.0 389.0 220.0C360.2 220.0 356.6 248.8 374.6 259.6"/><path class="vt-r3" pathLength="1" d="M101.0 400.0H252.2"/></svg><span class="vt-buffer-dx"><span class="vt-buffer-testo">Carico il vento…</span><span class="vt-buffer-scala" aria-hidden="true"></span></span></div>
@@ -1677,7 +1691,7 @@
     function aggiornaSurfometroAuto(data) {
       const titolo = document.getElementById("surfTitolo");
       const fonte  = document.getElementById("surfFonte");
-      if (titolo) titolo.textContent = "Surfometro – Grado";
+      if (titolo) titolo.textContent = "Surfometro";   // il posto è nella scelta qui sotto (23 dic 2026)
       const m = gradoTws(data);
       if (m != null) {
         if (fonte) fonte.textContent = "";
