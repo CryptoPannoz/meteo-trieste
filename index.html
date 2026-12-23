@@ -304,6 +304,7 @@
     .surf-note > summary:hover { color: var(--ink); }
     .surf-note p { margin: .45rem 0 0; font-size: .8rem; line-height: 1.5; color: var(--label); }
     .surf-note .surf-fonti { font-size: .72rem; }
+    #surfPosizione a { white-space: nowrap; }
     .surf-note a { color: inherit; }
     /* scheda della stazione toccata sulla mappa (9 nov 2026) */
     .scheda-stazione { position: relative; margin-top: .75rem; padding: .85rem .9rem .3rem; border: 1px solid var(--bordo); border-radius: 12px; scroll-margin-top: var(--section-sticky-top, 90px); }
@@ -999,14 +1000,18 @@
        del surfometro, con alba/tramonto a destra (prima stava da solo, in alto a destra) */
     #surfometroCard { position: relative; }
     /* Scelta della centralina in cima al surfometro (23 dic 2026, Alberto: "di default Barcola, a scelta
-       Grado o Muggia"). Uguale in home, /grado/ e /muggia/: se cambia si cambia in tutte e tre.
+       Grado o Muggia"; poi Barcola al centro e pulsanti piccoli, "così sono troppo invasivi"). Uguale in home, /grado/ e /muggia/: se cambia si cambia in tutte e tre.
        È un div con role="navigation" e non un <nav>, che prenderebbe lo stile del menu in alto. */
-    #surfometroCard .surf-scelta { display: flex; margin: .6rem 0 .75rem; border: 1px solid var(--line, var(--bordo)); border-radius: 8px; overflow: hidden; }
-    #surfometroCard .surf-scelta a { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem; color: var(--label); font-size: .92rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    #surfometroCard .surf-scelta { display: flex; width: max-content; max-width: 100%; margin: .4rem 0 .7rem; border: 1px solid var(--line, var(--bordo)); border-radius: 7px; }
+    #surfometroCard .surf-scelta a { position: relative; min-height: 28px; display: flex; align-items: center; padding: 0 .7rem; color: var(--label); font-size: .78rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+    /* piccoli da vedere, comodi da toccare: l'area del dito resta alta 44 px */
+    #surfometroCard .surf-scelta a::after { content: ""; position: absolute; inset: -8px 0; }
     #surfometroCard .surf-scelta a + a { border-left: 1px solid var(--line, var(--bordo)); }
     #surfometroCard .surf-scelta a:hover { color: var(--ink); }
     #surfometroCard .surf-scelta a[aria-current] { background: var(--signal); color: #10150a; }
-    #surfometroCard .surf-scelta a:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+    #surfometroCard .surf-scelta a:first-child { border-radius: 6px 0 0 6px; }
+    #surfometroCard .surf-scelta a:last-child { border-radius: 0 6px 6px 0; }
+    #surfometroCard .surf-scelta a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1; }
     /* la scheda con Grado o Muggia: il meteo resta di Trieste e lo dice, il link porta alla pagina del posto */
     .mo-dove { margin: .8rem 0 -.4rem; color: var(--ink); font-size: .85rem; font-weight: 600; }
     .surf-pagina { display: inline-block; margin-top: .6rem; padding: .3rem 0; font-size: .88rem; font-weight: 600; }
@@ -1582,7 +1587,7 @@
     @media (max-width: 700px) {
       html.vt-compatto .site-page-title + .meteo-phase--nowcast { display: none; }   /* "Ora" c'è già nella barra in basso */
       html.vt-compatto #surfometroCard #surfTitolo { margin-bottom: .45rem; }
-      html.vt-compatto #surfometroCard .surf-scelta { margin: 0 0 .5rem; }
+      html.vt-compatto #surfometroCard .surf-scelta { margin: 0 0 .55rem; }
       html.vt-compatto #surfometroCard .surf2-verdetto { margin-bottom: .65rem; }
       html.vt-compatto #surfometroCard .surf-wind-badge,
       html.vt-compatto #surfometroCard .pressione-badge { margin-top: .45rem; }
@@ -2105,8 +2110,8 @@
         <!-- la centralina del surfometro: qui cambia solo questa scheda, senza ricaricare; gli indirizzi
              sono quelli delle pagine /grado/ e /muggia/. All'apertura è sempre Barcola -->
         <div class="surf-scelta" role="navigation" aria-label="Centralina del surfometro">
-          <a href="/" data-centralina="barcola" aria-current="true">Barcola</a>
           <a href="/grado/" data-centralina="grado">Grado</a>
+          <a href="/" data-centralina="barcola" aria-current="true">Barcola</a>
           <a href="/muggia/" data-centralina="muggia">Muggia</a>
         </div>
         <div class="surf2">
@@ -2159,6 +2164,7 @@
              (dicitura della Protezione Civile FVG richiesta dalla licenza CC BY 4.0) -->
         <details class="surf-note">
           <summary id="surfNoteSum">Fonte dati</summary>
+          <p id="surfPosizione"></p>
           <p id="surfNotaAltra" hidden></p>
           <p id="surfNotaBarcola">Il surfometro dice quanto vento c'è adesso a Barcola: vento medio e raffica degli ultimi 10 minuti e una parola in triestino. Se Barcola è ferma usa Monte Grisa, poi la boa MAMBO1. <a href="/guida/surfometro/">Come si legge →</a></p>
           <p class="surf-fonti">Fonti: vento di Barcola da <a href="https://www.windguru.cz/station/5307" target="_blank" rel="noopener">Windguru</a> e di Monte Grisa da <a href="https://vetercek.com/" target="_blank" rel="noopener">vetercek.com</a> · aria, barometro e Trieste molo: Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, dati elaborati) · mare: <a href="https://nodc.ogs.it/geoportal/?msv=1" target="_blank" rel="noopener">OGS</a> e <a href="https://www.nib.si/mbp/en/oceanographic-data-and-measurements/buoy-2/live-data-2" target="_blank" rel="noopener">NIB</a> · cielo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
@@ -3302,6 +3308,20 @@
         nota: "Vento medio e raffica della centralina di Muggia, un dato ogni 15 minuti. " + FONTE_PCFVG + "." }
     };
     let centralina = "barcola";
+    /* Dove sta la centralina che si sta leggendo (23 dic 2026, Alberto): il luogo nella riga
+       dell'aggiornamento, dentro la tendina la posizione con la mappa. Coordinate di chi gestisce la
+       stazione: Windguru 5307, Protezione Civile FVG 500 "Muggia S+M"; Grado e Monte Grisa da vetercek. */
+    const POSIZIONI = {
+      barcola: { luogo: "Terrapieno di Barcola", testo: "Terrapieno di Barcola, stazione del Surf Team Trieste", q: "45.676731,13.752216" },
+      grado:   { luogo: "Grado, zona Pineta", testo: "vicino a Grado Pineta, a est del centro (posizione da vetercek.com)", q: "45.67846,13.419538" },
+      muggia:  { luogo: "Muggia, San Rocco", testo: "Muggia, zona di Porto San Rocco, a 2 metri sul mare", q: "45.610448,13.752571" },
+      grisa:   { testo: "Monte Grisa, sull'altopiano sopra Barcola", q: "45.6930887,13.7471463" },
+      mambo:   { testo: "boa MAMBO1, in mare davanti al castello di Miramare", q: "45.698,13.708" }
+    };
+    function scriviPosizione(chiave) {
+      const el = document.getElementById("surfPosizione"), p = POSIZIONI[chiave];
+      if (el) el.innerHTML = "Posizione della centralina: " + p.testo + '. <a href="https://www.google.com/maps?q=' + p.q + '" target="_blank" rel="noopener">Apri la mappa</a>';
+    }
     function righeDi(data, chiave) {
       return (data && Array.isArray(data[chiave]) && data[chiave].length) ? data[chiave] : cacheStazione[chiave];
     }
@@ -3313,9 +3333,10 @@
       const dirOk = dir != null && !isNaN(dir) ? dir : null, viva = !isNaN(kt) && eta && eta.min <= c.max;
       const card = document.getElementById("surfometroCard"), sum = document.getElementById("surfNoteSum");
       if (card) card.classList.toggle("surf-offline", !viva);
+      scriviPosizione(centralina);
       document.getElementById("surfTitolo").textContent = "Surfometro";
       if (viva) {
-        if (sum) sum.textContent = c.nome + " · agg. " + oraBreve(eta.ts);
+        if (sum) sum.textContent = POSIZIONI[centralina].luogo + " · agg. " + oraBreve(eta.ts);
         aggiornaSurfometro(kt, isNaN(raffica) ? null : raffica, dirOk);
         return;
       }
@@ -3360,7 +3381,8 @@
       if (bTws != null) {                       // Barcola attiva → tutto normale
         if (card)   card.classList.remove("surf-offline");
         if (titolo) titolo.textContent = "Surfometro";
-        if (sum)    sum.textContent = "Barcola" + (bTws.ts ? " · agg. " + oraBreve(bTws.ts) : "");
+        scriviPosizione("barcola");
+        if (sum)    sum.textContent = POSIZIONI.barcola.luogo + (bTws.ts ? " · agg. " + oraBreve(bTws.ts) : "");
         aggiornaSurfometro(bTws.avg, bTws.gust, bTws.dir, null, BARCOLA_PAROLA_SU_RAFFICA ? bTws.gust : null);
         ventoPerSpinta("Barcola", bTws.avg, bTws.gust, bTws.dir);
         return;
@@ -3370,6 +3392,7 @@
       if (gTws != null) {
         if (card)   card.classList.remove("surf-offline");
         if (titolo) titolo.textContent = "Surfometro – Monte Grisa";
+        scriviPosizione("grisa");
         if (sum)    sum.textContent = "⚠️ Surfometro su Monte Grisa – Barcola offline" + (gTws.ts ? " · agg. " + oraBreve(gTws.ts) : "");
         aggiornaSurfometro(gTws.avg, gTws.gust, gTws.dir);
         ventoPerSpinta("Monte Grisa", gTws.avg, gTws.gust, gTws.dir);
@@ -3380,6 +3403,7 @@
       if (mTws != null) {
         if (card)   card.classList.remove("surf-offline");
         if (titolo) titolo.textContent = "Surfometro – Boa Mambo";
+        scriviPosizione("mambo");
         if (sum)    sum.textContent = "⚠️ Surfometro sulla boa MAMBO1 – Barcola e Monte Grisa offline" + (mTws.ts ? " · agg. " + oraBreve(mTws.ts) : "");
         aggiornaSurfometro(mTws.avg, mTws.gust, mTws.dir);
         ventoPerSpinta("Boa MAMBO1", mTws.avg, mTws.gust, mTws.dir);
@@ -3387,6 +3411,7 @@
         const ultimo = ultimoDatoNoto(data);
         if (card)   card.classList.add("surf-offline");
         if (titolo) titolo.textContent = "Surfometro – non disponibile";
+        scriviPosizione("barcola");
         if (sum)    sum.textContent = "⚠️ Surfometro offline – nessuna fonte aggiornata" + (ultimo ? " · ultimo dato " + ultimo : "");
         aggiornaSurfometro(null, null, null, 'Offline<small>centraline non in linea</small>' + ultimoDatoVecchioHtml(data));
         ventoPerSpinta(null);
