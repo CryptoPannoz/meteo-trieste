@@ -96,6 +96,11 @@ sezione `.segui` di `/quanta-bora/`, che non ha la firma comune. Due voci anche 
 in `/webcam-trieste/`. La pagina Barcolana non li ha: la grafica è approvata dai partner. Clic su GoatCounter:
 `esce: instagram.com`, `esce: linkedin.com`, `quanta-bora:instagram`, `quanta-bora:linkedin`.
 
+## Saluto di Natale (24/12/2026, a tempo)
+Pop-up con neve, abeti e logo su tutte le pagine tranne Barcolana, schermo e admin: `auguri.js`, caricato da `vt-app.js`. Chi lo
+chiude non lo rivede quel giorno; dalle 22 del 25/12 non si apre più e si può togliere (cosa: in cima al file). Si prova
+con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video stanno in `natale-2026/`.
+
 ## Per hotel, bar e attività (22/12/2026)
 - `/attivita/` fa il cartoncino col QR (A6, A5, A4, A3; nero o bianco; col nome, senza logo: tolto
   il 22/12/2026) e presenta lo schermo e il codice iframe per i siti.

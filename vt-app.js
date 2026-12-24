@@ -543,6 +543,15 @@
       if (giaInvito && (giaInvito.fine === "installata" || giaInvito.fine === "aperto")) popupInAttesa = false;
     } catch (e) {}
   }
+  /* ---- auguri (24-25 dic 2026) ---- il saluto di Natale di /auguri.js, che lo spiega. Si carica solo se oggi
+     non è già stato chiuso; nella stessa pagina il popup dell'app aspetta la visita dopo. Da togliere poi. */
+  if (!provaPopup && (/[?&]auguri\b/.test(location.search) ||
+      (Date.now() < Date.parse("2026-12-25T22:00:00+01:00") && leggi("vt-auguri") !== oggi()))) {
+    popupInAttesa = false;
+    var auguri = document.createElement("script");
+    auguri.src = "/auguri.js?v=20261224";
+    document.head.appendChild(auguri);
+  }
   function mostraPopup() {
     if (!popupInAttesa || installata || dlg.open) return;
     popupInAttesa = false;
