@@ -46,6 +46,9 @@ una pagina nuova che non ha né lo script né il commento.
   capire la bora, parole, domande; poi invito ai locali, firma comune e fondo. Ogni riga ha titolo e riassunto, e per oggi,
   direzione e previsione il riassunto è quello del momento. Si aprono col tocco, da tastiera, da un link (`apriPer()`) o,
   col mouse, passandoci sopra per 350 ms; non si richiudono da sole. Le webcam partono solo a tendina aperta.
+  All'arrivo le prime tre righe in vista si schiudono e si richiudono da sole (`sbircia`, Alberto, 27/12/2026: «per
+  mostrare che c'è dell'altro»): 2 secondi, una volta al giorno per telefono, mai con «riduci movimento», e non conta come
+  apertura su GoatCounter. `?mostra` la fa vedere sempre.
   «Cosa fare quando soffia» è stata tolta: non rimetterla.
 - **Il fondo è come in Vento Trieste** (Alberto, 27/12/2026): firma comune, poi un riquadro con la birra e tre tendine
   (Partner, Fonti, Vento Trieste). **Le fonti stanno solo lì**: nelle sezioni solo le didascalie delle foto.
