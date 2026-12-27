@@ -675,7 +675,7 @@
     #previsioneAi h2 { display: block; min-width: 0; margin: 0; color: var(--ai-tenue); font-size: .92rem; font-weight: 500; line-height: 1.3; }
     #previsioneAi h2::before { display: none; }
     #previsioneAi h2 b { display: block; color: var(--ai-testo); font-size: clamp(1.02rem, 4.75vw, 1.3rem); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
-    #aiPrevisione[aria-busy="true"] { min-height: 19rem; padding-top: .8rem; }
+    #aiPrevisione[aria-busy="true"] { min-height: 9.5rem; padding-top: .8rem; }
     .ai-parte { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .1rem .75rem; align-items: center; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--ai-filo); }
     .ai-parte.senza { grid-template-columns: minmax(0, 1fr); }
     .ai-parte strong span { color: var(--ai-tenue); font-weight: 500; }
@@ -693,12 +693,30 @@
     #previsioneAi .ai-fasce .ai-da { padding-left: .65rem; font-weight: 500; }
     #previsioneAi .ai-fasce .ai-sc { width: 100%; padding-left: .65rem; }
     .ai-fasce .passata > * { opacity: .55; }
+    #previsioneAi .ai-fasce.stretta .ai-sc { display: none; }
+    #previsioneAi .ai-fasce th small { display: block; color: var(--ai-tenue); font-size: .8rem; font-weight: 500; line-height: 1.25; }
+    #previsioneAi .ai-fasce th a { color: var(--ai-link); }
     .ai-tacche { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
     .ai-tacche i { flex: 1 1 0; min-width: 0; height: 100%; border-radius: 2px; background: var(--ai-vuota); }
     .ai-tacche i.r { background: linear-gradient(to top, var(--c) 45%, var(--ai-vuota) 45%); }
     .ai-tacche i.m { background: var(--c); }
     :root[data-theme="light"] .ai-tacche i.m, :root[data-theme="light"] .ai-tacche i.r { box-shadow: inset 0 0 0 1px rgba(15,34,56,.38); }
     .ai-freccia { width: .95em; height: .95em; margin-right: .3em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    /* temperature, pioggia e mare come la riga del surfometro: icona e valore */
+    #previsioneAi .ai-voci { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .4rem; }
+    .ai-voce { position: relative; display: inline-flex; align-items: center; gap: .3rem; font-size: .98rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ai-voce svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: var(--ai-link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ai-dettagli { margin-top: .8rem; }
+    #previsioneAi .ai-dettagli > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; margin: 0; padding: .3rem 1rem; border: 1px solid var(--ai-link); border-radius: 8px; background: none; color: var(--ai-testo); font-size: .95rem; font-weight: 600; cursor: pointer; list-style: none; }
+    #previsioneAi .ai-dettagli > summary::-webkit-details-marker { display: none; }
+    #previsioneAi .ai-dettagli > summary::before { content: none; }
+    #previsioneAi .ai-dettagli > summary::after { content: ""; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid currentColor; border-width: 0 2px 2px 0; background: none; transform: rotate(45deg); }
+    #previsioneAi .ai-dettagli[open] > summary::after { margin-top: .25rem; transform: rotate(225deg); }
+    #previsioneAi .ai-dettagli > summary:hover { background: var(--ai-vuota); }
+    #previsioneAi .ai-dettagli > summary:focus-visible { outline: 3px solid var(--ai-link); outline-offset: 2px; }
+    .ai-chiudi, .ai-dettagli[open] .ai-apri { display: none; }
+    .ai-dettagli[open] .ai-chiudi { display: inline; }
+    @media (min-width: 701px) { #previsioneAi .ai-dettagli > summary { width: max-content; } }
     #previsioneAi .ai-nota { margin-top: .3rem; color: var(--ai-tenue); font-size: .8rem; line-height: 1.4; }
     #previsioneAi .ai-commento { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--ai-filo); line-height: 1.5; }
     #previsioneAi .stato { margin-top: .5rem; color: var(--ai-tenue); }
@@ -1771,7 +1789,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
-  <script src="./previsione-ai.js?v=20261227c" defer></script>
+  <script src="./previsione-ai.js?v=20261227d" defer></script>
 </head>
 <body>
 
@@ -2286,7 +2304,7 @@
       <h2>La previsione AI di Vento Trieste <b id="aiGiorno">Domani</b></h2>
     </div>
     <div id="aiPrevisione" aria-busy="true"><p>Caricamento…</p></div>
-    <p class="stato">Solo per Barcola<span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
+    <p class="stato"><span id="aiPer">Solo per Barcola</span><span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
   </div>
 
   <!-- BOLLETTINO OSMER -->

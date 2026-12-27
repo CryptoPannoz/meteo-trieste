@@ -12,6 +12,7 @@
      birra: apri | copia bitcoin   sostegno al progetto (Revolut/PayPal = "esce: ...")
      popup barcolana: apri|chiudi  popup in basso della home
      ai:box-visto                     previsione AI in cima a Previsioni (previsione-ai.js)
+     ai:dettagli                      "Apri i dettagli" nello stesso box
      ai:telegram-box|guida         link al bot @Ventotrieste_AI_bot (?start=sito, ?start=sito_guida)
      ai:popup-visto|previsione|guida|chiudi  popup Vento Trieste_AI della home (2-9 nov 2026)
        (dal 2 nov sera senza spazi, come giorno:…, per leggerli per nome in /admin; prima
