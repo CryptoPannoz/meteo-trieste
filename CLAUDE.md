@@ -166,6 +166,12 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
 - Nella pagina live «Capire la bora» ha dieci righe e la foto piccola (`elenco()` in `dati.mjs`, `PRIMO`
   in cima). Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
 
+## Search Console (27/12/2026)
+- La sitemap inviata a Google è `https://ventotrieste.info/sitemap.xml?v=2`: senza `?v=2` restava «Couldn't fetch» da giugno.
+  Se si blocca ancora, si invia con un numero nuovo. Lo stesso vale per Vento Garda e Vento Porto Pollo.
+- Esclusioni volute, da non «correggere»: `/bora` e `/schermo/` (noindex), indirizzi `http://` e `www`, `?utm_…`, `?lang=…`,
+  file `.js`.
+
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
 La chiave è il file `5fab54550a1727d2a23a8e1e43fcf137.txt` nella radice: è pubblica per costruzione (serve a
 dimostrare che il sito è nostro), non è una credenziale. Per segnalare pagine nuove o cambiate, dopo il deploy:
