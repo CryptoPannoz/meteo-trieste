@@ -41,14 +41,13 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
-- **Riordino del 27/12/2026** (Alberto: «compattale, fai qualcosa di più pulito»). Sotto il borometro ci sono solo righe
-  chiuse (`<details class="tendina">` in `#sezioni`): bora di oggi, da dove arriva, prossimi giorni, webcam, angoli, podio,
+- **Riordino del 27/12/2026** (Alberto: «compattale, fai qualcosa di più pulito»). Sotto il borometro ci sono righe a
+  tendina (`<details class="tendina">` in `#sezioni`): bora di oggi, da dove arriva, prossimi giorni, webcam, angoli, podio,
   capire la bora, parole, domande; poi invito ai locali, firma comune e fondo. Ogni riga ha titolo e riassunto, e per oggi,
   direzione e previsione il riassunto è quello del momento. Si aprono col tocco, da tastiera, da un link (`apriPer()`) o,
   col mouse, passandoci sopra per 350 ms; non si richiudono da sole. Le webcam partono solo a tendina aperta.
-  All'arrivo le prime tre righe in vista si schiudono e si richiudono da sole (`sbircia`, Alberto, 27/12/2026: «per
-  mostrare che c'è dell'altro»): 2 secondi, una volta al giorno per telefono, mai con «riduci movimento», e non conta come
-  apertura su GoatCounter. `?mostra` la fa vedere sempre.
+  Aperta all'arrivo c'è solo «Quanta bora c'è stata oggi»; l'animazione che le apriva da sole è stata provata e tolta
+  (Alberto, 27/12/2026: «non va bene»): non rimetterla.
   «Cosa fare quando soffia» è stata tolta: non rimetterla.
 - **Il fondo è come in Vento Trieste** (Alberto, 27/12/2026): firma comune, poi un riquadro con la birra e tre tendine
   (Partner, Fonti, Vento Trieste). **Le fonti stanno solo lì**: nelle sezioni solo le didascalie delle foto.

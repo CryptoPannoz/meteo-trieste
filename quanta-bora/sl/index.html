@@ -614,11 +614,11 @@
         </div>
       </section>
 
-      <!-- LE SEZIONI, tutte chiuse (27 dic 2026 sera, Alberto: «compattale, più pulito»): una riga col titolo e il riassunto di
+      <!-- LE SEZIONI, chiuse tranne quella di oggi (27 dic 2026 sera, Alberto: «compattale, più pulito»): una riga col titolo e il riassunto di
            adesso. Si aprono con un tocco o, col mouse, passandoci sopra; un link alla sezione la apre -->
       <section class="tendine" id="sezioni">
       <!-- OGGI ORA PER ORA -->
-      <details class="tendina grafico" id="sezGrafico"><summary><h2 data-i18n="oggiTitolo">Kako močna je bila burja danes</h2><small id="oggiSub"></small></summary>
+      <details class="tendina grafico" id="sezGrafico" open><summary><h2 data-i18n="oggiTitolo">Kako močna je bila burja danes</h2><small id="oggiSub"></small></summary>
         <div id="graficoOggi" role="img" aria-label="Današnji sunki v Trstu"><svg viewBox="0 0 340 130" aria-hidden="true"></svg></div>
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">sunki burje</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">drug veter</span></span><span><i class="l-media"></i><span data-i18n="legMedia">povprečni veter</span></span></div>
       </details>
@@ -1821,11 +1821,9 @@
         b.addEventListener("click", function () { scegli(b.getAttribute("data-n")); conta("quanta-bora:podio-" + b.getAttribute("data-n")); });
       });
     })();
-    var sbircia = { attiva: false, ferma: function () {} };   // l'animazione che fa vedere le tendine, più sotto
     // le tendine: un link a una sezione (barra, menu, articoli) la apre, anche se è già nell'indirizzo
     function apriPer(id) {
       var x = id && document.getElementById(id), d = x && x.closest("details");
-      if (d) sbircia.ferma();
       for (; d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
       return x && x.closest("details") ? x : null;
     }
@@ -1839,8 +1837,8 @@
     document.addEventListener("pointermove", function (e) { if (!(e.target.closest && e.target.closest("summary"))) topo = e.clientX + "," + e.clientY; }, { passive: true });
     var topo = "";   // dov'era il mouse: scorrendo la pagina il punto resta lo stesso e non si apre niente
     [].forEach.call(document.querySelectorAll(".tendina"), function (d) {
-      var riga = d.querySelector("summary"), attesa = null, daSola = 0;
-      d.addEventListener("toggle", function () { if (d.open && !sbircia.attiva) conta("quanta-bora:apre-" + d.id); });
+      var riga = d.querySelector("summary"), attesa = null, daSola = 0, dallInizio = d.open;
+      d.addEventListener("toggle", function () { if (d.open && !dallInizio) conta("quanta-bora:apre-" + d.id); dallInizio = false; });
       // col mouse si apre passandoci sopra e resta aperta: quello che sta sopra non si sposta mai. Scorrendo la pagina sotto
       // un mouse fermo non si apre niente; un clic subito dopo non la richiude
       riga.addEventListener("pointerenter", function (e) { if (!topo) topo = e.clientX + "," + e.clientY; });
@@ -1849,84 +1847,11 @@
         var qui = e.clientX + "," + e.clientY, fermo = qui === topo;
         topo = qui;
         if (d.open || attesa || fermo) return;
-        attesa = setTimeout(function () { attesa = null; sbircia.ferma(); if (!d.open) { d.open = true; daSola = Date.now(); } }, 350);
+        attesa = setTimeout(function () { attesa = null; if (!d.open) { d.open = true; daSola = Date.now(); } }, 350);
       });
       ["pointerleave", "pointerdown"].forEach(function (n) { riga.addEventListener(n, function () { clearTimeout(attesa); attesa = null; }); });
       riga.addEventListener("click", function (e) { if (d.open && Date.now() - daSola < 900) e.preventDefault(); });
     });
-    // all'arrivo le prime tre righe in vista si schiudono una dopo l'altra e si richiudono, per far capire che dentro c'è altro
-    // (27 dic 2026, Alberto). Una volta al giorno per telefono, mai con «riduci movimento»; ?mostra la fa vedere sempre.
-    // Niente webcam: partirebbero. La pagina non si ricalcola (altezza ferma, ritaglio e spostamento), quindi non salta
-    (function () {
-      var S = $("sezioni"), prova = /[?&]mostra\b/.test(location.search), oggi = new Date().toDateString();
-      var SU = 450, FERMA = 450, GIU = 450, PASSO = 420, ALTA = 104;
-      if (!window.requestAnimationFrame || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (!prova) { if (location.hash) return; try { if (localStorage.getItem("qb-mostra") === oggi) return; } catch (e) { return; } }
-      var caricata = Date.now(), scorso = 0, righe = [], dopo = [], inizio = 0, ritiro = 0, giro = 0;
-      function scorre() { scorso = Date.now(); }
-      window.addEventListener("scroll", scorre, { passive: true });
-      var orologio = setInterval(function () {
-        var ora = Date.now();
-        if (S.querySelector("details[open]")) return basta();   // ha già aperto qualcosa: non serve
-        if (document.visibilityState !== "visible" || ora - caricata < 1500 || ora - scorso < 700 || document.querySelector("dialog[open]")) return;
-        // aspetta i dati e la previsione, se no si aprirebbero vuote; dopo 8 secondi parte solo se ci sono almeno i dati
-        if (!dati || (!document.querySelector("#giorni [data-giorno]") && ora - caricata < 8000)) return;
-        var barra = $("barra").getBoundingClientRect(), fondo = barra.height ? barra.top : window.innerHeight;
-        var tutte = [].filter.call(S.children, function (d) { return d.tagName === "DETAILS" && !d.hidden && d.id !== "webcam"; });
-        for (var i = 0; i < tutte.length; i++) {
-          var r = tutte[i].getBoundingClientRect();
-          if (r.top >= 0 && r.bottom + 40 <= fondo) { basta(); parti(tutte.slice(i, i + 3)); return; }
-        }
-      }, 300);
-      function basta() { clearInterval(orologio); window.removeEventListener("scroll", scorre); }
-      function parti(quali) {
-        try { localStorage.setItem("qb-mostra", oggi); } catch (e) {}
-        righe = quali.map(function (d) { return { d: d, alta: d.getBoundingClientRect().height, h: 0, y: 0 }; });
-        // tutto quello che viene dopo la prima riga scende insieme a lei
-        for (var x = quali[0]; x && x !== document.body; x = x.parentElement)
-          for (var s = x.nextElementSibling; s; s = s.nextElementSibling) if (getComputedStyle(s).position !== "fixed") dopo.push(s);
-        sbircia.attiva = true; sbircia.ferma = fine;
-        ["wheel", "touchmove", "keydown"].forEach(function (e) { window.addEventListener(e, ritira, { passive: true }); });
-        document.addEventListener("click", tocco, true);
-        giro = requestAnimationFrame(function (t) { inizio = t; disegna(t); });
-      }
-      function dolce(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; }
-      function disegna(t) {
-        var k = ritiro ? 1 - dolce((t - ritiro) / 200) : 1, vive = false;
-        righe.forEach(function (r, i) {
-          var q = t - inizio - i * PASSO;
-          if (q >= 0 && !r.d.open && q < SU) {
-            r.d.style.height = r.alta + "px"; r.d.style.borderBottomColor = "transparent"; r.d.style.clipPath = "inset(-1px -20px 0 -20px)";
-            r.d.open = true; r.y = Math.min(ALTA, r.d.scrollHeight - r.alta);
-            if (r.d.nextElementSibling) r.d.nextElementSibling.style.boxShadow = "0 -1px 0 var(--line)";
-          }
-          r.h = r.y * k * (q < SU + FERMA ? dolce(q / SU) : 1 - dolce((q - SU - FERMA) / GIU));
-          if (r.d.open) r.d.style.clipPath = "inset(-1px -20px " + -r.h + "px -20px)";
-          if (q < SU + FERMA + GIU) vive = true; else chiudi(r);
-        });
-        dopo.forEach(function (x) {
-          var y = 0;
-          righe.forEach(function (r) { if (r.d !== x && r.d.compareDocumentPosition(x) & 4) y += r.h; });
-          x.style.transform = y ? "translateY(" + y + "px)" : "";
-        });
-        if (!vive || k <= 0) fine(); else giro = requestAnimationFrame(disegna);
-      }
-      function chiudi(r) { r.d.open = false; ["height", "clipPath", "borderBottomColor"].forEach(function (k) { r.d.style[k] = ""; }); }
-      function ritira() { if (sbircia.attiva && !ritiro) ritiro = performance.now(); }
-      // un tocco su una riga durante l'animazione la apre davvero
-      function tocco(e) {
-        var s = e.target.closest && e.target.closest("#sezioni > .tendina > summary");
-        if (s) { e.preventDefault(); fine(); s.parentElement.open = true; }
-      }
-      function fine() {
-        if (!sbircia.attiva) return;
-        sbircia.attiva = false; cancelAnimationFrame(giro);
-        ["wheel", "touchmove", "keydown"].forEach(function (e) { window.removeEventListener(e, ritira); });
-        document.removeEventListener("click", tocco, true);
-        righe.forEach(chiudi);
-        dopo.forEach(function (x) { x.style.transform = ""; x.style.boxShadow = ""; });
-      }
-    })();
     // le webcam si spengono con la tendina chiusa e ripartono quando si riapre
     $("webcam").addEventListener("toggle", function () {
       var su = $("webcam").open;
