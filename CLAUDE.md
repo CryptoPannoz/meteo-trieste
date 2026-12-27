@@ -57,6 +57,9 @@ una pagina nuova che non ha né lo script né il commento.
 - Sul telefono (fino a 700 px) c'è la barra in basso `#barra` (classe `dock`; `.barra` è già delle strisce della
   classifica): quattro sezioni più «Menu», cinque voci al massimo. In fondo alla pagina restano sempre l'invito ai
   locali verso `/attivita/` e «Un progetto di Alberto Broggi, bebroggi.it».
+- **Direzione corretta di 10°, solo in questa pagina** (Alberto, 27/12/2026): sul molo la bora si legge fino a 120° e
+  usciva «Scirocco». `raddrizza()` toglie 10° a ogni lettura; poi è bora da 0° a 115° (al molo 10-125°), scirocco da 115° a 200°. Home,
+  surfometro, `/schermo/` e bot non cambiano. `?prova=114,60` usa i gradi del molo.
 - **Sempre km/h** (Alberto, 22/12/2026): niente interruttore; i nodi stanno solo fra parentesi sotto raffiche, vento
   medio e massima (`nodi()`).
 - **Impaginazione da documento** (22/12/2026, «usciamo dalle AI slop»): righe, elenchi, tipografia e foto vere. Non

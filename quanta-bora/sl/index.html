@@ -50,7 +50,11 @@
     - Tutti i dati misurati vengono dalla Protezione Civile FVG, stazione 212 "Trieste" (sul molo),
       15 minuti: 5 direzione, 6 vento medio, 7 raffica (m/s), 2 aria, 22 mare (°C), 1 pioggia (mm).
       Il cielo è il modello Open-Meteo (current). Stessa stazione dell'articolo /guida/bora-forte/.
-    - Regola del sito: è bora se arriva da 20° a 100° (1° quadrante, come spinta-bora.js). Se il vento
+    - SOLO QUI la direzione è corretta di 10° (27 dic 2026, Alberto: "è sempre Bora, anche se arriva da 114"): sul molo
+      la bora si legge più da est di com'è, spesso 100-120°, e la pagina diceva scirocco. raddrizza() toglie 10° a
+      tutte le letture appena arrivano; dopo la correzione è bora da 0° a 115° (al molo 10-125°) e scirocco da 115°.
+      Controllo su 40 giorni al molo: bora forte 60-110°, scirocco vero (18-20 dicembre) 140-150°. Nel resto del
+      sito la regola resta 20-100° (spinta-bora.js) e i gradi non si toccano. Se il vento
       viene da un'altra parte la pagina dice quale vento c'è: QUI i nomi dei venti sono voluti
       (Alberto: "se c'è scirocco deve venire fuori: non bora, oggi c'è scirocco"); nel resto del sito
       le letture live restano senza nomi.
@@ -82,7 +86,7 @@
     - le sezioni «Cosa fare», «Gli angoli della bora» e «Parole» le scrive lingue.mjs da quanta-bora/sezioni.mjs.
   -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/sl/","url":"https://ventotrieste.info/quanta-bora/sl/","name":"Kako močno piha burja v Trstu zdaj?","description":"Kako močno piha burja v Trstu zdaj: sunki v km/h s pomola vsakih 15 minut, današnji graf, lestvica velikih burij, spletne kamere v živo in nasveti ob močni burji.","inLanguage":"sl","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Burja","sameAs":"https://sl.wikipedia.org/wiki/Burja"},"spatialCoverage":{"@type":"Place","name":"Trst","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Burja zdaj","item":"https://ventotrieste.info/quanta-bora/sl/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kaj je burja?","acceptedAnswer":{"@type":"Answer","text":"Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo refoli. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo borin."}},{"@type":"Question","name":"Kako močna je lahko burja v Trstu?","acceptedAnswer":{"@type":"Answer","text":"Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010."}},{"@type":"Question","name":"Kdaj piha burja?","acceptedAnswer":{"@type":"Answer","text":"Lahko piha v vsakem mesecu, a je pogostejša in močnejša od jeseni do pomladi, najbolj pozimi."}},{"@type":"Question","name":"Koliko časa traja burja?","acceptedAnswer":{"@type":"Answer","text":"Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni."}},{"@type":"Question","name":"Kako veste, kako močno piha burja?","acceptedAnswer":{"@type":"Answer","text":"Vsakih 15 minut preberemo tržaško postajo na pomolu. Če veter piha s severovzhoda, med 20° in 100°, je burja; če piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska."}},{"@type":"Question","name":"Kaj storiti ob močni burji?","acceptedAnswer":{"@type":"Answer","text":"Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ventotrieste.info/quanta-bora/sl/","url":"https://ventotrieste.info/quanta-bora/sl/","name":"Kako močno piha burja v Trstu zdaj?","description":"Kako močno piha burja v Trstu zdaj: sunki v km/h s pomola vsakih 15 minut, današnji graf, lestvica velikih burij, spletne kamere v živo in nasveti ob močni burji.","inLanguage":"sl","isPartOf":{"@type":"WebSite","name":"Vento Trieste","url":"https://ventotrieste.info/"},"about":{"@type":"Thing","name":"Burja","sameAs":"https://sl.wikipedia.org/wiki/Burja"},"spatialCoverage":{"@type":"Place","name":"Trst","geo":{"@type":"GeoCoordinates","latitude":45.65,"longitude":13.7522}},"author":{"@type":"Person","name":"Alberto Broggi","url":"https://bebroggi.it/"},"image":"https://ventotrieste.info/quanta-bora/og-quanta-bora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Burja zdaj","item":"https://ventotrieste.info/quanta-bora/sl/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kaj je burja?","acceptedAnswer":{"@type":"Answer","text":"Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo refoli. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo borin."}},{"@type":"Question","name":"Kako močna je lahko burja v Trstu?","acceptedAnswer":{"@type":"Answer","text":"Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010."}},{"@type":"Question","name":"Kdaj piha burja?","acceptedAnswer":{"@type":"Answer","text":"Lahko piha v vsakem mesecu, a je pogostejša in močnejša od jeseni do pomladi, najbolj pozimi."}},{"@type":"Question","name":"Koliko časa traja burja?","acceptedAnswer":{"@type":"Answer","text":"Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni."}},{"@type":"Question","name":"Kako veste, kako močno piha burja?","acceptedAnswer":{"@type":"Answer","text":"Vsakih 15 minut preberemo tržaško postajo na pomolu. Tam je burja zasukana proti vzhodu, zato izmerjeni smeri odštejemo 10°. Če je rezultat med 0° in 115°, je burja; če veter piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska."}},{"@type":"Question","name":"Kaj storiti ob močni burji?","acceptedAnswer":{"@type":"Answer","text":"Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom."}}]}]}
   </script>
   <style>
     /* Seconda veste (21 dic 2026, Alberto: "UX migliore, non troppo vibe codato"): via il logo in filigrana,
@@ -839,7 +843,7 @@
         <details><summary data-i18n="q2">Kako močna je lahko burja v Trstu?</summary><p data-i18n="a2">Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010.</p></details>
         <details><summary data-i18n="q6">Kdaj piha burja?</summary><p data-i18n="a6">Lahko piha v vsakem mesecu, a je pogostejša in močnejša od jeseni do pomladi, najbolj pozimi.</p></details>
         <details><summary data-i18n="q7">Koliko časa traja burja?</summary><p data-i18n="a7">Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni.</p></details>
-        <details><summary data-i18n="q3">Kako veste, kako močno piha burja?</summary><p data-i18n="a3">Vsakih 15 minut preberemo tržaško postajo na pomolu. Če veter piha s severovzhoda, med 20° in 100°, je burja; če piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska.</p></details>
+        <details><summary data-i18n="q3">Kako veste, kako močno piha burja?</summary><p data-i18n="a3">Vsakih 15 minut preberemo tržaško postajo na pomolu. Tam je burja zasukana proti vzhodu, zato izmerjeni smeri odštejemo 10°. Če je rezultat med 0° in 115°, je burja; če veter piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska.</p></details>
         <details><summary data-i18n="q4">Kaj storiti ob močni burji?</summary><p data-i18n="a4">Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom.</p></details>
         <details><summary data-i18n="q5">Kaj pa jutri?</summary><p data-i18n="a5">Napoved je v razdelku <a href="#giorni">Naslednji dnevi</a>. Napoved po urah, Potisk burje in radar padavin so na <a href="/">domači strani Vento Trieste</a> (v italijanščini).</p></details>
       </section>
@@ -950,7 +954,7 @@
     "use strict";
     var STAZIONE = "https://monitor.protezionecivile.fvg.it/api/stations/212/measures";
     var CIELO = "https://api.open-meteo.com/v1/forecast?latitude=45.6495&longitude=13.7768&current=weather_code,cloud_cover,precipitation,is_day&timezone=Europe%2FRome";
-    var BORA_DA = 20, BORA_A = 100, ETA_MAX = 45, KMH = 3.6, KT = 1.94384, MAX_SCALA = 170;
+    var BORA_DA = 0, BORA_A = 115, CORREZIONE = -10, ETA_MAX = 45, KMH = 3.6, KT = 1.94384, MAX_SCALA = 170;
     var LIVELLI = [["borin", 0], ["bora", 40], ["forte", 70], ["fortissima", 100], ["storica", 130]];   // raffica, km/h
     // a: la giornata nell'archivio fotografico /guida/quanta-bora/ (21 dic 2026: la data diventa un link)
     var STORICHE = [   // grandi bore documentate in /guida/bora-forte/, raffica in km/h
@@ -1018,7 +1022,7 @@
         faqTitolo: "Domande sulla bora",
         q1: "Cos'è la bora?", a1: "È il vento freddo che scende dal Carso verso il mare, da nord-est. A Trieste arriva a raffiche, i <em>refoli</em>. Si chiama bora chiara quando c'è il sole e bora scura quando ci sono nuvole e pioggia. Quella leggera, in triestino, è il <em>borin</em>.",
         q2: "Quanto forte può soffiare la bora a Trieste?", a2: "Il record della serie ufficiale al molo di Trieste è 168 km/h, l'11 febbraio 2012. Altre grandi bore: 163 km/h il 2 marzo 2011, 157 km/h nel febbraio 2015, 152 km/h il 10 marzo 2010.",
-        q3: "Come fate a dire quanta bora c'è?", a3: "Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Se il vento arriva da nord-est, tra 20° e 100°, è bora; se arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica.",
+        q3: "Come fate a dire quanta bora c'è?", a3: "Ogni 15 minuti leggiamo la centralina di Trieste sul molo. Lì la bora arriva girata verso est, quindi togliamo 10° alla direzione misurata. Se il risultato è tra 0° e 115° è bora; se il vento arriva da un'altra parte vi diciamo quale vento c'è. Il verdetto guarda le raffiche: sotto i 40 km/h è un borin, da 40 bora, da 70 bora forte, da 100 fortissima, da 130 storica.",
         q4: "Cosa fare con la bora forte?", a4: "Tenetevi ai corrimano, aprite piano le portiere dell'auto, lasciate l'ombrello in albergo e state lontani dal bordo del mare, dagli alberi e dalle impalcature.",
         q5: "E domani?", a5: "La previsione è in <a href=\"#giorni\">I prossimi giorni</a>. L'ora per ora, la Spinta della Bora e il radar della pioggia sono nella <a href=\"/\">home di Vento Trieste</a>.",
         arKick: "Archivio", arTitolo: "Le grandi bore in foto", arTesto: "Dal 1929 a oggi: le giornate di bora che hanno fatto la storia di Trieste, con foto e storie vere.", arVai: "Apri l'archivio →",
@@ -1094,7 +1098,7 @@
         faqTitolo: "Questions about the Bora",
         q1: "What is the Bora?", a1: "It's the cold wind that rushes down from the Karst plateau to the sea, from the north-east. In Trieste it comes in gusts, the <em>refoli</em>. It's called a light Bora (bora chiara) with sunshine and a dark Bora (bora scura) with clouds and rain. A gentle one, in Triestine dialect, is the <em>borin</em>.",
         q2: "How strong can the Bora blow in Trieste?", a2: "The record in the official series at the Trieste pier is 168 km/h, on 11 February 2012. Other great Boras: 163 km/h on 2 March 2011, 157 km/h in February 2015, 152 km/h on 10 March 2010.",
-        q3: "How do you know how much Bora there is?", a3: "Every 15 minutes we read the Trieste weather station on the pier. If the wind comes from the north-east, between 20° and 100°, it's Bora; if it comes from elsewhere we tell you which wind it is. The verdict is based on gusts: below 40 km/h it's a borin, from 40 Bora, from 70 strong, from 100 very strong, from 130 historic.",
+        q3: "How do you know how much Bora there is?", a3: "Every 15 minutes we read the Trieste weather station on the pier. There the Bora reads as more easterly than it is, so we take 10° off the measured direction. If the result is between 0° and 115° it's Bora; if the wind comes from elsewhere we tell you which wind it is. The verdict is based on gusts: below 40 km/h it's a borin, from 40 Bora, from 70 strong, from 100 very strong, from 130 historic.",
         q4: "What to do in a strong Bora?", a4: "Hold on to the handrails, open car doors slowly, leave your umbrella at the hotel and keep away from the water's edge, trees and scaffolding.",
         q5: "What about tomorrow?", a5: "The forecast is in <a href=\"#giorni\">The next few days</a>. The hourly forecast, the Bora Push indicator and the rain radar are on the <a href=\"/\">Vento Trieste home page</a> (in Italian).",
         arKick: "Archive", arTitolo: "The great Bora days in photos", arTesto: "From 1929 to today: the Bora days that made Trieste's history, with photos and true stories.", arVai: "Open the archive →",
@@ -1170,7 +1174,7 @@
         faqTitolo: "Fragen zur Bora",
         q1: "Was ist die Bora?", a1: "Der kalte Wind, der vom Karst hinunter zum Meer stürzt, aus Nordosten. In Triest kommt er in Böen, den <em>refoli</em>. Bei Sonne heißt sie helle Bora (bora chiara), bei Wolken und Regen dunkle Bora (bora scura). Die leichte heißt im Triester Dialekt <em>borin</em>.",
         q2: "Wie stark kann die Bora in Triest wehen?", a2: "Der Rekord der offiziellen Messreihe an der Mole von Triest liegt bei 168 km/h, am 11. Februar 2012. Weitere große Boras: 163 km/h am 2. März 2011, 157 km/h im Februar 2015, 152 km/h am 10. März 2010.",
-        q3: "Woher wisst ihr, wie viel Bora weht?", a3: "Alle 15 Minuten lesen wir die Wetterstation von Triest auf der Mole. Kommt der Wind aus Nordosten, zwischen 20° und 100°, ist es Bora; kommt er von woanders, sagen wir, welcher Wind weht. Das Urteil richtet sich nach den Böen: unter 40 km/h ein Borin, ab 40 Bora, ab 70 stark, ab 100 sehr stark, ab 130 historisch.",
+        q3: "Woher wisst ihr, wie viel Bora weht?", a3: "Alle 15 Minuten lesen wir die Wetterstation von Triest auf der Mole. Dort kommt die Bora nach Osten gedreht an, deshalb ziehen wir von der gemessenen Richtung 10° ab. Liegt das Ergebnis zwischen 0° und 115°, ist es Bora; kommt der Wind von woanders, sagen wir, welcher Wind weht. Das Urteil richtet sich nach den Böen: unter 40 km/h ein Borin, ab 40 Bora, ab 70 stark, ab 100 sehr stark, ab 130 historisch.",
         q4: "Was tun bei starker Bora?", a4: "Halte dich an Geländern fest, öffne Autotüren langsam, lass den Schirm im Hotel und halte Abstand vom Wasser, von Bäumen und Gerüsten.",
         q5: "Und morgen?", a5: "Die Vorhersage steht unter <a href=\"#giorni\">Die nächsten Tage</a>. Stundenwerte, der Bora-Schub und das Regenradar stehen auf der <a href=\"/\">Startseite von Vento Trieste</a> (auf Italienisch).",
         arKick: "Archiv", arTitolo: "Die großen Bora-Tage in Bildern", arTesto: "Von 1929 bis heute: die Bora-Tage, die Triests Geschichte geschrieben haben, mit Fotos und wahren Geschichten.", arVai: "Archiv öffnen →",
@@ -1247,7 +1251,7 @@
         faqTitolo: "Vprašanja o burji",
         q1: "Kaj je burja?", a1: "Hladen veter, ki se s Krasa spušča proti morju, s severovzhoda. V Trstu piha v sunkih, ki jim Tržačani pravijo <em>refoli</em>. Ob soncu je to jasna burja (bora chiara), ob oblakih in dežju temna burja (bora scura). Šibki burji v tržaškem narečju pravijo <em>borin</em>.",
         q2: "Kako močna je lahko burja v Trstu?", a2: "Rekord uradnega niza meritev na tržaškem pomolu je 168 km/h, 11. februarja 2012. Druge velike burje: 163 km/h 2. marca 2011, 157 km/h februarja 2015, 152 km/h 10. marca 2010.",
-        q3: "Kako veste, kako močno piha burja?", a3: "Vsakih 15 minut preberemo tržaško postajo na pomolu. Če veter piha s severovzhoda, med 20° in 100°, je burja; če piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska.",
+        q3: "Kako veste, kako močno piha burja?", a3: "Vsakih 15 minut preberemo tržaško postajo na pomolu. Tam je burja zasukana proti vzhodu, zato izmerjeni smeri odštejemo 10°. Če je rezultat med 0° in 115°, je burja; če veter piha od drugod, vam povemo, kateri veter je. Ocena temelji na sunkih: pod 40 km/h je borin, od 40 burja, od 70 močna, od 100 zelo močna, od 130 zgodovinska.",
         q4: "Kaj storiti ob močni burji?", a4: "Drži se ograj, vrata avtomobila odpiraj počasi, dežnik pusti v hotelu in se ne približuj robu morja, drevesom in gradbenim odrom.",
         q5: "Kaj pa jutri?", a5: "Napoved je v razdelku <a href=\"#giorni\">Naslednji dnevi</a>. Napoved po urah, Potisk burje in radar padavin so na <a href=\"/\">domači strani Vento Trieste</a> (v italijanščini).",
         arKick: "Arhiv", arTitolo: "Velike burje na fotografijah", arTesto: "Od leta 1929 do danes: dnevi burje, ki so pisali zgodovino Trsta, s fotografijami in resničnimi zgodbami.", arVai: "Odpri arhiv →",
@@ -1317,14 +1321,14 @@
     function dirTxt(deg) { var g = Math.round(((deg % 360) + 360) % 360) % 360; return String(g).padStart(3, "0") + "° " + CARD[lingua][Math.round(g / 22.5) % 16]; }
     // nomi dei venti come si dicono a Trieste (21 dic 2026, Alberto: "est-sud-est lo chiamiamo scirocchetto")
     function nomeVento(deg) {
-      if (deg >= 100 && deg < 200) return "scirocco";
+      if (deg >= BORA_A && deg < 200) return "scirocco";
       if (deg >= 200 && deg < 250) return "garbin";
       if (deg >= 250 && deg < 340) return "maestral";
       return "tramontana";
     }
     // forza del vento non di bora, sulla raffica: 0 leggero (< 25 km/h), 1 normale, 2 forte (≥ 50 km/h)
     function forzaAltro(d) { var r = (d.raff != null ? d.raff : d.media) * KMH; return r < 25 ? 0 : r < 50 ? 1 : 2; }
-    // la raffica di bora più forte di oggi (solo i quarti d'ora con vento da 20° a 100°)
+    // la raffica di bora più forte di oggi (solo i quarti d'ora con vento di bora)
     function maxBora() {
       var m = null;
       if (!dati || !dati.serie) return null;
@@ -1333,10 +1337,13 @@
     }
     // c'è stata bora oggi? almeno un quarto d'ora di bora con raffiche da 15 km/h
     function boraOggi() { var m = maxBora(); return !!(m && m.v * KMH >= 15); }
+    // la direzione del molo raddrizzata (vedi in cima): si applica una volta sola, quando arriva il dato
+    function raddrizza(deg) { return deg == null ? null : (deg + CORREZIONE + 360) % 360; }
     function eBora(deg) { return deg != null && deg >= BORA_DA && deg < BORA_A; }
     // il vento di Trieste per qualunque direzione (bora compresa) e la direzione a parole, in 8 spicchi
     function nomeDa(deg) { return eBora(deg) ? "bora" : nomeVento(deg); }
-    function daParole(deg) { return t("da8")[Math.round((((deg % 360) + 360) % 360) / 45) % 8]; }
+    // la bora al limite (113-115°) si dice "da est", non "da sud-est"
+    function daParole(deg) { var i = Math.round((((deg % 360) + 360) % 360) / 45) % 8; return t("da8")[eBora(deg) ? Math.min(i, 2) : i]; }
     function gradiTxt(v) { return Math.round(v) + "°"; }
 
     /* ---------------- testi fissi ---------------- */
@@ -1375,7 +1382,7 @@
       var adesso = Date.now(), oggi = mezzanotteRoma(adesso) - 60000, da = Math.min(oggi, adesso - 2 * 3600000), dopo = adesso + 900000, poco = adesso - 2 * 3600000;
       $("aggiorna").disabled = true;
       return Promise.all([sensore(7, da, dopo), sensore(6, da, dopo), sensore(5, da, dopo), sensore(1, da, dopo), sensore(2, poco, dopo), sensore(22, poco, dopo)]).then(function (r) {
-        var raff = r[0] || [], media = r[1] || [], dir = r[2] || [], pioggia = r[3] || [];
+        var raff = r[0] || [], media = r[1] || [], dir = (r[2] || []).map(function (x) { return { t: x.t, v: raddrizza(x.v) }; }), pioggia = r[3] || [];
         if (!media.length) { errore = true; return; }
         var ult = media[media.length - 1], tt = ult.t;
         var a = function (lista, tempo) { for (var i = lista.length - 1; i >= 0; i--) if (lista[i].t === tempo) return lista[i].v; return null; };
@@ -1632,7 +1639,7 @@
     // Lo sfondo (.carta-vento) è l'immagine di genera-carte.py: 360×300, molo al centro, 20 km = 112. Qui, sopra:
     // le scie che vanno col vento, i paesi, l'anello dei cinque venti coi loro spicchi (gli stessi di nomeVento e della
     // regola della bora) e la freccia da dove arriva il vento fino al molo. Senza dati restano carta, paesi e anello.
-    var SETTORI = [["tramontana", -20, 20], ["bora", 20, 100], ["scirocco", 100, 200], ["garbin", 200, 250], ["maestral", 250, 340]];
+    var SETTORI = [["tramontana", -20, BORA_DA], ["bora", BORA_DA, BORA_A], ["scirocco", BORA_A, 200], ["garbin", 200, 250], ["maestral", 250, 340]];
     var CX = 180, CY = 150, RC = 112, SCALA_CARTA = RC / 150;   // 150 unità di mappa-golfo.js = 20 km
     // [nome, lon, lat, spostamento del testo, ancora, col punto]
     var POSTI = [["monfalcone", 13.533, 45.806, 0, -7, "middle", 1], ["grado", 13.394, 45.678, 0, -7, "middle", 1], ["muggia", 13.768, 45.603, 7, 6, "start", 1],
@@ -1946,11 +1953,11 @@
     traduci();
     mostra();
     caricaGiorni();
-    /* prova dei livelli: ?prova=<gradi>,<raffica km/h>[,<media km/h>][,chiara|scura]
+    /* prova dei livelli: ?prova=<gradi letti al molo>,<raffica km/h>[,<media km/h>][,chiara|scura]
        es. ?prova=065,135 (bora storica) o ?prova=150,45 (scirocco). Giornata e meteo finti. */
     var prova = (PROVA || "").split(",");
     if (prova.length >= 2 && !isNaN(+prova[0]) && !isNaN(+prova[1])) {
-      var deg = +prova[0], rf = +prova[1] / KMH, md = (+prova[2] || +prova[1] * 0.7) / KMH, ad = Date.now(), m0 = mezzanotteRoma(ad), serie = [];
+      var deg = raddrizza(+prova[0]), rf = +prova[1] / KMH, md = (+prova[2] || +prova[1] * 0.7) / KMH, ad = Date.now(), m0 = mezzanotteRoma(ad), serie = [];
       for (var tm = m0 + 900000; tm <= ad; tm += 900000) {
         var f = 0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, (tm - m0) / (ad - m0 + 1)) * 0.9);
         serie.push({ t: tm, raff: rf * f, media: md * f, deg: deg });

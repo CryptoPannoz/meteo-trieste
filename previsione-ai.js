@@ -68,14 +68,28 @@
     return con.length > 0 && con.filter(function (f) { var g = parseInt(f.gradi, 10); return g >= 100 && g <= 260; }).length * 2 > con.length;
   }
   function piuVento(fasce) { return fasce.reduce(function (a, f) { return f.media > a.media || (f.media === a.media && f.raffica > a.raffica) ? f : a; }); }
+  // la direzione media delle fasce di cui parla la frase, pesata sul vento: "068° ENE"
+  var ROSA = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
+  function direzione(l) {
+    var x = 0, y = 0;
+    l.forEach(function (f) {
+      var g = parseInt(f.gradi, 10) * Math.PI / 180;
+      if (isNaN(g)) return;
+      x += Math.max(f.media, 1) * Math.sin(g); y += Math.max(f.media, 1) * Math.cos(g);
+    });
+    if (Math.hypot(x, y) < .01) return "";
+    var m = (Math.round(Math.atan2(x, y) * 180 / Math.PI) + 360) % 360;
+    return " da <b>" + ("00" + m).slice(-3) + "° " + ROSA[Math.round(m / 22.5) % 16] + "</b>";
+  }
   function titoloVento(fasce) {
     var con = conVento(fasce);
     var top = piuVento(fasce);
-    if (!con.length) return ["Poco vento a Barcola", "Al massimo <b>" + e(kt(top)) + " kt</b>, dalle " + e(top.dalle) + " alle " + e(top.alle)];
+    if (!con.length) return ["Poco vento a Barcola", "Al massimo <b>" + e(kt(top)) + " kt</b>" + direzione([top]) + ", dalle " + e(top.dalle) + " alle " + e(top.alle)];
     var raffica = Math.max.apply(null, con.map(function (f) { return f.raffica; }));
-    if (daSud(fasce)) return ["Barcola non è lo spot", "Vento da sud, raffiche fino a <b>" + raffica + " kt</b>"];
+    var quanto = "fino a <b>" + top.media + "-" + raffica + " kt</b>" + direzione(con);
+    if (daSud(fasce)) return ["Barcola non è lo spot", "Vento da sud, " + quanto];
     return [(top.media >= FORTE ? "Vento forte" : "Vento") + " a Barcola " + (con.length === fasce.length ? "tutto il giorno" : orari(con)),
-      (con.length === fasce.length ? orari(con).replace("dalle", "Dalle") + ", raffiche" : "Raffiche") + " fino a <b>" + raffica + " kt</b>"];
+      con.length === fasce.length ? orari(con).replace("dalle", "Dalle") + ", " + quanto : quanto.replace("fino", "Fino")];
   }
   function scala(f) {
     var media = Math.max(f.media > 0 ? 1 : 0, Math.min(TACCHE, Math.round(f.media / NODI))), raff = Math.min(TACCHE, Math.round(f.raffica / NODI)), s = "";
@@ -88,7 +102,7 @@
   // la freccia va dove va il vento, come nel resto del sito
   function da(f) {
     var g = parseInt(f.gradi, 10);
-    return (isNaN(g) ? "" : '<svg class="ai-freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 14.5L12 21l6.5-6.5" transform="rotate(' + g + ' 12 12)"/></svg>') + e(f.cardinale || "");
+    return (isNaN(g) ? "" : '<svg class="ai-freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 14.5L12 21l6.5-6.5" transform="rotate(' + g + ' 12 12)"/></svg>' + ("00" + g).slice(-3) + "° ") + e(f.cardinale || "");
   }
   function celle(f) { return '<td class="ai-sc">' + scala(f) + '</td><td class="ai-kt">' + e(kt(f)) + '</td><td class="ai-da">' + da(f) + "</td>"; }
   function tabella(prima, righe) {
