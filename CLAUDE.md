@@ -62,8 +62,9 @@ una pagina nuova che non ha né lo script né il commento.
   della raffica massima con sopra solo l'ora, scala, riga del meteo con le icone di `meteo-riga.js`, un commento solo,
   piede. La direzione non si ripete nel commento. Se non ci sta, `stringi()` toglie un pezzo alla volta.
 - **Direzione corretta di 10°, solo in questa pagina** (Alberto, 27/12/2026): sul molo la bora si legge fino a 120° e
-  usciva «Scirocco». `raddrizza()` toglie 10° a ogni lettura; poi è bora da 0° a 115° (al molo 10-125°), scirocco da 115° a 200°. Home,
+  usciva «Scirocco». `raddrizza()` toglie 10° a ogni lettura; poi è bora da 0° a 120° (al molo 10-130°), scirocco da 120° a 200°. Home,
   surfometro, `/schermo/` e bot non cambiano. `?prova=114,60` usa i gradi del molo.
+  L'anemometro è la stazione 212, sulla diga davanti al Bagno Lanterna (45.649981, 13.752239): sta scritto in fondo alla pagina.
 - **Sempre km/h** (Alberto, 22/12/2026): niente interruttore; i nodi stanno solo in piccolo sotto vento medio - raffica
   e massima (`nodi()`).
 - **Impaginazione da documento** (22/12/2026, «usciamo dalle AI slop»): righe, elenchi, tipografia e foto vere. Non
