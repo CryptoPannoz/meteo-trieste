@@ -662,8 +662,18 @@
     :root[data-theme="light"] .osmer-tab:hover .mi-sole,
     :root[data-theme="light"] .osmer-tab:hover .mi-acqua { stroke: #17200a; }
 
-    /* ---- La previsione AI (27 dic 2026): in fondo a Previsioni, titolo col giorno e il testo ---- */
-    #previsioneAi .ai-testo { margin: .2rem 0 .5rem; line-height: 1.5; }
+    /* ---- La previsione AI (27 dic 2026): box blu in cima a Previsioni, titolo col giorno e il testo.
+       #previsioneAi batte .section dei due temi ---- */
+    #previsioneAi { background: #0f3462; border: 1px solid #2f78c8; border-left: 5px solid #66bfff; color: #eef5ff; }
+    #previsioneAi h2 { color: #eef5ff; }
+    #previsioneAi h2::before { display: none; }
+    #previsioneAi .ai-testo { margin: .2rem 0 .5rem; line-height: 1.5; color: #eef5ff; }
+    #previsioneAi .stato { color: #a8c3e2; }
+    #previsioneAi .stato a { color: #8fd0ff; }
+    :root[data-theme="light"] #previsioneAi { background: #dfedfd; border-color: #9cc4ef; border-left-color: #2a76cc; color: #0f2238; }
+    :root[data-theme="light"] #previsioneAi h2, :root[data-theme="light"] #previsioneAi .ai-testo { color: #0f2238; }
+    :root[data-theme="light"] #previsioneAi .stato { color: #48617f; }
+    :root[data-theme="light"] #previsioneAi .stato a { color: #1c5ea8; }
     /* "Altre previsioni" (5 dic 2026): sotto OSMER e Windguru, una riga che si tocca; più leggera delle
        tendine delle sezioni (bordo sottile, pillola vuota) perché sta dentro Previsioni */
     .prev-altro { margin: .1rem 0 .6rem; }
@@ -1732,7 +1742,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
-  <script src="./previsione-ai.js?v=20261227" defer></script>
+  <script src="./previsione-ai.js?v=20261227b" defer></script>
 </head>
 <body>
 
@@ -2228,15 +2238,23 @@
 
 
   <!-- PREVISIONI: aperta da sola, sotto le webcam e prima del radar (footer-widgets.js). Ordine deciso da
-       Alberto il 27 dic 2026: OSMER, Windguru, le altre (Bora e Aladin nella tendina #previsioniAltro) e
-       in fondo la previsione AI, solo testo -->
+       Alberto il 27 dic 2026: la previsione AI (box blu, solo testo), OSMER, Windguru, poi le altre (Bora e
+       Aladin) nella tendina #previsioniAltro -->
   <details class="gruppo-collapse page-collapse" id="previsioni" open>
   <summary class="gruppo-sum">
     <span class="gruppo-sum-main">
       <strong>📅 Previsioni</strong>
-      <span>OSMER, Windguru, Bora, Aladin e AI</span>
+      <span>AI Barcola, OSMER, Windguru, Bora e Aladin</span>
     </span>
   </summary>
+
+  <!-- LA PREVISIONE AI (27 dic 2026, Alberto): in cima, in blu e sempre visibile, solo la data e il testo; fasce
+       e giudizi stanno nel bot. Dati dal Worker ventotrieste-previsioni (/domani), testo in previsione-ai.js -->
+  <div class="section" id="previsioneAi">
+    <h2><span>La previsione AI di Vento Trieste<span id="aiGiorno"></span></span></h2>
+    <p class="ai-testo" id="aiPrevisione" aria-live="polite">Caricamento…</p>
+    <p class="stato">Solo per Barcola<span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
+  </div>
 
   <!-- BOLLETTINO OSMER -->
   <div class="section" id="osmer">
@@ -2328,15 +2346,6 @@
   </div>
 
   </details>
-
-  <!-- LA PREVISIONE AI (27 dic 2026, Alberto: "in fondo… un solo box con la previsione AI di Vento Trieste,
-       la data e la scritta, quindi testuale; togli i giudizi, quella roba lì la lasci nel bot").
-       Dati dal Worker ventotrieste-previsioni (/domani), testo in previsione-ai.js -->
-  <div class="section" id="previsioneAi">
-    <h2><span>La previsione AI di Vento Trieste<span id="aiGiorno"></span></span></h2>
-    <p class="ai-testo" id="aiPrevisione" aria-live="polite">Caricamento…</p>
-    <p class="stato">Solo per Barcola<span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
-  </div>
 
   </details>
 
@@ -4508,7 +4517,7 @@
 
   <footer class="site-footer" aria-label="Informazioni, supporto e crediti">
   <div class="footer-widgets" id="footerWidgets" data-lang="it"></div>
-  <script src="./footer-widgets.js?v=20261227"></script>
+  <script src="./footer-widgets.js?v=20261227b"></script>
 
   <div class="site-credits">
     <section class="seo-footer-copy" aria-labelledby="ventoTriesteSeo">

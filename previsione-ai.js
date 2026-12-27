@@ -1,4 +1,4 @@
-/* La previsione AI di Vento Trieste, in fondo a Previsioni, Lite e Pro (27 dic 2026).
+/* La previsione AI di Vento Trieste, box blu in cima a Previsioni, Lite e Pro (27 dic 2026).
    Alberto: "un solo box con scritto la previsione AI di Vento Trieste, due punti, per domani, la data e
    semplicemente la scritta… togli i giudizi, quella roba lì la lasci nel bot". Fasce, giudizi e "come
    l'ho fatta" stanno solo su Telegram. È la previsione che il bot manda la sera, quando finiscono le

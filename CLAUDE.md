@@ -75,8 +75,8 @@ una pagina nuova che non ha né lo script né il commento.
 - Il cambio di tema sta nel menu, anche sul computer e in `/quanta-bora/`.
 
 ## Previsioni in home (27/12/2026)
-- Ordine deciso da Alberto: OSMER, Windguru, «Altre previsioni» (Bora e Aladin, chiusa), in fondo la previsione AI. La
-  sezione resta aperta; Windguru e l'AI si caricano quando ci si arriva vicino.
+- Ordine deciso da Alberto: la previsione AI in cima, in un box blu sempre visibile, poi OSMER, Windguru e «Altre
+  previsioni» (Bora e Aladin, chiusa). In fondo l'aveva provata ed è tornata su lo stesso giorno. La sezione resta aperta; Windguru e l'AI si caricano quando ci si arriva vicino.
 - La previsione AI (`previsione-ai.js`) è solo titolo col giorno e testo. Fasce, giudizi (⛏️ ⭐️) e «come l'ho fatta»
   stanno solo nel bot Telegram: non rimetterli sul sito.
 

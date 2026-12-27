@@ -195,12 +195,12 @@
 
   var forecastSummary = forecast.querySelector(":scope > .gruppo-sum .gruppo-sum-main > span");
   if (forecastSummary) {
-    // la previsione dell'AI per Barcola in fondo, dove c'è il box (home, 27 dic 2026)
+    // la previsione dell'AI per Barcola in cima, dove c'è il box (home, 27 dic 2026)
     var ai = !!document.getElementById("previsioneAi");
-    forecastSummary.textContent = sl ? "OSMER, Windguru, burja in Aladin" : ai ? "OSMER, Windguru, Bora, Aladin e AI" : "OSMER, Windguru, Bora e Aladin";
+    forecastSummary.textContent = sl ? "OSMER, Windguru, burja in Aladin" : ai ? "AI Barcola, OSMER, Windguru, Bora e Aladin" : "OSMER, Windguru, Bora e Aladin";
     // nella Lite le previsioni sono solo Aladin e Windguru (28 ott 2026)
     if (doc.classList.contains("vt-modi")) forecastSummary.innerHTML = '<span class="solo-pro">' + forecastSummary.textContent +
-      '</span><span class="solo-lite">' + (sl ? "Vreme, Aladin in Windguru" : ai ? "Meteo, Windguru, Aladin e AI" : "Meteo, Aladin e Windguru") + "</span>";
+      '</span><span class="solo-lite">' + (sl ? "Vreme, Aladin in Windguru" : ai ? "AI Barcola, meteo, Windguru e Aladin" : "Meteo, Aladin e Windguru") + "</span>";
   }
 
   var nav = document.getElementById("topnav");
