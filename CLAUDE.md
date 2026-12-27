@@ -74,6 +74,12 @@ una pagina nuova che non ha né lo script né il commento.
   partner e non segue i cambi del sito. I JavaScript comuni invece li usa ancora.
 - Il cambio di tema sta nel menu, anche sul computer e in `/quanta-bora/`.
 
+## Previsioni in home (27/12/2026)
+- Ordine deciso da Alberto: OSMER, Windguru, «Altre previsioni» (Bora e Aladin, chiusa), in fondo la previsione AI. La
+  sezione resta aperta; Windguru e l'AI si caricano quando ci si arriva vicino.
+- La previsione AI (`previsione-ai.js`) è solo titolo col giorno e testo. Fasce, giudizi (⛏️ ⭐️) e «come l'ho fatta»
+  stanno solo nel bot Telegram: non rimetterli sul sito.
+
 ## Menu (22/12/2026)
 - Nella barra in alto ci sono solo il nome, l'ora dell'ultimo dato (computer) e «Menu». Lite · Pro e tema stanno nel
   menu, su richiesta di Alberto: non rimetterli in alto.

@@ -195,12 +195,12 @@
 
   var forecastSummary = forecast.querySelector(":scope > .gruppo-sum .gruppo-sum-main > span");
   if (forecastSummary) {
-    // la previsione dell'AI per Barcola in cima, dove c'è il box (home, 2 nov 2026)
-    var ai = document.getElementById("previsioneAi") ? "AI Barcola, " : "";
-    forecastSummary.textContent = ai + (sl ? "OSMER, Windguru, burja in Aladin" : "OSMER, Windguru, Bora e Aladin");
+    // la previsione dell'AI per Barcola in fondo, dove c'è il box (home, 27 dic 2026)
+    var ai = !!document.getElementById("previsioneAi");
+    forecastSummary.textContent = sl ? "OSMER, Windguru, burja in Aladin" : ai ? "OSMER, Windguru, Bora, Aladin e AI" : "OSMER, Windguru, Bora e Aladin";
     // nella Lite le previsioni sono solo Aladin e Windguru (28 ott 2026)
     if (doc.classList.contains("vt-modi")) forecastSummary.innerHTML = '<span class="solo-pro">' + forecastSummary.textContent +
-      '</span><span class="solo-lite">' + ai + (sl ? "Vreme, Aladin in Windguru" : (ai ? "meteo" : "Meteo") + ", Aladin e Windguru") + "</span>";
+      '</span><span class="solo-lite">' + (sl ? "Vreme, Aladin in Windguru" : ai ? "Meteo, Windguru, Aladin e AI" : "Meteo, Aladin e Windguru") + "</span>";
   }
 
   var nav = document.getElementById("topnav");
@@ -984,29 +984,26 @@
     var forecast = section.closest("details");
     var first = buttons[0];
     if (forecast) {
-      forecast.addEventListener("toggle", function () {
-        if (forecast.open && !stage.dataset.started) {
-          stage.dataset.started = "1";
-          load(first);
-        }
-      });
-      if (forecast.open) {
-        stage.dataset.started = "1";
-        load(first);
-      }
-    } else if ("IntersectionObserver" in window) {
-      /* Box fuori da un <details> (pagina Barcolana): il primo modello parte
-         quando il box si avvicina allo schermo, non al caricamento della pagina. */
+      // anche con Previsioni già aperta (home, 27 dic 2026) si carica solo quando ci si arriva vicino
+      forecast.addEventListener("toggle", function () { if (forecast.open) quandoVicino(); });
+      if (forecast.open) quandoVicino();
+    } else quandoVicino();
+
+    function parti() {
+      if (stage.dataset.started) return;
+      stage.dataset.started = "1";
+      load(first);
+    }
+    /* il primo modello parte quando il box si avvicina allo schermo, non al caricamento della pagina */
+    function quandoVicino() {
+      if (stage.dataset.started) return;
+      if (!("IntersectionObserver" in window)) { parti(); return; }
       var observer = new IntersectionObserver(function (entries) {
         if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
         observer.disconnect();
-        stage.dataset.started = "1";
-        load(first);
+        parti();
       }, { rootMargin: "300px 0px" });
       observer.observe(section);
-    } else {
-      stage.dataset.started = "1";
-      load(first);
     }
   });
 

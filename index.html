@@ -662,135 +662,9 @@
     :root[data-theme="light"] .osmer-tab:hover .mi-sole,
     :root[data-theme="light"] .osmer-tab:hover .mi-acqua { stroke: #17200a; }
 
-    /* ---- Vento Trieste_AI (2 nov 2026): box blu in cima a Previsioni, previsione-ai.js ----
-       Alberto: "un blocco blu che deve risaltare un po', magari con un logotipo di un'AI".
-       Blu scuro col tema scuro, azzurro col chiaro; #previsioneAi batte .section dei due temi. */
-    #previsioneAi {
-      --ai-bg1: #123f73; --ai-bg2: #0a2445; --ai-bordo: #2f78c8; --ai-acc: #66bfff;
-      --ai-testo: #eef5ff; --ai-tenue: #a8c3e2; --ai-tab: rgba(255,255,255,.07); --ai-tab-bordo: rgba(130,185,245,.3);
-      --ai-on: var(--signal); --ai-off: rgba(255,255,255,.16);
-      background: linear-gradient(160deg, var(--ai-bg1), var(--ai-bg2));
-      border: 1px solid var(--ai-bordo); border-left: 5px solid var(--ai-acc);
-      color: var(--ai-testo);
-      box-shadow: 0 10px 28px rgba(8,36,74,.4);
-    }
-    :root[data-theme="light"] #previsioneAi {
-      --ai-bg1: #eaf4ff; --ai-bg2: #d5e7fb; --ai-bordo: #9cc4ef; --ai-acc: #2a76cc;
-      --ai-testo: #0f2238; --ai-tenue: #48617f; --ai-tab: rgba(255,255,255,.78); --ai-tab-bordo: #b6d2f1;
-      --ai-on: #1f6fc4; --ai-off: #c8dbf1;
-      box-shadow: 0 8px 22px rgba(42,118,204,.16);
-    }
-    #previsioneAi p { margin: 0; }
-    /* Compatto per il telefono (2 nov sera, Alberto: "migliora drasticamente la UX soprattutto da
-       mobile: il mobile è il 90% dei nostri utenti, sezioni compatte"): intestazione su una riga con
-       Informazioni a icona, giorno ed esito in due righe, fasce, commento, piede con la tendina e
-       l'ora, Telegram su una riga sola. */
-    .ai-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: .6rem; }
-    .ai-logo { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px var(--ai-acc); }
-    #previsioneAi h2 { display: block; margin: 0; color: var(--ai-testo); font-size: 1.1rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; white-space: nowrap; }
-    #previsioneAi h2::before { display: none; }   /* niente barretta gialla dei titoli: c'è il logo */
-    #previsioneAi h2 .ai-tag { color: var(--ai-acc); }
-    .ai-beta {
-      display: inline-block; margin-left: .4rem; padding: .05rem .4rem; vertical-align: .18em;
-      border: 1px solid var(--ai-acc); border-radius: 999px; color: var(--ai-acc);
-      font-size: .58rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; line-height: 1.5;
-    }
-    #previsioneAi .ai-sotto { font-size: .78rem; color: var(--ai-tenue); margin-top: .05rem; }
-    #previsioneAi .ai-info {
-      display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 38px; padding: .25rem .75rem;
-      border-radius: 999px; cursor: pointer; border: 1px solid var(--ai-tab-bordo); background: var(--ai-tab); color: var(--ai-testo);
-      font: inherit; font-size: .8rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
-    }
-    #previsioneAi .ai-info:hover { border-color: var(--ai-acc); background: var(--ai-acc); color: #071a30; }
-    #aiPrevisione { margin-top: .7rem; }
-    /* per quando (6 dic 2026, Alberto: "fai capire meglio che sono le previsioni per il giorno dopo"):
-       DOMANI in una pillola azzurra piena col giorno per esteso, in cima, prima del giudizio e del meteo;
-       OGGI (fino alla previsione della sera) in bianco, così si vede che è cambiato giorno */
-    #previsioneAi .ai-giorno { display: flex; align-items: center; gap: .5rem; margin: 0 0 .45rem; white-space: nowrap; overflow: hidden; }
-    #previsioneAi .ai-quale {
-      flex: none; padding: .2rem .6rem; border-radius: 7px; background: var(--ai-acc); color: #071a30;
-      font-size: .84rem; font-weight: 600; letter-spacing: .09em; line-height: 1.25; text-transform: uppercase;
-    }
-    #previsioneAi .ai-giorno.oggi .ai-quale { background: var(--ai-testo); color: var(--ai-bg2); }
-    #previsioneAi .ai-data { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ai-testo); font-size: 1.04rem; font-weight: 600; }
-    :root[data-theme="light"] #previsioneAi .ai-quale { color: #fff; }
-    :root[data-theme="light"] #previsioneAi .ai-giorno.oggi .ai-quale { color: #fff; }
-    /* giudizio e meteo (5 dic 2026): via la pillola Si esce / Non si esce, sotto il meteo del giorno */
-    #previsioneAi .ai-esito { font-size: .95rem; line-height: 1.3; color: var(--ai-tenue); }
-    #previsioneAi .ai-esito b { color: var(--ai-testo); font-weight: 600; }
-    #previsioneAi .ai-meteo { margin-top: .2rem; font-size: .86rem; line-height: 1.35; color: var(--ai-tenue); }
-    #previsioneAi .ai-meteo .mo-ico { display: inline-block; vertical-align: -.3em; margin-right: .3rem; }
-    .ai-tabella {
-      display: grid; grid-template-columns: auto auto auto auto 1fr; align-items: center; gap: .3rem .65rem; overflow-x: auto;
-      margin: .55rem 0; padding: .55rem .75rem; border-radius: 10px;
-      background: var(--ai-tab); border: 1px solid var(--ai-tab-bordo);
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; font-variant-numeric: tabular-nums;
-    }
-    .ai-tabella.senza-gradi .ai-gradi, .ai-tabella.senza-barra .ai-b { display: none; }
-    .ai-tabella.senza-barra { grid-template-columns: auto auto auto 1fr; }
-    .ai-riga { display: contents; }
-    .ai-riga > span { white-space: nowrap; }
-    .ai-riga.passata > span { opacity: .4; }
-    .ai-kt { text-align: right; font-weight: 600; }
-    .ai-g { white-space: nowrap; }
-    .ai-barra { display: inline-flex; gap: 2px; vertical-align: -1px; }
-    .ai-barra i { width: 7px; height: 11px; border-radius: 2px; background: var(--ai-off); }
-    .ai-barra i.on { background: var(--ai-on); }
-    #previsioneAi .ai-commento { font-size: .9rem; line-height: 1.42; }
-    /* piede: la tendina delle fasce a sinistra, quando è stata fatta a destra */
-    .ai-piede { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; margin-top: .45rem; }
-    .ai-fasce { flex: 1 1 auto; font-size: .84rem; }
-    .ai-fasce summary { cursor: pointer; color: var(--ai-acc); font-weight: 600; padding-block: .2rem; }
-    .ai-fasce ul, .ai-fasce ol { margin: .3rem 0 0; padding-left: 1.1rem; }
-    .ai-fasce li { margin: .15rem 0; line-height: 1.38; }
-    .ai-fasce[open] { flex-basis: 100%; }
-    .ai-fasce h4 { margin: .6rem 0 0; font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ai-tenue); }
-    .ai-metodo li::marker { color: var(--ai-acc); font-weight: 600; }
-    /* Maggiori approfondimenti (10 nov 2026): la tendina "Come l'ho fatta" del bot, fonte per fonte */
-    .ai-fasce > p { margin-top: .45rem; line-height: 1.42; }
-    .ai-fasce ul.ai-come { list-style: none; padding-left: 0; }
-    .ai-come li { display: grid; grid-template-columns: 1.1em minmax(0, 1fr); gap: .1rem; align-items: baseline; }
-    .ai-come .ai-segno { font-weight: 600; color: var(--ai-tenue); }
-    .ai-come-pro .ai-segno { color: #3fbf75; }
-    .ai-come-contro .ai-segno { color: #ff7a85; }
-    :root[data-theme="light"] .ai-come-pro .ai-segno { color: #1f8a4c; }
-    :root[data-theme="light"] .ai-come-contro .ai-segno { color: #b8323f; }
-    #previsioneAi .ai-conto { margin-top: .35rem; font-size: .74rem; color: var(--ai-tenue); }
-    .ai-istria { margin: .3rem 0 0; padding: .45rem .6rem; overflow-x: auto; border-radius: 8px; background: var(--ai-tab); border: 1px solid var(--ai-tab-bordo);
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.45; color: var(--ai-testo); }
-    #previsioneAi .ai-guida { display: inline-block; margin-top: .3rem; padding-block: .2rem; color: var(--ai-acc); font-weight: 600; text-decoration: none; }
-    #previsioneAi .ai-quando { font-size: .72rem; color: var(--ai-tenue); white-space: nowrap; margin-left: auto; }
-    #previsioneAi .ai-vuota { font-size: .9rem; color: var(--ai-tenue); }
-    .ai-contribuisci { display: flex; align-items: center; gap: .7rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px dashed var(--ai-tab-bordo); }
-    .ai-contribuisci > p { flex: 1 1 auto; min-width: 0; font-size: .84rem; line-height: 1.3; }
-    .ai-contribuisci > p b { display: block; }
-    .ai-contribuisci > p span { display: block; margin-top: .1rem; font-size: .74rem; color: var(--ai-tenue); }
-    #previsioneAi .ai-telegram {
-      flex: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .4rem .85rem; border-radius: 999px;
-      background: #2aabee; color: #04213a; font-weight: 600; font-size: .86rem; text-decoration: none; white-space: nowrap;
-    }
-    #previsioneAi .ai-telegram:hover { background: #63c4f6; }
-    .ai-telegram svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
-    /* telefono: box più stretto ai bordi, Informazioni solo icona, fasce più piccole (mai a capo
-       dentro "27-44 kt"); sotto i 340 px niente gradi e il bottone Telegram va sotto il testo */
-    @media (max-width: 520px) {
-      #previsioneAi { padding: .8rem .8rem .85rem .85rem; }
-      #previsioneAi .ai-info { width: 38px; padding: 0; font-size: 1rem; }
-      #previsioneAi .ai-info-testo { display: none; }
-      #previsioneAi .ai-commento { font-size: .86rem; }
-      #previsioneAi .ai-esito { font-size: .9rem; }
-      #previsioneAi .ai-meteo { font-size: .82rem; }
-    }
-    @media (max-width: 400px) {
-      .ai-tabella { font-size: .8rem; gap: .28rem .5rem; padding: .5rem .6rem; }
-      .ai-barra i { width: 6px; }
-      #previsioneAi h2 { font-size: 1.02rem; }
-    }
-    @media (max-width: 340px) {
-      .ai-gradi { display: none; }
-      .ai-contribuisci { flex-wrap: wrap; }
-    }
-    /* "Altre previsioni" (5 dic 2026): sotto il box blu, una riga che si tocca; più leggera delle
+    /* ---- La previsione AI (27 dic 2026): in fondo a Previsioni, titolo col giorno e il testo ---- */
+    #previsioneAi .ai-testo { margin: .2rem 0 .5rem; line-height: 1.5; }
+    /* "Altre previsioni" (5 dic 2026): sotto OSMER e Windguru, una riga che si tocca; più leggera delle
        tendine delle sezioni (bordo sottile, pillola vuota) perché sta dentro Previsioni */
     .prev-altro { margin: .1rem 0 .6rem; }
     .prev-altro > summary {
@@ -814,9 +688,6 @@
     :root[data-theme="light"] .prev-altro > summary:hover { border-color: var(--sea); }
     :root[data-theme="light"] .prev-altro > summary::after { border-color: var(--sea); color: var(--sea-dark); }
     :root[data-theme="light"] .prev-altro[open] > summary::after { background: var(--signal); border-color: var(--signal); color: #17200a; }
-    #modalAi ul { padding-left: 1.1rem; margin: .4rem 0 .7rem; }
-    #modalAi li { margin: .35rem 0; }
-    #modalAi .ai-scala { font-size: .86rem; margin: 0; }
 
     /* ---- Modal ---- */
     .modal {
@@ -1861,7 +1732,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
-  <script src="./previsione-ai.js?v=20261206" defer></script>
+  <script src="./previsione-ai.js?v=20261227" defer></script>
 </head>
 <body>
 
@@ -2356,42 +2227,16 @@
   </details>
 
 
-  <!-- PREVISIONI (5 dic 2026, Alberto: "deve essere già aperto solo sul box blu e poi vedi altro e si
-       aprono le altre sottosezioni"): aperta da sola, sotto le webcam e prima del radar (footer-widgets.js);
-       OSMER, Windguru, Bora e Aladin nella tendina "Altre previsioni" (#previsioniAltro) -->
+  <!-- PREVISIONI: aperta da sola, sotto le webcam e prima del radar (footer-widgets.js). Ordine deciso da
+       Alberto il 27 dic 2026: OSMER, Windguru, le altre (Bora e Aladin nella tendina #previsioniAltro) e
+       in fondo la previsione AI, solo testo -->
   <details class="gruppo-collapse page-collapse" id="previsioni" open>
   <summary class="gruppo-sum">
     <span class="gruppo-sum-main">
       <strong>📅 Previsioni</strong>
-      <span>Previsione AI, OSMER, Windguru, Bora e Aladin</span>
+      <span>OSMER, Windguru, Bora, Aladin e AI</span>
     </span>
   </summary>
-
-  <!-- VENTO TRIESTE_AI (2 nov 2026): la previsione della sera del bot Telegram per Barcola (dal 10 nov
-       a fine fasce, col buio; niente più "Beta").
-       Lite e Pro. Dati dal Worker ventotrieste-previsioni (/domani), disegno in previsione-ai.js -->
-  <div class="section" id="previsioneAi">
-    <div class="ai-head">
-      <svg class="ai-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 30C427 74 440 87 484 94C440 101 427 114 420 158C413 114 400 101 356 94C400 87 413 74 420 30Z" fill="#66bfff"/></svg>
-      <div class="ai-marchio">
-        <h2>Vento Trieste<span class="ai-tag">_AI</span></h2>
-        <p class="ai-sotto">Previsione del vento per Barcola</p>
-      </div>
-      <button type="button" class="ai-info" onclick="apriInfoAi()" aria-label="Informazioni su Vento Trieste_AI">ℹ️ <span class="ai-info-testo">Informazioni</span></button>
-    </div>
-    <div id="aiPrevisione" aria-live="polite"><p class="ai-vuota">Caricamento…</p></div>
-    <div class="ai-contribuisci">
-      <p><b>Vuoi istruire il modello?</b><span>Su Telegram, un messaggio al giorno. Approva Alberto.</span></p>
-      <a class="ai-telegram" href="https://t.me/Ventotrieste_AI_bot?start=sito" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.8 11.4c-1.1.4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.6.4.8.8.8s.6-.2.9-.5l2.4-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6ZM9.5 14.5l8.7-5.5c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1Z"/></svg>Entra nel bot</a>
-    </div>
-  </div>
-
-  <!-- le altre previsioni a richiesta: immagini e Windguru partono solo quando la tendina si apre
-       (loading="lazy" e l'IntersectionObserver di Windguru non vedono ciò che sta in una tendina chiusa) -->
-  <details class="prev-altro" id="previsioniAltro">
-    <summary>
-      <span class="prev-altro-testo"><b>Altre previsioni</b><span><span class="solo-pro">OSMER, Windguru, Bora e Aladin</span><span class="solo-lite">Il tempo, Windguru e Aladin</span></span></span>
-    </summary>
 
   <!-- BOLLETTINO OSMER -->
   <div class="section" id="osmer">
@@ -2400,7 +2245,7 @@
     <p class="stato">Fonte: <a href="https://www.meteo.fvg.it/" target="_blank" rel="noopener">ARPA FVG - S.O.C. OSMER e GRN</a> · <a href="https://creativecommons.org/licenses/by/3.0/it/" target="_blank" rel="noopener">CC BY 3.0 IT</a> · <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
   </div>
 
-  <!-- WINDGURU (subito sotto OSMER dal 9 nov 2026): caricamento differito all'apertura di Previsioni -->
+  <!-- WINDGURU (subito sotto OSMER dal 9 nov 2026): si carica quando ci si arriva vicino -->
   <div class="section windguru-section" id="windy">
     <div class="sec-head"><h2>Windguru – Trieste</h2><button type="button" class="windguru-info" onclick="apriModal()">ℹ️ Info sui modelli</button></div>
     <div class="windguru-tabs" role="tablist" aria-label="Modelli Windguru per Trieste">
@@ -2410,6 +2255,12 @@
     </div>
     <div class="windguru-stage"></div>
   </div>
+
+  <!-- le altre previsioni a richiesta: le immagini partono solo quando la tendina si apre -->
+  <details class="prev-altro" id="previsioniAltro">
+    <summary>
+      <span class="prev-altro-testo"><b>Altre previsioni</b><span><span class="solo-pro">Grafico della Bora e modello Aladin</span><span class="solo-lite">Modello Aladin</span></span></span>
+    </summary>
 
   <!-- RADAR ARSO -->
   <div class="section" id="radar">
@@ -2478,24 +2329,16 @@
 
   </details>
 
-  </details>
-
-  <!-- MODAL VENTO TRIESTE_AI: come nasce la previsione (2 nov 2026) -->
-  <div id="modalAi" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalAiTitolo">
-    <div class="contenuto">
-      <button type="button" class="modal-x" aria-label="Chiudi" onclick="this.closest('.modal').style.display='none'">✕</button>
-      <h3 id="modalAiTitolo">Vento Trieste_AI · come funziona</h3>
-      <ul>
-        <li><b>Quando</b> · ogni sera, appena fa buio e finiscono le fasce (alle 17 in inverno, alle 21 d'estate), la previsione per domani, dall'alba al tramonto. Vale solo per <b>Barcola</b>: altrove il vento può essere molto diverso.</li>
-        <li><b>Cosa legge</b> · il bollettino ARPA FVG - S.O.C. OSMER e GRN, il modello ALADIN, la media degli altri modelli meteo, il diagramma della bora, la Spinta della Bora e le nuvole.</li>
-        <li><b>Come decide</b> · pesa i modelli con un manuale di regole scritto da Alberto Broggi, che il vento di Barcola lo conosce dall'acqua, e con i giorni passati simili.</li>
-        <li><b>Come impara</b> · il giorno dopo la previsione si confronta con il vento misurato nel golfo e con i giudizi di chi era in acqua. Dagli errori nascono regole nuove, che Alberto approva una per una.</li>
-        <li><b>Come si legge</b> · in cima il giorno: <b>DOMANI</b> dalla sera, <b>OGGI</b> fino alla previsione nuova. Sotto il giudizio il meteo del giorno: cielo, minima e massima (🧊 se la media è sotto i 6 °C) e il mare misurato dalla boa. Poi una riga per fascia oraria: barra del vento medio (una tacca ogni 4 kt), media-raffica in nodi, direzione da cui arriva, giudizio.</li>
-      </ul>
-      <p class="ai-scala">⛏️⛏️ troppo poco vento · ⛏️ poco vento · ⭐️ bello ma rafficato · ⭐️⭐️ bello · ⭐️⭐️⭐️ top · 🌪️ troppo vento<br>Raffiche a parte: regolare · rafficato · molto rafficato</p>
-      <p class="guida-meta">Può sbagliare. Prima di uscire guarda il vento live in cima alla pagina. L'AI è Claude (Anthropic); i nomi e i giudizi di chi aiuta restano nel bot. <a href="/guida/vento-trieste-ai/">Come l'abbiamo fatta →</a></p>
-    </div>
+  <!-- LA PREVISIONE AI (27 dic 2026, Alberto: "in fondo… un solo box con la previsione AI di Vento Trieste,
+       la data e la scritta, quindi testuale; togli i giudizi, quella roba lì la lasci nel bot").
+       Dati dal Worker ventotrieste-previsioni (/domani), testo in previsione-ai.js -->
+  <div class="section" id="previsioneAi">
+    <h2><span>La previsione AI di Vento Trieste<span id="aiGiorno"></span></span></h2>
+    <p class="ai-testo" id="aiPrevisione" aria-live="polite">Caricamento…</p>
+    <p class="stato">Solo per Barcola<span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
   </div>
+
+  </details>
 
   <!-- MODAL POPUP MODELLI -->
   <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitolo">
@@ -4665,7 +4508,7 @@
 
   <footer class="site-footer" aria-label="Informazioni, supporto e crediti">
   <div class="footer-widgets" id="footerWidgets" data-lang="it"></div>
-  <script src="./footer-widgets.js?v=20261222q"></script>
+  <script src="./footer-widgets.js?v=20261227"></script>
 
   <div class="site-credits">
     <section class="seo-footer-copy" aria-labelledby="ventoTriesteSeo">
