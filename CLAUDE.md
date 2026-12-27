@@ -49,6 +49,8 @@ una pagina nuova che non ha né lo script né il commento.
   Aperta all'arrivo c'è solo «Quanta bora c'è stata oggi»; l'animazione che le apriva da sole è stata provata e tolta
   (Alberto, 27/12/2026: «non va bene»): non rimetterla.
   «Cosa fare quando soffia» è stata tolta: non rimetterla.
+- **Invito ai locali in un riquadro bianco** come il cartoncino, con un QR vero che apre `/bora/` (Alberto, 27/12/2026:
+  «metti un box… così si legge poco»). È l'unico riquadro pieno della pagina oltre al borometro.
 - **Il fondo è come in Vento Trieste** (Alberto, 27/12/2026): firma comune, poi un riquadro con la birra e tre tendine
   (Partner, Fonti, Vento Trieste). **Le fonti stanno solo lì**: nelle sezioni solo le didascalie delle foto.
 - Il podio, «Gli angoli della bora», «Le parole» e le loro fonti li scrive `quanta-bora/sezioni.mjs`, sempre tramite
