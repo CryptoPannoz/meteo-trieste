@@ -162,11 +162,11 @@
     }
     /* testa: a destra il quadrante con la freccia, da dove arriva il vento adesso (22 dic 2026) */
     .banda-testa { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: start; }
-    .banda-testa .verdetto, .banda-testa .sotto { grid-column: 1 / -1; }
+    .banda-testa h1, .banda-testa .dialetto { grid-column: 1; }
+    .banda-testa .verdetto, .banda-testa .direzione, .banda-testa .sotto { grid-column: 1 / -1; }
     .quadrante { grid-column: 2; grid-row: 1 / 3; width: 92px; text-align: center; }
     .quadrante[hidden] { display: none; }
     .quadrante svg { display: block; width: 84px; height: 84px; margin: 0 auto; }
-    .quadrante span { display: block; margin-top: 3px; font-size: .82rem; font-weight: 600; line-height: 1.2; }
     .quadrante .q-cerchio { fill: var(--p); stroke: currentColor; stroke-width: 2; }
     .quadrante .q-tacca { stroke: currentColor; stroke-width: 2; opacity: .7; }
     .quadrante .q-nord { fill: currentColor; font: 600 13px Manrope, sans-serif; }
@@ -175,23 +175,30 @@
     .quadrante .debole { opacity: .5; }
     .banda[data-livello="vecchio"] .quadrante { display: none; }
     @media (min-width: 640px) {
-      .banda-testa .verdetto, .banda-testa .sotto { grid-column: 1; }
-      .quadrante { grid-row: 1 / 5; width: 138px; } .quadrante svg { width: 128px; height: 128px; } .quadrante span { font-size: .95rem; }
+      .banda-testa .verdetto, .banda-testa .direzione, .banda-testa .sotto { grid-column: 1; }
+      .quadrante { grid-row: 1 / 5; width: 138px; } .quadrante svg { width: 128px; height: 128px; }
     }
     .banda h1 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; color: var(--s); }
     .banda .dialetto { margin: 6px 0 0; font-size: 1.3rem; font-style: italic; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
     .verdetto { margin: 2px 0 0; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; }
     .sotto { margin: 6px 0 0; font-size: 1.05rem; font-weight: 600; }
-    .numeri { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; margin: 14px 0 4px; }
-    .num { display: flex; flex-direction: column; }
+    .sotto[hidden], .direzione[hidden] { display: none; }
+    .direzione { margin: 6px 0 0; font-size: 1.15rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    /* due riquadri: vento medio - raffica, e la massima con l'ora; etichetta sopra, nodi sotto */
+    .numeri { display: flex; gap: 8px; margin: 14px 0 0; }
+    .num { min-width: 0; padding: 9px 12px 8px; border: 1.5px solid currentColor; border-radius: 6px; }
     .num[hidden] { display: none; }
-    .num b { font-size: 2.2rem; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-    .num b small { font-size: .95rem; font-weight: 600; letter-spacing: 0; margin-left: 3px; }
-    /* la pagina parla in km/h: i nodi stanno solo qui, fra parentesi (22 dic 2026, Alberto) */
-    .num .nodi { font-style: normal; font-size: .84rem; color: var(--s); margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .num > span { font-size: .84rem; font-weight: 600; color: var(--s); margin-top: 3px; }
-    .num.max b { font-size: 1.5rem; }
-    .num.max b small { font-size: .8rem; }
+    .coppia { flex: 1 1 auto; }
+    .num.max { flex: 0 1 auto; }
+    .num .et { display: block; font-size: .8rem; font-weight: 500; line-height: 1.35; color: var(--s); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .num b { display: block; font-size: clamp(1.55rem, 7.6vw, 2.3rem); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .num b small { font-size: .8rem; font-weight: 500; letter-spacing: 0; margin-left: 3px; }
+    /* la pagina parla in km/h: i nodi stanno solo qui (22 dic 2026, Alberto) */
+    .num .nodi { display: block; white-space: nowrap; font-style: normal; font-size: .84rem; line-height: 1.35; color: var(--s); font-variant-numeric: tabular-nums; }
+    @media (min-width: 640px) { .num, .num.max { flex: 0 0 auto; padding: 10px 18px 9px; } }
+    /* tre cifre o caratteri grandi: prima si stringono i numeri, poi la massima va sotto */
+    .numeri.s1 { gap: 6px; } .numeri.s1 .num { padding-inline: 8px; } .numeri.s1 b { font-size: 1.4rem; } .numeri.s1 b small { font-size: .74rem; margin-left: 2px; }
+    .numeri.s2 { flex-wrap: wrap; } .numeri.s2 .num { flex: 1 1 100%; } .numeri.s2 b { font-size: 1.7rem; }
     /* la barra: da 0 a 170 km/h, tagliata alle soglie dei livelli (40, 70, 100, 130) */
     .metro { position: relative; height: 12px; border-radius: 3px; background: var(--p); margin: 16px 0 4px; }
     .metro .scala { position: absolute; inset: 0; border-radius: 3px; clip-path: inset(0 100% 0 0); }
@@ -202,7 +209,7 @@
     .metro-tacche span { position: absolute; top: 0; transform: translateX(-50%); }
     .metro-tacche span:first-child { transform: none; }
     .metro-tacche span:last-child { transform: translateX(-100%); }
-    .consiglio { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--p); font-weight: 600; font-size: .98rem; line-height: 1.4; }
+    .consiglio { margin: 12px 0 0; font-weight: 600; font-size: .98rem; line-height: 1.4; }
     .piede { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
     .stato { flex: 1; min-width: 0; margin: 0; font-size: .8rem; font-weight: 600; color: var(--s); line-height: 1.35; }
     .tondo { appearance: none; flex: none; width: 42px; height: 42px; border-radius: 6px; border: 1.5px solid currentColor; background: transparent; color: inherit;
@@ -215,14 +222,18 @@
     .tondo:disabled { opacity: .5; cursor: progress; }
     .banda[data-livello="vecchio"] .numeri, .banda[data-livello="vecchio"] .metro { opacity: .45; }
 
-    /* ---------- meteo ora: una riga sotto la banda (senza barometro) ---------- */
-    .meteo { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 12px 0 0; padding: 0; font-size: 1rem; line-height: 1.5; }
+    /* ---------- meteo ora: una riga dentro la banda, come sotto il surfometro ---------- */
+    .meteo { display: flex; align-items: center; gap: 0 1.1rem; min-height: 44px; margin: 10px 0 0; border-block: 1px solid var(--p); font-size: .95rem; }
     .meteo[hidden], .meteo > div[hidden] { display: none; }
-    .meteo > div { display: flex; gap: 6px; }
-    .meteo dt { color: var(--label); }
-    .meteo dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .meteo dd small { font-size: 1em; font-weight: 400; color: var(--label); margin-left: 8px; }
-    .meteo .m-cielo dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .meteo > div { position: relative; flex: none; display: flex; align-items: center; gap: .3rem; white-space: nowrap; }
+    .meteo dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .meteo .m-perc { margin-left: -.5rem; } .meteo .m-perc dt { position: static; width: auto; height: auto; clip-path: none; font-size: .82rem; color: var(--s); text-transform: lowercase; }
+    .meteo dd { display: flex; align-items: center; gap: .3rem; margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .meteo dd small { font-size: .82rem; font-weight: 400; color: var(--s); }
+    .meteo svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    /* se non ci sta tutto si toglie prima la parola del cielo (resta l'icona), poi i millimetri, poi la percepita */
+    .meteo.s1 { gap: 0 .8rem; } .meteo.s2 .m-parola { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .meteo.s3 dd small { display: none; } .meteo.s4 .m-perc { display: none; }
 
     /* ---------- sezioni: una riga sopra, niente riquadri ---------- */
     main > .sez:first-of-type { margin-top: 18px; }
@@ -502,7 +513,6 @@
       .dock a[aria-current] { background: #f0f43c; color: #10181e; }
       /* col telefono ci sono già la barra e il menu: niente terzo elenco delle stesse sezioni */
       .salti { display: none; }
-      .meteo { margin: 14px 0 18px; }
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
@@ -537,20 +547,17 @@
       .banda-testa { grid-template-rows: auto 1fr; }
       .banda h1 { font-size: .98rem; font-weight: 500; line-height: 1.35; }
       .banda .dialetto { margin-top: 4px; font-size: 1.15rem; font-weight: 500; }
-      .quadrante { width: auto; } .quadrante svg { width: 58px; height: 58px; } .quadrante span { font-size: .78rem; font-weight: 400; white-space: nowrap; }
+      .quadrante { width: auto; } .quadrante svg { width: 58px; height: 58px; }
       .verdetto { margin-top: 8px; font-size: clamp(2rem, 10vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em; }
       .sotto { margin-top: 10px; font-size: 1rem; font-weight: 400; line-height: 1.4; }
-      /* raffiche, media e massima su una riga sola, a colonne uguali */
-      .numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0 10px; margin: 18px 0 4px; }
-      .num b, .num.max b { font-size: 1.8rem; line-height: 1.1; white-space: nowrap; }
-      .num b small, .num.max b small { font-size: .78rem; font-weight: 500; margin-left: 2px; }
-      .num > span { font-size: .8rem; font-weight: 400; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+      .direzione { margin-top: 4px; font-size: 1.05rem; }
+      .numeri { margin-top: 14px; }
       .metro { margin-top: 22px; }
       .metro-tacche { font-weight: 500; }
-      .consiglio { margin-top: 16px; padding-top: 14px; font-weight: 400; line-height: 1.5; }
-      .piede { flex-wrap: wrap; gap: 10px 8px; margin-top: 16px; }
-      /* prima riga: ora del dato e Aggiorna; seconda: Condividi */
-      .stato { flex: 1 1 calc(100% - 60px); font-weight: 400; } #aggiorna { order: 1; } .condividi { order: 2; flex: 1 1 100%; }
+      .consiglio { margin-top: 12px; font-weight: 400; line-height: 1.5; }
+      /* ora del dato, Aggiorna e Condividi su una riga; coi caratteri grandi Condividi va sotto */
+      .piede { flex-wrap: wrap; gap: 10px 8px; margin-top: 14px; }
+      .stato { flex: 99 1 5.6rem; font-weight: 400; } #aggiorna { order: 1; } .condividi { order: 2; flex: 1 0 auto; }
       .tondo { width: 47px; height: 47px; } .condividi { min-height: 47px; }
 
 
@@ -606,14 +613,23 @@
           <h1 id="titolo" data-i18n="titolo">Wie viel Bora weht jetzt in Triest?</h1>
           <p class="dialetto" lang="it">Bora gavemo?</p>
           <!-- da dove arriva il vento adesso: la freccia va col vento -->
-          <div class="quadrante" id="quadrante" hidden><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span id="vDa"></span></div>
+          <div class="quadrante" id="quadrante" hidden><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
           <p class="verdetto" id="verdetto" role="status" aria-atomic="true">…</p>
+          <p class="direzione" id="vDir" hidden></p>
           <p class="sotto" id="sotto" data-i18n="attesa">Ich schaue auf die Mole…</p>
         </div>
+        <!-- vento medio - raffica, e accanto la raffica massima di oggi con la sua ora (27 dic 2026, Alberto) -->
         <div class="numeri">
-          <div class="num"><b><span id="vRaff">–</span><small>km/h</small></b><i class="nodi" id="nRaff"></i><span data-i18n="raffiche">Böen</span></div>
-          <div class="num"><b><span id="vMedia">–</span><small>km/h</small></b><i class="nodi" id="nMedia"></i><span data-i18n="media">Mittelwind</span></div>
-          <div class="num max" id="numMax" hidden><b><span id="vMax">–</span><small>km/h</small></b><i class="nodi" id="nMax"></i><span id="maxQuando" data-i18n="maxOggi">stärkste heute</span></div>
+          <div class="num coppia">
+            <span class="et"><span data-i18n="media">Mittelwind</span> - <span data-i18n="raffica">Böe</span></span>
+            <b><span id="vMedia">–</span>-<span id="vRaff">–</span><small>km/h</small></b>
+            <i class="nodi" id="nVento"></i>
+          </div>
+          <div class="num max" id="numMax" hidden>
+            <span class="et"><span class="sr" data-i18n="maxOggi">stärkste Böe heute, um</span> <span id="maxQuando"></span></span>
+            <b><span id="vMax">–</span><small>km/h</small></b>
+            <i class="nodi" id="nMax"></i>
+          </div>
         </div>
         <!-- 0-170 km/h; le tacche sono le soglie dei livelli (borin, bora, forte, fortissima, storica) e il record -->
         <div class="metro" aria-hidden="true">
@@ -623,6 +639,13 @@
           <div class="max" id="segnoMax" style="left:0" hidden></div>
         </div>
         <div class="metro-tacche" id="tacche" aria-hidden="true"><span style="left:0%">0</span><span style="left:23.5%">40</span><span style="left:41.2%">70</span><span style="left:58.8%">100</span><span style="left:76.5%">130</span><span style="left:98.8%">168</span></div>
+        <!-- il meteo di adesso su una riga, come sotto il surfometro (meteo-riga.js): icona e valore, senza barometro -->
+        <dl class="meteo" id="meteo" aria-label="Wetter jetzt in Triest" hidden>
+          <div id="mCielo" hidden><dt data-i18n="mCielo">Himmel</dt><dd></dd></div>
+          <div id="mAria" hidden><dt data-i18n="mAria">Luft</dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.8V5a2 2 0 0 0-4 0v8.8a4.2 4.2 0 1 0 4 0zM12 9.8v6.4"/></svg><dd></dd></div>
+          <div class="m-perc" id="mPerc" hidden><dt data-i18n="mPerc">Gefühlt</dt><dd></dd></div>
+          <div id="mMare" hidden><dt data-i18n="mMare">Meer</dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 9.6c1.5-1.9 3.1-1.9 4.6 0s3.1 1.9 4.6 0 3.1-1.9 4.6 0 3.1 1.9 4.6 0M2.8 15.8c1.5-1.9 3.1-1.9 4.6 0s3.1 1.9 4.6 0 3.1-1.9 4.6 0 3.1 1.9 4.6 0"/></svg><dd></dd></div>
+        </dl>
         <p class="consiglio" id="consiglio" hidden></p>
         <div class="piede">
           <p class="stato" id="statoTesto" data-i18n="caricamento">Lade Daten…</p>
@@ -630,13 +653,6 @@
           <button type="button" class="tondo" id="aggiorna" aria-label="Neu laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
         </div>
       </section>
-      <!-- METEO ORA, senza barometro: cielo, aria, percepita col vento, mare -->
-      <dl class="meteo" id="meteo" aria-label="Wetter jetzt in Triest">
-        <div class="m-cielo" id="mCielo" hidden><dt data-i18n="mCielo">Himmel</dt><dd></dd></div>
-        <div id="mAria" hidden><dt data-i18n="mAria">Luft</dt><dd></dd></div>
-        <div id="mPerc" hidden><dt data-i18n="mPerc">Gefühlt</dt><dd></dd></div>
-        <div id="mMare" hidden><dt data-i18n="mMare">Meer</dt><dd></dd></div>
-      </dl>
 
       <nav class="salti" id="salti" aria-label="Auf dieser Seite">
         <a href="#giorni" data-i18n="sGiorni">Nächste Tage</a>
@@ -984,21 +1000,21 @@
         q7: "Quanto dura la bora?", a7: "Di solito da mezza giornata a due giorni. Le bore forti possono durare diversi giorni, con qualche pausa.",
         mappaNomi: { carso: "Carso", istria: "Istria", golfo: "Golfo", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Capodistria" },
         titolo: "Quanta bora c'è a Trieste ora?", marchio: "la bora in diretta",
-        attesa: "Sto guardando il molo…", raffiche: "raffiche", media: "vento medio", caricamento: "Carico i dati…",
+        attesa: "Sto guardando il molo…", raffiche: "raffiche", raffica: "raffica", da16: ["nord", "nord-nord-est", "nord-est", "est-nord-est", "est", "est-sud-est", "sud-est", "sud-sud-est", "sud", "sud-sud-ovest", "sud-ovest", "ovest-sud-ovest", "ovest", "ovest-nord-ovest", "nord-ovest", "nord-nord-ovest"], media: "vento medio", caricamento: "Carico i dati…",
         v_calma: "Calma piatta", s_calma: "Niente bora: oggi l'aria è ferma.", c_calma: "Giornata perfetta per una passeggiata sul Molo Audace.",
-        v_niente: "Niente bora", s_niente: "Oggi c'è {vento}.", s_brezza: "Solo un filo d'aria da {dir}.", c_niente: "La bora è tutta un'altra cosa: quando arriva, la senti subito.",
-        v_borin: "Borin", s_borin: "Bora leggera, da {dir}.", c_borin: "Piacevole: rinfresca e pulisce il cielo.",
-        v_bora: "Bora", s_bora: "Si sente, da {dir}.", c_bora: "Tieni stretto il cappello e chiudi l'ombrello.",
-        v_forte: "Bora forte", s_forte: "Refoli forti da {dir}.", c_forte: "Sulle Rive si cammina storti. Apri piano le portiere dell'auto.",
-        v_fortissima: "Bora fortissima", s_fortissima: "Refoli oltre i 100 km/h, da {dir}.", c_fortissima: "Stai lontano dal mare e dagli alberi, tieniti ai corrimano.",
-        v_storica: "Bora storica", s_storica: "Una bora da libri di storia, da {dir}.", c_storica: "Resta al riparo e goditela dalla finestra.",
+        v_niente: "Niente bora", s_niente: "Oggi c'è {vento}.", s_brezza: "Solo un filo d'aria.", c_niente: "La bora è tutta un'altra cosa: quando arriva, la senti subito.",
+        v_borin: "Borin", c_borin: "Piacevole: rinfresca e pulisce il cielo.",
+        v_bora: "Bora", c_bora: "Tieni stretto il cappello e chiudi l'ombrello.",
+        v_forte: "Bora forte", c_forte: "Sulle Rive si cammina storti. Apri piano le portiere dell'auto.",
+        v_fortissima: "Bora fortissima", c_fortissima: "Stai lontano dal mare e dagli alberi, tieniti ai corrimano.",
+        v_storica: "Bora storica", c_storica: "Resta al riparo e goditela dalla finestra.",
         v_vecchio: "Dato in ritardo", s_vecchio: "La centralina non risponde da {min} minuti: i numeri sono vecchi.",
         v_errore: "Dato non arrivato", s_errore: "La centralina non risponde. Riprova tra poco.",
         chiara: "Bora chiara", scura: "Bora scura",
         vivo: "In diretta", vecchio: "Vecchio", alle: "dato delle {ora}",
         venti: { scirocco: "scirocco, il vento umido da sud-est", libeccio: "libeccio (garbin), da sud-ovest", ponente: "vento da ovest", maestrale: "maestrale, da nord-ovest", tramontana: "tramontana, da nord" },
         nomi: { scirocco: ["Scirocchetto", "Scirocco", "Scirocco forte"], garbin: ["Garbin leggero", "Garbin", "Garbin forte"], maestral: ["Maestrale leggero", "Maestrale", "Maestrale forte"], tramontana: ["Tramontana leggera", "Tramontana", "Tramontana forte"] },
-        s_altro: "Niente bora. Vento da {dir}: {descr}.",
+        s_altro: "Niente bora: {descr}.",
         descr: { scirocco: "lo scirocco, umido, arriva dal mare", garbin: "il garbin (libeccio), dal mare aperto", maestral: "la brezza dal mare", tramontana: "aria fresca da nord" },
         c_vento: { scirocco: "Aria umida e cielo spesso coperto. Con lo scirocco forte e l'alta marea le Rive a volte vanno sott'acqua.", garbin: "A Trieste è raro: quando rinforza porta mareggiate sulla costa.", maestral: "È la brezza che porta in acqua i velisti, soprattutto nei pomeriggi d'estate.", tramontana: "Fredda come la bora, ma di solito più debole e più regolare." },
         c_forteAltro: "Raffiche oltre i 50 km/h: attenzione sulle Rive e sul molo, gli spruzzi arrivano fino alla strada.",
@@ -1032,7 +1048,7 @@
         firma: "Un progetto di", guidaBora: "Guida alla bora", comeFunziona: "Come funziona",
         nodi: ["nodo", "nodi", "nodi", "nodi"], condividi: "Condividi", condividiTitolo: "Manda questa pagina a qualcuno", condividiTesto: "Il link si apre nella lingua del telefono di chi lo riceve.", copiaLink: "Copia link", installa: "Installa l'app", bMenu: "Menu", aggiorna: "Aggiorna",
         meteoLabel: "Meteo adesso a Trieste", graficoLabel: "Raffiche di oggi a Trieste",
-        maxOggi: "la più forte di oggi", maxOra: "la più forte di oggi, alle {ora}", adessoMolo: "Adesso al molo",
+        maxOggi: "raffica massima di oggi, alle", adessoMolo: "Adesso al molo",
         ovArriva: "Arriva {da} ({g}°), {luogo}.", ovCalma: "Quasi niente vento: un filo d'aria {da} ({g}°).", ovNum: "Vento medio {m}, raffiche {r}.",
         ovOggi: "Da mezzanotte ha soffiato soprattutto {nome}: raffica più forte {v}, alle {ora}.",
         ovOggiCalma: "Da mezzanotte quasi sempre calma: raffica più forte {v}, alle {ora}.",
@@ -1060,21 +1076,21 @@
         q7: "How long does the Bora last?", a7: "Usually from half a day to two days. Strong episodes can last several days, with short breaks.",
         mappaNomi: { carso: "Karst", istria: "Istria", golfo: "Gulf", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Koper" },
         titolo: "How much Bora is blowing in Trieste now?", marchio: "the Bora live",
-        attesa: "Checking the pier…", raffiche: "gusts", media: "average wind", caricamento: "Loading…",
+        attesa: "Checking the pier…", raffiche: "gusts", raffica: "gust", da16: ["north", "north-north-east", "north-east", "east-north-east", "east", "east-south-east", "south-east", "south-south-east", "south", "south-south-west", "south-west", "west-south-west", "west", "west-north-west", "north-west", "north-north-west"], media: "average wind", caricamento: "Loading…",
         v_calma: "Dead calm", s_calma: "No Bora: the air is still today.", c_calma: "A perfect day for a stroll on the Molo Audace.",
-        v_niente: "No Bora", s_niente: "Today it's {vento}.", s_brezza: "Just a light breeze from {dir}.", c_niente: "The Bora is something else: when it comes, you'll feel it at once.",
-        v_borin: "Borin", s_borin: "A light Bora, from {dir}.", c_borin: "Pleasant: it cools you down and clears the sky.",
-        v_bora: "Bora", s_bora: "You can feel it, from {dir}.", c_bora: "Hold on to your hat and close your umbrella.",
-        v_forte: "Strong Bora", s_forte: "Strong gusts from {dir}.", c_forte: "People walk sideways on the seafront. Open car doors slowly.",
-        v_fortissima: "Very strong Bora", s_fortissima: "Gusts above 100 km/h, from {dir}.", c_fortissima: "Keep away from the sea and from trees, hold on to the handrails.",
-        v_storica: "Historic Bora", s_storica: "A Bora for the history books, from {dir}.", c_storica: "Stay indoors and enjoy it from the window.",
+        v_niente: "No Bora", s_niente: "Today it's {vento}.", s_brezza: "Just a light breeze.", c_niente: "The Bora is something else: when it comes, you'll feel it at once.",
+        v_borin: "Borin", c_borin: "Pleasant: it cools you down and clears the sky.",
+        v_bora: "Bora", c_bora: "Hold on to your hat and close your umbrella.",
+        v_forte: "Strong Bora", c_forte: "People walk sideways on the seafront. Open car doors slowly.",
+        v_fortissima: "Very strong Bora", c_fortissima: "Keep away from the sea and from trees, hold on to the handrails.",
+        v_storica: "Historic Bora", c_storica: "Stay indoors and enjoy it from the window.",
         v_vecchio: "Data delayed", s_vecchio: "The station hasn't answered for {min} minutes: the numbers are old.",
         v_errore: "No data", s_errore: "The station isn't answering. Try again shortly.",
         chiara: "Light Bora", scura: "Dark Bora",
         vivo: "Live", vecchio: "Old", alle: "data from {ora}",
         venti: { scirocco: "the sirocco, a humid wind from the south-east", libeccio: "the libeccio, a south-westerly", ponente: "a westerly wind", maestrale: "the mistral, from the north-west", tramontana: "the tramontana, from the north" },
         nomi: { scirocco: ["Light sirocco", "Sirocco", "Strong sirocco"], garbin: ["Light libeccio", "Libeccio", "Strong libeccio"], maestral: ["Light sea breeze", "Maestral", "Strong maestral"], tramontana: ["Light tramontana", "Tramontana", "Strong tramontana"] },
-        s_altro: "No Bora. Wind from {dir}: {descr}.",
+        s_altro: "No Bora: {descr}.",
         descr: { scirocco: "the sirocco, a humid wind from the sea", garbin: "the libeccio (garbin), from the open sea", maestral: "the sea breeze", tramontana: "cool air from the north" },
         c_vento: { scirocco: "Humid air and often an overcast sky. A strong sirocco with a high tide sometimes floods the seafront.", garbin: "Rare in Trieste: when it picks up it brings rough seas to the coast.", maestral: "The breeze that takes sailors out, above all on summer afternoons.", tramontana: "Cold like the Bora, but usually weaker and steadier." },
         c_forteAltro: "Gusts above 50 km/h: take care on the seafront and the pier, spray reaches the road.",
@@ -1108,7 +1124,7 @@
         firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
         nodi: ["knot", "knots", "knots", "knots"], condividi: "Share", condividiTitolo: "Send this page to someone", condividiTesto: "The link opens in the language of the phone that receives it.", copiaLink: "Copy link", installa: "Install the app", bMenu: "Menu", aggiorna: "Refresh",
         meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
-        maxOggi: "today's strongest", maxOra: "today's strongest, at {ora}", adessoMolo: "Now at the pier",
+        maxOggi: "today's strongest gust, at", adessoMolo: "Now at the pier",
         ovArriva: "It blows {da} ({g}°), {luogo}.", ovCalma: "Hardly any wind: a breath of air {da} ({g}°).", ovNum: "Average wind {m}, gusts {r}.",
         ovOggi: "Since midnight it has mostly been {nome}: strongest gust {v}, at {ora}.",
         ovOggiCalma: "Since midnight it has been mostly calm: strongest gust {v}, at {ora}.",
@@ -1136,21 +1152,21 @@
         q7: "Wie lange dauert die Bora?", a7: "Meist einen halben bis zwei Tage. Eine starke Bora kann mehrere Tage anhalten, mit kurzen Pausen.",
         mappaNomi: { carso: "Karst", istria: "Istrien", golfo: "Golf", monfalcone: "Monfalcone", grado: "Grado", muggia: "Muggia", capodistria: "Koper" },
         titolo: "Wie viel Bora weht jetzt in Triest?", marchio: "die Bora live",
-        attesa: "Ich schaue auf die Mole…", raffiche: "Böen", media: "Mittelwind", caricamento: "Lade Daten…",
+        attesa: "Ich schaue auf die Mole…", raffiche: "Böen", raffica: "Böe", da16: ["Nord", "Nordnordost", "Nordost", "Ostnordost", "Ost", "Ostsüdost", "Südost", "Südsüdost", "Süd", "Südsüdwest", "Südwest", "Westsüdwest", "West", "Westnordwest", "Nordwest", "Nordnordwest"], media: "Mittelwind", caricamento: "Lade Daten…",
         v_calma: "Windstille", s_calma: "Keine Bora: heute steht die Luft.", c_calma: "Ein perfekter Tag für einen Spaziergang auf dem Molo Audace.",
-        v_niente: "Keine Bora", s_niente: "Heute weht {vento}.", s_brezza: "Nur ein leichter Hauch aus {dir}.", c_niente: "Die Bora ist etwas ganz anderes: wenn sie kommt, spürst du sie sofort.",
-        v_borin: "Borin", s_borin: "Leichte Bora, aus {dir}.", c_borin: "Angenehm: sie kühlt und macht den Himmel klar.",
-        v_bora: "Bora", s_bora: "Man spürt sie, aus {dir}.", c_bora: "Halt den Hut fest und klapp den Schirm zu.",
-        v_forte: "Starke Bora", s_forte: "Starke Böen aus {dir}.", c_forte: "An der Uferpromenade geht man schief. Autotüren langsam öffnen.",
-        v_fortissima: "Sehr starke Bora", s_fortissima: "Böen über 100 km/h, aus {dir}.", c_fortissima: "Halte Abstand vom Meer und von Bäumen, halte dich an den Geländern fest.",
-        v_storica: "Historische Bora", s_storica: "Eine Bora für die Geschichtsbücher, aus {dir}.", c_storica: "Bleib drinnen und genieße sie vom Fenster aus.",
+        v_niente: "Keine Bora", s_niente: "Heute weht {vento}.", s_brezza: "Nur ein leichter Hauch.", c_niente: "Die Bora ist etwas ganz anderes: wenn sie kommt, spürst du sie sofort.",
+        v_borin: "Borin", c_borin: "Angenehm: sie kühlt und macht den Himmel klar.",
+        v_bora: "Bora", c_bora: "Halt den Hut fest und klapp den Schirm zu.",
+        v_forte: "Starke Bora", c_forte: "An der Uferpromenade geht man schief. Autotüren langsam öffnen.",
+        v_fortissima: "Sehr starke Bora", c_fortissima: "Halte Abstand vom Meer und von Bäumen, halte dich an den Geländern fest.",
+        v_storica: "Historische Bora", c_storica: "Bleib drinnen und genieße sie vom Fenster aus.",
         v_vecchio: "Daten verspätet", s_vecchio: "Die Station antwortet seit {min} Minuten nicht: die Zahlen sind alt.",
         v_errore: "Keine Daten", s_errore: "Die Station antwortet nicht. Versuch es gleich noch einmal.",
         chiara: "Helle Bora", scura: "Dunkle Bora",
         vivo: "Live", vecchio: "Alt", alle: "Daten von {ora}",
         venti: { scirocco: "Schirokko, der feuchte Südostwind", libeccio: "Libeccio, ein Südwestwind", ponente: "Westwind", maestrale: "Mistral, aus Nordwest", tramontana: "Tramontana, aus Norden" },
         nomi: { scirocco: ["Leichter Schirokko", "Schirokko", "Starker Schirokko"], garbin: ["Leichter Libeccio", "Libeccio", "Starker Libeccio"], maestral: ["Leichte Seebrise", "Maestral", "Starker Maestral"], tramontana: ["Leichte Tramontana", "Tramontana", "Starke Tramontana"] },
-        s_altro: "Keine Bora. Wind aus {dir}: {descr}.",
+        s_altro: "Keine Bora: {descr}.",
         descr: { scirocco: "der Schirokko, feucht, vom Meer", garbin: "der Libeccio (Garbin), vom offenen Meer", maestral: "die Seebrise", tramontana: "kühle Luft aus Norden" },
         c_vento: { scirocco: "Feuchte Luft, oft bedeckt. Starker Schirokko mit Hochwasser setzt manchmal die Uferpromenade unter Wasser.", garbin: "In Triest selten: wenn er auffrischt, bringt er Wellen an die Küste.", maestral: "Die Brise, mit der die Segler hinausfahren, vor allem an Sommernachmittagen.", tramontana: "Kalt wie die Bora, aber meist schwächer und gleichmäßiger." },
         c_forteAltro: "Böen über 50 km/h: Vorsicht an der Uferpromenade und auf der Mole, die Gischt reicht bis zur Straße.",
@@ -1184,7 +1200,7 @@
         firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
         nodi: ["Knoten", "Knoten", "Knoten", "Knoten"], condividi: "Teilen", condividiTitolo: "Diese Seite weiterschicken", condividiTesto: "Der Link öffnet sich in der Sprache des Handys, das ihn empfängt.", copiaLink: "Link kopieren", installa: "App installieren", bMenu: "Menü", aggiorna: "Neu laden",
         meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
-        maxOggi: "stärkste heute", maxOra: "stärkste heute, um {ora}", adessoMolo: "Jetzt an der Mole",
+        maxOggi: "stärkste Böe heute, um", adessoMolo: "Jetzt an der Mole",
         ovArriva: "Wind {da} ({g}°), {luogo}.", ovCalma: "Kaum Wind: ein Hauch {da} ({g}°).", ovNum: "Mittelwind {m}, Böen {r}.",
         ovOggi: "Seit Mitternacht wehte vor allem {nome}: stärkste Böe {v} um {ora}.",
         ovOggiCalma: "Seit Mitternacht meist windstill: stärkste Böe {v} um {ora}.",
@@ -1213,21 +1229,21 @@
         q7: "Koliko časa traja burja?", a7: "Navadno od pol dneva do dveh dni. Močna burja lahko s krajšimi premori piha več dni.",
         mappaNomi: { carso: "Kras", istria: "Istra", golfo: "Zaliv", monfalcone: "Tržič", grado: "Gradež", muggia: "Milje", capodistria: "Koper" },
         titolo: "Kako močno piha burja v Trstu zdaj?", marchio: "burja v živo",
-        attesa: "Preverjam pomol…", raffiche: "sunki", media: "povprečni veter", caricamento: "Nalagam podatke…",
+        attesa: "Preverjam pomol…", raffiche: "sunki", raffica: "sunek", da16: ["sever", "severoseverovzhod", "severovzhod", "vzhodoseverovzhod", "vzhod", "vzhodojugovzhod", "jugovzhod", "jugojugovzhod", "jug", "jugojugozahod", "jugozahod", "zahodojugozahod", "zahod", "zahodoseverozahod", "severozahod", "severoseverozahod"], media: "povprečni veter", caricamento: "Nalagam podatke…",
         v_calma: "Brezvetrje", s_calma: "Ni burje: danes zrak miruje.", c_calma: "Popoln dan za sprehod po pomolu Audace.",
-        v_niente: "Ni burje", s_niente: "Danes piha {vento}.", s_brezza: "Le rahel vetrič iz smeri {dir}.", c_niente: "Burja je nekaj povsem drugega: ko pride, jo takoj začutiš.",
-        v_borin: "Borin", s_borin: "Šibka burja, iz smeri {dir}.", c_borin: "Prijetna: osveži zrak in razjasni nebo.",
-        v_bora: "Burja", s_bora: "Čuti se, iz smeri {dir}.", c_bora: "Drži klobuk in zapri dežnik.",
-        v_forte: "Močna burja", s_forte: "Močni sunki iz smeri {dir}.", c_forte: "Na nabrežju se hodi postrani. Vrata avtomobila odpiraj počasi.",
-        v_fortissima: "Zelo močna burja", s_fortissima: "Sunki nad 100 km/h, iz smeri {dir}.", c_fortissima: "Ne hodi blizu morja in dreves, drži se ograj.",
-        v_storica: "Zgodovinska burja", s_storica: "Burja za zgodovinske knjige, iz smeri {dir}.", c_storica: "Ostani na varnem in jo opazuj skozi okno.",
+        v_niente: "Ni burje", s_niente: "Danes piha {vento}.", s_brezza: "Le rahel vetrič.", c_niente: "Burja je nekaj povsem drugega: ko pride, jo takoj začutiš.",
+        v_borin: "Borin", c_borin: "Prijetna: osveži zrak in razjasni nebo.",
+        v_bora: "Burja", c_bora: "Drži klobuk in zapri dežnik.",
+        v_forte: "Močna burja", c_forte: "Na nabrežju se hodi postrani. Vrata avtomobila odpiraj počasi.",
+        v_fortissima: "Zelo močna burja", c_fortissima: "Ne hodi blizu morja in dreves, drži se ograj.",
+        v_storica: "Zgodovinska burja", c_storica: "Ostani na varnem in jo opazuj skozi okno.",
         v_vecchio: "Podatek zamuja", s_vecchio: "Postaja se ne oglaša že {min} minut: številke so stare.",
         v_errore: "Ni podatkov", s_errore: "Postaja se ne oglaša. Poskusi znova čez nekaj trenutkov.",
         chiara: "Jasna burja", scura: "Temna burja",
         vivo: "V živo", vecchio: "Staro", alle: "podatek ob {ora}",
         venti: { scirocco: "jugo, vlažen veter z jugovzhoda", libeccio: "lebič, z jugozahoda", ponente: "veter z zahoda", maestrale: "maestral, s severozahoda", tramontana: "tramontana, s severa" },
         nomi: { scirocco: ["Šibek jugo", "Jugo", "Močan jugo"], garbin: ["Šibek lebič", "Lebič", "Močan lebič"], maestral: ["Šibek maestral", "Maestral", "Močan maestral"], tramontana: ["Šibka tramontana", "Tramontana", "Močna tramontana"] },
-        s_altro: "Ni burje. Veter iz smeri {dir}: {descr}.",
+        s_altro: "Ni burje: {descr}.",
         descr: { scirocco: "jugo, vlažen veter z morja", garbin: "lebič, z odprtega morja", maestral: "morski vetrič", tramontana: "hladen zrak s severa" },
         c_vento: { scirocco: "Vlažen zrak in pogosto oblačno. Močan jugo ob plimi včasih poplavi nabrežje.", garbin: "V Trstu je redek: ko se okrepi, prinese valove na obalo.", maestral: "Vetrič, s katerim jadralci odplujejo, predvsem poleti popoldne.", tramontana: "Hladna kot burja, a običajno šibkejša in enakomernejša." },
         c_forteAltro: "Sunki nad 50 km/h: previdno na nabrežju in pomolu, pršec seže do ceste.",
@@ -1261,7 +1277,7 @@
         firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
         nodi: ["vozel", "vozla", "vozli", "vozlov"], condividi: "Deli", condividiTitolo: "Pošlji to stran naprej", condividiTesto: "Povezava se odpre v jeziku telefona, ki jo prejme.", copiaLink: "Kopiraj povezavo", installa: "Namesti aplikacijo", bMenu: "Meni", aggiorna: "Osveži",
         meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
-        maxOggi: "najmočnejši danes", maxOra: "najmočnejši danes, ob {ora}", adessoMolo: "Zdaj na pomolu",
+        maxOggi: "najmočnejši sunek danes, ob", adessoMolo: "Zdaj na pomolu",
         ovArriva: "Piha {da} ({g}°), {luogo}.", ovCalma: "Skoraj brez vetra: le dih zraka {da} ({g}°).", ovNum: "Povprečni veter {m}, sunki {r}.",
         ovOggi: "Od polnoči je bil najpogostejši veter {nome}: najmočnejši sunek {v}, ob {ora}.",
         ovOggiCalma: "Od polnoči večinoma brez vetra: najmočnejši sunek {v}, ob {ora}.",
@@ -1309,16 +1325,17 @@
       var s = new Intl.DateTimeFormat(loc(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
       return dal ? dal + "–" + s : s;
     }
-    // la pagina parla sempre in km/h; i nodi solo fra parentesi sotto i tre numeri grandi (22 dic 2026, Alberto)
+    // la pagina parla sempre in km/h; i nodi solo in piccolo sotto i numeri grandi (22 dic 2026, Alberto)
     function num(ms) { return ms == null ? "–" : String(Math.round(ms * KMH)); }
     function conU(kmh) { return Math.round(kmh) + " km/h"; }
     // «nodi»: [uno, due, tre o quattro, altri], perché lo sloveno cambia parola col numero
-    function nodi(ms) {
+    function nodi(ms, da) {
       if (ms == null) return "";
-      var n = Math.round(ms * KT), c = n % 100;
-      return "(" + n + " " + t("nodi")[n === 1 || (lingua === "sl" && c === 1) ? 0 : c === 2 ? 1 : c === 3 || c === 4 ? 2 : 3] + ")";
+      var n = Math.round(ms * KT), c = n % 100, prima = da != null ? Math.round(da * KT) + "-" : "";
+      return prima + n + " " + t("nodi")[n === 1 || (lingua === "sl" && c === 1) ? 0 : c === 2 ? 1 : c === 3 || c === 4 ? 2 : 3];
     }
-    function dirTxt(deg) { var g = Math.round(((deg % 360) + 360) % 360) % 360; return String(g).padStart(3, "0") + "° " + CARD[lingua][Math.round(g / 22.5) % 16]; }
+    // "106° est-sud-est": la direzione sotto il verdetto, sempre in vista (27 dic 2026, Alberto)
+    function dirLunga(deg) { var g = Math.round(((deg % 360) + 360) % 360) % 360; return String(g).padStart(3, "0") + "° " + t("da16")[Math.round(g / 22.5) % 16]; }
     // nomi dei venti come si dicono a Trieste (21 dic 2026, Alberto: "est-sud-est lo chiamiamo scirocchetto")
     function nomeVento(deg) {
       if (deg >= BORA_A && deg < 200) return "scirocco";
@@ -1459,10 +1476,10 @@
       sezioni();
       giorni();
       if (!dati) {
-        if (errore) { banda.setAttribute("data-livello", "vecchio"); $("verdetto").textContent = t("v_errore"); $("sotto").textContent = t("s_errore"); $("statoTesto").textContent = ""; }
+        if (errore) { banda.setAttribute("data-livello", "vecchio"); $("verdetto").textContent = t("v_errore"); $("sotto").hidden = false; $("vDir").hidden = true; $("sotto").textContent = t("s_errore"); $("statoTesto").textContent = ""; }
         return;
       }
-      var L = livello(dati), dir = dati.deg != null ? dirTxt(dati.deg) : "";
+      var L = livello(dati);
       banda.setAttribute("data-livello", L.k);
       quadrante(L.k);
       cosaFare(L.k);
@@ -1470,19 +1487,22 @@
       $("verdetto").textContent = nv ? t("nomi")[nv][fz] : t("v_" + L.k);
       // bora chiara o scura, solo quando c'è bora: apre la frase sotto il verdetto
       var cs = /borin|bora|forte|fortissima|storica/.test(L.k) ? chiaraScura() : null;
-      $("sotto").textContent = (cs ? t(cs) + ". " : "") + (L.k === "vecchio" ? fmt(t("s_vecchio"), { min: L.eta })
-        : nv ? fmt(t("s_altro"), { dir: dir, descr: t("descr")[nv] })
-        : L.k === "niente" ? fmt(t("s_brezza"), { dir: dir })
-        : fmt(t("s_" + L.k), { dir: dir }));
-      $("vRaff").textContent = num(dati.raff);
+      $("vDir").hidden = L.k === "vecchio" || dati.deg == null;
+      $("vDir").textContent = dati.deg != null ? dirLunga(dati.deg) : "";
+      $("sotto").hidden = L.k !== "vecchio";
+      if (L.k === "vecchio") $("sotto").textContent = fmt(t("s_vecchio"), { min: L.eta });
       $("vMedia").textContent = num(dati.media);
-      $("nRaff").textContent = nodi(dati.raff); $("nMedia").textContent = nodi(dati.media);
-      // la raffica più forte di oggi: il numero piccolo accanto e il segno sopra la barra
-      $("numMax").hidden = !dati.max || dati.max.t === dati.t;
-      if (dati.max) { $("vMax").textContent = num(dati.max.v); $("nMax").textContent = nodi(dati.max.v); $("maxQuando").textContent = fmt(t("maxOra"), { ora: ora(dati.max.t) }); }
+      $("vRaff").textContent = num(dati.raff);
+      $("nVento").textContent = dati.raff != null ? nodi(dati.raff, dati.media) : nodi(dati.media);
+      // la raffica più forte di oggi: riquadro accanto, con sopra solo l'ora, e il segno sopra la barra
+      $("numMax").hidden = !dati.max;
+      if (dati.max) { $("vMax").textContent = num(dati.max.v); $("nMax").textContent = nodi(dati.max.v); $("maxQuando").textContent = ora(dati.max.t); }
+      // un commento solo, sotto: bora chiara o scura (o che vento c'è) e che cosa vuol dire
       var c = L.k === "vecchio" ? "" : nv ? (fz === 2 ? t("c_forteAltro") : t("c_vento")[nv]) : t("c_" + L.k);
+      var primo = cs ? t(cs) + ". " : nv ? fmt(t("s_altro"), { descr: t("descr")[nv] }) + " " : L.k === "calma" ? t("s_calma") + " " : L.k === "niente" ? t("s_brezza") + " " : "";
       $("consiglio").hidden = !c;
-      $("consiglio").textContent = c || "";
+      $("consiglio").textContent = c ? primo + c : "";
+      stringi();
       var pct = function (msv) { return Math.max(0, Math.min(100, msv * KMH / MAX_SCALA * 100)); };
       var scala = $("scala");
       if (window.VTScala) scala.style.background = window.VTScala.gradiente(MAX_SCALA / KMH * KT);
@@ -1505,7 +1525,6 @@
       s += '<text class="q-nord" x="50" y="17" text-anchor="middle">' + CARD[lingua][0] + "</text>";
       s += '<g transform="rotate(' + Math.round(g) + ' 50 50)"' + (k === "calma" ? ' class="debole"' : "") + '><line class="q-asta" x1="50" y1="22" x2="50" y2="60"/><path class="q-punta" d="M50 84L35 58H65Z"/></g>';
       q.querySelector("svg").innerHTML = s;
-      $("vDa").textContent = daParole(g);
     }
     // «Cosa fare»: si apre il livello di adesso, finché non se ne tocca un altro
     var scelto = null;
@@ -1585,16 +1604,44 @@
 
     /* ---------------- meteo ora (senza barometro) ---------------- */
     function casella(id, html) { var el = $(id); el.hidden = !html; if (html) el.querySelector("dd").innerHTML = html; }
+    var NUVOLA = '<path d="M7 15h10.5a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8-1.2A4.4 4.4 0 0 0 7 15z"/>', BASSA = '<path d="M10.5 20h8a3.2 3.2 0 0 0 .3-6.4 4.7 4.7 0 0 0-9.1-1A3.7 3.7 0 0 0 10.5 20z"/>';
+    var ICONE = {   // gli stessi disegni di meteo-riga.js
+      sereno: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/>',
+      poco: '<circle cx="9" cy="9" r="3.2"/><path d="M9 3v1.6M3 9h1.6M4.8 4.8l1.1 1.1M13.2 4.8l-1.1 1.1M4.8 13.2l1.1-1.1"/>' + BASSA,
+      serenoNotte: '<path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"/>',
+      pocoNotte: '<path d="M10.6 3.2a5.6 5.6 0 1 0 4 8.6 4.8 4.8 0 0 1-4-8.6z"/>' + BASSA,
+      nuvoloso: '<path d="M7 18.5h10.5a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8-1.2A4.4 4.4 0 0 0 7 18.5z"/>',
+      pioggia: NUVOLA + '<path d="M8.5 18.5l-1 2.8M12.5 18.5l-1 2.8M16.5 18.5l-1 2.8"/>',
+      neve: NUVOLA + '<path d="M8 19h.01M12 21h.01M16 19h.01M10 22.5h.01M14 22.5h.01"/>',
+      temporale: NUVOLA + '<path d="M12.8 16l-2.6 3.6h3.2l-1.8 3.4"/>'
+    };
+    function iconaCielo(c) {
+      var k = c === "variabile" ? "poco" : c === "rovesci" || c === "pioviggine" ? "pioggia" : c;
+      return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ((cielo && !cielo.giorno && ICONE[k + "Notte"]) || ICONE[k]) + "</svg>";
+    }
+    // tutto su una riga: se non ci sta si toglie qualcosa, un passo alla volta (.s1 … .s4 nel CSS)
+    function aPassi(m, passi, troppo) {
+      m.classList.remove.apply(m.classList, passi);
+      for (var i = 0; i < passi.length && troppo(m); i++) m.classList.add(passi[i]);
+    }
+    function largo(x) { return x.scrollWidth > x.clientWidth + 1; }
+    function stringi() {
+      aPassi($("meteo"), ["s1", "s2", "s3", "s4"], largo);
+      aPassi(document.querySelector(".numeri"), ["s1", "s2"], function (n) { return largo(n) || [].some.call(n.children, largo); });
+    }
+    window.addEventListener("resize", stringi);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(stringi);
     function meteo() {
       var c = cieloDa(), parola = c ? t("cieli")[c] + (cielo && !cielo.giorno && c === "sereno" ? ", " + t("notte") : "") : "";
       var mm = dati && dati.pioggiaOggi >= 0.2 ? '<small>' + fmt(t("pioggiaOggi"), { mm: dati.pioggiaOggi.toFixed(1).replace(".", lingua === "en" ? "." : ",") }) + "</small>" : "";
-      casella("mCielo", c ? parola + mm : "");
+      casella("mCielo", c ? iconaCielo(c) + '<span class="m-parola">' + parola + "</span>" + mm : "");
       var aria = dati && dati.aria;
       casella("mAria", aria != null ? gradiTxt(aria) : "");
       var p = dati && aria != null && livello(dati).k !== "vecchio" ? percepita(aria, dati.media * KMH) : null;
       casella("mPerc", p != null && p < aria - 0.5 ? gradiTxt(p) : "");
       casella("mMare", dati && dati.mare != null ? gradiTxt(dati.mare) : "");
       $("meteo").hidden = !$("meteo").querySelector("div:not([hidden])");
+      stringi();
     }
 
     /* ---------------- da dove arriva il vento (sempre) e il grafico della bora (solo se oggi c'è stata) ---------------- */
