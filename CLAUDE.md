@@ -37,8 +37,13 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
-- Le sezioni «Cosa fare», «Gli angoli della bora» e «Le parole» (22/12/2026) le scrive `quanta-bora/sezioni.mjs`,
-  sempre tramite `lingue.mjs`: i testi si cambiano lì.
+- **Riordino del 27/12/2026** (Alberto: «è veramente caotico… compatta le sezioni, metti le fonti solo in fondo»). Ordine:
+  borometro, bora di oggi, da dove arriva, prossimi giorni, webcam, angoli, podio, tre tendine (Capire la bora, Le parole,
+  Domande), invito ai locali, firma comune, fondo. «Cosa fare quando soffia» è stata tolta: non rimetterla.
+- **Le fonti stanno solo nel `<footer>`**, con la pagina madre (Vento Trieste) e i partner (Museo della Bora, Vetercek,
+  Vremec): nelle sezioni niente righe di fonti, solo le didascalie delle foto.
+- Il podio, «Gli angoli della bora», «Le parole» e le loro fonti li scrive `quanta-bora/sezioni.mjs`, sempre tramite
+  `lingue.mjs`: i testi si cambiano lì.
 - «Da dove arriva il vento»: lo sfondo è `img/luoghi/carta-vento.webp` (e `-scura`), fatto da
   `genera-carte.py vento` con la costa di `mappa-golfo.js`; paesi, anello, scie e freccia li disegna `rosa()`
   in `index.html` (360×300, molo al centro, 20 km = 112). Se cambia il riquadro si cambiano insieme.
@@ -49,9 +54,9 @@ una pagina nuova che non ha né lo script né il commento.
   immagini di Google Maps o Street View, non si possono ripubblicare. Ogni luogo ha una fonte (elenco nel commento
   di `sezioni.mjs`). La posizione della Sella della Bora è indicativa.
 - «I prossimi giorni» sono le previsioni di **ARPA FVG – OSMER** per la costa (22/12/2026, prima era Météo-France):
-  una riga per giorno, che si apre col testo del bollettino nella lingua della pagina. Le legge `/osmer?l=…` del Worker `ventotrieste-dati`
+  tre tasti coi giorni e sotto quello scelto, come in home, col bollettino nella lingua della pagina. Le legge `/osmer?l=…` del Worker `ventotrieste-dati`
   (`cloudflare-worker/dati/osmer.js`: pagina «costa» di meteo.fvg.it più la zona A9 Trieste dell'XML), perché
-  meteo.fvg.it non ha CORS. Licenza CC BY 4.0: sotto le righe restano fonte, licenza, data di emissione e di
+  meteo.fvg.it non ha CORS. Licenza CC BY 4.0: nel fondo pagina (`#giorniFonte`) restano fonte, licenza, data di emissione e di
   acquisizione, e niente loghi. Solo previsioni: i dati delle stazioni ARPA in tempo reale non si ripubblicano.
   «Niente bora» = il bollettino non la annuncia. Se OSMER cambia impaginazione il Worker serve l'ultima copia buona.
 - Sul telefono (fino a 700 px) c'è la barra in basso `#barra` (classe `dock`; `.barra` è già delle strisce della
@@ -61,17 +66,21 @@ una pagina nuova che non ha né lo script né il commento.
   sotto sempre la direzione («106° est-sud-est»), riquadro «vento medio - raffica» (18-34 km/h, nodi sotto), riquadro
   della raffica massima con sopra solo l'ora, scala, riga del meteo con le icone di `meteo-riga.js`, un commento solo,
   piede. La direzione non si ripete nel commento. Se non ci sta, `stringi()` toglie un pezzo alla volta.
-- **Direzione corretta di 10°, solo in questa pagina** (Alberto, 27/12/2026): sul molo la bora si legge fino a 120° e
+- **Direzione corretta di 10°, qui e in `/schermo/`** (Alberto, 27/12/2026): sul molo la bora si legge fino a 120° e
   usciva «Scirocco». `raddrizza()` toglie 10° a ogni lettura; poi è bora da 0° a 120° (al molo 10-130°), scirocco da 120° a 200°. Home,
-  surfometro, `/schermo/` e bot non cambiano. `?prova=114,60` usa i gradi del molo.
+  surfometro e bot non cambiano. `?prova=114,60` usa i gradi del molo.
   L'anemometro è la stazione 212, sulla diga davanti al Bagno Lanterna (45.649981, 13.752239): sta scritto in fondo alla pagina.
 - **Sempre km/h** (Alberto, 22/12/2026): niente interruttore; i nodi stanno solo in piccolo sotto vento medio - raffica
   e massima (`nodi()`).
 - **Impaginazione da documento** (22/12/2026, «usciamo dalle AI slop»): righe, elenchi, tipografia e foto vere. Non
-  rimettere card uguali in fila, riquadri «Lo sapevi?», barre pastello, icone decorative, riquadri con pulsante. Il podio
-  è approvato da Alberto: non si tocca.
-- Podio (prime tre) e classifica hanno due rese uguali: `classifica()` nella pagina e `podio()`/`classifica()` in
-  `lingue.mjs`. Si cambiano insieme.
+  rimettere card uguali in fila, riquadri «Lo sapevi?», barre pastello, icone decorative, riquadri con pulsante.
+- **Podio** (27/12/2026): foto grande e tre gradini da toccare, ognuno con la sua foto e la sua storia (`podio()` in
+  `sezioni.mjs`; la pagina cambia solo la scelta). Del febbraio 2015 non c'è una foto libera e la didascalia lo dice. Le
+  bore dalla quarta in giù stanno nella tendina «Le altre grandi bore», con due rese uguali: `classifica()` nella pagina
+  e in `lingue.mjs`. Si cambiano insieme.
+- **Webcam**: sul telefono una alla volta, coi nomi da toccare; sul computer tutte. Lanterna e Monte Grisa sono dirette
+  YouTube del CISAR: il video compare quando parte, se no un avviso. A volte la Lanterna è spenta («Live streaming
+  offline»). Le immagini `*_live.jpg` di YouTube per queste due sono copertine fisse di giorno: non sono fotogrammi.
 
 ## Telefono (22/12/2026)
 - Le regole per il telefono stanno in fondo a `footer-widgets.css` (blocco «Telefono, giro del 22 dic 2026») e nel blocco
@@ -107,10 +116,10 @@ una pagina nuova che non ha né lo script né il commento.
 - La Barcolana (`data-menu-semplice`) tiene il vecchio elenco.
 
 ## Instagram e LinkedIn (22/12/2026)
-In evidenza in fondo a tutte le pagine: `SOCIAL` e `segui` in `vt-app.js` (la firma comune, si vede anche dall'app) e la
-sezione `.segui` di `/quanta-bora/`, che non ha la firma comune. Due voci anche nel menu (`footer-widgets.js`) e una riga
-in `/webcam-trieste/`. La pagina Barcolana non li ha: la grafica è approvata dai partner. Clic su GoatCounter:
-`esce: instagram.com`, `esce: linkedin.com`, `quanta-bora:instagram`, `quanta-bora:linkedin`.
+In evidenza in fondo a tutte le pagine, `/quanta-bora/` compresa dal 27/12/2026: `SOCIAL` e `segui` in `vt-app.js` (la
+firma comune, si vede anche dall'app). Due voci anche nel menu (`footer-widgets.js`) e una riga in `/webcam-trieste/`. La
+pagina Barcolana non li ha: la grafica è approvata dai partner. Clic su GoatCounter: `esce: instagram.com`,
+`esce: linkedin.com`.
 
 ## Saluto di Natale (24/12/2026, a tempo)
 Pop-up con neve, abeti e logo su tutte le pagine tranne Barcolana, schermo e admin: `auguri.js`, caricato da `vt-app.js`. Chi lo
@@ -143,8 +152,8 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
   toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
   pagine, il blocco in `sitemap.xml` e le righe in `admin/pagine-nuove.json`, poi lancia `lingue.mjs`.
 - Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
-- Nella pagina live «Capire la bora» ha un articolo con la foto grande (`PRIMO` in `dati.mjs`) e gli altri in righe con
-  la foto piccola, gli ultimi dentro `<details>`. Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
+- Nella pagina live «Capire la bora» è una tendina con dieci righe e la foto piccola (`elenco()` in `dati.mjs`, `PRIMO`
+  in cima). Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
 
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
 La chiave è il file `5fab54550a1727d2a23a8e1e43fcf137.txt` nella radice: è pubblica per costruzione (serve a

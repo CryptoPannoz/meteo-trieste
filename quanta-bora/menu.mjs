@@ -11,22 +11,22 @@ export const VERSIONE_MENU = "20261222a";
 
 const TX = {
   it: { menu: "Menu", chiudi: "Chiudi", condividi: "Condividi", copiato: "Link copiato", installa: "Installa l'app",
-    pagina: "Quanta bora c'è", ora: "La bora adesso", giorni: "Prossimi giorni", cam: "Webcam", fare: "Cosa fare", dove: "Dove soffia", podio: "Le bore più forti",
+    pagina: "Quanta bora c'è", ora: "La bora adesso", giorni: "Prossimi giorni", cam: "Webcam", dove: "Dove soffia", podio: "Le bore più forti",
     guide: "Guide sulla bora", archivio: "Le grandi bore in foto", tutte: "Tutte le guide",
     sito: "Vento Trieste", diretta: "Vento in diretta", mappa: "Mappa del vento", previsioni: "Previsioni", attivita: "QR per bar e hotel",
     tema: "Tema", scuro: "Scuro", chiaro: "Chiaro", segui: "Seguici", su: "Vento Trieste su ", birra: "Offrimi una birra" },
   en: { menu: "Menu", chiudi: "Close", condividi: "Share", copiato: "Link copied", installa: "Install the app",
-    pagina: "How much Bora", ora: "The Bora now", giorni: "Next few days", cam: "Webcams", fare: "What to do", dove: "Where it blows", podio: "The strongest Boras",
+    pagina: "How much Bora", ora: "The Bora now", giorni: "Next few days", cam: "Webcams", dove: "Where it blows", podio: "The strongest Boras",
     guide: "Bora guides", archivio: "The great Boras in photos", tutte: "All guides (in Italian)",
     sito: "Vento Trieste (in Italian)", diretta: "Live wind", mappa: "Wind map", previsioni: "Forecast", attivita: "QR for bars and hotels",
     tema: "Theme", scuro: "Dark", chiaro: "Light", segui: "Follow us", su: "Vento Trieste on ", birra: "Buy me a beer" },
   de: { menu: "Menü", chiudi: "Schließen", condividi: "Teilen", copiato: "Link kopiert", installa: "App installieren",
-    pagina: "Wie viel Bora", ora: "Die Bora jetzt", giorni: "Nächste Tage", cam: "Webcams", fare: "Was tun", dove: "Wo sie weht", podio: "Die stärksten Boras",
+    pagina: "Wie viel Bora", ora: "Die Bora jetzt", giorni: "Nächste Tage", cam: "Webcams", dove: "Wo sie weht", podio: "Die stärksten Boras",
     guide: "Rund um die Bora", archivio: "Die großen Boras in Fotos", tutte: "Alle Artikel (auf Italienisch)",
     sito: "Vento Trieste (auf Italienisch)", diretta: "Wind live", mappa: "Windkarte", previsioni: "Vorhersage", attivita: "QR für Bars und Hotels",
     tema: "Design", scuro: "Dunkel", chiaro: "Hell", segui: "Folgen", su: "Vento Trieste auf ", birra: "Gib mir ein Bier aus" },
   sl: { menu: "Meni", chiudi: "Zapri", condividi: "Deli", copiato: "Povezava kopirana", installa: "Namesti aplikacijo",
-    pagina: "Kako močno piha", ora: "Burja zdaj", giorni: "Naslednji dnevi", cam: "Kamere", fare: "Kaj početi", dove: "Kje piha", podio: "Najmočnejše burje",
+    pagina: "Kako močno piha", ora: "Burja zdaj", giorni: "Naslednji dnevi", cam: "Kamere", dove: "Kje piha", podio: "Najmočnejše burje",
     guide: "Vodnik po burji", archivio: "Velike burje v slikah", tutte: "Vsi vodniki (v italijanščini)",
     sito: "Vento Trieste (v italijanščini)", diretta: "Veter v živo", mappa: "Zemljevid vetra", previsioni: "Napoved", attivita: "QR za bare in hotele",
     tema: "Videz", scuro: "Temno", chiaro: "Svetlo", segui: "Sledi nam", su: "Vento Trieste na ", birra: "Plačaj mi pivo" }
@@ -64,7 +64,7 @@ export function menu(l, idArticolo) {
     '<button type="button" class="qm-chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>' + t.chiudi + '</span></button></div>\n    <div class="qm-corpo">' +
     '\n        <div class="qm-azioni"><button type="button" data-condividi="menu">' + CONDIVIDI + "<span>" + t.condividi + "</span></button>" +
     '<a href="/guida/app/" data-vt-app data-installa>' + INSTALLA + "<span>" + esc(t.installa) + "</span></a></div>" +
-    gruppo(t.pagina, [["#banda", t.ora], ["#giorni", t.giorni], ["#webcam", t.cam], ["#fare", t.fare], ["#dove", t.dove], ["#podio-bore", t.podio]]
+    gruppo(t.pagina, [["#banda", t.ora], ["#giorni", t.giorni], ["#webcam", t.cam], ["#dove", t.dove], ["#podio-bore", t.podio]]
       .map(function (v) { return voce(base + v[0], v[1]); })) +
     gruppo(t.guide, ARTICOLI.map(function (a) { return voce(percorso(a, l), breve(a, l), a.id === idArticolo); })
       .concat([voce("/guida/quanta-bora/" + lang, t.archivio), voce("/guida/", t.tutte)])) +

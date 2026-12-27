@@ -9,7 +9,7 @@
    Uso, dalla cartella del sito, dopo ogni modifica alla pagina italiana:
      node quanta-bora/lingue.mjs
 
-   «Cosa fare», «Gli angoli della bora», «Le parole» vengono da quanta-bora/sezioni.mjs.
+   Il podio, «Gli angoli della bora», «Le parole» e le loro fonti vengono da quanta-bora/sezioni.mjs.
    Il menu viene da quanta-bora/menu.mjs, lo stesso degli articoli.
    L'elenco «Capire la bora» viene dagli articoli (quanta-bora/articoli/*.json, vedi articoli.mjs).
    I testi vengono dal dizionario T della pagina: qui ci sono solo titolo, descrizione e poco
@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { elenco } from "./articoli/dati.mjs";
-import { livelli, luoghi, parole } from "./sezioni.mjs";
+import { fonti, luoghi, parole, podio } from "./sezioni.mjs";
 import { menu, pulsante } from "./menu.mjs";
 
 const CARTELLA = dirname(fileURLToPath(import.meta.url));
@@ -91,14 +91,11 @@ function data(iso, dal, l) {
   return dal ? dal + "–" + s : s;
 }
 function colore(kmh) { return kmh >= 130 ? "#7a3cf0" : kmh >= 100 ? "#eb4449" : kmh >= 70 ? "#f3a63f" : kmh >= 40 ? "#b9f24d" : "#9ff2ee"; }
-// il podio (le prime tre) e sotto le altre: stessa resa di classifica() nella pagina
-function podio(l) {
-  return '<ol class="podio" id="podio">' + STORICHE.slice(0, 3).map(function (s, i) {
-    const q = s.a ? '<a class="q" href="/guida/quanta-bora/' + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + s.a +
-      '" data-conta="quanta-bora:classifica-' + s.a + '">' + esc(data(s.g, s.dal, l)) + "</a>" : '<span class="q">' + esc(data(s.g, s.dal, l)) + "</span>";
-    return '\n          <li><b class="v">' + s.kmh + " km/h</b>" + q + (s.n ? "<em>" + esc(tt(l, "n_" + s.n)) + "</em>" : "") + '<span class="gradino">' + (i + 1) + "</span></li>";
-  }).join("") + "\n        </ol>";
+function archivio(l, a) { return "/guida/quanta-bora/" + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + a; }
+function sulPodio(l) {
+  return podio(l, STORICHE.slice(0, 3).map(function (s) { return { kmh: s.kmh, a: s.a, quando: data(s.g, s.dal, l), anno: s.g.slice(0, 4), link: archivio(l, s.a) }; }));
 }
+// le altre, nella tendina sotto il podio: stessa resa di classifica() nella pagina
 function classifica(l) {
   return '<ol class="barre" id="classifica">' + STORICHE.map(function (s, i) {
     if (i < 3) return "";
@@ -133,8 +130,8 @@ function jsonld(l, descrizione) {
 function comuni(html, l, descrizione) {
   html = una(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, function () { return jsonld(l, descrizione); }, "dati strutturati");
   html = una(html, /<ol class="barre" id="classifica">[\s\S]*?<\/ol>/, function () { return classifica(l); }, "classifica");
-  html = una(html, /<ol class="podio" id="podio">[\s\S]*?<\/ol>/, function () { return podio(l); }, "podio");
-  html = una(html, /<!-- livelli -->[\s\S]*?<!-- \/livelli -->/, function () { return livelli(l); }, "livelli");
+  html = una(html, /<!-- podio -->[\s\S]*?<!-- \/podio -->/, function () { return sulPodio(l); }, "podio");
+  html = una(html, /<!-- fonti sezioni -->[\s\S]*?<!-- \/fonti sezioni -->/, function () { return fonti(l); }, "fonti sezioni");
   html = una(html, /<!-- luoghi -->[\s\S]*?<!-- \/luoghi -->/, function () { return luoghi(l); }, "luoghi");
   html = una(html, /<!-- parole -->[\s\S]*?<!-- \/parole -->/, function () { return parole(l); }, "parole");
   // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)

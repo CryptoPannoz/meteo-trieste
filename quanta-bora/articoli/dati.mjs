@@ -32,29 +32,15 @@ export function breve(a, l) {
   const m = String(a[l].titolo).match(/^[^:?]+\??/); return (m ? m[0] : a[l].titolo).trim();
 }
 
-const UI = {
-  it: { altri: "Altri {n} articoli sulla bora", elenco: "Gli articoli sulla bora" },
-  en: { altri: "{n} more articles about the Bora", elenco: "Articles about the Bora" },
-  de: { altri: "{n} weitere Artikel über die Bora", elenco: "Artikel über die Bora" },
-  sl: { altri: "Drugi članki o burji ({n})", elenco: "Članki o burji" }
-};
-const PRIMO = "trieste-con-la-bora";   // quello più utile a chi è in città, con la foto grande
-const IN_VISTA = 4;   // le righe sempre aperte sotto il primo articolo; le altre stanno in <details>
+const ELENCO = { it: "Gli articoli sulla bora", en: "Articles about the Bora", de: "Artikel über die Bora", sl: "Članki o burji" };
+const PRIMO = "trieste-con-la-bora";   // quello più utile a chi è in città
 
-/* l'elenco nella pagina live (terza veste, 22 dic 2026, Alberto: «usciamo dalle AI slop»): il primo articolo con la
-   foto grande e il suo sommario, poi una riga per articolo con la foto piccola. Le foto sono vere (foto.mjs). */
+/* l'elenco nella pagina live, dentro la tendina «Capire la bora» (27 dic 2026): una riga per articolo con la foto piccola.
+   Le foto sono vere (foto.mjs). */
 export function elenco(l) {
-  const U = UI[l] || UI.it, primo = ARTICOLI.find(function (a) { return a.id === PRIMO; }), altri = ARTICOLI.filter(function (a) { return a !== primo; });
-  const src = function (a) { return "/quanta-bora/articoli/img/" + FOTO[a.id].file; };
-  const riga = function (a) {
-    return '\n          <li><a href="' + percorso(a, l) + '" data-art="' + a.id + '"><img src="' + src(a) +
+  const righe = ARTICOLI.filter(function (a) { return a.id === PRIMO; }).concat(ARTICOLI.filter(function (a) { return a.id !== PRIMO; }));
+  return "<!-- articoli -->\n        " + '<ul class="art-righe" id="articoli" aria-label="' + esc(ELENCO[l] || ELENCO.it) + '">' + righe.map(function (a) {
+    return '\n          <li><a href="' + percorso(a, l) + '" data-art="' + a.id + '"><img src="/quanta-bora/articoli/img/' + FOTO[a.id].file +
       '-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" /><b>' + esc(breve(a, l)) + "</b></a></li>";
-  };
-  const resto = altri.slice(IN_VISTA);
-  return "<!-- articoli -->\n        " +
-    '<a class="art-primo" href="' + percorso(primo, l) + '" data-art="' + primo.id + '"><img src="' + src(primo) + '-720.webp" srcset="' + src(primo) + "-720.webp 720w, " + src(primo) +
-    ".webp " + FOTO[primo.id].w + 'w" sizes="(min-width: 760px) 405px, 100vw" width="720" height="405" alt="" loading="lazy" decoding="async" /><b>' + esc(breve(primo, l)) + "</b><span>" + esc(primo[l].sommario) + "</span></a>\n        " +
-    '<ul class="art-righe" id="articoli" aria-label="' + esc(U.elenco) + '">' + altri.slice(0, IN_VISTA).map(riga).join("") + "\n        </ul>" +
-    (resto.length ? '\n        <details><summary>' + esc(U.altri.replace("{n}", resto.length)) + '</summary><ul class="art-righe">' + resto.map(riga).join("") + "\n        </ul></details>" : "") +
-    "\n        <!-- /articoli -->";
+  }).join("") + "\n        </ul>\n        <!-- /articoli -->";
 }

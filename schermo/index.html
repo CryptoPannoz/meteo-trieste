@@ -127,21 +127,23 @@
         });
     }
     function carica() {
-      if (prova.length > 1) { dati = { t: Date.now(), deg: prova[0], raff: prova[1] / KMH, media: (prova[2] || prova[1] * .6) / KMH }; mostra(); return; }
+      if (prova.length > 1) { dati = { t: Date.now(), deg: raddrizza(prova[0]), raff: prova[1] / KMH, media: (prova[2] || prova[1] * .6) / KMH }; mostra(); return; }
       var ora = Date.now(), da = ora - 3 * 3600000;
       Promise.all([sensore(7, da, ora + 900000), sensore(6, da, ora + 900000), sensore(5, da, ora + 900000)]).then(function (r) {
         var u = r[1][r[1].length - 1];
         if (!u) { errore = !dati; return; }
         var a = function (l) { for (var i = l.length - 1; i >= 0; i--) if (l[i].t === u.t) return l[i].v; return null; };
-        dati = { t: u.t, media: u.v, raff: a(r[0]), deg: a(r[2]) }; errore = false;
+        dati = { t: u.t, media: u.v, raff: a(r[0]), deg: raddrizza(a(r[2])) }; errore = false;
       }).catch(function () { errore = !dati; }).then(mostra);
     }
-    function nomeVento(g) { return g >= 100 && g < 200 ? "scirocco" : g >= 200 && g < 250 ? "garbin" : g >= 250 && g < 340 ? "maestral" : "tramontana"; }
+    // la direzione del molo corretta di 10° e la bora da 0° a 120°: come raddrizza() su /quanta-bora/ (27 dic 2026, Alberto)
+    function raddrizza(g) { return g == null || isNaN(g) ? null : (g + 350) % 360; }
+    function nomeVento(g) { return g >= 120 && g < 200 ? "scirocco" : g >= 200 && g < 250 ? "garbin" : g >= 250 && g < 340 ? "maestral" : "tramontana"; }
     function livello(d) {
       if ((Date.now() - d.t) / 60000 > ETA_MAX) return "vecchio";
       var raff = (d.raff != null ? d.raff : d.media) * KMH, k = "borin";
       if (d.media * KT < 3 && raff < 15) return "calma";
-      if (d.deg == null || d.deg < 20 || d.deg >= 100) return "niente";
+      if (d.deg == null || d.deg >= 120) return "niente";
       LIVELLI.forEach(function (l) { if (raff >= l[1]) k = l[0]; });
       return k;
     }
@@ -167,7 +169,7 @@
         for (var i = 1; i < 8; i++) s += '<line class="q-tacca" x1="50" y1="5" x2="50" y2="' + (i % 2 ? 10 : 13) + '" transform="rotate(' + i * 45 + ' 50 50)"/>';
         q.querySelector("svg").innerHTML = s + '<text class="q-nord" x="50" y="17" text-anchor="middle">' + (l === "sl" ? "S" : "N") + '</text><g transform="rotate(' + Math.round(d.deg) +
           ' 50 50)"><line class="q-asta" x1="50" y1="22" x2="50" y2="60"/><path class="q-punta" d="M50 84L35 58H65Z"/></g>';
-        q.querySelector("span").textContent = t.da8[Math.round(d.deg / 45) % 8];
+        q.querySelector("span").textContent = t.da8[k === "niente" || k === "calma" ? Math.round(d.deg / 45) % 8 : Math.min(2, Math.round(d.deg / 45))];
       }
       var ora = dati ? new Intl.DateTimeFormat(l === "en" ? "en-GB" : l, { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(d.t)) : "";
       $("stato").textContent = dati ? (vivo ? t.vivo : t.vecchio) + " · " + t.alle.replace("{ora}", ora) + " · " + t.molo : k === "errore" ? t.s_errore : "";

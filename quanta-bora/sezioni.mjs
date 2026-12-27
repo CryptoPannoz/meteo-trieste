@@ -1,13 +1,11 @@
 /* quanta-bora/sezioni.mjs (22 dic 2026)
 
-   Le sezioni scritte della pagina live, nelle quattro lingue: «Cosa succede quando soffia» (la scala
-   livello per livello con le attività), «Gli angoli della bora» (due carte e sedici schede) e «Parole della bora».
-   Alberto: «un giro di UX e di rimpolpamento in maniera massiccia … una pagina per turisti, informativa,
-   semplice, pulita, leggibile». Le scrive lingue.mjs tra i commenti <!-- livelli -->, <!-- luoghi -->
-   e <!-- parole -->: qui si cambiano i testi, poi `node quanta-bora/lingue.mjs`.
+   Le sezioni scritte della pagina live, nelle quattro lingue: il podio delle grandi bore, «Gli angoli della bora» (due carte e
+   sedici schede), «Le parole della bora» e le loro fonti, che stanno in fondo alla pagina. Le scrive lingue.mjs tra i
+   commenti <!-- podio -->, <!-- luoghi -->, <!-- parole --> e <!-- fonti sezioni -->: qui si cambiano i testi, poi
+   `node quanta-bora/lingue.mjs`.
 
-   Fatti: dagli articoli di quanta-bora/articoli/ (fonti in fondo a ognuno). I sì e i no delle attività
-   sono consigli di buon senso, e la pagina lo dice: non sono avvisi ufficiali. */
+   Fatti: dagli articoli di quanta-bora/articoli/ e dall'archivio /guida/quanta-bora/ (fonti in fondo a ognuno). */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,91 +13,51 @@ import { fileURLToPath } from "node:url";
 const QUI = dirname(fileURLToPath(import.meta.url));
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
-/* ---------- la scala, livello per livello ---------- */
-const COLORI = { borin: "#9ff2ee", bora: "#b9f24d", forte: "#f3a63f", fortissima: "#eb4449", storica: "#6f2fe0" };
-const SOGLIE = { borin: "< 40", bora: "40", forte: "70", fortissima: "100", storica: "130" };
-const ORDINE = ["borin", "bora", "forte", "fortissima", "storica"];
-// s = sì, o = con attenzione, c = controlla prima, f = spesso fermi, n = meglio di no
-const ATTIVITA = {
-  rive:     { borin: "s", bora: "s", forte: "o", fortissima: "n", storica: "n" },
-  barcola:  { borin: "s", bora: "s", forte: "o", fortissima: "n", storica: "n" },
-  bici:     { borin: "s", bora: "o", forte: "n", fortissima: "n", storica: "n" },
-  battelli: { borin: "s", bora: "c", forte: "f", fortissima: "n", storica: "n" },
-  carso:    { borin: "s", bora: "o", forte: "n", fortissima: "n", storica: "n" },
-  dentro:   { borin: "s", bora: "s", forte: "s", fortissima: "o", storica: "n" }
+/* ---------- il podio delle grandi bore (27 dic 2026) ---------- */
+/* La foto grande e tre gradini da toccare: ognuno cambia foto e storia. Storie e fonti dall'archivio /guida/quanta-bora/. Foto da
+   Wikimedia Commons, le stesse dell'archivio; del febbraio 2015 non c'è una foto libera, e la didascalia lo dice. */
+const BASE_CC = "https://creativecommons.org/licenses/";
+const wiki = (f) => { const u = "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + f + "/", n = f.split("/").pop(); return { src: u + "960px-" + n, srcset: u + "960px-" + n + " 960w, " + u + "1920px-" + n + " 1920w" }; };
+const FOTO_PODIO = {
+  "bora-2012": { ...wiki("5/5e/Molo_Audace_of_Trieste_in_winter.jpg"), centro: "50% 40%", autore: "mornarsamotarsky", pagina: "https://commons.wikimedia.org/wiki/File:Molo_Audace_of_Trieste_in_winter.jpg", lic: ["CC BY 2.0", BASE_CC + "by/2.0/"] },
+  "bora-2011": { src: "/quanta-bora/img/molo-audace-2011.webp", srcset: "/quanta-bora/img/molo-audace-2011-720.webp 720w, /quanta-bora/img/molo-audace-2011.webp 1200w", centro: "40% 50%", autore: "Angusprain", pagina: "https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg", lic: ["CC BY-SA 3.0", BASE_CC + "by-sa/3.0/"] },
+  "bora-2015": { src: "/quanta-bora/articoli/img/onda-molo-audace-720.webp", srcset: "/quanta-bora/articoli/img/onda-molo-audace-720.webp 720w, /quanta-bora/articoli/img/onda-molo-audace.webp 1024w", centro: "55% 50%", autore: "why 137", pagina: "https://www.flickr.com/photos/78752351@N03/8174297594", lic: ["CC BY 2.0", BASE_CC + "by/2.0/"] }
 };
-const TL = {
-  it: {
-    nomi: { borin: "Borin", bora: "Bora", forte: "Bora forte", fortissima: "Bora fortissima", storica: "Bora storica" },
-    fascia: { borin: "raffiche sotto i 40 km/h", bora: "raffiche da 40 a 70 km/h", forte: "raffiche da 70 a 100 km/h", fortissima: "raffiche da 100 a 130 km/h", storica: "raffiche oltre i 130 km/h" },
-    testo: {
-      borin: "Rinfresca e pulisce il cielo. Si gira tranquilli, con una giacca.",
-      bora: "Si fa sentire: i cappelli volano, gli ombrelli si rovesciano. Lascia l'ombrello in albergo.",
-      forte: "Sulle Rive si cammina storti e le portiere dell'auto scappano di mano. Il mare si riempie di schiuma bianca.",
-      fortissima: "Possono cadere rami, tegole e pezzi di ponteggio. Nei giorni peggiori il Comune chiude i giardini pubblici.",
-      storica: "Capita di rado. L'11 febbraio 2012, con 168 km/h, ci furono dodici feriti, tutti per cadute, e le Rive furono chiuse al traffico."
-    },
-    att: { rive: "Rive e Molo Audace", barcola: "Lungomare di Barcola", bici: "Bici e monopattino", battelli: "Battelli e gite in barca", carso: "Napoleonica e Carso", dentro: "Musei e caffè" },
-    esito: { s: "Sì", o: "Con attenzione", c: "Controlla prima", f: "Spesso fermi", n: "Meglio di no" },
-    scegli: "Livello della bora",
-    nota: "Sono consigli di buon senso, non avvisi ufficiali. Per le allerte vale la <a href=\"https://www.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">Protezione Civile</a>. Emergenze: 112."
-  },
-  en: {
-    nomi: { borin: "Borin", bora: "Bora", forte: "Strong Bora", fortissima: "Very strong Bora", storica: "Historic Bora" },
-    fascia: { borin: "gusts below 40 km/h", bora: "gusts from 40 to 70 km/h", forte: "gusts from 70 to 100 km/h", fortissima: "gusts from 100 to 130 km/h", storica: "gusts above 130 km/h" },
-    testo: {
-      borin: "It freshens the air and clears the sky. Easy walking, bring a jacket.",
-      bora: "You feel it: hats fly off and umbrellas turn inside out. Leave the umbrella at the hotel.",
-      forte: "People walk sideways on the seafront and car doors get pulled out of your hand. The sea fills with white foam.",
-      fortissima: "Branches, roof tiles and bits of scaffolding can come down. On the worst days the city closes the public gardens.",
-      storica: "It is rare. On 11 February 2012, at 168 km/h, twelve people were hurt, all in falls, and the seafront was closed to traffic."
-    },
-    att: { rive: "Seafront and Molo Audace", barcola: "Barcola promenade", bici: "Bikes and scooters", battelli: "Ferries and boat trips", carso: "Napoleonica and the Karst", dentro: "Museums and cafés" },
-    esito: { s: "Yes", o: "With care", c: "Check first", f: "Often stopped", n: "Better not" },
-    scegli: "Bora level",
-    nota: "This is common-sense advice, not an official warning. For alerts see the <a href=\"https://www.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">regional Civil Protection</a> (in Italian). Emergencies: 112."
-  },
-  de: {
-    nomi: { borin: "Borin", bora: "Bora", forte: "Starke Bora", fortissima: "Sehr starke Bora", storica: "Historische Bora" },
-    fascia: { borin: "Böen unter 40 km/h", bora: "Böen von 40 bis 70 km/h", forte: "Böen von 70 bis 100 km/h", fortissima: "Böen von 100 bis 130 km/h", storica: "Böen über 130 km/h" },
-    testo: {
-      borin: "Sie erfrischt und putzt den Himmel blank. Man geht bequem spazieren, eine Jacke reicht.",
-      bora: "Man spürt sie: Hüte fliegen weg, Schirme klappen um. Lass den Schirm im Hotel.",
-      forte: "An der Uferpromenade geht man schief, und Autotüren reißt es einem aus der Hand. Das Meer ist voller weißer Gischt.",
-      fortissima: "Äste, Dachziegel und Gerüstteile können herunterfallen. An den schlimmsten Tagen schließt die Stadt die öffentlichen Parks.",
-      storica: "Das ist selten. Am 11. Februar 2012, bei 168 km/h, gab es zwölf Verletzte, alle durch Stürze, und die Uferstraße wurde gesperrt."
-    },
-    att: { rive: "Uferpromenade und Molo Audace", barcola: "Promenade von Barcola", bici: "Rad und E-Scooter", battelli: "Fähren und Bootsausflüge", carso: "Napoleonica und Karst", dentro: "Museen und Cafés" },
-    esito: { s: "Ja", o: "Mit Vorsicht", c: "Vorher prüfen", f: "Oft eingestellt", n: "Lieber nicht" },
-    scegli: "Stärke der Bora",
-    nota: "Das sind Ratschläge des gesunden Menschenverstands, keine amtlichen Warnungen. Für Warnungen gilt der <a href=\"https://www.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">Zivilschutz der Region</a> (auf Italienisch). Notruf: 112."
-  },
-  sl: {
-    nomi: { borin: "Borin", bora: "Burja", forte: "Močna burja", fortissima: "Zelo močna burja", storica: "Zgodovinska burja" },
-    fascia: { borin: "sunki pod 40 km/h", bora: "sunki od 40 do 70 km/h", forte: "sunki od 70 do 100 km/h", fortissima: "sunki od 100 do 130 km/h", storica: "sunki nad 130 km/h" },
-    testo: {
-      borin: "Osveži in očisti nebo. Sprehod je prijeten, jakna zadostuje.",
-      bora: "Čuti se: klobuke odnaša, dežnike obrača. Dežnik pusti v hotelu.",
-      forte: "Na nabrežju se hodi postrani, vrata avtomobila ti iztrga iz rok. Morje se napolni z belo peno.",
-      fortissima: "Padajo lahko veje, strešniki in deli gradbenih odrov. Ob najhujših dneh občina zapre javne parke.",
-      storica: "Zgodi se redko. 11. februarja 2012 je bilo pri 168 km/h dvanajst ranjenih, vsi zaradi padcev, nabrežje pa so zaprli za promet."
-    },
-    att: { rive: "Nabrežje in Molo Audace", barcola: "Obala v Barkovljah", bici: "Kolo in skiro", battelli: "Ladjice in izleti z barko", carso: "Napoleonska cesta in Kras", dentro: "Muzeji in kavarne" },
-    esito: { s: "Da", o: "Previdno", c: "Prej preveri", f: "Pogosto ustavljeni", n: "Raje ne" },
-    scegli: "Stopnja burje",
-    nota: "To so nasveti zdrave pameti, ne uradna opozorila. Za opozorila velja <a href=\"https://www.protezionecivile.fvg.it/\" target=\"_blank\" rel=\"noopener\">deželna Civilna zaščita</a> (v italijanščini). Klic v sili: 112."
-  }
+// [titolo, storia, didascalia]
+const TPOD = {
+  it: { scegli: "Scegli una bora del podio", storia: "La storia di questa bora", foto: "Foto del podio:", tagliate: "ritagliate", luoghi: "Luoghi della bora:",
+    "bora-2012": ["Il record e il molo di ghiaccio", "Soffiava da più di dodici giorni. Il mare scese a 4,1 gradi e il Molo Audace diventò una lastra di ghiaccio.", "Una bitta del Molo Audace coperta di ghiaccio, 7 febbraio 2012."],
+    "bora-2011": ["La fuga dell'Ursus", "La grande gru galleggiante del porto ruppe gli ormeggi e andò al largo. Per riprenderla i rimorchiatori lottarono più di cinque ore.", "Il Molo Audace il 2 marzo 2011."],
+    "bora-2015": ["Piove sul palco del Verdi", "Un pezzo del tetto del Teatro Verdi volò in strada. A settembre dentro pioveva ancora, e le prove dei concerti si fermarono.", "Un'onda sul Molo Audace, in un altro giorno: di quella bora non abbiamo una foto libera."] },
+  en: { scegli: "Choose a Bora on the podium", storia: "The story of this Bora", foto: "Podium photos:", tagliate: "cropped", luoghi: "Bora spots:",
+    "bora-2012": ["The record and the pier of ice", "It had been blowing for more than twelve days. The sea dropped to 4.1 °C and the Molo Audace turned into a sheet of ice.", "A bollard on the Molo Audace coated in ice, 7 February 2012."],
+    "bora-2011": ["The escape of the Ursus", "The port's huge floating crane broke its moorings and drifted out to sea. Tugs fought for more than five hours to bring it back.", "The Molo Audace on 2 March 2011."],
+    "bora-2015": ["Rain on the Verdi stage", "Part of the roof of the Teatro Verdi flew into the street. In September it was still raining inside, and concert rehearsals had to stop.", "A wave on the Molo Audace, on another day: we have no free photo of that Bora."] },
+  de: { scegli: "Eine Bora auf dem Podest wählen", storia: "Die Geschichte dieser Bora", foto: "Fotos des Podests:", tagliate: "beschnitten", luoghi: "Orte der Bora:",
+    "bora-2012": ["Der Rekord und die Mole aus Eis", "Sie wehte schon mehr als zwölf Tage. Das Meer fiel auf 4,1 °C, und der Molo Audace wurde zu einer Eisplatte.", "Ein vereister Poller auf dem Molo Audace, 7. Februar 2012."],
+    "bora-2011": ["Die Flucht der Ursus", "Der große Schwimmkran des Hafens riss sich los und trieb hinaus. Mehr als fünf Stunden kämpften die Schlepper, um ihn zurückzuholen.", "Der Molo Audace am 2. März 2011."],
+    "bora-2015": ["Regen auf der Bühne des Verdi", "Ein Stück vom Dach des Teatro Verdi flog auf die Straße. Noch im September regnete es hinein, und Konzertproben fielen aus.", "Eine Welle am Molo Audace, an einem anderen Tag: Von dieser Bora haben wir kein freies Foto."] },
+  sl: { scegli: "Izberi burjo na stopničkah", storia: "Zgodba te burje", foto: "Fotografije stopničk:", tagliate: "obrezane", luoghi: "Kraji burje:",
+    "bora-2012": ["Rekord in ledeni pomol", "Pihala je že več kot dvanajst dni. Morje se je ohladilo na 4,1 °C, Molo Audace pa se je spremenil v ledeno ploščo.", "Zaledenel privez na pomolu Molo Audace, 7. februar 2012."],
+    "bora-2011": ["Pobeg žerjava Ursus", "Veliki plavajoči žerjav v pristanišču je pretrgal priveze in ga je odneslo na morje. Vlačilci so se več kot pet ur borili, da so ga pripeljali nazaj.", "Molo Audace 2. marca 2011."],
+    "bora-2015": ["Dež na odru gledališča Verdi", "Kos strehe gledališča Verdi je odneslo na ulico. Septembra je noter še vedno deževalo in vaje za koncerte so prekinili.", "Val ob pomolu Molo Audace, na drug dan: proste fotografije te burje nimamo."] }
 };
-/* cinque tasti che salgono come una scala e un riquadro per livello; senza JavaScript si leggono tutti */
-export function livelli(l) {
-  const T = TL[l];
-  const tasti = ORDINE.map((k) => '\n            <button type="button" data-livello="' + k + '" aria-pressed="false" aria-label="' + esc(T.nomi[k] + ", " + T.fascia[k]) +
-    '" style="--c:' + COLORI[k] + '"><i></i><span>' + SOGLIE[k].replace("<", "&lt;") + "</span></button>").join("");
-  const riquadri = ORDINE.map((k) => '\n          <div class="liv" data-livello="' + k + '" style="--c:' + COLORI[k] + '">\n            <h3>' + esc(T.nomi[k]) + " <small>" + esc(T.fascia[k]) + "</small></h3>\n            <p>" +
-    esc(T.testo[k]) + "</p>\n            <dl>" + Object.keys(ATTIVITA).map((a) => { const e = ATTIVITA[a][k]; return "<div><dt>" + esc(T.att[a]) + '</dt><dd class="e-' + e + '">' + esc(T.esito[e]) + "</dd></div>"; }).join("") +
-    "</dl>\n          </div>").join("");
-  return "<!-- livelli -->\n" + '          <div class="scalini" id="scalini" role="group" aria-label="' + esc(T.scegli) + '" hidden>' + tasti + "\n          </div>" + riquadri +
-    '\n          <p class="piccolo">' + T.nota + "</p>\n          <!-- /livelli -->";
+/* tre: le prime tre di STORICHE con la data già scritta ({ kmh, a, quando, anno, link }); da sinistra 2, 1, 3 come su un podio */
+export function podio(l, tre) {
+  const T = TPOD[l], n = (x) => tre.indexOf(x) + 1;
+  return '<!-- podio -->\n        <div class="podio" id="podio">\n          <div class="p-foto">' +
+    tre.map((x) => { const f = FOTO_PODIO[x.a]; return '<img data-n="' + n(x) + '"' + (n(x) === 1 ? ' class="su"' : "") + ' src="' + f.src + '" srcset="' + f.srcset + '" sizes="(min-width: 760px) 728px, 100vw" style="object-position:' + f.centro + '" alt="' + esc(T[x.a][2]) + '" loading="lazy" decoding="async" />'; }).join("") +
+    '</div>\n          <div class="gradini" role="group" aria-label="' + esc(T.scegli) + '">' +
+    [tre[1], tre[0], tre[2]].map((x) => '<button type="button" data-n="' + n(x) + '" aria-pressed="' + (n(x) === 1) + '"><span class="posto">' + n(x) + "</span><b>" + x.kmh + '</b><span>km/h</span><span class="anno">' + x.anno + "</span></button>").join("") +
+    "</div>" + tre.map((x) => '\n          <div class="p-storia" data-n="' + n(x) + '"><p class="quando">' + esc(x.quando) + "</p><h3>" + esc(T[x.a][0]) + "</h3><p>" + esc(T[x.a][1]) + '</p><p class="vai"><a href="' + x.link + '" data-conta="quanta-bora:classifica-' + x.a + '">' + esc(T.storia) + '</a></p><p class="dida">' + esc(T[x.a][2]) + "</p></div>").join("") +
+    "\n        </div><!-- /podio -->";
+}
+
+/* ---------- le fonti di queste sezioni, in fondo alla pagina con le altre ---------- */
+export function fonti(l) {
+  const T = TPOD[l], P = TP[l], R = ' target="_blank" rel="noopener"';
+  return "<!-- fonti sezioni --><div><dt>" + esc(T.luoghi) + "</dt> <dd>" + esc(P.fonti[0]) + ' <a href="https://museobora.org/i-luoghi-della-bora-2/"' + R + ">" + esc(P.fonti[1]) + "</a> " + esc(P.fonti[2]) + ' <a href="https://residenzale6a.it/maurizio-stagni-racconta-la-bora/"' + R + ">Maurizio Stagni</a></dd></div>\n          <div><dt>" + esc(T.foto) + "</dt> <dd>" +
+    Object.values(FOTO_PODIO).map((f) => '<a href="' + f.pagina + '"' + R + ">" + esc(f.autore) + '</a>, <a href="' + f.lic[1] + '"' + R + ">" + f.lic[0] + "</a>").join("; ") + "; " + esc(T.tagliate) + "</dd></div><!-- /fonti sezioni -->";
 }
 
 /* ---------- gli angoli della bora: due carte col rilievo e sedici schede con la foto ---------- */
@@ -138,7 +96,7 @@ const TP = {
     carta: { citta: "Carta del centro di Trieste con dieci punti", dintorni: "Carta di Trieste, del Carso e della costa con sei punti" },
     mappa: "Apri in Google Maps", visite: "Prenota la visita", golfo: "Golfo", carso: "Carso", trieste: "Trieste", muggia: "Muggia", bora: "Bora",
     chiudi: "Chiudi", prec: "Precedente", succ: "Successivo", foto: "Foto", ritagliata: "ritagliata", pd: "pubblico dominio",
-    fonti: ["Luoghi dalla guida del", "Museo della Bora", "e dai racconti di", "Rilievo: Copernicus EU-DEM, USGS, NOAA. Strade e costa ©"],
+    fonti: ["Luoghi dalla guida del", "Museo della Bora", "e dai racconti di"],
     molo: ["Molo Audace", "Entra nel mare per quasi 250 metri, senza un riparo. Arrivare alla bitta dei venti, in fondo, è la sfida classica. Con la bora forte resta a terra: le onde scavalcano il molo.", "Il 2 marzo 2011, il giorno dei 163 km/h."],
     unita: ["Piazza Unità", "Lo spigolo del palazzo della Regione taglia la bora in due, e il vento gira per la piazza in senso antiorario. Da quell'angolo si vede il mare alzarsi in creste e vortici di spruzzi."],
     canale: ["Canal Grande e Ponterosso", "La bora prende il canale di traverso: tieni il cappello quando passi il Passaggio Joyce, il ponte pedonale. Anche in piazza Ponterosso, lì accanto, soffia forte."],
@@ -162,7 +120,7 @@ const TP = {
     carta: { citta: "Map of central Trieste with ten places", dintorni: "Map of Trieste, the Karst and the coast with six places" },
     mappa: "Open in Google Maps", visite: "Book a visit", golfo: "Gulf", carso: "Karst", trieste: "Trieste", muggia: "Muggia", bora: "Bora",
     chiudi: "Close", prec: "Previous", succ: "Next", foto: "Photo", ritagliata: "cropped", pd: "public domain",
-    fonti: ["Places from the guide by the", "Bora Museum", "and the stories of", "Relief: Copernicus EU-DEM, USGS, NOAA. Streets and coast ©"],
+    fonti: ["Places from the guide by the", "Bora Museum", "and the stories of"],
     molo: ["Molo Audace", "The pier runs almost 250 metres into the sea with no shelter at all. Reaching the wind-rose bollard at the far end is the classic challenge. In a strong Bora stay on shore: the waves wash right over it.", "2 March 2011, the day of the 163 km/h gust."],
     unita: ["Piazza Unità", "The corner of the regional government palace splits the Bora in two, and the wind runs round the square anticlockwise. From that corner you see the sea rise in crests and whirls of spray."],
     canale: ["Canal Grande and Ponterosso", "The Bora hits the canal side-on: hold on to your hat on the Passaggio Joyce footbridge. It blows hard in Piazza Ponterosso next to it, too."],
@@ -186,7 +144,7 @@ const TP = {
     carta: { citta: "Karte der Innenstadt von Triest mit zehn Orten", dintorni: "Karte von Triest, Karst und Küste mit sechs Orten" },
     mappa: "In Google Maps öffnen", visite: "Besuch anmelden", golfo: "Golf", carso: "Karst", trieste: "Triest", muggia: "Muggia", bora: "Bora",
     chiudi: "Schließen", prec: "Zurück", succ: "Weiter", foto: "Foto", ritagliata: "zugeschnitten", pd: "gemeinfrei",
-    fonti: ["Orte aus dem Führer des", "Bora-Museums", "und den Erzählungen von", "Relief: Copernicus EU-DEM, USGS, NOAA. Straßen und Küste ©"],
+    fonti: ["Orte aus dem Führer des", "Bora-Museums", "und den Erzählungen von"],
     molo: ["Molo Audace", "Die Mole ragt fast 250 Meter ins Meer, ohne jeden Schutz. Bis zum Poller mit der Windrose am Ende zu kommen, ist die klassische Mutprobe. Bei starker Bora bleib an Land: Die Wellen schlagen über die Mole.", "Der 2. März 2011, der Tag mit 163 km/h."],
     unita: ["Piazza Unità", "Die Ecke des Palasts der Region teilt die Bora, und der Wind läuft gegen den Uhrzeigersinn um den Platz. Von dieser Ecke aus sieht man, wie sich das Meer zu Kämmen und Gischtwirbeln aufbäumt."],
     canale: ["Canal Grande und Ponterosso", "Die Bora trifft den Kanal von der Seite: Halt den Hut fest, wenn du über die Fußgängerbrücke Passaggio Joyce gehst. Auch auf der Piazza Ponterosso daneben bläst sie kräftig."],
@@ -210,7 +168,7 @@ const TP = {
     carta: { citta: "Zemljevid središča Trsta z desetimi kraji", dintorni: "Zemljevid Trsta, Krasa in obale s šestimi kraji" },
     mappa: "Odpri v Google Zemljevidih", visite: "Rezerviraj obisk", golfo: "Zaliv", carso: "Kras", trieste: "Trst", muggia: "Milje", bora: "Burja",
     chiudi: "Zapri", prec: "Prejšnji", succ: "Naslednji", foto: "Fotografija", ritagliata: "obrezana", pd: "javna last",
-    fonti: ["Kraji iz vodnika", "Muzeja burje", "in iz pripovedi", "Relief: Copernicus EU-DEM, USGS, NOAA. Ulice in obala ©"],
+    fonti: ["Kraji iz vodnika", "Muzeja burje", "in iz pripovedi"],
     molo: ["Molo Audace", "Pomol sega skoraj 250 metrov v morje, brez vsakega zavetja. Priti do priveza z vetrovnico na koncu je klasičen izziv. Ob močni burji ostani na obali: valovi segajo čez pomol.", "2. marec 2011, dan s sunkom 163 km/h."],
     unita: ["Piazza Unità", "Vogal palače deželne uprave burjo razdeli, veter pa kroži po trgu v nasprotni smeri urinega kazalca. S tega vogala se vidi, kako se morje dviga v grebene in vrtince pršca."],
     canale: ["Canal Grande in Ponterosso", "Burja udari v kanal od strani: na mostu za pešce Passaggio Joyce drži klobuk. Močno piha tudi na trgu Ponterosso tik ob njem."],
@@ -250,8 +208,7 @@ export function luoghi(l) {
   };
   return "<!-- luoghi -->\n" + '          <p class="sez-sub invito" hidden>' + esc(T.invito) + '</p>\n          <div class="zone" role="group" aria-label="' + esc(T.quale) + '" hidden>' +
     ["citta", "dintorni"].map((z, i) => '<button type="button" data-zona="' + z + '" aria-pressed="' + (i === 0) + '">' + esc(T.zone[z]) + "</button>").join("") + "</div>" + zona("citta") + zona("dintorni") +
-    '\n          <p class="piccolo">' + esc(T.fonti[0]) + ' <a href="https://museobora.org/i-luoghi-della-bora-2/"' + R + ">" + esc(T.fonti[1]) + "</a> " + esc(T.fonti[2]) + ' <a href="https://residenzale6a.it/maurizio-stagni-racconta-la-bora/"' + R + ">Maurizio Stagni</a>. " + esc(T.fonti[3]) + ' <a href="https://www.openstreetmap.org/copyright"' + R + ">OpenStreetMap</a> contributors.</p>\n" +
-    '          <dialog class="luogo" id="luogo" aria-labelledby="luogoNome"><button type="button" class="chiudi" aria-label="' + esc(T.chiudi) + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="l-foto"></div><div class="l-testo"><h3 id="luogoNome" tabindex="-1"></h3><div class="l-corpo"></div><div class="l-giro"><button type="button" data-passo="-1">' + esc(T.prec) + '</button><span class="l-conto"></span><button type="button" data-passo="1">' + esc(T.succ) + "</button></div></div></dialog>\n          <!-- /luoghi -->";
+    '\n          <dialog class="luogo" id="luogo" aria-labelledby="luogoNome"><button type="button" class="chiudi" aria-label="' + esc(T.chiudi) + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="l-foto"></div><div class="l-testo"><h3 id="luogoNome" tabindex="-1"></h3><div class="l-corpo"></div><div class="l-giro"><button type="button" data-passo="-1">' + esc(T.prec) + '</button><span class="l-conto"></span><button type="button" data-passo="1">' + esc(T.succ) + "</button></div></div></dialog>\n          <!-- /luoghi -->";
 }
 
 /* ---------- le parole ---------- */
