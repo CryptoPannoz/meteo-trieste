@@ -43,12 +43,12 @@
     var osmer = come.filter(function (x) { return x.fonte === "OSMER" && x.testo; })[0];
     var titolo = osmer ? osmer.testo : m.parola;
     if (!titolo) return "";
-    if (numero(m.min) && numero(m.max)) dati.push(voce("aria", "Aria", Math.round(m.min) + "° / " + Math.round(m.max) + "°"));
+    if (numero(m.min) && numero(m.max)) dati.push(voce("aria", "Aria", Math.round(m.min) + "/" + Math.round(m.max) + "°"));
     if (numero(m.pioggia)) dati.push(voce("pioggia", "Probabilità di pioggia", Math.round(m.pioggia) + "%"));
     if (m.mare && numero(m.mare.t)) dati.push(voce("mare", "Mare", Math.round(m.mare.t) + "°"));
     var icona = CIELO[m.id] && typeof window.iconaMeteo === "function" ? window.iconaMeteo(CIELO[m.id], "ai-ico") : "";
-    return '<div class="ai-parte' + (icona ? "" : " senza") + '">' + icona + "<div><strong>" + (osmer ? "<span>OSMER:</span> " + e(titolo) : e(titolo)) + "</strong>" +
-      (dati.length ? '<p class="ai-voci">' + dati.join("") + "</p>" : "") + "</div></div>";
+    return '<div class="ai-parte' + (icona ? "" : " senza") + '">' + icona + "<div><strong>" + (osmer ? "<span>OSMER:</span> " + e(titolo) : e(titolo)) + "</strong></div>" +
+      (dati.length ? '<p class="ai-voci">' + dati.join("") + "</p>" : "") + "</div>";
   }
 
   /* ---------- il vento a Barcola ---------- */
@@ -104,7 +104,7 @@
         (con.length ? ore.map(function (x) { return e(x[0]) + "-" + e(x[1]); }).join(", ") : "poco vento") + "</small></th>" + celle(piuVento(s.fasce)) + "</tr>";
     }).join("");
     return '<div class="ai-parte"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>' +
-      "<div><strong>" + (primi ? "Vento da sud: gli spot sono altri" : "Spot con il vento da sud") + '</strong><p class="ai-dati"><span style="white-space:normal">Le ore con vento e la fascia più forte</span></p></div></div>' + tabella("Spot", righe);
+      "<div><strong>" + (primi ? "Vento da sud: altri spot" : "Spot con il vento da sud") + '</strong><p class="ai-dati"><span style="white-space:normal">Ore con vento e fascia più forte</span></p></div></div>' + tabella("Spot", righe);
   }
   function vento(d) {
     var t = titoloVento(d.fasce), oggi = d.quando === "oggi";
@@ -120,6 +120,9 @@
 
   // coi caratteri molto grandi la scala non ci sta: restano i numeri
   function adatta() {
+    // temperature, pioggia e mare sempre su una riga: se accanto all'icona non c'è posto, da bordo a bordo
+    var v = corpo.querySelector(".ai-voci");
+    if (v) { v.classList.remove("larga"); if (v.scrollWidth > v.clientWidth + 1) v.classList.add("larga"); }
     [].forEach.call(corpo.querySelectorAll(".ai-fasce"), function (t) {
       t.classList.remove("stretta");
       if (t.offsetWidth > corpo.clientWidth + 1 || (t.offsetWidth && t.querySelector(".ai-tacche i").offsetWidth < 2)) t.classList.add("stretta");

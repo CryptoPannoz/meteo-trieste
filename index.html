@@ -703,9 +703,12 @@
     :root[data-theme="light"] .ai-tacche i.m, :root[data-theme="light"] .ai-tacche i.r { box-shadow: inset 0 0 0 1px rgba(15,34,56,.38); }
     .ai-freccia { width: .95em; height: .95em; margin-right: .3em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     /* temperature, pioggia e mare come la riga del surfometro: icona e valore */
-    #previsioneAi .ai-voci { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .4rem; }
-    .ai-voce { position: relative; display: inline-flex; align-items: center; gap: .3rem; font-size: .98rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .ai-voce svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: var(--ai-link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #previsioneAi .ai-voci { grid-column: 2; display: flex; gap: .75rem; min-width: 0; margin-top: .2rem; }
+    .ai-parte > svg:has(~ .ai-voci) { grid-row: 1 / span 2; }
+    #previsioneAi .ai-parte.senza .ai-voci, #previsioneAi .ai-voci.larga { grid-column: 1 / -1; }
+    .ai-parte > svg:has(~ .ai-voci.larga) { grid-row: 1; }
+    .ai-voce { position: relative; flex: none; display: inline-flex; align-items: center; gap: .2rem; font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ai-voce svg { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: var(--ai-link); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .ai-dettagli { margin-top: .8rem; }
     #previsioneAi .ai-dettagli > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; margin: 0; padding: .3rem 1rem; border: 1px solid var(--ai-link); border-radius: 8px; background: none; color: var(--ai-testo); font-size: .95rem; font-weight: 600; cursor: pointer; list-style: none; }
     #previsioneAi .ai-dettagli > summary::-webkit-details-marker { display: none; }
@@ -1789,7 +1792,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
-  <script src="./previsione-ai.js?v=20261227d" defer></script>
+  <script src="./previsione-ai.js?v=20261227e" defer></script>
 </head>
 <body>
 
