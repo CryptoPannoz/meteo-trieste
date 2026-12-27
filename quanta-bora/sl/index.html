@@ -235,19 +235,9 @@
     .meteo.s1 { gap: 0 .8rem; } .meteo.s2 .m-parola { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .meteo.s3 dd small { display: none; } .meteo.s4 .m-perc { display: none; }
 
-    /* ---------- sezioni: una riga sopra, niente riquadri ---------- */
-    main > .sez:first-of-type { margin-top: 18px; }
-    .sez { padding: 22px 0 20px; border-top: 1px solid var(--line); }
-    .sez-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 8px; }
-    .sez h2 { margin: 0; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
+    /* ---------- le sezioni ---------- */
     .sez-sub { color: var(--label); font-size: .86rem; font-weight: 600; }
     .piccolo { font-size: .8rem; color: var(--label); margin: 10px 0 0; line-height: 1.45; }
-
-    /* salti alle sezioni: link di testo, niente pillole */
-    .salti { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 12px 0 0; }
-    .salti a { display: inline-flex; align-items: center; min-height: 40px; font-size: .92rem; text-decoration-thickness: 1px; }
-    .salti a:hover { text-decoration-thickness: 2px; }
-    .sez[id] { scroll-margin-top: 8px; }
 
     /* i prossimi giorni: tre tasti e il giorno scelto, come il bollettino OSMER della home */
     .g-tasti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -439,23 +429,25 @@
     .cam-dice button { appearance: none; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: 600 .95rem Manrope, sans-serif; cursor: pointer; }
     .cam figcaption { margin-top: 6px; font-weight: 600; font-size: .92rem; }
 
-    /* da leggere: tre righe chiuse, come le sezioni della home */
-    .tendine { border-top: 1px solid var(--line); }
+    /* le tendine: una riga col titolo e il riassunto, come le sezioni della home ma con le sole linee */
+    main > .tendine { margin-top: 14px; }
     .tendine > details { border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
-    .tendina > summary { cursor: pointer; list-style: none; position: relative; display: block; min-height: 48px; padding: 13px 34px 13px 0; font-weight: 600; }
+    .tendina > summary { cursor: pointer; list-style: none; position: relative; display: block; min-height: 60px; padding: 11px 34px 11px 0; font-weight: 600; }
     .tendina > summary::-webkit-details-marker { display: none; }
     .tendina > summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--label); border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .tendina[open] > summary::after { margin-top: -3px; transform: rotate(225deg); }
-    .tendina h2 { margin: 0; font-size: 1.18rem; line-height: 1.25; letter-spacing: -.02em; }
-    .tendina small { display: block; margin-top: 2px; font-size: .88rem; font-weight: 400; color: var(--label); }
-    .tendina[open] { padding-bottom: 14px; }
-    #podio-bore .tendina { border: solid var(--line); border-width: 1px 0 0; padding-bottom: 0; }
+    @media (hover: hover) { .tendina > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .tendina > summary:hover::after { border-color: var(--ink); } }
+    .tendina > summary h2 { margin: 0; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.015em; }
+    .tendina > summary small { display: block; margin-top: 1px; font-size: .88rem; line-height: 1.4; font-weight: 400; color: var(--label); }
+    .tendina > summary small::first-letter { text-transform: uppercase; }
+    .tendina[open] { padding-bottom: 18px; }
+    .tendina[open] > summary { margin-bottom: 4px; }
     .tendina details { border-top: 1px solid var(--line); }
     .tendina details summary { cursor: pointer; font-weight: 500; line-height: 1.4; min-height: 46px; padding: 9px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
     .tendina details summary::-webkit-details-marker { display: none; }
     .tendina details summary::after { content: "+"; font-size: 1.3rem; color: var(--label); flex: none; }
     .tendina details[open] summary::after { content: "–"; }
-    .tendina details p { margin: 0 0 12px; color: var(--label); font-size: .95rem; }
+    .tendina details > p { margin: 0 0 12px; color: var(--label); font-size: .95rem; }
     ul.art-righe { list-style: none; margin: 0; padding: 0; }
     ul.art-righe li { border-top: 1px solid var(--line); }
     ul.art-righe a { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 0; color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.35; }
@@ -465,8 +457,8 @@
     @media (min-width: 640px) { ul.art-righe { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } }
 
     /* l'invito per bar e attività, sempre in fondo (22 dic 2026) */
-    .invito-locali { padding: 22px 0 14px; }
-    .invito-locali h2 { margin: 0 0 6px; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.02em; }
+    .invito-locali { padding: 20px 0 8px; }
+    .invito-locali h2 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.015em; }
     .invito-locali p { margin: 0 0 4px; line-height: 1.5; max-width: 62ch; }
     .invito-locali a { display: inline-block; padding: 10px 0; }
 
@@ -483,19 +475,21 @@
       .dock span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       .dock a[aria-current] { background: #f0f43c; color: #10181e; }
-      /* col telefono ci sono già la barra e il menu: niente terzo elenco delle stesse sezioni */
-      .salti { display: none; }
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
     .vt-autore.vt-autore { margin-left: 0; margin-right: 0; max-width: none; width: auto; }   /* larga come il resto della pagina */
-    /* il fondo: pagina madre, partner e fonti (la firma qui sopra è di vt-app.js) */
-    footer { padding: 4px 0 28px; }
-    footer section { padding: 18px 0; } footer section + section { border-top: 1px solid var(--line); }
-    footer h2 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.25; letter-spacing: -.01em; }
-    footer p { margin: 0; line-height: 1.5; }
+    /* il fondo, come in Vento Trieste: un riquadro con la birra e le tendine (la firma qui sopra è di vt-app.js) */
+    footer { margin: 0 0 28px; padding: 0 1.15rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .f-birra { padding: 20px 0 18px; text-align: center; border-bottom: 1px solid var(--line); }
+    .f-birra h2 { margin: 0 0 12px; font-size: 1.12rem; line-height: 1.3; letter-spacing: -.015em; }
+    .f-birra a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 28px; border-radius: 10px; background: #f0f43c; color: #07090c; text-decoration: none; }
+    .f-birra a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .f-birra p { margin: 10px 0 0; font-size: .82rem; color: var(--label); }
+    footer .tendina > p { margin: 0; line-height: 1.5; }
+    .f-fine { margin: 0; padding: 14px 0; font-size: .88rem; color: var(--label); text-align: center; }
     .f-partner > a { display: block; padding: 10px 0; color: var(--ink); text-decoration: none; font-weight: 400; }
-    .f-partner > a + a { border-top: 1px solid var(--line); }
+    .f-partner > a ~ a { border-top: 1px solid var(--line); }
     .f-partner b { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .f-partner > .museo { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: center; }
     .f-partner a:hover b { text-decoration-thickness: 2px; }
@@ -534,9 +528,6 @@
       .tondo { width: 47px; height: 47px; } .condividi { min-height: 47px; }
 
 
-      main > .sez:first-of-type { margin-top: 14px; }
-      .sez { padding: 28px 0 26px; }
-      .sez-testa { margin-bottom: 14px; }
       .sez-sub, .legenda, .g-testo .g-largo { font-weight: 400; }
       .piccolo { margin-top: 12px; line-height: 1.5; }
 
@@ -623,25 +614,18 @@
         </div>
       </section>
 
-      <nav class="salti" id="salti" aria-label="Na tej strani">
-        <a href="#giorni" data-i18n="sGiorni">Naslednji dnevi</a>
-        <a href="#webcam" data-i18n="sCam">Kamere</a>
-        <a href="#dove" data-i18n="sDove">Kje piha</a>
-        <a href="#podio-bore" data-i18n="sPodio">Stopničke</a>
-        <a href="#capire" data-i18n="sCapire">Kaj je burja</a>
-      </nav>
-
+      <!-- LE SEZIONI, tutte chiuse (27 dic 2026 sera, Alberto: «compattale, più pulito»): una riga col titolo e il riassunto di
+           adesso. Si aprono con un tocco o, col mouse, passandoci sopra; un link alla sezione la apre -->
+      <section class="tendine" id="sezioni">
       <!-- OGGI ORA PER ORA -->
-      <section class="sez grafico" id="sezGrafico" aria-labelledby="t-oggi">
-        <div class="sez-testa"><h2 id="t-oggi" data-i18n="oggiTitolo">Kako močna je bila burja danes</h2><span class="sez-sub" id="oggiSub"></span></div>
+      <details class="tendina grafico" id="sezGrafico"><summary><h2 data-i18n="oggiTitolo">Kako močna je bila burja danes</h2><small id="oggiSub"></small></summary>
         <div id="graficoOggi" role="img" aria-label="Današnji sunki v Trstu"><svg viewBox="0 0 340 130" aria-hidden="true"></svg></div>
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">sunki burje</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">drug veter</span></span><span><i class="l-media"></i><span data-i18n="legMedia">povprečni veter</span></span></div>
-      </section>
+      </details>
 
       <!-- DA DOVE ARRIVA IL VENTO: la carta del golfo col rilievo, i cinque venti attorno e la freccia fino al molo.
            Lo sfondo è in CSS (--carta-vento), il resto lo disegna rosa() -->
-      <section class="sez" id="sezVenti" aria-labelledby="t-venti">
-        <div class="sez-testa"><h2 id="t-venti" data-i18n="ventiTitolo">Od kod piha veter</h2></div>
+      <details class="tendina" id="sezVenti"><summary><h2 id="t-venti" data-i18n="ventiTitolo">Od kod piha veter</h2><small id="ventiSub" data-i18n="ventiSub">Zemljevid zaliva s puščico</small></summary>
         <div class="vento-ora">
           <figure class="rosa">
             <div class="carta-vento"><svg id="rosa" viewBox="0 0 360 300" role="img" aria-labelledby="t-venti"><g id="rosaDati"></g></svg></div>
@@ -655,18 +639,15 @@
             <p class="ov-oggi" id="ovOggi" hidden></p>
           </div>
         </div>
-      </section>
+      </details>
 
       <!-- I PROSSIMI GIORNI: ARPA FVG – OSMER, dal Worker (vedi il commento in testa), coi tasti dei giorni come in home. La fonte sta in fondo -->
-      <section class="sez" id="giorni" aria-labelledby="t-giorni">
-        <div class="sez-testa"><h2 id="t-giorni" data-i18n="giorniTitolo">Naslednji dnevi</h2></div>
+      <details class="tendina" id="giorni"><summary><h2 id="t-giorni" data-i18n="giorniTitolo">Naslednji dnevi</h2><small id="giorniSub" data-i18n="giorniSub">Napoved ARPA FVG – OSMER</small></summary>
         <div class="giorni" id="listaGiorni" role="group" aria-labelledby="t-giorni"><p class="g-attesa" data-i18n="giorniAttesa">Nalagam napoved…</p></div>
-      </section>
+      </details>
 
-      <!-- WEBCAM: sempre aperte, partono da sole (21 dic 2026, Alberto: "le webcam live on open, sempre aperte").
-           Sul telefono una alla volta, coi nomi da toccare -->
-      <section class="sez" id="webcam" aria-labelledby="t-cam">
-        <div class="sez-testa"><h2 id="t-cam" data-i18n="camTitolo">Poglej Trst zdaj</h2><span class="sez-sub" data-i18n="camSub">spletne kamere v živo</span></div>
+      <!-- WEBCAM: partono da sole quando si apre la tendina e si spengono quando si chiude. Sul telefono una alla volta, coi nomi da toccare -->
+      <details class="tendina" id="webcam"><summary><h2 id="t-cam" data-i18n="camTitolo">Poglej Trst zdaj</h2><small data-i18n="camSub">Kamere: Barkovlje, Svetilnik, Monte Grisa, Sv. Just</small></summary>
         <div class="zone cam-nomi" role="group" aria-labelledby="t-cam">
           <button type="button" data-vedi="barcola" aria-pressed="true">Barcola</button><button type="button" data-vedi="lanterna" aria-pressed="false" data-i18n="camN1">Svetilnik</button><button type="button" data-vedi="monte-grisa" aria-pressed="false">Monte Grisa</button>
         </div>
@@ -680,11 +661,10 @@
           <div class="pano-box" tabindex="0" role="group" aria-labelledby="panoTitolo"><img id="panoImg" width="2133" height="450" alt="" decoding="async" /></div>
           <figcaption><b id="panoTitolo" data-i18n="cam4">Mesto s Svetega Justa</b> <span data-i18n="panoNota">Fotografija vsakih 10 minut: premikaj jo vstran.</span> <a href="https://trieste.panomax.com/" target="_blank" rel="noopener" data-conta="quanta-bora:panomax" data-i18n="panoApri">Odpri v 360°</a></figcaption>
         </figure>
-      </section>
+      </details>
 
       <!-- GLI ANGOLI DELLA BORA (testi, foto e punti in quanta-bora/sezioni.mjs; carte da genera-carte.py) -->
-      <section class="sez" id="dove" aria-labelledby="t-dove">
-        <div class="sez-testa"><h2 id="t-dove" data-i18n="doveTitolo">Kje burja piha najmočneje</h2></div>
+      <details class="tendina" id="dove"><summary><h2 data-i18n="doveTitolo">Kje burja piha najmočneje</h2><small data-i18n="doveSub">Šestnajst krajev, z zemljevidom in fotografijami</small></summary>
         <div class="luoghi" id="luoghi">
           <!-- luoghi -->
           <p class="sez-sub invito" hidden>Tapni številko ali ime: odpre se fotografija in kaj se tam dogaja, ko piha.</p>
@@ -720,11 +700,10 @@
           <dialog class="luogo" id="luogo" aria-labelledby="luogoNome"><button type="button" class="chiudi" aria-label="Zapri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="l-foto"></div><div class="l-testo"><h3 id="luogoNome" tabindex="-1"></h3><div class="l-corpo"></div><div class="l-giro"><button type="button" data-passo="-1">Prejšnji</button><span class="l-conto"></span><button type="button" data-passo="1">Naslednji</button></div></div></dialog>
           <!-- /luoghi -->
         </div>
-      </section>
+      </details>
 
       <!-- IL PODIO: la foto grande e i tre gradini da toccare (testi e foto in quanta-bora/sezioni.mjs); le altre bore in tendina -->
-      <section class="sez" id="podio-bore" aria-labelledby="t-class">
-        <div class="sez-testa"><h2 id="t-class" data-i18n="classTitolo">Stopničke velikih burij</h2></div>
+      <details class="tendina" id="podio-bore"><summary><h2 data-i18n="classTitolo">Stopničke velikih burij</h2><small data-i18n="classSub">Rekord: 168 km/h, leta 2012</small></summary>
         <!-- podio -->
         <div class="podio" id="podio">
           <div class="p-foto"><img data-n="1" class="su" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Molo_Audace_of_Trieste_in_winter.jpg/960px-Molo_Audace_of_Trieste_in_winter.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Molo_Audace_of_Trieste_in_winter.jpg/960px-Molo_Audace_of_Trieste_in_winter.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Molo_Audace_of_Trieste_in_winter.jpg/1920px-Molo_Audace_of_Trieste_in_winter.jpg 1920w" sizes="(min-width: 760px) 728px, 100vw" style="object-position:50% 40%" alt="Zaledenel privez na pomolu Molo Audace, 7. februar 2012." loading="lazy" decoding="async" /><img data-n="2" src="/quanta-bora/img/molo-audace-2011.webp" srcset="/quanta-bora/img/molo-audace-2011-720.webp 720w, /quanta-bora/img/molo-audace-2011.webp 1200w" sizes="(min-width: 760px) 728px, 100vw" style="object-position:40% 50%" alt="Molo Audace 2. marca 2011." loading="lazy" decoding="async" /><img data-n="3" src="/quanta-bora/articoli/img/onda-molo-audace-720.webp" srcset="/quanta-bora/articoli/img/onda-molo-audace-720.webp 720w, /quanta-bora/articoli/img/onda-molo-audace.webp 1024w" sizes="(min-width: 760px) 728px, 100vw" style="object-position:55% 50%" alt="Val ob pomolu Molo Audace, na drug dan: proste fotografije te burje nimamo." loading="lazy" decoding="async" /></div>
@@ -734,7 +713,7 @@
           <div class="p-storia" data-n="3"><p class="quando">5–6. feb. 2015</p><h3>Dež na odru gledališča Verdi</h3><p>Kos strehe gledališča Verdi je odneslo na ulico. Septembra je noter še vedno deževalo in vaje za koncerte so prekinili.</p><p class="vai"><a href="/guida/quanta-bora/#bora-2015" data-conta="quanta-bora:classifica-bora-2015">Zgodba te burje</a></p><p class="dida">Val ob pomolu Molo Audace, na drug dan: proste fotografije te burje nimamo.</p></div>
         </div><!-- /podio -->
         <p class="esito" id="podioTesto" role="status" aria-atomic="true" data-i18n="classAttesa">Čakam na današnji podatek…</p>
-        <details class="tendina"><summary><span data-i18n="altreBore">Druge velike burje</span></summary>
+        <details><summary><span data-i18n="altreBore">Druge velike burje</span></summary>
           <ol class="barre" id="classifica">
           <li><span class="n">4</span><a class="q" href="/guida/quanta-bora/#bora-2010" data-conta="quanta-bora:classifica-bora-2010">10. mar. 2010</a><span class="v">152 km/h</span><span class="barra"><i style="width:89.4%;background:#7a3cf0"></i></span></li>
           <li><span class="n">5</span><span class="q">6. mar. 2008</span><span class="v">142 km/h</span><span class="barra"><i style="width:83.5%;background:#7a3cf0"></i></span></li>
@@ -745,11 +724,9 @@
           <p class="piccolo" data-i18n="classNota">To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.</p>
           <p class="vai"><a id="vaiArchivio" href="/guida/quanta-bora/#archivio" data-conta="quanta-bora:archivio" data-i18n="arTitolo">Velike burje na fotografijah</a></p>
         </details>
-      </section>
+      </details>
 
-      <!-- DA LEGGERE, tutto chiuso (27 dic 2026, Alberto: «mettilo come dropdown»): gli articoli (li scrive lingue.mjs dai file di
-           quanta-bora/articoli/), le parole (quanta-bora/sezioni.mjs) e le domande -->
-      <section class="tendine">
+      <!-- DA LEGGERE: gli articoli (li scrive lingue.mjs dai file di quanta-bora/articoli/), le parole (quanta-bora/sezioni.mjs) e le domande -->
         <details class="tendina" id="capire"><summary><h2 data-i18n="capireTitolo">Kaj je burja</h2><small data-i18n="capireSub">Deset kratkih člankov s fotografijami</small></summary>
         <!-- articoli -->
         <ul class="art-righe" id="articoli" aria-label="Članki o burji">
@@ -794,23 +771,22 @@
       </section>
     </main>
 
-    <!-- IL FONDO (27 dic 2026, Alberto): sopra la firma comune di Vento Trieste (vt-app.js), poi la pagina madre, i partner e tutte le
-         fonti, che stanno solo qui: nelle sezioni non si ripetono -->
+    <!-- IL FONDO come in Vento Trieste (27 dic 2026 sera, Alberto: «utilizza il footer come Vento Trieste»): la firma comune (vt-app.js),
+         poi un riquadro con la birra e tre tendine: partner, fonti, pagina madre. Le fonti stanno solo qui -->
     <footer>
-      <section class="f-madre">
-        <h2>Vento Trieste</h2>
-        <p><span data-i18n="madre">Ta stran je del spletišča Vento Trieste: veter v živo po vsem zalivu, z zemljevidom, napovedjo, radarjem in kamerami (v italijanščini).</span> <span data-i18n="firma">Avtor projekta:</span> <a href="https://bebroggi.it/" rel="author" data-conta="quanta-bora:bebroggi">Alberto Broggi, bebroggi.it</a></p>
-        <p class="vai"><a href="/" data-conta="quanta-bora:madre" data-i18n="madreVai">Na Vento Trieste</a> <a href="/bora-trieste/" data-i18n="guidaBora">Vodnik o burji (IT)</a> <a href="/guida/quanta-bora/" data-i18n="comeFunziona">Kako deluje (IT)</a> <a href="/webcam-trieste/" data-i18n="camAltre">Vse kamere v Trstu</a></p>
+      <section class="f-birra" aria-labelledby="t-birra">
+        <h2 id="t-birra" data-i18n="birraTitolo">Pomagaj, da Vento Trieste ostane brezplačen</h2>
+        <a href="/#birra" data-conta="quanta-bora:birra-fondo" data-i18n="birraTasto">Plačaj mi pivo</a>
+        <p data-i18n="birraNota">Prostovoljni prispevek · PayPal, Revolut ali Bitcoin</p>
       </section>
-      <section class="f-partner" aria-labelledby="t-partner">
-        <h2 id="t-partner" data-i18n="partner">Partnerji</h2>
+      <section class="tendine">
+        <details class="tendina f-partner" id="partner"><summary><h2 data-i18n="partner">Partnerji</h2><small data-i18n="partnerSub">Muzej burje, Vetercek, Alessio Vremec</small></summary>
         <!-- logo del Museo della Bora: autorizzato da Rino Lombardi (14 nov 2026), su fondo bianco perché le scritte sono grigio scuro -->
         <a class="museo" href="https://museobora.org/" target="_blank" rel="noopener" data-conta="quanta-bora:museo"><b data-i18n="museoTitolo">Muzej burje</b><img class="logo-museo" src="/quanta-bora/logo-museo-bora.png" width="398" height="145" alt="Bora Museum · Museo della Bora" loading="lazy" /><span data-i18n="museoTesto">Burje ne vidiš, a Trst ima zanjo svoj muzej, ki se je rodil iz zamisli Rina Lombardija: zgodbe, predmeti in škatle vetra.</span></a>
         <a href="https://vetercek.com/" target="_blank" rel="noopener"><b>Jaka87 · Vetercek</b><span data-i18n="pVetercek">mreža postaj v živo</span></a>
         <a href="https://kuguluff.altervista.org/vento/ventoAladinSI.htm" target="_blank" rel="noopener"><b>Alessio Vremec · ALADIN</b><span data-i18n="pVremec">vremenske karte za vse</span></a>
-      </section>
-      <section class="f-fonti" aria-labelledby="t-fonti">
-        <h2 id="t-fonti" data-i18n="fonti">Viri</h2>
+        </details>
+        <details class="tendina f-fonti" id="fonti"><summary><h2 data-i18n="fonti">Viri</h2><small data-i18n="fontiSub">Protezione Civile FVG, ARPA FVG – OSMER, kamere, zemljevidi in fotografije</small></summary>
         <dl>
           <div><dt data-i18n="fonteVento">Veter, zrak, morje in dež:</dt> <dd>Fonte: <a href="https://monitor.protezionecivile.fvg.it/" target="_blank" rel="noopener">Protezione Civile della Regione Friuli Venezia Giulia</a> · <a href="https://monitor.protezionecivile.fvg.it/licenza" target="_blank" rel="noopener">CC BY 4.0</a> · <span data-i18n="elaborati">obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut</span></dd></div>
           <div id="anemometro"><dt data-i18n="anemoNome">Anemometer:</dt> <dd><span data-i18n="anemoDove">postaja civilne zaščite Trieste molo, na valobranu pred kopališčem Bagno Lanterna</span> (45.64998 N, 13.75224 E). <a href="https://www.google.com/maps?q=45.649981,13.752239" target="_blank" rel="noopener" data-conta="quanta-bora:mappa-anemometro" data-i18n="anemoMappa">Odpri zemljevid</a>. <span data-i18n="anemoCorr">Smer popravimo: 10° manj od izmerjene, ker je burja tam zasukana proti vzhodu.</span></dd></div>
@@ -822,7 +798,13 @@
           <div><dt>Fotografije stopničk:</dt> <dd><a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_of_Trieste_in_winter.jpg" target="_blank" rel="noopener">mornarsamotarsky</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Angusprain</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://www.flickr.com/photos/78752351@N03/8174297594" target="_blank" rel="noopener">why 137</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; obrezane</dd></div><!-- /fonti sezioni -->
           <div><dt data-i18n="fonteCarte">Zemljevidi:</dt> <dd>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <span data-i18n="rilievo">relief</span> <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (EU-DEM, SRTM, GMTED2010, ETOPO1) <span data-i18n="fCop">in Copernicus EU-DEM, USGS, NOAA</span></dd></div>
         </dl>
+        </details>
+        <details class="tendina f-madre" id="vento-trieste"><summary><h2>Vento Trieste</h2><small data-i18n="madreSub">Veter v živo po vsem zalivu</small></summary>
+        <p data-i18n="madre">Ta stran je del spletišča Vento Trieste: veter v živo po vsem zalivu, z zemljevidom, napovedjo, radarjem in kamerami (v italijanščini).</p>
+        <p class="vai"><a href="/" data-conta="quanta-bora:madre" data-i18n="madreVai">Na Vento Trieste</a> <a href="/bora-trieste/" data-i18n="guidaBora">Vodnik o burji (IT)</a> <a href="/guida/quanta-bora/" data-i18n="comeFunziona">Kako deluje (IT)</a> <a href="/webcam-trieste/" data-i18n="camAltre">Vse kamere v Trstu</a></p>
+        </details>
       </section>
+      <p class="f-fine"><span data-i18n="firma">Avtor projekta:</span> <a href="https://bebroggi.it/" rel="author" data-conta="quanta-bora:bebroggi">Alberto Broggi, bebroggi.it</a></p>
     </footer>
   </div>
 
@@ -897,8 +879,9 @@
 
     var T = {
       it: {
+        ventiSub: "La carta del golfo, con la freccia", giorniSub: "Previsione ARPA FVG – OSMER", doveSub: "Sedici posti, con la carta e le foto", classSub: "Il record: 168 km/h, nel 2012", birraTitolo: "Aiuta Vento Trieste a restare gratuito", birraTasto: "Offrimi una birra", birraNota: "Donazione libera · PayPal, Revolut o Bitcoin", partnerSub: "Museo della Bora, Vetercek, Alessio Vremec", fontiSub: "Protezione Civile FVG, ARPA FVG – OSMER, webcam, carte e foto", madreSub: "Il vento in diretta in tutto il golfo",
         camN1: "Lanterna", altreBore: "Le altre grandi bore", capireSub: "Dieci articoli brevi, con le foto", paroleSub: "Refolo, borin, imborezà", faqSub: "Quanto dura, quanto forte, cosa fare", madre: "Questa pagina fa parte di Vento Trieste: il vento in diretta in tutto il Golfo, con mappa, previsioni, radar e webcam.", madreVai: "Vai a Vento Trieste", partner: "Partner", pVetercek: "rete di centraline live", pVremec: "divulgazione delle mappe meteo", fonti: "Fonti", fPrev: "Previsioni:", fCam: "Webcam:", fBore: "Grandi bore:", fBoreTesto: "serie ARPA FVG – OSMER della stazione sul molo.", fCop: "e Copernicus EU-DEM, USGS, NOAA", camPlay: "Riprova", camCarica: "Carico la diretta…", camSpenta: "Se non parte, tocca il video. A volte la webcam è spenta.", camNo: "La diretta non risponde.",
-        saltiLabel: "In questa pagina", sGiorni: "Prossimi giorni", sCam: "Webcam", sDove: "Dove soffia", sPodio: "Podio", sCapire: "Capire la bora",
+        sCam: "Webcam", sDove: "Dove soffia",
         giorniTitolo: "I prossimi giorni", giorniAttesa: "Carico la previsione…", giorniErrore: "La previsione non è arrivata. La trovi su <a href=\"https://www.meteo.fvg.it/\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Domani",
         giorniBora: ["Niente bora", "Bora moderata", "Bora forte", "Bora molto forte"], giorniPossibile: "Bora possibile",
         gMin: "min", gMax: "max", gPioggia: "pioggia", gLargo: "Vento al largo", gVar: "variabile", gParti: ["mattina", "pomeriggio"],
@@ -944,7 +927,7 @@
         n_rec: "record", n_ursus: "la gru Ursus", n_anno: "un anno fa", n_nov26: "4 giorni di bora", n_set26: "inizio autunno",
         classNota: "Non è una classifica ufficiale completa: sono le grandi bore misurate alla stazione del molo (serie ARPA FVG-OSMER dagli anni Novanta), più due di quest'anno per confronto. Strumenti diversi danno valori diversi.",
         classLink: "Storie e fonti →",
-        camTitolo: "Guarda Trieste adesso", camSub: "webcam in diretta", cam1: "Lanterna e porto", cam2: "Golfo dal Monte Grisa", play: "Guarda in diretta",
+        camTitolo: "Guarda Trieste adesso", camSub: "Webcam: Barcola, Lanterna, Monte Grisa, San Giusto", cam1: "Lanterna e porto", cam2: "Golfo dal Monte Grisa", play: "Guarda in diretta",
         camAltre: "Tutte le webcam di Trieste",
         
         faqTitolo: "Domande sulla bora",
@@ -975,8 +958,9 @@
         share: "Quanta bora c'è a Trieste? Adesso: {v}, raffiche {r}"
       },
       en: {
+        ventiSub: "A map of the gulf, with the arrow", giorniSub: "Forecast by ARPA FVG – OSMER", doveSub: "Sixteen places, with a map and photos", classSub: "The record: 168 km/h, in 2012", birraTitolo: "Help keep Vento Trieste free", birraTasto: "Buy me a beer", birraNota: "Voluntary donation · PayPal, Revolut or Bitcoin", partnerSub: "Bora Museum, Vetercek, Alessio Vremec", fontiSub: "Protezione Civile FVG, ARPA FVG – OSMER, webcams, maps and photos", madreSub: "Live wind all over the gulf",
         camN1: "Lighthouse", altreBore: "The other great Boras", capireSub: "Ten short articles, with photos", paroleSub: "Refolo, borin, imborezà", faqSub: "How long, how strong, what to do", madre: "This page is part of Vento Trieste: live wind all over the Gulf, with a map, forecasts, radar and webcams (in Italian).", madreVai: "Go to Vento Trieste", partner: "Partners", pVetercek: "network of live weather stations", pVremec: "weather maps for everyone", fonti: "Sources", fPrev: "Forecast:", fCam: "Webcams:", fBore: "Great Boras:", fBoreTesto: "ARPA FVG – OSMER series from the pier station.", fCop: "and Copernicus EU-DEM, USGS, NOAA", camPlay: "Try again", camCarica: "Loading the live stream…", camSpenta: "If it doesn't start, tap the video. Sometimes the webcam is off.", camNo: "The live stream isn't responding.",
-        saltiLabel: "On this page", sGiorni: "Next few days", sCam: "Webcams", sDove: "Where it blows", sPodio: "Podium", sCapire: "Understanding the Bora",
+        sCam: "Webcams", sDove: "Where it blows",
         giorniTitolo: "The next few days", giorniAttesa: "Loading the forecast…", giorniErrore: "The forecast didn't load. You'll find it at <a href=\"https://www.meteo.fvg.it/home.php?ln=-en\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Tomorrow",
         giorniBora: ["No Bora", "Moderate Bora", "Strong Bora", "Very strong Bora"], giorniPossibile: "Bora possible",
         gMin: "low", gMax: "high", gPioggia: "rain", gLargo: "Wind offshore", gVar: "variable", gParti: ["morning", "afternoon"],
@@ -1022,7 +1006,7 @@
         n_rec: "record", n_ursus: "the Ursus crane", n_anno: "a year ago", n_nov26: "4 days of Bora", n_set26: "early autumn",
         classNota: "Not a complete official ranking: these are the great Boras measured at the pier station (ARPA FVG-OSMER series since the 1990s), plus two from this year for comparison. Different instruments give different values.",
         classLink: "Stories and sources (IT) →",
-        camTitolo: "See Trieste now", camSub: "live webcams", cam1: "Lighthouse and port", cam2: "Gulf from Monte Grisa", play: "Watch live",
+        camTitolo: "See Trieste now", camSub: "Webcams: Barcola, Lighthouse, Monte Grisa, San Giusto", cam1: "Lighthouse and port", cam2: "Gulf from Monte Grisa", play: "Watch live",
         camAltre: "All the Trieste webcams",
         
         faqTitolo: "Questions about the Bora",
@@ -1053,8 +1037,9 @@
         share: "How much Bora in Trieste? Right now: {v}, gusts {r}"
       },
       de: {
+        ventiSub: "Karte des Golfs mit dem Windpfeil", giorniSub: "Vorhersage von ARPA FVG – OSMER", doveSub: "Sechzehn Orte, mit Karte und Fotos", classSub: "Der Rekord: 168 km/h im Jahr 2012", birraTitolo: "Hilf mit, dass Vento Trieste kostenlos bleibt", birraTasto: "Gib mir ein Bier aus", birraNota: "Freiwillige Spende · PayPal, Revolut oder Bitcoin", partnerSub: "Bora-Museum, Vetercek, Alessio Vremec", fontiSub: "Protezione Civile FVG, ARPA FVG – OSMER, Webcams, Karten und Fotos", madreSub: "Der Wind live im ganzen Golf",
         camN1: "Leuchtturm", altreBore: "Die anderen großen Boras", capireSub: "Zehn kurze Artikel mit Fotos", paroleSub: "Refolo, borin, imborezà", faqSub: "Wie lange, wie stark, was tun", madre: "Diese Seite gehört zu Vento Trieste: Wind live im ganzen Golf, mit Karte, Vorhersage, Radar und Webcams (auf Italienisch).", madreVai: "Zu Vento Trieste", partner: "Partner", pVetercek: "Netz von Live-Stationen", pVremec: "Wetterkarten für alle", fonti: "Quellen", fPrev: "Vorhersage:", fCam: "Webcams:", fBore: "Große Boras:", fBoreTesto: "Messreihe ARPA FVG – OSMER der Station auf der Mole.", fCop: "und Copernicus EU-DEM, USGS, NOAA", camPlay: "Nochmal versuchen", camCarica: "Livebild wird geladen…", camSpenta: "Startet es nicht, tippe auf das Video. Manchmal ist die Webcam aus.", camNo: "Das Livebild antwortet nicht.",
-        saltiLabel: "Auf dieser Seite", sGiorni: "Nächste Tage", sCam: "Webcams", sDove: "Wo sie weht", sPodio: "Podest", sCapire: "Die Bora verstehen",
+        sCam: "Webcams", sDove: "Wo sie weht",
         giorniTitolo: "Die nächsten Tage", giorniAttesa: "Lade die Vorhersage…", giorniErrore: "Die Vorhersage ist nicht angekommen. Du findest sie auf <a href=\"https://www.meteo.fvg.it/home.php?ln=-de\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Morgen",
         giorniBora: ["Keine Bora", "Mäßige Bora", "Starke Bora", "Sehr starke Bora"], giorniPossibile: "Bora möglich",
         gMin: "min.", gMax: "max.", gPioggia: "Regen", gLargo: "Wind auf See", gVar: "wechselnd", gParti: ["morgens", "nachmittags"],
@@ -1100,7 +1085,7 @@
         n_rec: "Rekord", n_ursus: "der Kran Ursus", n_anno: "vor einem Jahr", n_nov26: "4 Tage Bora", n_set26: "Frühherbst",
         classNota: "Keine vollständige offizielle Rangliste: die großen Boras, gemessen an der Station auf der Mole (Messreihe ARPA FVG-OSMER seit den 1990er Jahren), dazu zwei aus diesem Jahr zum Vergleich. Verschiedene Instrumente liefern verschiedene Werte.",
         classLink: "Geschichten und Quellen (IT) →",
-        camTitolo: "Triest jetzt sehen", camSub: "Live-Webcams", cam1: "Leuchtturm und Hafen", cam2: "Golf vom Monte Grisa", play: "Live ansehen",
+        camTitolo: "Triest jetzt sehen", camSub: "Webcams: Barcola, Leuchtturm, Monte Grisa, San Giusto", cam1: "Leuchtturm und Hafen", cam2: "Golf vom Monte Grisa", play: "Live ansehen",
         camAltre: "Alle Webcams von Triest",
         
         faqTitolo: "Fragen zur Bora",
@@ -1132,8 +1117,9 @@
       },
       // sloveno (21 dic 2026): la Slovenia è il secondo paese che arriva da Google
       sl: {
+        ventiSub: "Zemljevid zaliva s puščico", giorniSub: "Napoved ARPA FVG – OSMER", doveSub: "Šestnajst krajev, z zemljevidom in fotografijami", classSub: "Rekord: 168 km/h, leta 2012", birraTitolo: "Pomagaj, da Vento Trieste ostane brezplačen", birraTasto: "Plačaj mi pivo", birraNota: "Prostovoljni prispevek · PayPal, Revolut ali Bitcoin", partnerSub: "Muzej burje, Vetercek, Alessio Vremec", fontiSub: "Protezione Civile FVG, ARPA FVG – OSMER, kamere, zemljevidi in fotografije", madreSub: "Veter v živo po vsem zalivu",
         camN1: "Svetilnik", altreBore: "Druge velike burje", capireSub: "Deset kratkih člankov s fotografijami", paroleSub: "Refolo, borin, imborezà", faqSub: "Kako dolgo, kako močno, kaj storiti", madre: "Ta stran je del spletišča Vento Trieste: veter v živo po vsem zalivu, z zemljevidom, napovedjo, radarjem in kamerami (v italijanščini).", madreVai: "Na Vento Trieste", partner: "Partnerji", pVetercek: "mreža postaj v živo", pVremec: "vremenske karte za vse", fonti: "Viri", fPrev: "Napoved:", fCam: "Kamere:", fBore: "Velike burje:", fBoreTesto: "niz ARPA FVG – OSMER s postaje na pomolu.", fCop: "in Copernicus EU-DEM, USGS, NOAA", camPlay: "Poskusi znova", camCarica: "Nalagam prenos v živo…", camSpenta: "Če se ne začne, tapni video. Včasih je kamera izklopljena.", camNo: "Prenos v živo se ne odziva.",
-        saltiLabel: "Na tej strani", sGiorni: "Naslednji dnevi", sCam: "Kamere", sDove: "Kje piha", sPodio: "Stopničke", sCapire: "Kaj je burja",
+        sCam: "Kamere", sDove: "Kje piha",
         giorniTitolo: "Naslednji dnevi", giorniAttesa: "Nalagam napoved…", giorniErrore: "Napoved ni prispela. Najdeš jo na <a href=\"https://www.meteo.fvg.it/home.php?ln=-sl\" target=\"_blank\" rel=\"noopener\">meteo.fvg.it</a>.", domani: "Jutri",
         giorniBora: ["Ni burje", "Zmerna burja", "Močna burja", "Zelo močna burja"], giorniPossibile: "Možna burja",
         gMin: "min.", gMax: "maks.", gPioggia: "dež", gLargo: "Veter na odprtem morju", gVar: "spremenljiv", gParti: ["dopoldne", "popoldne"],
@@ -1179,7 +1165,7 @@
         n_rec: "rekord", n_ursus: "žerjav Ursus", n_anno: "pred enim letom", n_nov26: "4 dnevi burje", n_set26: "začetek jeseni",
         classNota: "To ni popolna uradna lestvica: to so velike burje, izmerjene na postaji na pomolu (niz ARPA FVG-OSMER od devetdesetih let), in dve letošnji za primerjavo. Različni instrumenti dajo različne vrednosti.",
         classLink: "Zgodbe in viri (IT) →",
-        camTitolo: "Poglej Trst zdaj", camSub: "spletne kamere v živo", cam1: "Svetilnik in pristanišče", cam2: "Zaliv z Vejne", play: "Poglej v živo",
+        camTitolo: "Poglej Trst zdaj", camSub: "Kamere: Barkovlje, Svetilnik, Monte Grisa, Sv. Just", cam1: "Svetilnik in pristanišče", cam2: "Zaliv z Vejne", play: "Poglej v živo",
         camAltre: "Vse kamere v Trstu",
         
         faqTitolo: "Vprašanja o burji",
@@ -1289,7 +1275,6 @@
       // l'archivio è in italiano, inglese e tedesco
       $("vaiArchivio").href = archivio("archivio");
       $("aggiorna").setAttribute("aria-label", t("aggiorna"));
-      $("salti").setAttribute("aria-label", t("saltiLabel"));
       $("barra").setAttribute("aria-label", t("barraLabel"));
       // il titolo della scheda resta quello scritto nell'HTML di ogni lingua (lingue.mjs)
     }
@@ -1490,6 +1475,8 @@
       }).join("") + '</div><div class="g-giorno">' + iconaGiorno(g.cielo) + "<div><h3>" + (t("cieli")[g.cielo] || nomeGiorno(g, true)) + '</h3><p class="g-numeri">' + numeri.join(" · ") + "</p></div></div>" +
         '<p class="g-bora"><b>' + (v.col ? '<i style="background:' + v.col + '"></i>' : "") + v.nome + "</b></p><p>" + sicuro(g.testo).replace(/\.\.$/, ".") + "</p>" + largoDi(g);
       if (fuoco) box.querySelectorAll("[data-giorno]")[toccato].focus();
+      // il riassunto sulla riga chiusa: i primi due giorni, col vento
+      $("giorniSub").textContent = G.slice(0, 2).map(function (g) { return nomeGiorno(g) + ": " + ventoDi(g).nome; }).join(" · ");
       var em = previsione.emissione, giorno = { day: "numeric", month: "long", year: "numeric" };
       $("giorniFonte").innerHTML = fmt(t("giorniFonte"), { em: em ? giornoTxt(em.slice(0, 10), { day: "numeric", month: "long" }) + ", " + em.slice(11, 16) : "–",
         acq: giornoTxt(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date(previsione.acquisito)), giorno) });
@@ -1554,6 +1541,8 @@
       var k = livello(dati).k, nv = dati.deg != null && k !== "calma" && k !== "vecchio" ? nomeDa(dati.deg) : null;
       ventoOra(k, nv);
       rosa(k, nv);
+      // il riassunto sulla riga chiusa: "da nord-est, giù dal Carso, alle spalle della città"
+      $("ventiSub").textContent = nv ? daParole(dati.deg) + ", " + t("luoghi")[nv] : t("ventiSub");
     }
 
     // il vento di adesso a parole: nome, da dove arriva, quanto; e com'è andata da mezzanotte
@@ -1832,15 +1821,47 @@
         b.addEventListener("click", function () { scegli(b.getAttribute("data-n")); conta("quanta-bora:podio-" + b.getAttribute("data-n")); });
       });
     })();
-    // un link a una tendina (#capire, anche dagli articoli) la apre
-    function apriTendina() { var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } }
+    // le tendine: un link a una sezione (barra, menu, articoli) la apre, anche se è già nell'indirizzo
+    function apriPer(id) {
+      var x = id && document.getElementById(id), d = x && x.closest("details");
+      for (; d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+      return x && x.closest("details") ? x : null;
+    }
+    function apriTendina() { var x = apriPer(location.hash.slice(1)); if (x) x.scrollIntoView(); }
     window.addEventListener("hashchange", apriTendina); apriTendina();
     (function () {
       var mosso = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (e) { window.addEventListener(e, function () { mosso = true; }, { once: true, passive: true }); });
       [800, 1800, 3000].forEach(function (ms) { setTimeout(function () { if (!mosso) apriTendina(); }, ms); });
     })();
-    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#capire"]'); if (a) $("capire").open = true; });
-    [].forEach.call(document.querySelectorAll(".tendine > details"), function (d) { d.addEventListener("toggle", function () { if (d.open) conta("quanta-bora:apre-" + d.id); }); });
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) apriPer(a.getAttribute("href").slice(1)); });
+    document.addEventListener("pointermove", function (e) { if (!(e.target.closest && e.target.closest("summary"))) topo = e.clientX + "," + e.clientY; }, { passive: true });
+    var topo = "";   // dov'era il mouse: scorrendo la pagina il punto resta lo stesso e non si apre niente
+    [].forEach.call(document.querySelectorAll(".tendina"), function (d) {
+      var riga = d.querySelector("summary"), attesa = null, daSola = 0;
+      d.addEventListener("toggle", function () { if (d.open) conta("quanta-bora:apre-" + d.id); });
+      // col mouse si apre passandoci sopra e resta aperta: quello che sta sopra non si sposta mai. Scorrendo la pagina sotto
+      // un mouse fermo non si apre niente; un clic subito dopo non la richiude
+      riga.addEventListener("pointerenter", function (e) { if (!topo) topo = e.clientX + "," + e.clientY; });
+      riga.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var qui = e.clientX + "," + e.clientY, fermo = qui === topo;
+        topo = qui;
+        if (d.open || attesa || fermo) return;
+        attesa = setTimeout(function () { attesa = null; if (!d.open) { d.open = true; daSola = Date.now(); } }, 350);
+      });
+      ["pointerleave", "pointerdown"].forEach(function (n) { riga.addEventListener(n, function () { clearTimeout(attesa); attesa = null; }); });
+      riga.addEventListener("click", function (e) { if (d.open && Date.now() - daSola < 900) e.preventDefault(); });
+    });
+    // le webcam si spengono con la tendina chiusa e ripartono quando si riapre
+    $("webcam").addEventListener("toggle", function () {
+      var su = $("webcam").open;
+      cams.forEach(function (f) {
+        var v = f.querySelector("video"), y = f.querySelector("iframe");
+        if (v) { if (su) v.play().catch(function () {}); else v.pause(); }
+        if (y && !su) { y.remove(); delete f.dataset.montata; }
+        if (su && f.dataset.pronta && getComputedStyle(f).display !== "none") monta(f);
+      });
+    });
     // gli angoli della bora: una carta alla volta, e la foto si apre in una finestra sopra la pagina
     (function () {
       var L = $("luoghi"), F = $("luogo"), aperto = null;
@@ -1883,7 +1904,6 @@
       F.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") passo(1); else if (e.key === "ArrowLeft") passo(-1); });
       [].forEach.call(F.querySelectorAll("[data-passo]"), function (b) { b.addEventListener("click", function () { passo(+b.getAttribute("data-passo")); }); });
     })();
-    document.querySelectorAll("#salti a").forEach(function (a) { a.addEventListener("click", function () { conta("quanta-bora:salto-" + a.getAttribute("href").slice(1)); }); });
     // la barra in basso: segna dove si è (la sezione che arriva a un terzo dello schermo) e «Ora» torna in cima
     (function () {
       var voci = [].slice.call(document.querySelectorAll("#barra a")), aspetta = false;
@@ -1955,6 +1975,6 @@
   <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
   <script data-goatcounter="https://ventotrieste.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261222n" defer></script>
+  <script src="/vt-app.js?v=20261227a" defer></script>
 </body>
 </html>

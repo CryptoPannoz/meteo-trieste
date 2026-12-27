@@ -320,7 +320,7 @@
     '<div class="vt-autore-azioni">' +
       '<button type="button" class="vt-app-btn" data-vt-app' + (standalone ? " hidden" : "") + '><span aria-hidden="true">📲</span><span>' + T.installa + "</span></button>" +
       '<button type="button" data-vt-copia><span aria-hidden="true">🔗</span><span>' + T.copia + "</span></button>" +
-      '<a href="mailto:bebroggi@gmail.com?subject=' + encodeURIComponent("[ventotrieste.info] " + T.suggerimenti) + '"><span aria-hidden="true">✉️</span><span>' + T.suggerimenti + "</span></a>" +
+      '<a href="mailto:vento@bebroggi.it?subject=' + encodeURIComponent("[ventotrieste.info] " + T.suggerimenti) + '"><span aria-hidden="true">✉️</span><span>' + T.suggerimenti + "</span></a>" +
       '<a href="https://bebroggi.it" target="_blank" rel="noopener">bebroggi.it ↗</a></div>' +
     '<div class="vt-autore-social"><div><b>' + T.segui + "</b><p>" + T.seguiTesto + '</p></div><div class="vt-autore-azioni">' +
       SOCIAL.map(function (s) {

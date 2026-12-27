@@ -8,6 +8,10 @@ Vento/bora a Trieste in tempo reale, raffiche e previsioni.
 - **GoatCounter:** sito `ventotrieste` (ventotrieste.goatcounter.com), senza cookie. Il token API per /admin sta nel
   Worker `ventotrieste-previsioni`, mai nei file.
 
+## Mail pubblica: vento@bebroggi.it (27/12/2026)
+È l'indirizzo di contatto su tutte le pagine del vento (Trieste, Garda, Porto Pollo): alias Aruba verso la casella di
+Alberto, che inoltra a Gmail. Nelle pagine non si mette la sua mail personale.
+
 ## /admin non sta più nel sito (22/12/2026)
 L'area riservata la serve il Worker `ventotrieste-previsioni` (repo privato `vento-previsioni`, cartella
 `pagine/admin/`): <https://ventotrieste-previsioni.bebroggi.workers.dev/admin/>. Motivo: le pagine pubbliche caricano
@@ -37,11 +41,14 @@ una pagina nuova che non ha né lo script né il commento.
 - La lingua di ogni pagina è quella di `<html lang>`, mai quella del telefono: prima Google leggeva `/quanta-bora/` in
   inglese e non l'aveva indicizzata. `/bora` (indirizzo corto da stampare) sceglie invece la lingua del telefono.
 
-- **Riordino del 27/12/2026** (Alberto: «è veramente caotico… compatta le sezioni, metti le fonti solo in fondo»). Ordine:
-  borometro, bora di oggi, da dove arriva, prossimi giorni, webcam, angoli, podio, tre tendine (Capire la bora, Le parole,
-  Domande), invito ai locali, firma comune, fondo. «Cosa fare quando soffia» è stata tolta: non rimetterla.
-- **Le fonti stanno solo nel `<footer>`**, con la pagina madre (Vento Trieste) e i partner (Museo della Bora, Vetercek,
-  Vremec): nelle sezioni niente righe di fonti, solo le didascalie delle foto.
+- **Riordino del 27/12/2026** (Alberto: «compattale, fai qualcosa di più pulito»). Sotto il borometro ci sono solo righe
+  chiuse (`<details class="tendina">` in `#sezioni`): bora di oggi, da dove arriva, prossimi giorni, webcam, angoli, podio,
+  capire la bora, parole, domande; poi invito ai locali, firma comune e fondo. Ogni riga ha titolo e riassunto, e per oggi,
+  direzione e previsione il riassunto è quello del momento. Si aprono col tocco, da tastiera, da un link (`apriPer()`) o,
+  col mouse, passandoci sopra per 350 ms; non si richiudono da sole. Le webcam partono solo a tendina aperta.
+  «Cosa fare quando soffia» è stata tolta: non rimetterla.
+- **Il fondo è come in Vento Trieste** (Alberto, 27/12/2026): firma comune, poi un riquadro con la birra e tre tendine
+  (Partner, Fonti, Vento Trieste). **Le fonti stanno solo lì**: nelle sezioni solo le didascalie delle foto.
 - Il podio, «Gli angoli della bora», «Le parole» e le loro fonti li scrive `quanta-bora/sezioni.mjs`, sempre tramite
   `lingue.mjs`: i testi si cambiano lì.
 - «Da dove arriva il vento»: lo sfondo è `img/luoghi/carta-vento.webp` (e `-scura`), fatto da
@@ -152,7 +159,7 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
   toccano a mano: si cambia il JSON e si lancia `node quanta-bora/articoli.mjs`, che controlla i testi, riscrive le 40
   pagine, il blocco in `sitemap.xml` e le righe in `admin/pagine-nuove.json`, poi lancia `lingue.mjs`.
 - Fatti verificati con le fonti elencate in fondo a ogni articolo: niente cifre o storie senza fonte.
-- Nella pagina live «Capire la bora» è una tendina con dieci righe e la foto piccola (`elenco()` in `dati.mjs`, `PRIMO`
+- Nella pagina live «Capire la bora» ha dieci righe e la foto piccola (`elenco()` in `dati.mjs`, `PRIMO`
   in cima). Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
 
 ## IndexNow (Bing, e da lì DuckDuckGo, Ecosia, Copilot e la ricerca di ChatGPT)
