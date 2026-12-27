@@ -77,8 +77,9 @@ una pagina nuova che non ha né lo script né il commento.
 ## Previsioni in home (27/12/2026)
 - Ordine deciso da Alberto: la previsione AI in cima, in un box blu sempre visibile, poi OSMER, Windguru e «Altre
   previsioni» (Bora e Aladin, chiusa). In fondo l'aveva provata ed è tornata su lo stesso giorno. La sezione resta aperta; Windguru e l'AI si caricano quando ci si arriva vicino.
-- La previsione AI (`previsione-ai.js`) è solo titolo col giorno e testo. Fasce, giudizi (⛏️ ⭐️) e «come l'ho fatta»
-  stanno solo nel bot Telegram: non rimetterli sul sito.
+- La previsione AI (`previsione-ai.js`) è «una via di mezzo»: logo e giorno, il tempo con l'icona e la riga OSMER, a che
+  ora c'è vento a Barcola (media da 12 kt, come nel bot), la scala a tacche per fascia (4 kt l'una, colori di
+  `scala-vento.js`) e il commento. Giudizi (⛏️ ⭐️) e «come l'ho fatta» stanno solo nel bot Telegram: non rimetterli.
 
 ## Menu (22/12/2026)
 - Nella barra in alto ci sono solo il nome, l'ora dell'ultimo dato (computer) e «Menu». Lite · Pro e tema stanno nel

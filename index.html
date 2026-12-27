@@ -662,18 +662,47 @@
     :root[data-theme="light"] .osmer-tab:hover .mi-sole,
     :root[data-theme="light"] .osmer-tab:hover .mi-acqua { stroke: #17200a; }
 
-    /* ---- La previsione AI (27 dic 2026): box blu in cima a Previsioni, titolo col giorno e il testo.
+    /* ---- La previsione AI (27 dic 2026): box blu in cima a Previsioni. Una via di mezzo voluta da Alberto:
+       logo e giorno, il tempo da OSMER con l'icona, il vento a Barcola con l'orario e la scala a tacche.
        #previsioneAi batte .section dei due temi ---- */
-    #previsioneAi { background: #0f3462; border: 1px solid #2f78c8; border-left: 5px solid #66bfff; color: #eef5ff; }
-    #previsioneAi h2 { color: #eef5ff; }
+    #previsioneAi { --ai-fondo: #0f3462; --ai-testo: #eef5ff; --ai-tenue: #b3cbe6; --ai-filo: rgba(143,208,255,.28); --ai-vuota: rgba(255,255,255,.13); --ai-link: #8fd0ff;
+      background: var(--ai-fondo); border: 1px solid #2f78c8; border-left: 5px solid #66bfff; color: var(--ai-testo); }
+    :root[data-theme="light"] #previsioneAi { --ai-fondo: #dfedfd; --ai-testo: #0f2238; --ai-tenue: #435b78; --ai-filo: #b4d0ee; --ai-vuota: #c5daf1; --ai-link: #1c5ea8;
+      border-color: #9cc4ef; border-left-color: #2a76cc; }
+    #previsioneAi p { margin: 0; }
+    .ai-testa { display: flex; align-items: center; gap: .75rem; }
+    .ai-logo { width: 46px; height: 46px; flex: none; }
+    #previsioneAi h2 { display: block; min-width: 0; margin: 0; color: var(--ai-tenue); font-size: .92rem; font-weight: 500; line-height: 1.3; }
     #previsioneAi h2::before { display: none; }
-    #previsioneAi .ai-testo { margin: .2rem 0 .5rem; line-height: 1.5; color: #eef5ff; }
-    #previsioneAi .stato { color: #a8c3e2; }
-    #previsioneAi .stato a { color: #8fd0ff; }
-    :root[data-theme="light"] #previsioneAi { background: #dfedfd; border-color: #9cc4ef; border-left-color: #2a76cc; color: #0f2238; }
-    :root[data-theme="light"] #previsioneAi h2, :root[data-theme="light"] #previsioneAi .ai-testo { color: #0f2238; }
-    :root[data-theme="light"] #previsioneAi .stato { color: #48617f; }
-    :root[data-theme="light"] #previsioneAi .stato a { color: #1c5ea8; }
+    #previsioneAi h2 b { display: block; color: var(--ai-testo); font-size: clamp(1.02rem, 4.75vw, 1.3rem); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+    #aiPrevisione[aria-busy="true"] { min-height: 19rem; padding-top: .8rem; }
+    .ai-parte { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .1rem .75rem; align-items: center; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--ai-filo); }
+    .ai-parte.senza { grid-template-columns: minmax(0, 1fr); }
+    .ai-parte strong span { color: var(--ai-tenue); font-weight: 500; }
+    .ai-ico { width: 46px; height: 46px; fill: none; stroke: var(--ai-testo); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    #previsioneAi .mi-nuvola { stroke: var(--ai-testo); fill: var(--ai-fondo); }
+    .ai-parte strong { display: block; font-size: 1.06rem; font-weight: 700; line-height: 1.3; }
+    .ai-dati { display: flex; flex-wrap: wrap; gap: .1rem .7rem; margin-top: .2rem; color: var(--ai-tenue); font-size: .9rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .ai-dati b { color: var(--ai-testo); font-weight: 600; }
+    .ai-dati span { white-space: nowrap; }
+    /* .ai-fasce con #previsioneAi davanti: le tabelle del sito hanno bordi e fondi loro */
+    #previsioneAi .ai-fasce { width: 100%; max-width: 620px; margin: .7rem 0 0; border: 0; background: none; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+    #previsioneAi .ai-fasce :is(th, td) { padding: .24rem 0; border: 0; font-size: inherit; background: none; color: var(--ai-testo); text-align: left; white-space: nowrap; font-weight: 600; }
+    #previsioneAi .ai-fasce thead th { padding-block: 0 .1rem; color: var(--ai-tenue); font-size: .78rem; font-weight: 500; }
+    #previsioneAi .ai-fasce .ai-kt { padding-left: .65rem; text-align: right; }
+    #previsioneAi .ai-fasce .ai-da { padding-left: .65rem; font-weight: 500; }
+    #previsioneAi .ai-fasce .ai-sc { width: 100%; padding-left: .65rem; }
+    .ai-fasce .passata > * { opacity: .55; }
+    .ai-tacche { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+    .ai-tacche i { flex: 1 1 0; min-width: 0; height: 100%; border-radius: 2px; background: var(--ai-vuota); }
+    .ai-tacche i.r { background: linear-gradient(to top, var(--c) 45%, var(--ai-vuota) 45%); }
+    .ai-tacche i.m { background: var(--c); }
+    :root[data-theme="light"] .ai-tacche i.m, :root[data-theme="light"] .ai-tacche i.r { box-shadow: inset 0 0 0 1px rgba(15,34,56,.38); }
+    .ai-freccia { width: .95em; height: .95em; margin-right: .3em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    #previsioneAi .ai-nota { margin-top: .3rem; color: var(--ai-tenue); font-size: .8rem; line-height: 1.4; }
+    #previsioneAi .ai-commento { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--ai-filo); line-height: 1.5; }
+    #previsioneAi .stato { margin-top: .5rem; color: var(--ai-tenue); }
+    #previsioneAi .stato a { color: var(--ai-link); white-space: nowrap; }
     /* "Altre previsioni" (5 dic 2026): sotto OSMER e Windguru, una riga che si tocca; più leggera delle
        tendine delle sezioni (bordo sottile, pillola vuota) perché sta dentro Previsioni */
     .prev-altro { margin: .1rem 0 .6rem; }
@@ -1742,7 +1771,7 @@
   </script>
   <link rel="stylesheet" href="./station-chart.css?v=20260719-dark2" />
   <link rel="stylesheet" href="./footer-widgets.css?v=20261223a" />
-  <script src="./previsione-ai.js?v=20261227b" defer></script>
+  <script src="./previsione-ai.js?v=20261227c" defer></script>
 </head>
 <body>
 
@@ -2248,11 +2277,15 @@
     </span>
   </summary>
 
-  <!-- LA PREVISIONE AI (27 dic 2026, Alberto): in cima, in blu e sempre visibile, solo la data e il testo; fasce
-       e giudizi stanno nel bot. Dati dal Worker ventotrieste-previsioni (/domani), testo in previsione-ai.js -->
+  <!-- LA PREVISIONE AI (27 dic 2026, Alberto): in cima, in blu e sempre visibile. "Una via di mezzo": il tempo da
+       OSMER, il vento a Barcola con l'orario e la scala; giudizi e "come l'ho fatta" stanno nel bot. Dati dal
+       Worker ventotrieste-previsioni (/domani), disegno in previsione-ai.js -->
   <div class="section" id="previsioneAi">
-    <h2><span>La previsione AI di Vento Trieste<span id="aiGiorno"></span></span></h2>
-    <p class="ai-testo" id="aiPrevisione" aria-live="polite">Caricamento…</p>
+    <div class="ai-testa">
+      <svg class="ai-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 30C427 74 440 87 484 94C440 101 427 114 420 158C413 114 400 101 356 94C400 87 413 74 420 30Z" fill="#66bfff"/></svg>
+      <h2>La previsione AI di Vento Trieste <b id="aiGiorno">Domani</b></h2>
+    </div>
+    <div id="aiPrevisione" aria-busy="true"><p>Caricamento…</p></div>
     <p class="stato">Solo per Barcola<span id="aiQuando"></span> · <a href="/guida/vento-trieste-ai/">Come funziona</a></p>
   </div>
 
