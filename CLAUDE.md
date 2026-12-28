@@ -166,6 +166,27 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
 - Nella pagina live «Capire la bora» ha dieci righe e la foto piccola (`elenco()` in `dati.mjs`, `PRIMO`
   in cima). Se il titolo è lungo il JSON ha `breve`; `curiosita` per ora non si usa.
 
+## Diario della bora (28/12/2026)
+- `/quanta-bora/diario-della-bora/` (`/en/bora-diary/`, `/de/bora-tagebuch/`, `/sl/dnevnik-burje/`): tutte le giornate con
+  raffiche di bora da 40 km/h al molo, dal 1° novembre 2025 (prima l'archivio della stazione è vuoto). Serve a Google:
+  numeri nostri scritti nell'HTML. Le pagine le scrive `quanta-bora/diario.mjs`, i dati stanno in `diario.json`, la tabella
+  da scaricare in `diario.csv`: non si toccano a mano. Testi o stile cambiati: `node quanta-bora/diario.mjs --rifai`.
+- La riga «Ultima giornata di bora» sotto il borometro è `ultima()` in `diario-dati.mjs`. La pagina toglie i numeri quando
+  oggi la bora è già arrivata a 40 km/h (parla il grafico); il link resta.
+- Lo aggiorna da solo `.github/workflows/diario-bora.yml`, tre volte al giorno, con un commit su `main` solo quando la
+  bora ha soffiato: **prima di un push si fa `git pull`**.
+- Conta solo il vento da bora (0-120° dopo i 10° tolti). La raffica di 90 km/h del 9/9/2026 veniva da nord-ovest, quindi
+  nel diario non c'è.
+
+## Una pagina per argomento (28/12/2026)
+- `/bora-trieste/` e `/come-leggere-surfometro/` erano doppioni: ora rimandano a `/quanta-bora/come-funziona-la-bora/` e a
+  `/guida/surfometro/`. Senza `noindex`, se no Google butta la pagina vecchia invece di passare il valore alla nuova.
+- `sitemap-date.mjs` mette in `sitemap.xml` la data dell'ultimo commit che ha cambiato il testo di ogni pagina. Lo lancia
+  `lingue.mjs` (quindi anche `articoli.mjs` e `diario.mjs`); se cambi un'altra pagina: `node sitemap-date.mjs`.
+- Il codice per i siti in `/attivita/` ha sotto un link visibile a Vento Trieste: è quello che Google conta, l'iframe no.
+  Il testo resta il nome del sito, niente parole chiave.
+- Vento Garda qui non si linka: è un progetto indipendente (22/12/2026). Vento Porto Pollo sì, in home e in `/spot/`.
+
 ## Search Console (27/12/2026)
 - La sitemap inviata a Google è `https://ventotrieste.info/sitemap.xml?v=2`: senza `?v=2` restava «Couldn't fetch» da giugno.
   Se si blocca ancora, si invia con un numero nuovo. Lo stesso vale per Vento Garda e Vento Porto Pollo.

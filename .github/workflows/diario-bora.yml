@@ -1,0 +1,41 @@
+# Diario della bora (28 dic 2026): tre volte al giorno legge le raffiche del molo e, solo se c'è stata bora,
+# riscrive /quanta-bora/diario-della-bora/ e la riga «Ultima giornata di bora» nelle quattro lingue.
+# Lo script è quanta-bora/diario.mjs. A mano: Actions → Diario della bora → Run workflow.
+name: Diario della bora
+on:
+  schedule:
+    - cron: "17 5,11,19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: diario-bora
+jobs:
+  diario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # sitemap-date.mjs legge la storia di git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node quanta-bora/diario.mjs
+      - name: Pubblica se è cambiato qualcosa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Niente di nuovo"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add quanta-bora schermo/testi.js sitemap.xml
+          git commit -m "Diario della bora: aggiornamento automatico"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # un push fatto da qui non fa partire GitHub Pages da solo: lo chiediamo
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # Bing e gli altri di IndexNow: la chiave è pubblica (vedi CLAUDE.md)
+          sleep 120
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -H "Content-Type: application/json" https://api.indexnow.org/indexnow -d '{"host":"ventotrieste.info","key":"5fab54550a1727d2a23a8e1e43fcf137","urlList":["https://ventotrieste.info/quanta-bora/","https://ventotrieste.info/quanta-bora/diario-della-bora/","https://ventotrieste.info/quanta-bora/en/bora-diary/","https://ventotrieste.info/quanta-bora/de/bora-tagebuch/","https://ventotrieste.info/quanta-bora/sl/dnevnik-burje/"]}' || true

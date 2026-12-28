@@ -44,10 +44,10 @@
         var raff = r[0], media = r[1], dir = r[2];
         if (!media || Date.now() - media.t > ETA_MAX * 60000) return;   // dato vecchio: resta il link
         var kmh = Math.round(((raff && raff.t === media.t ? raff.v : media.v)) * KMH);
-        var deg = dir && dir.t === media.t ? dir.v : null;
+        var deg = dir && dir.t === media.t ? (dir.v + 350) % 360 : null;   // meno 10°, come raddrizza() in /quanta-bora/: bora da 0° a 120°
         var colore = "", frase;
         if (media.v * KT < 3 && kmh < 15) frase = tx.calma;
-        else if (deg == null || deg < 20 || deg >= 100) frase = fmt(tx.niente, { r: kmh });
+        else if (deg == null || deg >= 120) frase = fmt(tx.niente, { r: kmh });
         else {
           var liv = LIVELLI[0];
           LIVELLI.forEach(function (x) { if (kmh >= x[1]) liv = x; });
