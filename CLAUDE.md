@@ -175,8 +175,19 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
   oggi la bora è già arrivata a 40 km/h (parla il grafico); il link resta.
 - Lo aggiorna da solo `.github/workflows/diario-bora.yml`, tre volte al giorno, con un commit su `main` solo quando la
   bora ha soffiato: **prima di un push si fa `git pull`**.
-- Conta solo il vento da bora (0-120° dopo i 10° tolti). La raffica di 90 km/h del 9/9/2026 veniva da nord-ovest, quindi
-  nel diario non c'è.
+- Conta solo il vento da bora (0-120° dopo i 10° tolti). La raffica di 90 km/h del 9/9/2026 veniva da ovest-nord-ovest, in un
+  temporale: non è bora, non rimetterla né nel diario né tra le grandi bore.
+
+## Grandi bore: controllate sull'archivio ARPA (28/12/2026)
+- `STORICHE` in `quanta-bora/index.html` sono le sette bore più forti dell'archivio giornaliero ARPA FVG-OSMER, «Trieste molo
+  F.lli Bandiera», dal 1994 al 28/12/2026, una per episodio: 168 (11/2/2012), 163 (1-2/3/2011), 156 (5-6/2/2015), 152 (10/3/2010),
+  148 (17/1/2017), 147 (23/11/2005), 142 (6/3/2008). Subito dopo vengono 134 (11/1/2003) e 133 (1/12/2013 e 22/2/2018).
+- Con `c: 1` (22/11/2025 e 2/11/2026) sono solo per confronto: niente numero, sotto le altre. Dal 1994 oltre 70 giornate
+  hanno avuto raffiche da 119 km/h in su.
+- Prima di aggiungere una raffica si guarda la direzione. ARPA conta i giorni in ora UTC, il diario in ora italiana: vicino a
+  mezzanotte la stessa raffica può avere due date. Mancano dati nel 1994-95 e da metà settembre a metà novembre 2020.
+- Le fonti di ogni bora (giorno nell'archivio ARPA e articolo che la conferma, tutti aperti e letti) stanno in
+  `/guida/bora-forte/#fonti-bore`; in fondo a `/quanta-bora/` ci sono gli stessi link. Se cambia `STORICHE` si aggiornano insieme.
 
 ## Una pagina per argomento (28/12/2026)
 - `/bora-trieste/` e `/come-leggere-surfometro/` erano doppioni: ora rimandano a `/quanta-bora/come-funziona-la-bora/` e a
