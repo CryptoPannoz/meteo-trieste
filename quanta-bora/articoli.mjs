@@ -13,14 +13,14 @@
    lancia quanta-bora/lingue.mjs (che rifà le pagine live con l'elenco degli articoli). */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CARTELLA as DATI, SITO, LINGUE, LIVE, PUBBLICATO, ORDINE, ARTICOLI, percorso, esc } from "./articoli/dati.mjs";
+import { CARTELLA as DATI, SITO, LINGUE, LIVE, PUBBLICATO, ORDINE, ARTICOLI, MARCHIO, percorso, esc } from "./articoli/dati.mjs";
 import { FOTO, credito } from "./articoli/foto.mjs";
 import { menu, pulsante, VERSIONE_MENU } from "./menu.mjs";
 
 const QB = join(DATI, "..");            // quanta-bora/
 const RADICE = join(QB, "..");          // il sito
 const SEGNO = "generata da quanta-bora/articoli.mjs";
-const VERSIONE = "20261223a";
+const VERSIONE = "20261228a";
 
 const UI = {
   it: { marchio: "la bora in diretta", live: "Quanta bora c'è", liveTitolo: "Quanta bora c'è adesso a Trieste",
@@ -192,7 +192,6 @@ ${locali}
   </script>
 </head>`;
 }
-const MARCHIO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#07090c"/><path d="M101 184H288.2C338.6 184 338.6 112 288.2 112C259.4 112 255.8 140.8 273.8 151.6M101 292H389C439.4 292 439.4 220 389 220C360.2 220 356.6 248.8 374.6 259.6M101 400H252.2" fill="none" stroke="#f0f43c" stroke-width="32.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function pagina(a, l) {
   const x = a[l], U = UI[l], F = FOTO[a.id], img = "/quanta-bora/articoli/img/" + F.file;

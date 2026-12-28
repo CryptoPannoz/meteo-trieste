@@ -17,7 +17,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { elenco } from "./articoli/dati.mjs";
+import { ARTICOLI, elenco, percorso } from "./articoli/dati.mjs";
+import { ultima } from "./diario-dati.mjs";
 import { fonti, luoghi, parole, podio } from "./sezioni.mjs";
 import { menu, pulsante } from "./menu.mjs";
 
@@ -136,6 +137,10 @@ function comuni(html, l, descrizione) {
   html = una(html, /<!-- parole -->[\s\S]*?<!-- \/parole -->/, function () { return parole(l); }, "parole");
   // gli articoli sulla bora nella lingua della pagina (quanta-bora/articoli.mjs, 21 dic 2026)
   html = una(html, /<!-- articoli -->[\s\S]*?<!-- \/articoli -->/, function () { return elenco(l); }, "articoli");
+  // la riga coi numeri scritti nell'HTML, dal diario della bora (diario.mjs, 28 dic 2026)
+  html = una(html, /<!-- ultima -->[\s\S]*?<!-- \/ultima -->/, function () { return ultima(l); }, "ultima giornata di bora");
+  // «Guida alla bora» porta a «Come funziona la bora» nella lingua della pagina (28 dic 2026, prima era /bora-trieste/)
+  html = una(html, /<a href="[^"]*" data-i18n="guidaBora">/, function () { return '<a href="' + percorso(ARTICOLI.find(function (a) { return a.id === "come-funziona"; }), l) + '" data-i18n="guidaBora">'; }, "guida alla bora");
   // il menu e il suo pulsante (menu.mjs, 22 dic 2026)
   html = una(html, /<!-- pulsante menu -->[\s\S]*?<!-- \/pulsante menu -->/, function () { return "<!-- pulsante menu -->" + pulsante(l) + "<!-- /pulsante menu -->"; }, "pulsante menu");
   html = una(html, /<!-- menu -->[\s\S]*?<!-- \/menu -->/, function () { return menu(l, null); }, "menu");
@@ -201,3 +206,6 @@ writeFileSync(join(CARTELLA, "..", "schermo", "testi.js"),
   "/* scritto da quanta-bora/lingue.mjs dal dizionario di /quanta-bora/: non modificare a mano */\nwindow.VT_TESTI = " + JSON.stringify(testi, null, 1) + ";\n");
 console.log("scritto /schermo/testi.js");
 console.log("pagina italiana: " + (italiano !== sorgente ? "aggiornata (classifica e dati strutturati)" : "invariata"));
+
+/* ---------- 4. le date vere in sitemap.xml ---------- */
+await import("../sitemap-date.mjs");

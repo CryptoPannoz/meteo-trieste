@@ -159,7 +159,7 @@
             <p style="margin:0"><b>Sul televisore o sul tablet</b><br />Aprite questo indirizzo nel browser e mettetelo a tutto schermo:<br />
               <a class="apri" id="linkSchermo" href="/schermo/" target="_blank" rel="noopener">ventotrieste.info/schermo</a></p>
             <label class="campo" style="margin-top:12px">Nel vostro sito <span>(copiate questo codice nella pagina)</span>
-              <textarea id="codice" readonly rows="4" spellcheck="false"></textarea></label>
+              <textarea id="codice" readonly rows="6" spellcheck="false"></textarea></label>
           </div>
         </div>
       </section>
@@ -196,6 +196,7 @@
     function passo(p) { if (da) conta("mail:" + da + p); }
     document.addEventListener("DOMContentLoaded", function () { passo(""); });   // eventi.js è «defer»: a questo punto c'è
 
+    // sotto lo schermo il nome del sito con un link normale (28 dic 2026): l'iframe da solo per Google non è un link
     function opzioni() {
       return { tipo: valore("tipo"), nome: $("hotel").value.trim(), mostraNome: $("offerto").checked, tema: valore("tema"), formato: valore("formato") };
     }
@@ -205,7 +206,7 @@
       $("misura").textContent = o.formato + ", " + String(F.w / 10).replace(".", ",") + " × " + String(F.h / 10).replace(".", ",") + " cm";
       var s = o.nome ? "?a=" + C.sigla(o.nome, o.tipo) : "";
       $("linkSchermo").href = "/schermo/" + s; $("linkSchermo").textContent = "ventotrieste.info/schermo/" + s;
-      $("codice").value = '<iframe src="https://ventotrieste.info/schermo/' + s + '" title="Quanta bora c\'è a Trieste" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy"></iframe>';
+      $("codice").value = '<iframe src="https://ventotrieste.info/schermo/' + s + '" title="Quanta bora c\'è a Trieste" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy"></iframe>\n<p style="margin:6px 0 0;font-size:14px">Dati in diretta: <a href="https://ventotrieste.info/quanta-bora/">Vento Trieste</a></p>';
       scala();
     }
     function scala() { var c = $("cornice"), f = c.firstElementChild; if (f) f.style.transform = "scale(" + (c.clientWidth / f.offsetWidth) + ")"; }

@@ -238,6 +238,9 @@
     /* ---------- le sezioni ---------- */
     .sez-sub { color: var(--label); font-size: .86rem; font-weight: 600; }
     .piccolo { font-size: .8rem; color: var(--label); margin: 10px 0 0; line-height: 1.45; }
+    .ultima { font-size: .92rem; color: var(--label); margin: 0; padding: 4px 0 12px; line-height: 1.5; }
+    .ultima b { font-weight: 600; color: var(--ink); }
+    .ultima a { color: inherit; font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 
     /* i prossimi giorni: tre tasti e il giorno scelto, come il bollettino OSMER della home */
     .g-tasti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -627,6 +630,7 @@
            adesso. Si aprono con un tocco o, col mouse, passandoci sopra; un link alla sezione la apre -->
       <section class="tendine" id="sezioni">
       <!-- OGGI ORA PER ORA -->
+      <!-- ultima --><p class="ultima"><span id="ultimaBora">Last Bora day: <b>Sunday, 27 December 2026</b>, strongest gust 60 km/h at 17:45. </span><a href="/quanta-bora/en/bora-diary/" data-conta="quanta-bora:diario">Bora diary</a></p><!-- /ultima -->
       <details class="tendina grafico" id="sezGrafico" open><summary><h2 data-i18n="oggiTitolo">How much Bora today</h2><small id="oggiSub"></small></summary>
         <div id="graficoOggi" role="img" aria-label="Today's gusts in Trieste"><svg viewBox="0 0 340 130" aria-hidden="true"></svg></div>
         <div class="legenda" aria-hidden="true"><span><i class="l-bora"></i><span data-i18n="legBora">Bora gusts</span></span><span><i class="l-altro"></i><span data-i18n="legAltro">other wind</span></span><span><i class="l-media"></i><span data-i18n="legMedia">average wind</span></span></div>
@@ -812,7 +816,7 @@
         </details>
         <details class="tendina f-madre" id="vento-trieste"><summary><h2>Vento Trieste</h2><small data-i18n="madreSub">Live wind all over the gulf</small></summary>
         <p data-i18n="madre">This page is part of Vento Trieste: live wind all over the Gulf, with a map, forecasts, radar and webcams (in Italian).</p>
-        <p class="vai"><a href="/" data-conta="quanta-bora:madre" data-i18n="madreVai">Go to Vento Trieste</a> <a href="/bora-trieste/" data-i18n="guidaBora">Bora guide (IT)</a> <a href="/guida/quanta-bora/" data-i18n="comeFunziona">How it works (IT)</a> <a href="/webcam-trieste/" data-i18n="camAltre">All the Trieste webcams</a></p>
+        <p class="vai"><a href="/" data-conta="quanta-bora:madre" data-i18n="madreVai">Go to Vento Trieste</a> <a href="/quanta-bora/en/how-the-bora-works/" data-i18n="guidaBora">Bora guide</a> <a href="/guida/quanta-bora/" data-i18n="comeFunziona">How it works (IT)</a> <a href="/webcam-trieste/" data-i18n="camAltre">All the Trieste webcams</a></p>
         </details>
       </section>
       <p class="f-fine"><span data-i18n="firma">A project by</span> <a href="https://bebroggi.it/" rel="author" data-conta="quanta-bora:bebroggi">Alberto Broggi, bebroggi.it</a></p>
@@ -839,6 +843,7 @@
           <a href="#webcam">Webcams</a>
           <a href="#dove">Where it blows</a>
           <a href="#podio-bore">The strongest Boras</a>
+          <a href="/quanta-bora/en/bora-diary/">Bora diary</a>
         </nav>
         <p class="qm-titolo">Bora guides</p>
         <nav class="qm-griglia" aria-label="Bora guides">
@@ -1031,7 +1036,7 @@
         anemoNome: "The anemometer:", anemoDove: "Civil Protection station Trieste molo, on the breakwater off the Bagno Lanterna beach", anemoMappa: "Open the map", anemoCorr: "We correct the direction: 10° less than measured, because there the Bora arrives turned towards the east.",
         fonteVento: "Wind, air, sea and rain:", elaborati: "processed data, Trieste station on the pier, every 15 minutes", fonteCielo: "Sky:", modello: "model", rilievo: "relief",
         
-        firma: "A project by", guidaBora: "Bora guide (IT)", comeFunziona: "How it works (IT)",
+        firma: "A project by", guidaBora: "Bora guide", comeFunziona: "How it works (IT)",
         nodi: ["knot", "knots", "knots", "knots"], condividi: "Share", bMenu: "Menu", aggiorna: "Refresh",
         meteoLabel: "Weather now in Trieste", graficoLabel: "Today's gusts in Trieste",
         maxOggi: "today's strongest gust, at", adessoMolo: "Now at the pier",
@@ -1110,7 +1115,7 @@
         anemoNome: "Der Windmesser:", anemoDove: "Station Trieste molo des Zivilschutzes, auf dem Wellenbrecher vor dem Strandbad Bagno Lanterna", anemoMappa: "Karte öffnen", anemoCorr: "Die Richtung korrigieren wir: 10° weniger als gemessen, weil die Bora dort nach Osten gedreht ankommt.",
         fonteVento: "Wind, Luft, Meer und Regen:", elaborati: "verarbeitete Daten, Station Triest auf der Mole, alle 15 Minuten", fonteCielo: "Himmel:", modello: "Modell", rilievo: "Relief",
         
-        firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden (IT)", comeFunziona: "So funktioniert es (IT)",
+        firma: "Ein Projekt von", guidaBora: "Bora-Leitfaden", comeFunziona: "So funktioniert es (IT)",
         nodi: ["Knoten", "Knoten", "Knoten", "Knoten"], condividi: "Teilen", bMenu: "Menü", aggiorna: "Neu laden",
         meteoLabel: "Wetter jetzt in Triest", graficoLabel: "Böen heute in Triest",
         maxOggi: "stärkste Böe heute, um", adessoMolo: "Jetzt an der Mole",
@@ -1190,7 +1195,7 @@
         anemoNome: "Anemometer:", anemoDove: "postaja civilne zaščite Trieste molo, na valobranu pred kopališčem Bagno Lanterna", anemoMappa: "Odpri zemljevid", anemoCorr: "Smer popravimo: 10° manj od izmerjene, ker je burja tam zasukana proti vzhodu.",
         fonteVento: "Veter, zrak, morje in dež:", elaborati: "obdelani podatki, tržaška postaja na pomolu, vsakih 15 minut", fonteCielo: "Nebo:", modello: "model", rilievo: "relief",
         
-        firma: "Avtor projekta:", guidaBora: "Vodnik o burji (IT)", comeFunziona: "Kako deluje (IT)",
+        firma: "Avtor projekta:", guidaBora: "Vodnik o burji", comeFunziona: "Kako deluje (IT)",
         nodi: ["vozel", "vozla", "vozli", "vozlov"], condividi: "Deli", bMenu: "Meni", aggiorna: "Osveži",
         meteoLabel: "Vreme zdaj v Trstu", graficoLabel: "Današnji sunki v Trstu",
         maxOggi: "najmočnejši sunek danes, ob", adessoMolo: "Zdaj na pomolu",
@@ -1548,6 +1553,9 @@
     // (21 dic 2026, Alberto: "togli il grafico della bora se non c'è bora, racconta qualcosa sugli altri venti")
     function sezioni() {
       $("sezGrafico").hidden = !dati || !boraOggi();
+      // se oggi è una giornata da diario (40 km/h) parla il grafico: la riga scritta da diario.mjs sarebbe indietro di ore
+      var piuForte = dati ? maxBora() : null;
+      $("ultimaBora").hidden = !!piuForte && Math.round(piuForte.v * KMH) >= 40;
       if (!dati) { $("ovNome").textContent = errore ? t("v_errore") : "…"; rosa(null, null); return; }
       var k = livello(dati).k, nv = dati.deg != null && k !== "calma" && k !== "vecchio" ? nomeDa(dati.deg) : null;
       ventoOra(k, nv);

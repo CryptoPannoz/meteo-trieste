@@ -3,117 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bora a Trieste: come nasce e come leggerla | Vento Trieste</title>
-  <meta name="description" content="Guida alla Bora di Trieste: differenza di pressione, direzione, raffiche, segnali live e modelli utili per capire quando nasce e quanto può rinforzare." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://ventotrieste.info/bora-trieste/" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Vento Trieste" />
-  <meta property="og:title" content="Bora a Trieste: come nasce e come leggerla" />
-  <meta property="og:description" content="Pressione, direzione, raffiche e modelli: una guida pratica alla Bora nel Golfo di Trieste." />
-  <meta property="og:url" content="https://ventotrieste.info/bora-trieste/" />
-  <meta property="og:image" content="https://ventotrieste.info/og-imagenew.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <!-- app installabile (5 ott 2026): icona "raffiche" gialla su nero, vedi /vt-app.js -->
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#07090c" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Vento Trieste" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <script>(function(){try{var t=localStorage.getItem("vento-trieste-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/footer-widgets.css?v=20261223a" />
-  <link rel="stylesheet" href="/guida/guida.css?v=20261223a" />
-  <link rel="stylesheet" href="/guide.css?v=20261222m" />
-  <!-- Articolo nella cornice della Guida (5 nov 2026, audit UI/UX G1): tema chiaro/scuro, menu a gruppi e
-       barra in basso da /footer-widgets.css, stile da /guida/guida.css (+ /guide.css). Testo invariato. -->
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[
-    {"@type":"Article","headline":"Bora a Trieste: come nasce e come leggerla","description":"Guida pratica alla lettura della Bora nel Golfo di Trieste.","inLanguage":"it-IT","mainEntityOfPage":"https://ventotrieste.info/bora-trieste/","publisher":{"@type":"Organization","name":"Vento Trieste","url":"https://ventotrieste.info/"}},
-    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vento Trieste","item":"https://ventotrieste.info/"},{"@type":"ListItem","position":2,"name":"Guida alla Bora","item":"https://ventotrieste.info/bora-trieste/"}]}
-  ]}
-  </script>
+  <title>Come funziona la bora | Vento Trieste</title>
+  <!-- senza-goatcounter -->
+  <!-- 28 dic 2026: la vecchia guida diceva le stesse cose di «Come funziona la bora» e le due pagine si facevano concorrenza.
+       Niente noindex: così Google passa alla pagina nuova quello che valeva questa. -->
+  <link rel="canonical" href="https://ventotrieste.info/quanta-bora/come-funziona-la-bora/" />
+  <meta http-equiv="refresh" content="0; url=/quanta-bora/come-funziona-la-bora/" />
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><strong>Vento Trieste</strong><span>strumenti per il Golfo</span></a>
-    <div class="topbar-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" data-light-label="Chiaro" data-dark-label="Scuro" aria-label="Chiaro" aria-pressed="false">
-        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
-        <span class="theme-toggle-label">Chiaro</span>
-      </button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="topnav">
-        <span class="menu-toggle-icon" aria-hidden="true">☰</span>
-        Menu
-      </button>
-    </div>
-    <nav class="topnav" id="topnav" aria-label="Sezioni del sito" data-dock="/#vento,/#webcam,/#radarLive,/#previsioni" hidden>
-      <a href="/#vento">Vento ora</a>
-      <a href="/#mappaVento">Mappa e centraline</a>
-      <a href="/#webcam">Webcam</a>
-      <a href="/#radarLive">Radar pioggia</a>
-      <a href="/#previsioni">Previsioni</a>
-      <a href="/registro/">Registro del vento</a>
-    </nav>
-  </header>
-
-  <main class="g">
-    <nav class="g-briciole" aria-label="Percorso"><a href="/">Home</a> / Guida alla Bora</nav>
-
-    <header class="g-testa">
-      <span class="g-kicker">Guida locale</span>
-      <h1>Bora a Trieste: come nasce e come leggerla</h1>
-      <p>La Bora non è soltanto un numero di nodi. Pressione, direzione, raffiche e posizione della centralina raccontano insieme ciò che sta accadendo sul Golfo.</p>
-    </header>
-
-    <article class="g-sez g-corpo">
-      <h2 id="origine">Da dove arriva la Bora</h2>
-      <p>La Bora è un vento nord-orientale che scende dall'altipiano carsico verso il mare. Quando l'aria più fredda e densa presente oltre il Carso trova una differenza di pressione favorevole, accelera nei passaggi naturali e raggiunge Trieste con un flusso spesso irregolare.</p>
-      <p>Per questo la velocità media non racconta tutto: una giornata con media moderata può produrre raffiche molto più intense, alternate a pause nette. È il comportamento tipico che rende importante leggere insieme media, raffica e tendenza.</p>
-      <h2 id="pressione">La differenza di pressione</h2>
-      <p>Nel pannello live di Vento Trieste confrontiamo la pressione sul Golfo con quella oltre l'altipiano. Una differenza favorevole non garantisce da sola vento forte in ogni quartiere, ma segnala la presenza della spinta che può alimentare la Bora.</p>
-      <p class="g-in-breve"><strong>Come usarla:</strong> considera la pressione un indicatore di contesto. Conferma sempre il segnale con Barcola, Monte Grisa, Muggia e con la mappa delle osservazioni.</p>
-      <h2 id="centraline">Perché le centraline non misurano lo stesso vento</h2>
-      <p>Monte Grisa è esposta in quota e può intercettare il flusso prima che raggiunga il mare. Barcola rappresenta meglio una parte della costa urbana; Muggia osserva il settore sud-orientale del Golfo. Ostacoli, edifici e forma della costa modificano velocità e turbolenza.</p>
-      <ul><li><strong>Monte Grisa:</strong> utile per capire se il flusso è già attivo sull'altipiano.</li><li><strong>Barcola:</strong> riferimento vicino al mare per il settore triestino.</li><li><strong>Muggia:</strong> permette di confrontare la distribuzione della Bora nel Golfo.</li><li><strong>Boe:</strong> mostrano che cosa accade lontano dagli ostacoli della costa.</li></ul>
-      <h2 id="raffiche">Media, raffica e direzione</h2>
-      <p>La media descrive l'intensità sostenuta; la raffica è il picco registrato in un intervallo breve. Una distanza crescente fra i due valori indica vento più irregolare. La direzione aiuta invece a distinguere la Bora da brezze locali o altri flussi orientali.</p>
-      <h2 id="previsioni">Osservazione e previsione</h2>
-      <p>Il nowcasting dice che cosa sta succedendo adesso. I modelli indicano che cosa potrebbe accadere nelle ore successive. Prima di decidere un'uscita, confronta i dati live con OSMER, ALADIN e gli altri modelli, senza trattare una singola previsione come certezza.</p>
-      <p><a href="/modelli-vento-trieste/">Leggi la guida ai modelli del vento</a> oppure torna al <a href="/">surfometro live di Trieste</a>.</p>
-      <div class="g-vai-riga"><a class="g-vai" href="/#vento">Guarda la Bora adesso →</a><a class="g-vai g-vai-2" href="/mappa/">Apri la mappa live</a></div>
-    </article>
-
-    <section class="g-sez" aria-labelledby="t-altri">
-      <h2 id="t-altri">Per approfondire</h2>
-      <div class="g-link">
-        <a href="/quanta-bora/"><b>Quanta bora c'è adesso?</b>La raffica di adesso a Trieste in km/h, in una parola, e dove si piazza oggi tra le grandi bore.</a>
-        <!-- articoli sulla bora per chi visita Trieste (21 dic 2026, quanta-bora/articoli.mjs) -->
-        <a href="/quanta-bora/come-funziona-la-bora/"><b>Come funziona la bora</b>Aria fredda e pesante che cade dal Carso verso il mare: perché la bora arriva a refoli, perché in città è così forte e quanto dura.</a>
-        <a href="/quanta-bora/dove-nasce-la-bora/"><b>Dove nasce la bora</b>L'aria fredda si ammassa dietro le Dinariche e trabocca dai valichi, da Postumia al Velebit. E perché a Trieste si guarda la pressione di Maribor.</a>
-        <a href="/quanta-bora/bora-chiara-e-bora-scura/"><b>Bora chiara e bora scura</b>La bora chiara arriva con il sole e l'alta pressione, quella scura con nuvole, pioggia o neve. Come distinguerle e cosa cambia per chi è in città.</a>
-        <a href="/guida/spinta-bora/"><b>Spinta della Bora</b>Maribor meno Trieste: quando la pressione oltre il Carso supera quella del golfo, la bora trabocca. Sopra 3,5 hPa si accende.</a>
-        <a href="/come-leggere-surfometro/"><b>Leggere il surfometro</b>Nodi, media e raffica, freschezza del dato: le regole di base.</a>
-        <a href="/modelli-vento-trieste/"><b>Modelli vento</b>OSMER, ALADIN, ICON-2I e Windguru: previsione e nowcasting a confronto.</a>
-        <a href="/spot/"><b>Spot del Golfo</b>Muggia, Žusterna, Marina Julia, Grado, Lignano, Cavazzo.</a>
-      </div>
-      <p class="g-tutti"><a href="/guida/">Tutti gli articoli della guida →</a></p>
-    </section>
-  </main>
-
-  <footer class="page-footer">Vento Trieste · dati e strumenti gratuiti per il Golfo</footer>
-
-  <script src="/footer-widgets.js?v=20261222q"></script>
-  <!-- GoatCounter (statistiche anonime, senza cookie) + eventi dei clic (/eventi.js) -->
-  <script data-goatcounter="https://ventotrieste.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
-  <script src="/eventi.js?v=20261107" defer></script>
-  <script src="/vt-app.js?v=20261227a" defer></script>
-</body>
+<body><p><a href="/quanta-bora/come-funziona-la-bora/">Come funziona la bora →</a></p></body>
 </html>
