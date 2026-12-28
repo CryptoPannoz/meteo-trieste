@@ -104,7 +104,7 @@ function classifica(l) {
     // la data con foto e storia nell'archivio (s.a) è un link, come la scrive la pagina (archivio())
     const q = s.a ? '<a class="q" href="/guida/quanta-bora/' + (l === "en" || l === "de" ? "?lang=" + l : "") + "#" + s.a +
       '" data-conta="quanta-bora:classifica-' + s.a + '">' : '<span class="q">';
-    return '\n          <li><span class="n">' + (i + 1) + "</span>" + q + esc(data(s.g, s.dal, l)) + nota +
+    return '\n          <li><span class="n">' + (s.c ? "" : i + 1) + "</span>" + q + esc(data(s.g, s.dal, l)) + nota +
       (s.a ? "</a>" : "</span>") + '<span class="v">' + s.kmh + " km/h" + '</span><span class="barra"><i style="width:' +
       Math.min(100, s.kmh / MAX_SCALA * 100).toFixed(1) + "%;background:" + colore(s.kmh) + '"></i></span></li>';
   }).join("") + "\n        </ol>";
