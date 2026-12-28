@@ -186,6 +186,8 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
   hanno avuto raffiche da 119 km/h in su.
 - Prima di aggiungere una raffica si guarda la direzione. ARPA conta i giorni in ora UTC, il diario in ora italiana: vicino a
   mezzanotte la stessa raffica può avere due date. Mancano dati nel 1994-95 e da metà settembre a metà novembre 2020.
+- Le fonti di ogni bora (giorno nell'archivio ARPA e articolo che la conferma, tutti aperti e letti) stanno in
+  `/guida/bora-forte/#fonti-bore`; in fondo a `/quanta-bora/` ci sono gli stessi link. Se cambia `STORICHE` si aggiornano insieme.
 
 ## Una pagina per argomento (28/12/2026)
 - `/bora-trieste/` e `/come-leggere-surfometro/` erano doppioni: ora rimandano a `/quanta-bora/come-funziona-la-bora/` e a
