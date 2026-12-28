@@ -66,6 +66,9 @@ body { margin: 0; padding: 0 1rem 2rem; line-height: 1.55; -webkit-font-smoothin
 .g-fasce p { font-size: .88rem !important; }
 .g-figura { margin: .4rem 0 .8rem; padding: .6rem .5rem .4rem; border: 1px solid var(--line); border-radius: 10px; background: #0b0f13; }
 .g-figura svg { display: block; width: 100%; height: auto; }
+/* immagini e video dentro gli articoli (28 dic 2026, /guida/spinta-bora/): il video è verticale e resta stretto */
+.g-figura img, .g-figura video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.g-video { max-width: 420px; margin-left: auto; margin-right: auto; }
 .g-figura figcaption { margin-top: .3rem; color: var(--label); font-size: .76rem; text-align: center; }
 .g-fig-ora { stroke: #d6dde1; stroke-opacity: .6; }
 .g-fig-ora-t { fill: #d6dde1; }

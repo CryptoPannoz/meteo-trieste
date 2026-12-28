@@ -189,6 +189,10 @@ con `?auguri`. Copia identica in `vento-centrale/sito/` per Vento Garda. I video
 - Le fonti di ogni bora (giorno nell'archivio ARPA e articolo che la conferma, tutti aperti e letti) stanno in
   `/guida/bora-forte/#fonti-bore`; in fondo a `/quanta-bora/` ci sono gli stessi link. Se cambia `STORICHE` si aggiornano insieme.
 
+## Video e figure in `/guida/spinta-bora/` (28/12/2026)
+Stanno in `guida/spinta-bora/img/` e le disegna `vento-trieste-materiali/espansione/spinta-bora-2026/` (`genera.mjs sito`, conti in
+`calcola.py`): non si ritoccano qui. I numeri del testo e della tabella (118 giorni, dal 1/9 al 27/12/2026) si cambiano insieme alle figure.
+
 ## Una pagina per argomento (28/12/2026)
 - `/bora-trieste/` e `/come-leggere-surfometro/` erano doppioni: ora rimandano a `/quanta-bora/come-funziona-la-bora/` e a
   `/guida/surfometro/`. Senza `noindex`, se no Google butta la pagina vecchia invece di passare il valore alla nuova.
