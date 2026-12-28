@@ -75,14 +75,27 @@ export const FOTO = {
 };
 
 const UI = {
-  it: { foto: "Foto di", carta: "Carta di", ue: "Immagine dell'Unione Europea,", pd: "pubblico dominio", taglio: "ritagliata", cop: "uso libero" },
-  en: { foto: "Photo by", carta: "Map by", ue: "European Union,", pd: "public domain", taglio: "cropped", cop: "free to use" },
-  de: { foto: "Foto von", carta: "Karte von", ue: "Europäische Union,", pd: "gemeinfrei", taglio: "zugeschnitten", cop: "frei nutzbar" },
-  sl: { foto: "Foto:", carta: "Karta:", ue: "Evropska unija,", pd: "javna last", taglio: "obrezano", cop: "prosta uporaba" }
+  it: { foto: "Foto di", carta: "Carta di", ue: "Immagine dell'Unione Europea,", ente: "Unione Europea", pd: "pubblico dominio", taglio: "ritagliata", cop: "uso libero" },
+  en: { foto: "Photo by", carta: "Map by", ue: "European Union,", ente: "European Union", pd: "public domain", taglio: "cropped", cop: "free to use" },
+  de: { foto: "Foto von", carta: "Karte von", ue: "Europäische Union,", ente: "Europäische Union", pd: "gemeinfrei", taglio: "zugeschnitten", cop: "frei nutzbar" },
+  sl: { foto: "Foto:", carta: "Karta:", ue: "Evropska unija,", ente: "Evropska unija", pd: "javna last", taglio: "obrezano", cop: "prosta uporaba" }
 };
+/* il nome da citare: per i dati Copernicus la formula è in italiano o in inglese */
+function autore(f, l) { return f.chi === "ue" && l !== "it" ? "Copernicus Sentinel data 2024" : f.autore; }
 /* «Foto di X, Flickr, CC BY 2.0, ritagliata.» con i link alla pagina d'origine e alla licenza */
 export function credito(id, l) {
   const f = FOTO[id], U = UI[l], a = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>";
   const lic = f.licenza[0] === "PD" ? U.pd : f.licenza[0] === "Copernicus" ? U.cop : f.licenza[0];
-  return U[f.chi || "foto"] + " " + (f.chi === "ue" && l !== "it" ? "Copernicus Sentinel data 2024" : f.autore) + ", " + a(f.pagina, f.sito) + ", " + a(f.licenza[1], lic) + ", " + U.taglio + ".";
+  return U[f.chi || "foto"] + " " + autore(f, l) + ", " + a(f.pagina, f.sito) + ", " + a(f.licenza[1], lic) + ", " + U.taglio + ".";
+}
+/* Autore e copyright per i dati strutturati (schema.org ImageObject): Search Console li chiede dal 28 dic 2026.
+   Dicono le stesse cose della didascalia. Il © va solo dove l'autore ha ancora i diritti (le licenze CC), non sul
+   pubblico dominio né sui dati Copernicus. */
+export function diritti(id, l) {
+  const f = FOTO[id], U = UI[l], chi = autore(f, l);
+  return {
+    creator: f.chi === "ue" ? { "@type": "Organization", name: U.ente } : { "@type": "Person", name: f.autore.replace(/, \d{4}$/, "") },
+    creditText: chi,
+    copyrightNotice: f.licenza[0] === "PD" ? U.pd : f.licenza[0] === "Copernicus" ? U.ente + ", " + chi : "© " + f.autore + ", " + f.licenza[0]
+  };
 }

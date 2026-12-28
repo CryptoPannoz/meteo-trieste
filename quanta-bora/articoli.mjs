@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CARTELLA as DATI, SITO, LINGUE, LIVE, PUBBLICATO, ORDINE, ARTICOLI, MARCHIO, percorso, esc } from "./articoli/dati.mjs";
-import { FOTO, credito } from "./articoli/foto.mjs";
+import { FOTO, credito, diritti } from "./articoli/foto.mjs";
 import { menu, pulsante, VERSIONE_MENU } from "./menu.mjs";
 
 const QB = join(DATI, "..");            // quanta-bora/
@@ -135,7 +135,7 @@ function testa(a, l) {
     .map(function (k) { return '  <meta property="og:locale:alternate" content="' + UI[k].og + '" />'; }).join("\n");
   const grafo = [
     { "@type": "Article", "@id": url + "#articolo", headline: x.titolo, description: x.descrizione, inLanguage: UI[l].inLanguage,
-      mainEntityOfPage: url, image: { "@type": "ImageObject", url: img, contentUrl: img, width: F.w, height: F.h, caption: F.testo[l], creditText: F.autore, license: F.licenza[1], acquireLicensePage: F.pagina },
+      mainEntityOfPage: url, image: { "@type": "ImageObject", url: img, contentUrl: img, width: F.w, height: F.h, caption: F.testo[l], ...diritti(a.id, l), license: F.licenza[1], acquireLicensePage: F.pagina },
       datePublished: PUBBLICATO, dateModified: PUBBLICATO,
       author: { "@type": "Person", name: "Alberto Broggi", url: "https://bebroggi.it/" },
       publisher: { "@type": "Organization", name: "Vento Trieste", url: SITO + "/", logo: { "@type": "ImageObject", url: SITO + "/icon-512.png" } },
